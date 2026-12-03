@@ -12,7 +12,7 @@ type vendorMixedChannelCheckRequest struct {
 }
 
 func (h *VendorPortalHandler) CheckVendorMixedChannel(c *gin.Context) {
-	vendor, _, ok := h.vendorAccountReadPolicy(c)
+	vendor, policy, ok := h.vendorAccountReadPolicy(c)
 	if !ok {
 		return
 	}
@@ -28,6 +28,12 @@ func (h *VendorPortalHandler) CheckVendorMixedChannel(c *gin.Context) {
 			response.BadRequest(c, "Invalid account ID")
 			return
 		}
+		if _, _, ok := h.vendorBoundAccount(c, vendor.ID, accountID); !ok {
+			return
+		}
+	} else if policy == nil || !policy.CanCreateAccounts {
+		response.Forbidden(c, "Vendor account creation is disabled")
+		return
 	}
 	risk, err := h.vendorService.CheckVendorMixedChannel(c.Request.Context(), vendor.ID, accountID, request.Platform, request.GroupIDs)
 	if response.ErrorFrom(c, err) {

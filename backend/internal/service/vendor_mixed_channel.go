@@ -13,21 +13,21 @@ type VendorGroupPlatforms struct {
 }
 
 type VendorGroupCompatibilityRepository interface {
-	VendorGroupPlatforms(ctx context.Context, vendorID, accountID int64, groupIDs []int64) ([]VendorGroupPlatforms, error)
+	VendorGroupPlatforms(ctx context.Context, vendorID, accountID int64, groupIDs []int64, compareMembers bool) ([]VendorGroupPlatforms, error)
 }
 
 func (s *VendorService) CheckVendorMixedChannel(ctx context.Context, vendorID, accountID int64, platform string, groupIDs []int64) (*MixedChannelError, error) {
+	if len(groupIDs) == 0 {
+		return nil, nil
+	}
+	current := getAccountPlatform(platform)
 	reader, ok := s.repo.(VendorGroupCompatibilityRepository)
 	if !ok {
 		return nil, infraerrors.ServiceUnavailable("", "Mixed-channel validation is unavailable")
 	}
-	groups, err := reader.VendorGroupPlatforms(ctx, vendorID, accountID, groupIDs)
+	groups, err := reader.VendorGroupPlatforms(ctx, vendorID, accountID, groupIDs, current != "")
 	if err != nil {
 		return nil, err
-	}
-	current := getAccountPlatform(platform)
-	if current == "" {
-		return nil, nil
 	}
 	for _, group := range groups {
 		for _, member := range group.Platforms {
