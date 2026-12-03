@@ -1,0 +1,3188 @@
+{
+  "source_commit": "822785faf54278539a572ee68519734a083118a2",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r876",
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "recovered_sha256": "e5ffc2a70659cce590c7ef2f1c85c5cfc601a34d45be8c47489d721601ec9c15",
+  "network_adapters": 0,
+  "migrations": {
+    "vreference": "354",
+    "latest": "352"
+  },
+  "route_inventory": {
+    "utc": "2026-12-03T09:17:11.771770+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "e5ffc2a70659cce590c7ef2f1c85c5cfc601a34d45be8c47489d721601ec9c15",
+        "total": 876,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 876,
+        "shared_same_handler_name": 799,
+        "only_deployed": 121,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/alerts": 1,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 7,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 45,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 7,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "new_routes": [
+    [
+      "GET /api/v1/admin/onboarding/queue",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).ListQueue-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).ListQueue-fm",
+      "7",
+      "7"
+    ],
+    [
+      "GET /api/v1/vendor/onboarding/queue",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).ListVendorOnboardingQueue-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).ListVendorOnboardingQueue-fm",
+      "11",
+      "10"
+    ]
+  ],
+  "queue_observations": [
+    {
+      "role": "admin",
+      "query": "",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797149,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:31:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "7fc41f9fcb4f919220907633c2ef68b7dded568b46742321766204a8a1a7dc5f"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=0",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797149,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:31:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "7fc41f9fcb4f919220907633c2ef68b7dded568b46742321766204a8a1a7dc5f"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=-2",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797149,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:31:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "7fc41f9fcb4f919220907633c2ef68b7dded568b46742321766204a8a1a7dc5f"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 1,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "cb7ec71fc79e6bf67734e07ea7bde5fc341b2e34f1a71d4d81cfd9af0d39d9a1"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=3&offset=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 3,
+      "first": {
+        "id": 797122,
+        "status": "imported",
+        "rule_id": 301,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:49:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797144,
+        "status": "failed",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:47:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "f4e743517dc3f73bb709c6813cfc228d4b4946793126affb4f5ed3570e433256"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=32&offset=32",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 32,
+      "first": {
+        "id": 797132,
+        "status": "duplicate",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:17:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797131,
+        "status": "processing",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T01:46:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "a8c44011663b6fd13bc9ecf4fcf2edcc5727268adab015f316ffc7611a66c6e9"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=101",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 101,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797196,
+        "status": "historical",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T01:09:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "82faf00a66e5a6af00d9cf1f78322400284694add4f0568bbfb85fb80e63e2f8"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=500",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 170,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797100,
+        "status": "pending",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T00:00:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "ff17af718bdab0c4ac12fdbeec1cafc216225b983f0f4ad181839fdb598fe04d"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=2&offset=10000",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "3818c5047193121a042f6315437b5ba2a2ea1f8bb649f00eedc14b816d0acc11"
+    },
+    {
+      "role": "admin",
+      "query": "?offset=-1",
+      "http": 500,
+      "code": 500,
+      "message": "internal error",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "3d34a90fff7d7143f69c3f98a8bdca65f6a516a91eb4588378b819636cfd3b1a"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=abc",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"abc\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "054fea608e15fdce5e91e3443f254a1448da735fabdee2db6a03e949d2322ab4"
+    },
+    {
+      "role": "admin",
+      "query": "?offset=1.2",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"1.2\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "e8213256498729f89449a21b9fb7399bf06fbb4a52ccc9874bf3aa92a0433721"
+    },
+    {
+      "role": "admin",
+      "query": "?rule_id=bad",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"bad\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "1f5d4dba791080d3dc11b934393c1d5f74de3149b7408934c6aa8da13f13e891"
+    },
+    {
+      "role": "admin",
+      "query": "?rule_id=",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?rule_id=0",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?rule_id=300",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 42,
+      "items": 20,
+      "first": {
+        "id": 797133,
+        "status": "historical",
+        "rule_id": 300,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T02:48:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797241,
+        "status": "imported",
+        "rule_id": 300,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T01:36:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "403f6d4d8197ce0ef938520412c627b0943771ab4c2e66e3ded0e58d0ef5b456"
+    },
+    {
+      "role": "admin",
+      "query": "?rule_id=-1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?status=pending",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 25,
+      "items": 20,
+      "first": {
+        "id": 797177,
+        "status": "pending",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:44:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797261,
+        "status": "pending",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:32:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "c15d0f339b46630b60771a5f0e1672b31d5bfcda647d549627390344a439f218"
+    },
+    {
+      "role": "admin",
+      "query": "?status=FAILED",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?status=%20pending%20",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?status=historical",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 24,
+      "items": 20,
+      "first": {
+        "id": 797133,
+        "status": "historical",
+        "rule_id": 300,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T02:48:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797112,
+        "status": "historical",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T00:30:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "8455aa4a7a5430dfb08bfe5629ff04d7909fccf85ea3e5ad73d577fd1e0d71e2"
+    },
+    {
+      "role": "admin",
+      "query": "?status=missing",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "admin",
+      "query": "?status=failed&rule_id=302&limit=5&offset=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 6,
+      "items": 5,
+      "first": {
+        "id": 797186,
+        "status": "failed",
+        "rule_id": 302,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T01:41:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797249,
+        "status": "failed",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:02:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "c6ebf0a17cb17c8edee07f6b4979194095bf0a7ca7470edac4234c8a0d212518"
+    },
+    {
+      "role": "admin",
+      "query": "?page=3&page_size=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797149,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:31:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "7fc41f9fcb4f919220907633c2ef68b7dded568b46742321766204a8a1a7dc5f"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=2&limit=5",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 2,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797122,
+        "status": "imported",
+        "rule_id": 301,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:49:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "4f62ba6bcdb621fbe22656e6b8920c9b3eade6c73c810739efa400a76136f5b6"
+    },
+    {
+      "role": "admin",
+      "query": "?vendor_id=999999",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 170,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797149,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:31:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "7fc41f9fcb4f919220907633c2ef68b7dded568b46742321766204a8a1a7dc5f"
+    },
+    {
+      "role": "admin",
+      "query": "?limit=2&rule_id=300&rule_id=301",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 42,
+      "items": 2,
+      "first": {
+        "id": 797133,
+        "status": "historical",
+        "rule_id": 300,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T02:48:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "last": {
+        "id": 797166,
+        "status": "processing",
+        "rule_id": 300,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 0,
+        "last_attempt_at": null,
+        "created_at": "2025-11-03T02:45:00Z",
+        "updated_at": "2025-11-04T00:00:00Z"
+      },
+      "sha256_operational_response": "42bff58cc51881db18ea73cbe41270c6abc76994c90b16e75e7bff692e02cfd0"
+    },
+    {
+      "role": "admin",
+      "identity": "anonymous",
+      "http": 401,
+      "code": "UNAUTHORIZED",
+      "message": "Authorization required",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "2e692b0b5d6bac5eda89e63b4fca6fa83aecdf606d887914bdd9b5e8f394a0bf"
+    },
+    {
+      "role": "admin",
+      "identity": "wrong_role",
+      "http": 401,
+      "code": "USER_NOT_FOUND",
+      "message": "User not found",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "e51747964323a3b25a0af35303868d6690a01c54044cda83b4ce467f8670a40b"
+    },
+    {
+      "role": "vendor",
+      "query": "",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797248,
+        "status": "imported",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:22:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "cb4bdf13c661c087d76903ae6f0b2e9e7a990882f4afe4563ee5fef4fa3f2d74"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=0",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797248,
+        "status": "imported",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:22:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "cb4bdf13c661c087d76903ae6f0b2e9e7a990882f4afe4563ee5fef4fa3f2d74"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=-2",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797248,
+        "status": "imported",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:22:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "cb4bdf13c661c087d76903ae6f0b2e9e7a990882f4afe4563ee5fef4fa3f2d74"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 1,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "0e2c82c0daebb7b7e2be631194d4a2346488922a1d329e0f6e8995a8e5fdac52"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=3&offset=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 3,
+      "first": {
+        "id": 797122,
+        "status": "imported",
+        "rule_id": 301,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:49:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797155,
+        "status": "invalid",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:46:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "b4d9dd176a58a745873805ea283e0aa461bf8733da963b3413ec1be7e468d3c7"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=32&offset=32",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 32,
+      "first": {
+        "id": 797137,
+        "status": "failed",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:01:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797141,
+        "status": "invalid",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T01:14:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "5d933e7ab5df2463715f7d683ca2ea6f44b4d7539d090c5da6fc54c9f37da5fa"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=101",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 101,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797233,
+        "status": "pending",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:19:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "963758580e22abbdd19f3a8940fd735dc68c57aad4e61b05a5b13c27653dada1"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=500",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 113,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797260,
+        "status": "invalid",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:01:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "75029b130245ac2fc67a0417b28cbd0c6ac35131398c368bffd2564265de4d41"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=2&offset=10000",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "9960a9fab34a7c3d77442b008f9ffbe7a2d6762a6904821581906314d114585c"
+    },
+    {
+      "role": "vendor",
+      "query": "?offset=-1",
+      "http": 500,
+      "code": 500,
+      "message": "internal error",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "3d34a90fff7d7143f69c3f98a8bdca65f6a516a91eb4588378b819636cfd3b1a"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=abc",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"abc\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "054fea608e15fdce5e91e3443f254a1448da735fabdee2db6a03e949d2322ab4"
+    },
+    {
+      "role": "vendor",
+      "query": "?offset=1.2",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"1.2\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "e8213256498729f89449a21b9fb7399bf06fbb4a52ccc9874bf3aa92a0433721"
+    },
+    {
+      "role": "vendor",
+      "query": "?rule_id=bad",
+      "http": 400,
+      "code": 400,
+      "message": "Invalid query parameters: strconv.ParseInt: parsing \"bad\": invalid syntax",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "1f5d4dba791080d3dc11b934393c1d5f74de3149b7408934c6aa8da13f13e891"
+    },
+    {
+      "role": "vendor",
+      "query": "?rule_id=",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?rule_id=0",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?rule_id=300",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?rule_id=-1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=pending",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 16,
+      "items": 16,
+      "first": {
+        "id": 797177,
+        "status": "pending",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:44:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797128,
+        "status": "pending",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:13:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "ea78b6fde9f8e19a65bcbcfa36ced57655e3608dfcb4bc74fd58023da2184e0e"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=FAILED",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=%20pending%20",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=historical",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 16,
+      "items": 16,
+      "first": {
+        "id": 797210,
+        "status": "historical",
+        "rule_id": 302,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:41:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797161,
+        "status": "historical",
+        "rule_id": 301,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:10:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "e8f4e2d3c690eabf70b7f582eea52eb6a392a329d112a8bb72ff9ecb053ee173"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=missing",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "query": "?status=failed&rule_id=302&limit=5&offset=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 6,
+      "items": 5,
+      "first": {
+        "id": 797186,
+        "status": "failed",
+        "rule_id": 302,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T01:41:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797249,
+        "status": "failed",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": 501,
+        "fail_reason": "fixture source unavailable",
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T00:02:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "0692d6fd33af90ca2f917df533b80e135b295548d00e6e652e496514a364c074"
+    },
+    {
+      "role": "vendor",
+      "query": "?page=3&page_size=1",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797248,
+        "status": "imported",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:22:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "cb4bdf13c661c087d76903ae6f0b2e9e7a990882f4afe4563ee5fef4fa3f2d74"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=2&limit=5",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 2,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797122,
+        "status": "imported",
+        "rule_id": 301,
+        "proxy_id": 401,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:49:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "8c130f098e12c8c6a1e0c8679076ebc86de0414f4424ba3a8e483893c273669c"
+    },
+    {
+      "role": "vendor",
+      "query": "?vendor_id=999999",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 113,
+      "items": 20,
+      "first": {
+        "id": 797111,
+        "status": "duplicate",
+        "rule_id": 302,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 2,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:50:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "last": {
+        "id": 797248,
+        "status": "imported",
+        "rule_id": null,
+        "proxy_id": null,
+        "account_id": null,
+        "fail_reason": null,
+        "attempts": 1,
+        "last_attempt_at": "2025-11-02T00:00:00Z",
+        "created_at": "2025-11-03T02:22:00Z",
+        "updated_at": "2025-11-04T00:00:00Z",
+        "vendor_id": 731001
+      },
+      "sha256_operational_response": "cb4bdf13c661c087d76903ae6f0b2e9e7a990882f4afe4563ee5fef4fa3f2d74"
+    },
+    {
+      "role": "vendor",
+      "query": "?limit=2&rule_id=300&rule_id=301",
+      "http": 200,
+      "code": 0,
+      "message": "success",
+      "total": 0,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "48f376c63383fa3bfbbb48e0fc60380d52328bb59d057d5561cce1e1158ffcaf"
+    },
+    {
+      "role": "vendor",
+      "identity": "anonymous",
+      "http": 401,
+      "code": "UNAUTHORIZED",
+      "message": "Authorization header is required",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "521b661269b5dbf02d7d3a2da9e73c321590c9b1002204473bdc8f3382343fdf"
+    },
+    {
+      "role": "vendor",
+      "identity": "wrong_role",
+      "http": 403,
+      "code": "FORBIDDEN",
+      "message": "Vendor access required",
+      "total": null,
+      "items": 0,
+      "first": null,
+      "last": null,
+      "sha256_operational_response": "de20506c40667f85772bc9379ba3032cd795347541ad7632c32d4003c2881914"
+    }
+  ],
+  "queue_page_boundaries": [
+    {
+      "role": "admin",
+      "request_limit": 0,
+      "offset": 0,
+      "observed_size": 20,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        799085
+      ],
+      "sha256_operational_fields": "ff4920df28773aea4e714dc320846bf9efbcd75efa58ca387306b81a69ed1940"
+    },
+    {
+      "role": "admin",
+      "request_limit": 199,
+      "offset": 0,
+      "observed_size": 199,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798906
+      ],
+      "sha256_operational_fields": "dc5465c9d2d1ecec4501cf8a860c8129198f3e9473bf5ad7af6efc8cafffb3f3"
+    },
+    {
+      "role": "admin",
+      "request_limit": 200,
+      "offset": 0,
+      "observed_size": 200,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798905
+      ],
+      "sha256_operational_fields": "681dee8a19099091eb22207d7fb06e549cadc17c30f338876c95c8de32a5cb0e"
+    },
+    {
+      "role": "admin",
+      "request_limit": 201,
+      "offset": 0,
+      "observed_size": 201,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798904
+      ],
+      "sha256_operational_fields": "72b411576e58e0806d3a1173cb37617268ae6d8c668b617b61d092d5958e62f0"
+    },
+    {
+      "role": "admin",
+      "request_limit": 500,
+      "offset": 0,
+      "observed_size": 500,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798605
+      ],
+      "sha256_operational_fields": "38827e1cbca7ad2104365313ace3c990ee25c1a2d3c99efe23c3d9cc0a5df1a3"
+    },
+    {
+      "role": "admin",
+      "request_limit": 501,
+      "offset": 0,
+      "observed_size": 501,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798604
+      ],
+      "sha256_operational_fields": "11cc9221a9958516a0af3b00c1561acfa274e72499aa24aef3b31c9880ee2194"
+    },
+    {
+      "role": "admin",
+      "request_limit": 999,
+      "offset": 0,
+      "observed_size": 999,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798106
+      ],
+      "sha256_operational_fields": "e99ea1f6589ef858f49cc15ee031d5c2254395fd789a3248b3ed8e0b0831f9c4"
+    },
+    {
+      "role": "admin",
+      "request_limit": 1000,
+      "offset": 0,
+      "observed_size": 1000,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798105
+      ],
+      "sha256_operational_fields": "56f3ee800933f432950c637b72925352a84f1446802e17181306dbbc7b93c46e"
+    },
+    {
+      "role": "admin",
+      "request_limit": 1001,
+      "offset": 0,
+      "observed_size": 1001,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798104
+      ],
+      "sha256_operational_fields": "d267a1cb6beded0230d3a1f839eaa000285e0aef6160d66aad2fe852b8754d83"
+    },
+    {
+      "role": "admin",
+      "request_limit": 1200,
+      "offset": 0,
+      "observed_size": 1105,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798000
+      ],
+      "sha256_operational_fields": "bdb8054271102933e1e9587c8d4c57909cd57caf5165e080ca52335edca44af2"
+    },
+    {
+      "role": "admin",
+      "request_limit": 11,
+      "offset": 1100,
+      "observed_size": 5,
+      "total": 1105,
+      "first": [
+        798004
+      ],
+      "last": [
+        798000
+      ],
+      "sha256_operational_fields": "b44f009fd2e85f8e2fd48fc077b695a0eaba166782563e7134b45b6dd9ac6264"
+    },
+    {
+      "role": "admin",
+      "request_limit": 50,
+      "offset": 1105,
+      "observed_size": 0,
+      "total": 1105,
+      "first": [],
+      "last": [],
+      "sha256_operational_fields": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 0,
+      "offset": 0,
+      "observed_size": 20,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        799085
+      ],
+      "sha256_operational_fields": "e2f0b9fcf2cbaa257f06fc58f9bef860a9d2cd9c451e62ad06d61e25a7bbf4d5"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 199,
+      "offset": 0,
+      "observed_size": 199,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798906
+      ],
+      "sha256_operational_fields": "b3a39280b2ce8b65bbd1d42d380f2c4ab9bb1af64ed5de768e38cbfdfb88ab4b"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 200,
+      "offset": 0,
+      "observed_size": 200,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798905
+      ],
+      "sha256_operational_fields": "6d2d4a3a009258ad94b3c9eb953238a790a104b50602a084b7c932796ea9f612"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 201,
+      "offset": 0,
+      "observed_size": 201,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798904
+      ],
+      "sha256_operational_fields": "7a6472f48b89ac77df9dfffcebc4e67172dc7b73d1db939a907773b175fa479a"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 500,
+      "offset": 0,
+      "observed_size": 500,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798605
+      ],
+      "sha256_operational_fields": "668768e69ac2b2b384fb294e636a62ae31dd03d362e5df0c786d6bc604d7d997"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 501,
+      "offset": 0,
+      "observed_size": 501,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798604
+      ],
+      "sha256_operational_fields": "c4d3a7b058fe6b79f7ee324713c3f3c1932edab324129b2978fa940d473295ca"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 999,
+      "offset": 0,
+      "observed_size": 999,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798106
+      ],
+      "sha256_operational_fields": "4242bed7dd8441d6b2614db601667210a7955230fea623b7f858acf71418c779"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 1000,
+      "offset": 0,
+      "observed_size": 1000,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798105
+      ],
+      "sha256_operational_fields": "21ffd1f26459fac3f7516982d3e91f7e1206c523f72ba4cb38dab26b992d0cf6"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 1001,
+      "offset": 0,
+      "observed_size": 1001,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798104
+      ],
+      "sha256_operational_fields": "2d5b58b7642d65c8bc583ad97719fcb8241e8a69f1b38a4cc1743a65457866ac"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 1200,
+      "offset": 0,
+      "observed_size": 1105,
+      "total": 1105,
+      "first": [
+        799104
+      ],
+      "last": [
+        798000
+      ],
+      "sha256_operational_fields": "3a00f517a05044370a1b40c9aa7d2c7f857a4ff8abc8a87eff8cd118acb0e777"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 11,
+      "offset": 1100,
+      "observed_size": 5,
+      "total": 1105,
+      "first": [
+        798004
+      ],
+      "last": [
+        798000
+      ],
+      "sha256_operational_fields": "684f3b3fca4c3523ea971c966f10c9961b12b5b8be85f3a75708bbe56d3f2609"
+    },
+    {
+      "role": "vendor",
+      "request_limit": 50,
+      "offset": 1105,
+      "observed_size": 0,
+      "total": 1105,
+      "first": [],
+      "last": [],
+      "sha256_operational_fields": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "queue_reconstruction_checks": [
+    {
+      "identity": "admin",
+      "offset": 0,
+      "returns": [
+        799902
+      ],
+      "total": 3,
+      "placeholder_and_error_text_checked": true
+    },
+    {
+      "identity": "admin",
+      "offset": 1,
+      "returns": [
+        799901
+      ],
+      "total": 3,
+      "placeholder_and_error_text_checked": true
+    },
+    {
+      "identity": "first supplier",
+      "offset": 0,
+      "returns": [
+        799900
+      ],
+      "total": 1,
+      "placeholder_and_error_text_checked": true
+    },
+    {
+      "identity": "first supplier",
+      "offset": 1,
+      "returns": [],
+      "total": 1,
+      "placeholder_and_error_text_checked": true
+    },
+    {
+      "identity": "second supplier",
+      "offset": 0,
+      "returns": [
+        799901
+      ],
+      "total": 1,
+      "placeholder_and_error_text_checked": true
+    },
+    {
+      "identity": "second supplier",
+      "offset": 1,
+      "returns": [],
+      "total": 1,
+      "placeholder_and_error_text_checked": true
+    }
+  ],
+  "provider_preferences": {
+    "equal_observations": 154,
+    "successful_audits": 58,
+    "reconstruction_only_checks": [
+      {
+        "provider": "opencode-go",
+        "case": "member has no owner",
+        "status": 403,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "opencode-go",
+        "case": "retired sibling",
+        "status": 403,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "opencode-go",
+        "case": "audit insertion rejected",
+        "status": 500,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "opencode-go",
+        "case": "retry after restoration",
+        "status": 200,
+        "committed": true
+      },
+      {
+        "provider": "ollama-cloud",
+        "case": "member has no owner",
+        "status": 403,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "ollama-cloud",
+        "case": "retired sibling",
+        "status": 403,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "ollama-cloud",
+        "case": "audit insertion rejected",
+        "status": 500,
+        "both_accounts_and_audit_intact": true
+      },
+      {
+        "provider": "ollama-cloud",
+        "case": "retry after restoration",
+        "status": 200,
+        "committed": true
+      }
+    ]
+  },
+  "async_first_matrix": {
+    "accepted": [
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "failed",
+          "http_status": 502,
+          "error": {
+            "message": "failed to store generated image to object storage",
+            "type": "api_error"
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "failed",
+          "http_status": 502,
+          "error": {
+            "message": "failed to store generated image to object storage",
+            "type": "api_error"
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.25125000",
+        "repeat_polls": 2
+      }
+    ],
+    "refusals": [
+      {
+        "case": "stream requested",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "streaming image requests cannot be submitted as asynchronous tasks",
+            "type": "invalid_request_error"
+          }
+        }
+      },
+      {
+        "case": "empty edit",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "Request body is empty",
+            "type": "invalid_request_error"
+          }
+        }
+      },
+      {
+        "case": "unknown task",
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "IMAGE_TASK_NOT_FOUND",
+            "message": "image task not found",
+            "type": "IMAGE_TASK_NOT_FOUND"
+          }
+        }
+      },
+      {
+        "case": "anonymous submit",
+        "status": 401,
+        "body": {
+          "code": "API_KEY_REQUIRED",
+          "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header"
+        }
+      },
+      {
+        "case": "anonymous poll",
+        "status": 401,
+        "body": {
+          "code": "API_KEY_REQUIRED",
+          "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header"
+        }
+      }
+    ],
+    "administration": [
+      {
+        "update": 200,
+        "read": 200,
+        "enabled": false,
+        "secret_omitted": true
+      },
+      {
+        "update": 200,
+        "read": 200,
+        "enabled": true,
+        "secret_omitted": true
+      }
+    ],
+    "closing": {
+      "hot_disable_submit": 404,
+      "poll_while_disabled": 200,
+      "restart_poll": 200,
+      "restart_poll_unchanged": true,
+      "objects": 24,
+      "writes": 24,
+      "rows": 14,
+      "dedup": 14,
+      "debit": "6.11375000"
+    }
+  },
+  "async_image_formats_and_partial_results": {
+    "cases": [
+      {
+        "formats": [
+          "png"
+        ],
+        "endpoint": "/v1/images/generations/async",
+        "status": "completed",
+        "task_http_status": 200,
+        "result_in_poll": true,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "bytes": 77,
+            "sha256": "948fca953cfdb232e72c3f82d4653b539fd0ba91f7e7b5d3f5e822f910e0d8ec"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.16750000"
+      },
+      {
+        "formats": [
+          "jpeg",
+          "png"
+        ],
+        "endpoint": "/v1/images/edits/async",
+        "status": "completed",
+        "task_http_status": 200,
+        "result_in_poll": true,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 633,
+            "sha256": "cb31782900bf2778d42a8639216f1eb04caba0daa1fb316c74934cd808800050"
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "bytes": 77,
+            "sha256": "948fca953cfdb232e72c3f82d4653b539fd0ba91f7e7b5d3f5e822f910e0d8ec"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.33500000"
+      },
+      {
+        "formats": [
+          "gif",
+          "webp",
+          "jpeg"
+        ],
+        "endpoint": "/images/generations/async",
+        "status": "completed",
+        "task_http_status": 200,
+        "result_in_poll": true,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/gif",
+            "bytes": 45,
+            "sha256": "89784fbf1beed976550e2b67066bbe248c5c39a4091127b16f1fd6efdd45d5cd"
+          },
+          {
+            "status": 200,
+            "content_type": "image/webp",
+            "bytes": 64,
+            "sha256": "7e7ca6e24d8244335ca56361f366b82b0106e78990a739a43b4181eca210eac5"
+          },
+          {
+            "status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 633,
+            "sha256": "cb31782900bf2778d42a8639216f1eb04caba0daa1fb316c74934cd808800050"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.50250000"
+      },
+      {
+        "formats": [
+          "webp"
+        ],
+        "endpoint": "/images/edits/async",
+        "status": "completed",
+        "task_http_status": 200,
+        "result_in_poll": true,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/webp",
+            "bytes": 64,
+            "sha256": "7e7ca6e24d8244335ca56361f366b82b0106e78990a739a43b4181eca210eac5"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.16750000"
+      },
+      {
+        "formats": [
+          "png",
+          "invalid"
+        ],
+        "endpoint": "/v1/images/generations/async",
+        "status": "failed",
+        "task_http_status": 502,
+        "result_in_poll": false,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "bytes": 77,
+            "sha256": "948fca953cfdb232e72c3f82d4653b539fd0ba91f7e7b5d3f5e822f910e0d8ec"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.33500000"
+      },
+      {
+        "formats": [
+          "invalid",
+          "jpeg"
+        ],
+        "endpoint": "/v1/images/edits/async",
+        "status": "failed",
+        "task_http_status": 502,
+        "result_in_poll": false,
+        "objects_read_back": [],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.33500000"
+      },
+      {
+        "formats": [
+          "gif",
+          "png",
+          "invalid"
+        ],
+        "endpoint": "/images/generations/async",
+        "status": "failed",
+        "task_http_status": 502,
+        "result_in_poll": false,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/gif",
+            "bytes": 45,
+            "sha256": "89784fbf1beed976550e2b67066bbe248c5c39a4091127b16f1fd6efdd45d5cd"
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "bytes": 77,
+            "sha256": "948fca953cfdb232e72c3f82d4653b539fd0ba91f7e7b5d3f5e822f910e0d8ec"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.50250000"
+      },
+      {
+        "formats": [
+          "jpeg",
+          "webp"
+        ],
+        "endpoint": "/images/edits/async",
+        "status": "completed",
+        "task_http_status": 200,
+        "result_in_poll": true,
+        "objects_read_back": [
+          {
+            "status": 200,
+            "content_type": "image/jpeg",
+            "bytes": 633,
+            "sha256": "cb31782900bf2778d42a8639216f1eb04caba0daa1fb316c74934cd808800050"
+          },
+          {
+            "status": 200,
+            "content_type": "image/webp",
+            "bytes": 64,
+            "sha256": "7e7ca6e24d8244335ca56361f366b82b0106e78990a739a43b4181eca210eac5"
+          }
+        ],
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "wallet_debit": "0.33500000"
+      }
+    ],
+    "rows": 8,
+    "dedup": 8,
+    "debit": "2.68000000",
+    "objects": 12
+  },
+  "client_protocol_regression": {
+    "paired_model_requests_and_ledger_entries": 297,
+    "synchronous": 275,
+    "async": 22,
+    "async_total_debit": "8.79375000",
+    "openai_text": {
+      "http_equal_after_checking_response_clock": 96,
+      "request_pairs": 96,
+      "header_relation_equal": 96,
+      "header_to_stored_trace_original": 96,
+      "http_both_200": 96,
+      "complete_http_equal": 96,
+      "ledger_rows_both": 96,
+      "ledger_full_business_equal": 96,
+      "upstream_path_equal": 96
+    },
+    "other_text": {
+      "anthropic": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      },
+      "gemini": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      }
+    },
+    "media_and_embeddings": {
+      "vreference": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "latest": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "fields_differing": {
+        "created_at": 47,
+        "duration_ms": 23,
+        "request_id": 47,
+        "trace_id": 47
+      },
+      "differing_business_fields": {}
+    },
+    "priced_embeddings": 16,
+    "generation_sse": 18,
+    "json_and_sse_edits": 18
+  },
+  "unit_tests": [
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/empty_session",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=false",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=true",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses",
+    "TestOllamaCloudUsageSharedStateMatchesListDetailAndSpecialEndpointWithoutListNPlusOne",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies",
+    "TestOpenCodeGoUsageStateEmbeddedInListAndDetail",
+    "TestOnboardingLogQueryKeepsExplicitZeroRule",
+    "TestOllamaCloudUsageManagedWriteRejectsChangedProxyIdentity",
+    "TestOllamaCloudUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsageEligibleSQLDefaultsMissingAccountModeToGo",
+    "TestImageTaskStoreRoundTripAndTTL",
+    "TestImageTaskStoreMissing",
+    "TestAsyncImageHandlerSubmitAndPoll",
+    "TestAsyncImageHandlerTaskUsesOwnBodyReservation",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/budget_held_by_other_requests",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/body_already_charged_to_the_request",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained",
+    "TestAsyncImageHandlerDisabledReturns404",
+    "TestAsyncImagePromptGuardRunsBeforeTaskCreation",
+    "TestAsyncImageSuccessfulPrecheckIsNotRepeatedByDetachedExecution",
+    "TestImageTaskServiceCompleteOffloadsToStorage",
+    "TestImageTaskServiceCompleteOffloadFailureMarksFailed",
+    "TestImageTaskServiceCompletePrivateURLMarksFailed",
+    "TestImageTaskServiceLifecycleAndOwnership",
+    "TestImageTaskServiceInvalidResultBecomesFailed",
+    "TestImageTaskServiceMapsStoreFailures",
+    "TestOllamaCloudUsageScheduleRateLimitProbeReturnsWhileProbeRuns",
+    "TestOllamaCloudUsageRateLimitProbeExhaustedReportsReset",
+    "TestOllamaCloudUsageRateLimitProbeNotExhaustedNoCallback",
+    "TestOllamaCloudUsageRateLimitProbeSameGroupCoalescesIntoOneFetchPerAccount",
+    "TestOllamaCloudUsageRateLimitProbeSkipsMissingCookieAndNonOllamaAccount",
+    "TestOllamaCloudUsageRateLimitProbeRespectsFailureBackoff",
+    "TestOllamaCloudUsageRateLimitProbeStopCancelsInFlightAndRejectsNew",
+    "TestOllamaCloudUsageRateLimitProbeSlowFetchDoesNotReportExpiredReset",
+    "TestOllamaCloudUsageRateLimitProbeQueueFullStillMergesExistingAccount",
+    "TestOllamaCloudUsageProbeNewestSuccess/no_snapshots",
+    "TestOllamaCloudUsageProbeNewestSuccess/cached_newer_success_wins_over_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/account_newer_success_wins_over_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_account_failure_suppresses_older_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_cached_failure_suppresses_older_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/stale_success_alone_is_not_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess/only_a_fresh_account_success_is_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_snapshot",
+    "TestOllamaCloudUsageExhaustionResetAt/failed_status_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_data_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/stale_snapshot_rejected",
+    "TestOllamaCloudUsageExhaustionResetAt/no_window_exhausted_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_below_boundary_not_counted",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exactly_100_future_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_past_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_missing_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_alone",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_missing_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_past_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_even_when_seven_day_is_sooner",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_with_missing_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/absent_seven_day_does_not_block",
+    "TestOllamaCloudUsageExhaustionResetAt/future_reset_at_now_boundary_treated_as_not_future",
+    "TestOllamaCloudUsageExhaustionResetAt",
+    "TestOllamaCloudUsageExhaustionResetAtMissingFetchedAt",
+    "TestOllamaCloudUsageExhaustionResetAtFetchedBoundary",
+    "TestOllamaCloudUsageSettingsDefaultOffAndValidation",
+    "TestOllamaCloudUsageIsAutoRefreshDue",
+    "TestOllamaCloudUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOllamaCloudUsageManagedExtraCannotBeImported",
+    "TestOllamaCloudUsageSessionEncryptionFailClosedAndWriteOnlyState",
+    "TestOllamaCloudUsageGroupSharesAcrossPlatformsURLVariantsAndDynamicSiblings",
+    "TestOllamaCloudUsageSaveAutoRefreshAndDeleteAreGroupScoped",
+    "TestOllamaCloudUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOllamaCloudUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOllamaCloudUsageRefreshUsesFixedURLCookieAndNoRedirects",
+    "TestOllamaCloudUsageManualRefreshUsesShortIndependentInterval",
+    "TestOllamaCloudUsageRefreshUsesHydratedProxyIdentity",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/redirect",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/body_limit",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely",
+    "TestOllamaCloudUsageRefreshRejectsIdentityChange",
+    "TestOllamaCloudUsageRunnerHonorsLeaderLockAndBackoff",
+    "TestOllamaCloudUsageRunnerDisablesAutoRefreshAfterUnpersistableIdentityError",
+    "TestOllamaCloudUsageRunnerIdentityChangePreservesOldGroupAndDoesNotLoop",
+    "TestOllamaCloudUsageSingleflightConcurrencyAndRunnerSwitches",
+    "TestOpenCodeGoUsageParseJSON200",
+    "TestOpenCodeGoUsageParseJSONLenient",
+    "TestOpenCodeGoUsageRefresh200Success",
+    "TestOpenCodeGoUsageRefresh401Unauthorized",
+    "TestOpenCodeGoUsageRefresh403Forbidden",
+    "TestOpenCodeGoUsageRefreshMalformedJSON",
+    "TestOpenCodeGoUsageRefreshFailureKeepsPreviousData",
+    "TestOpenCodeGoUsageRefreshClampsHugeRetryAfter",
+    "TestOpenCodeGoUsageManualRefreshThrottle",
+    "TestOpenCodeGoUsageManualRefreshNotThrottledAfterWindow",
+    "TestOpenCodeGoUsageIsAutoRefreshDue",
+    "TestOpenCodeGoUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOpenCodeGoUsageGroupSharesStateAcrossSiblings",
+    "TestOpenCodeGoUsageSetAutoRefreshAndSnapshotAreGroupScoped",
+    "TestOpenCodeGoUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOpenCodeGoUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOpenCodeGoUsageRunnerDisablesAutoRefreshAfterIdentityError",
+    "TestOpenCodeGoUsageRunDueRefreshesDueAccounts",
+    "TestOpenCodeGoUsageRunDueSkipsWhenDisabled",
+    "TestOpenCodeGoUsageGroupFingerprint",
+    "TestOpenCodeGoUsageSettingsDefaultOffAndValidation",
+    "TestOpenCodeGoUsageStateFromAccount",
+    "TestOpenCodeGoUsageRefreshRejectsIneligibleAccount"
+  ],
+  "limitations": [
+    "82 queue comparisons exclude the session value. Both endpoints return a fixed [redacted] marker, and an echo of the same value in failure text is masked.",
+    "Reconstruction orders equal timestamps by descending ID to stabilize pagination. Counts and pages share one read-only snapshot.",
+    "Vendor route has ten handler entries, compared to eleven on reference. Administrator route has seven on both.",
+    "297 paired model requests used an isolated local TLS model. The 22 async jobs used an S3-compatible fixture without external-provider signature enforcement."
+  ]
+}
