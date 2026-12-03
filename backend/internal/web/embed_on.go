@@ -120,7 +120,7 @@ func (s *FrontendServer) Middleware() gin.HandlerFunc {
 
 		// Serve static files normally (hashed assets get long-lived cache headers)
 		applyStaticAssetCacheHeaders(c.Writer.Header(), cleanPath)
-		s.fileServer.ServeHTTP(c.Writer, c.Request)
+		serveStaticFile(c.Writer, c.Request, s.fileServer, cleanPath)
 		c.Abort()
 	}
 }
@@ -357,7 +357,7 @@ func ServeEmbeddedFrontend() gin.HandlerFunc {
 				return
 			}
 			applyStaticAssetCacheHeaders(c.Writer.Header(), cleanPath)
-			fileServer.ServeHTTP(c.Writer, c.Request)
+			serveStaticFile(c.Writer, c.Request, fileServer, cleanPath)
 			c.Abort()
 			return
 		}
