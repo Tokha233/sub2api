@@ -35,15 +35,7 @@ func capacityProxyAvailable(a *Account, now time.Time) bool {
 	if p == nil || (p.Status != "" && p.Status != StatusActive) || p.IsExpired(now) {
 		return false
 	}
-	switch strings.ToLower(strings.TrimSpace(p.HealthStatus)) {
-	case "frozen", "degraded":
-		return false
-	case "unknown":
-		if p.LastSuccessAt == nil || (p.LastFailureAt != nil && p.LastFailureAt.After(*p.LastSuccessAt)) {
-			return false
-		}
-	}
-	return true
+	return p.healthAllowsRouting()
 }
 
 func modelCapacityBlockedReason(ctx context.Context, a *Account, model string, now time.Time) string {

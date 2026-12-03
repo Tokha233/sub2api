@@ -1,0 +1,1527 @@
+{
+  "created_at": "2026-12-03T13:01:42.407077+08:00",
+  "production_original_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "rebuilt_linux_amd64_sha256": "54bad09b14bb913d4e6171a1c4548301d9c3a9dad25591604156bd17bd3eb6b0",
+  "upstream_backend_sha256": "565d0e1153d18b5fb81a4e2299fb00960e4e395eee94770390dc7cd028d648fb",
+  "upstream_source": "348997267d756eab5729bb6b78a275a15d18796a",
+  "original_build": "omnixai 0.2.25 / d4a484d",
+  "methods": {
+    "runtime": "Two offline processes on separate PostgreSQL databases and Redis DB indexes. Loopback HTTPS model and dedicated CONNECT relay. Upstream receives requests from distinct local source addresses for direct and proxied traffic. Admission, hop count, protocol path and charged account independently observed.",
+    "summary_time": "Each sampled_at is parsed and checked for a maximum 30-second difference. Remaining fields compared as JSON.",
+    "open_source": "Same Go toolchain, source at tag v0.2.25, backend build without embedded UI. Open-source schema has no proxy health ledger.",
+    "input": "Ordinary synthetic API-key traffic; no live provider credentials or customer payloads."
+  },
+  "live_snapshot": {
+    "at": "2026-12-03T13:01:07.996024+08:00",
+    "process_active": true,
+    "host_direct_ipv4_matches_ssh_entry": true,
+    "service_proxy_env_names_present": false,
+    "ipv6_default_route": false,
+    "database_counts": {
+      "db_time": "2026-12-03T13:01:07.992547+08:00",
+      "accounts": 0,
+      "proxy_bound_accounts": 0,
+      "proxies": 0,
+      "account_groups": 0,
+      "api_keys": 0,
+      "groups": 1,
+      "groups_with_model_routing": 0,
+      "usage_logs": 0,
+      "vendors": 0
+    }
+  },
+  "routes": {
+    "registered": {
+      "deployed": 997,
+      "upstream": 739,
+      "stage": 797
+    },
+    "new_endpoints": [
+      "GET /api/v1/admin/proxies/summary",
+      "GET /api/v1/admin/outbound-proxies",
+      "GET /api/v1/vendor/proxies"
+    ],
+    "remaining_deployed_routes": 200,
+    "recovered_only": 0,
+    "unmatched_by_group": {
+      "/api": 1,
+      "/api/v1/admin/account-policy-templates": 6,
+      "/api/v1/admin/accounts": 9,
+      "/api/v1/admin/alerts": 1,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/log-export": 4,
+      "/api/v1/admin/moderation-logs": 1,
+      "/api/v1/admin/onboarding": 12,
+      "/api/v1/admin/ops": 15,
+      "/api/v1/admin/policy-templates": 7,
+      "/api/v1/admin/vendors": 6,
+      "/api/v1/vendor/accounts": 58,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/cn-providers": 2,
+      "/api/v1/vendor/consumer": 7,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/me": 1,
+      "/api/v1/vendor/onboarding": 12,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/policy-templates": 4,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/proxy-catalog": 1,
+      "/api/v1/vendor/resources": 1,
+      "/api/v1/vendor/scheduled-test-plans": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "gateway": {
+    "pairs_per_comparison": 33,
+    "recovered_equal": 33,
+    "upstream_equal": 12,
+    "rows": [
+      {
+        "platform": "openai",
+        "admin_status": "direct",
+        "health": "none",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "missing",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "degraded",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "equal",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "later-failure",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "inactive",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "expired",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "openai",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": true,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1/responses",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "direct",
+        "health": "none",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "missing",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "degraded",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "equal",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "later-failure",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "inactive",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "expired",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": "api_error"
+        }
+      },
+      {
+        "platform": "anthropic",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": true,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1/messages",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "direct",
+        "health": "none",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "missing",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "degraded",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "equal",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "unknown",
+        "dates": "later-failure",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "inactive",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "expired",
+        "health": "healthy",
+        "dates": "none",
+        "second_account": false,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        },
+        "recovered": {
+          "status": 503,
+          "upstream_calls": 0,
+          "proxied": 0,
+          "direct": 0,
+          "ledger_selection": "none",
+          "upstream_path": null,
+          "error_class": null
+        }
+      },
+      {
+        "platform": "gemini",
+        "admin_status": "active",
+        "health": "frozen",
+        "dates": "none",
+        "second_account": true,
+        "upstream_v0_2_25": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 1,
+          "direct": 0,
+          "ledger_selection": "primary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "deployed": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        },
+        "recovered": {
+          "status": 200,
+          "upstream_calls": 1,
+          "proxied": 0,
+          "direct": 1,
+          "ledger_selection": "secondary",
+          "upstream_path": "/v1beta/models/gemini-2.5-flash:generateContent",
+          "error_class": null
+        }
+      }
+    ]
+  },
+  "ingress_acl": {
+    "recovered": {
+      "cases": 7,
+      "equal": 7,
+      "passed": 7,
+      "rows": [
+        {
+          "case": "no restrictions",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "allowed address",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "allowed network",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "outside allowed network",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "blocked network",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "overlap permits and blocks",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "unrelated denial",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        }
+      ],
+      "isolated_gateway_ledger": {
+        "vreference": "127.0.0.1|15",
+        "latest": "127.0.0.1|15"
+      }
+    },
+    "upstream": {
+      "cases": 7,
+      "equal": 7,
+      "passed": 7,
+      "rows": [
+        {
+          "case": "no restrictions",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "allowed address",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "allowed network",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        },
+        {
+          "case": "outside allowed network",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "blocked network",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "overlap permits and blocks",
+          "original": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "comparison": {
+            "status": 403,
+            "upstream_calls": 0
+          },
+          "equal": true,
+          "expected": 403,
+          "passed": true
+        },
+        {
+          "case": "unrelated denial",
+          "original": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "comparison": {
+            "status": 200,
+            "upstream_calls": 1
+          },
+          "equal": true,
+          "expected": 200,
+          "passed": true
+        }
+      ],
+      "isolated_gateway_ledger": {
+        "vreference": "127.0.0.1|15",
+        "latest": "127.0.0.1|33"
+      }
+    }
+  },
+  "admin_pool_summary": {
+    "pairs": 96,
+    "equal": 96,
+    "oracle_cases": 29,
+    "oracle_pass": 29,
+    "timestamp": "both RFC3339 samples must be present and within 30 seconds; other fields compared as complete JSON"
+  },
+  "admin_options_and_vendor_owned_proxies": {
+    "pairs": 73,
+    "equal": 73,
+    "oracle_cases": 25,
+    "oracle_pass": 25,
+    "private_marker_exposures": 0
+  },
+  "normal_protocol_replay": {
+    "openai": {
+      "http_equal_after_checking_response_clock": 60,
+      "request_pairs": 60,
+      "header_relation_equal": 60,
+      "header_to_stored_trace_original": 60,
+      "http_both_200": 60,
+      "complete_http_equal": 59,
+      "ledger_rows_both": 60,
+      "ledger_full_business_equal": 60,
+      "upstream_path_equal": 60
+    },
+    "others": {
+      "anthropic": {
+        "requests": 24,
+        "both_200": 24,
+        "raw_equal": 24,
+        "both_ledger": 24,
+        "ledger_equal": 24,
+        "upstream_path_equal": 24
+      },
+      "gemini": {
+        "requests": 24,
+        "both_200": 24,
+        "raw_equal": 24,
+        "both_ledger": 24,
+        "ledger_equal": 24,
+        "upstream_path_equal": 24
+      }
+    }
+  },
+  "go_tests": {
+    "upstream-tests": [
+      "TestCheckIPRestrictionWithCompiledRules",
+      "TestResolveCompositeModelOwnershipKeepsProviderAccountsIsolated",
+      "TestCompositeGroupSchedulerHasAllCanonicalPlatformBuckets",
+      "TestCompositeConcretePlatformsIncludeCNProviders",
+      "TestResolveFallbackTarget/none_keeps_original",
+      "TestResolveFallbackTarget/direct_->_nil_target,_change",
+      "TestResolveFallbackTarget/proxy_->_healthy_backup",
+      "TestResolveFallbackTarget/chain_A->B(expired)->C(healthy)",
+      "TestResolveFallbackTarget/cycle_A->B->A_keeps_original",
+      "TestResolveFallbackTarget/chain_tail_direct_fallback",
+      "TestResolveFallbackTarget",
+      "TestResolveFallbackSkipsInactiveBackup/none",
+      "TestResolveFallbackSkipsInactiveBackup/proxy",
+      "TestResolveFallbackSkipsInactiveBackup/direct",
+      "TestResolveFallbackSkipsInactiveBackup/inactive_cycle",
+      "TestResolveFallbackSkipsInactiveBackup",
+      "TestOpenAISelectAccountWithLoadAwareness_HydratesSelectedAccountFromSchedulerSnapshot",
+      "TestRoutesByModelOnlyForAggregators",
+      "TestResolveUpstreamProtocol"
+    ],
+    "final-tests": [
+      "TestCheckIPRestrictionWithCompiledRules",
+      "TestProxySummaryHealthAndBackupCoverage",
+      "TestAPIKeySelectionChecksBoundProxy",
+      "TestResolveCompositeModelOwnershipKeepsProviderAccountsIsolated",
+      "TestCompositeGroupSchedulerHasAllCanonicalPlatformBuckets",
+      "TestCompositeConcretePlatformsIncludeCNProviders",
+      "TestResolveFallbackTarget/none_keeps_original",
+      "TestResolveFallbackTarget/direct_->_nil_target,_change",
+      "TestResolveFallbackTarget/proxy_->_healthy_backup",
+      "TestResolveFallbackTarget/chain_A->B(expired)->C(healthy)",
+      "TestResolveFallbackTarget/cycle_A->B->A_keeps_original",
+      "TestResolveFallbackTarget/chain_tail_direct_fallback",
+      "TestResolveFallbackTarget",
+      "TestResolveFallbackSkipsInactiveBackup/none",
+      "TestResolveFallbackSkipsInactiveBackup/proxy",
+      "TestResolveFallbackSkipsInactiveBackup/direct",
+      "TestResolveFallbackSkipsInactiveBackup/inactive_cycle",
+      "TestResolveFallbackSkipsInactiveBackup",
+      "TestOpenAISelectAccountWithLoadAwareness_HydratesSelectedAccountFromSchedulerSnapshot",
+      "TestRoutesByModelOnlyForAggregators",
+      "TestResolveUpstreamProtocol"
+    ],
+    "additional-tests": [
+      "TestOllamaCloudUsageManagedWriteRejectsChangedProxyIdentity",
+      "TestBulkUpdateOpenCodeGoProxyChangeClearsSnapshotOnly",
+      "TestInvalidateProxyProbeSnapshotsClearsOpenCodeGoSnapshot",
+      "TestProxyUpdateInvalidatesBoundProbeSnapshotsAndEnqueuesOutboxAtomically",
+      "TestProxyUpdateRollsBackWhenProbeInvalidationOutboxFails",
+      "TestProxyUpdateSkipsProbeInvalidationForNonIdentityChange",
+      "TestEnqueueProxyAccountChangesChunksLargePayloads",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_PreviousResponseSticky",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_SessionSticky",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_SessionStickyBusyKeepsSticky"
+    ]
+  }
+}

@@ -89,6 +89,9 @@ func (r *proxyRepository) ListByIDs(ctx context.Context, ids []int64) ([]service
 	for i := range proxies {
 		out = append(out, *proxyEntityToService(proxies[i]))
 	}
+	if err := r.hydrateProxyHealth(ctx, out); err != nil {
+		return nil, err
+	}
 	return out, nil
 }
 
@@ -322,6 +325,9 @@ func (r *proxyRepository) ListWithFilters(ctx context.Context, params pagination
 		outProxies = append(outProxies, *proxyEntityToService(proxies[i]))
 	}
 
+	if err := r.hydrateProxyHealth(ctx, outProxies); err != nil {
+		return nil, nil, err
+	}
 	return outProxies, paginationResultFromTotal(int64(total), params), nil
 }
 
@@ -629,6 +635,9 @@ func (r *proxyRepository) ListAllForFallback(ctx context.Context) ([]service.Pro
 	out := make([]service.Proxy, 0, len(proxies))
 	for i := range proxies {
 		out = append(out, *proxyEntityToService(proxies[i]))
+	}
+	if err := r.hydrateProxyHealth(ctx, out); err != nil {
+		return nil, err
 	}
 	return out, nil
 }

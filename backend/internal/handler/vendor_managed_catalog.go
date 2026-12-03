@@ -86,6 +86,25 @@ func (h *VendorPortalHandler) GetManagedAccount(c *gin.Context) {
 	}
 	response.Success(c, account)
 }
+func (h *VendorPortalHandler) GetProxies(c *gin.Context) {
+	vendor, ok := h.requireActiveVendor(c)
+	if !ok {
+		return
+	}
+	ctx := c.Request.Context()
+	proxies, err := h.vendorService.GetVendorProxySummaries(ctx, vendor.ID)
+	if err != nil {
+		response.InternalError(c, "Failed to fetch proxies")
+		return
+	}
+	if reader, ok := h.adminGroups.(interface {
+		EnrichVendorProxySummaries(context.Context, []*model.VendorProxySummary)
+	}); ok {
+		reader.EnrichVendorProxySummaries(ctx, proxies)
+	}
+	response.Success(c, proxies)
+}
+
 func (h *VendorPortalHandler) ListManagedProxies(c *gin.Context) {
 	vendor, ok := h.requireActiveVendor(c)
 	if !ok {

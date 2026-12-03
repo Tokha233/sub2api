@@ -332,6 +332,7 @@ func (r *accountRepository) GetByIDs(ctx context.Context, ids []int64) ([]*servi
 		return nil, err
 	}
 
+	proxies := make(map[int64]*service.Proxy)
 	outByID := make(map[int64]*service.Account, len(entAccounts))
 	for _, entAcc := range entAccounts {
 		out := accountEntityToService(entAcc)
@@ -341,7 +342,11 @@ func (r *accountRepository) GetByIDs(ctx context.Context, ids []int64) ([]*servi
 
 		// Prefer the preloaded proxy edge when available.
 		if entAcc.Edges.Proxy != nil {
-			out.Proxy = proxyEntityToService(entAcc.Edges.Proxy)
+			id := entAcc.Edges.Proxy.ID
+			if proxies[id] == nil {
+				proxies[id] = proxyEntityToService(entAcc.Edges.Proxy)
+			}
+			out.Proxy = proxies[id]
 		}
 
 		if groups, ok := groupsByAccount[entAcc.ID]; ok {
@@ -354,6 +359,10 @@ func (r *accountRepository) GetByIDs(ctx context.Context, ids []int64) ([]*servi
 			out.AccountGroups = ags
 		}
 		outByID[entAcc.ID] = out
+	}
+
+	if err := hydrateProxyHealth(ctx, r.sql, proxies); err != nil {
+		return nil, err
 	}
 
 	// Preserve input order (first occurrence), and ignore missing IDs.
@@ -1197,14 +1206,7 @@ func (r *accountRepository) ListOpsAccountsForStats(ctx context.Context, platfor
 	if err != nil {
 		return nil, err
 	}
-	converted, err := r.accountsToService(ctx, accounts)
-	if err != nil {
-		return nil, err
-	}
-	if err := r.loadCapacityProxyHealth(ctx, converted); err != nil {
-		return nil, err
-	}
-	return converted, nil
+	return r.accountsToService(ctx, accounts)
 }
 
 func accountListOrder(params pagination.PaginationParams) []func(*entsql.Selector) {
@@ -3630,6 +3632,9 @@ func (r *accountRepository) loadProxies(ctx context.Context, proxyIDs []int64) (
 		for _, p := range proxies {
 			proxyMap[p.ID] = proxyEntityToService(p)
 		}
+	}
+	if err := hydrateProxyHealth(ctx, r.sql, proxyMap); err != nil {
+		return nil, err
 	}
 	return proxyMap, nil
 }

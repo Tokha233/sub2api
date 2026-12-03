@@ -269,7 +269,7 @@ func (s *GeminiMessagesCompatService) isAccountUsableForRequestWithPrecheck(
 ) bool {
 	// 检查模型调度能力
 	// Check model scheduling capability
-	if !account.IsSchedulableForModelWithContext(ctx, requestedModel) {
+	if !accountProxyHealthAllowsRouting(account) || !account.IsSchedulableForModelWithContext(ctx, requestedModel) {
 		return false
 	}
 

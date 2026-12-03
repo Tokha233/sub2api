@@ -4,6 +4,7 @@ import (
 	"net"
 	"net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -47,6 +48,38 @@ func (p *Proxy) IsActive() bool {
 // IsExpired 报告代理是否已过期（基于 expires_at，与 status 无关）。
 func (p *Proxy) IsExpired(now time.Time) bool {
 	return p.ExpiresAt != nil && !p.ExpiresAt.After(now)
+}
+
+func (p *Proxy) healthAllowsRouting() bool {
+	if p == nil {
+		return false
+	}
+	switch strings.ToLower(strings.TrimSpace(p.HealthStatus)) {
+	case "frozen", "degraded":
+		return false
+	case "unknown":
+		return p.LastSuccessAt != nil && (p.LastFailureAt == nil || !p.LastFailureAt.After(*p.LastSuccessAt))
+	default:
+		return true
+	}
+}
+
+func (p *Proxy) IsSchedulableForRouting() bool {
+	return p != nil && (p.Status == "" || p.IsActive()) && !p.IsExpired(time.Now()) && p.healthAllowsRouting()
+}
+
+func accountProxyHealthAllowsRouting(a *Account) bool {
+	if a == nil {
+		return false
+	}
+	if a.ProxyID == nil {
+		return a.Proxy == nil
+	}
+	return a.Proxy != nil && a.Proxy.IsSchedulableForRouting()
+}
+
+func proxyUsableForFallback(p *Proxy, now time.Time) bool {
+	return p != nil && p.IsActive() && !p.IsExpired(now) && p.healthAllowsRouting()
 }
 
 func (p *Proxy) URL() string {

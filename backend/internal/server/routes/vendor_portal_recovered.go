@@ -18,6 +18,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/accounts/:id/ollama-cloud-usage", h.GetVendorOllamaCloudUsageState)
 	private.GET("/managed-accounts", h.ListManagedAccounts)
 	private.GET("/managed-proxies", h.ListManagedProxies)
+	private.GET("/proxies", h.GetProxies)
 	private.GET("/settings/web-search-emulation", h.GetVendorWebSearchEmulationConfig)
 	private.GET("/groups", h.ListManagedGroups)
 	private.POST("/groups", h.CreateManagedGroup)

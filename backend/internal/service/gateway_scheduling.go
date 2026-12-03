@@ -1158,15 +1158,24 @@ func (s *GatewayService) isAccountAllowedForPlatform(account *Account, platform 
 	return account.Platform == platform
 }
 
+// API-key forwarding uses the bound proxy for this account. Other account
+// types can resolve their own transport during forwarding.
+func apiKeyProxyAvailableForSelection(a *Account) bool {
+	if a.Type != AccountTypeAPIKey || a.ProxyID == nil {
+		return true
+	}
+	return a.Proxy != nil && a.Proxy.ID == *a.ProxyID && a.Proxy.IsSchedulableForRouting()
+}
+
 func (s *GatewayService) isAccountSchedulableForSelection(account *Account) bool {
-	if account == nil {
+	if account == nil || !apiKeyProxyAvailableForSelection(account) {
 		return false
 	}
 	return account.IsSchedulable()
 }
 
 func (s *GatewayService) isAccountSchedulableForModelSelection(ctx context.Context, account *Account, requestedModel string) bool {
-	if account == nil {
+	if account == nil || !apiKeyProxyAvailableForSelection(account) {
 		return false
 	}
 	return account.IsSchedulableForModelWithContext(ctx, requestedModel)
