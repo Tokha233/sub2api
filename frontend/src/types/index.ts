@@ -2077,6 +2077,8 @@ export interface TrendDataPoint {
   total_tokens: number
   cost: number // 标准计费
   actual_cost: number // 实际扣除
+  cost_including_zero_output?: number | null
+  actual_cost_including_zero_output?: number | null
 }
 
 export interface ModelStat {
@@ -2099,6 +2101,8 @@ export interface EndpointStat {
   cost: number // 标准计费
   actual_cost: number // 实际扣除
   account_cost?: number // 账号成本（仅管理员接口返回）
+  cost_including_zero_output?: number | null
+  actual_cost_including_zero_output?: number | null
 }
 
 export interface GroupStat {

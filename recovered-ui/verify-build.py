@@ -125,6 +125,12 @@ def verify(repo, original_elf, compiled_elf, stage):
     # Editing a shared helper must recompile every owning chunk. Styles are
     # committed with the page script and restored from the same release.
     edits = {
+        "frontend/src/components/charts/TokenUsageTrend.vue": ("borderDash: [5, 5]", "borderDash: [4, 4]"),
+        "frontend/src/components/charts/EndpointDistributionChart.vue": ("sm:gap-6", "sm:gap-5"),
+        "frontend/src/components/common/LocaleSwitcher.vue": ("translateY(-4px)", "translateY(-6px)"),
+        "frontend/src/utils/usageCosts.ts": ("Number.isFinite(inclusive)", "Number.isInteger(inclusive)"),
+        "frontend/src/composables/useTheme.ts": ("(prefers-color-scheme: dark)", "(prefers-color-scheme: light)"),
+        "frontend/src/utils/formatters.ts": ("1000000", "2000000"),
         "frontend/src/components/admin/payment/AdminRefundDialog.vue": ('id="refund-form"', 'id="changed-refund-form"'),
         "frontend/src/components/payment/orderUtils.ts": ("toLocaleString()", "toISOString()"),
         "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
@@ -170,7 +176,7 @@ def verify(repo, original_elf, compiled_elf, stage):
             if filename in dependencies or filename == entry.get("vue_source") or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css", "/user/RedeemView.vue", "GroupOptionItem.vue", "LoadingSpinner.vue")) or filename in entry.get("build_inputs", {}) and entry["stylesheet"]["name"] == "ModelPlazaView-BdN34fya.css"):
+                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css", "/user/RedeemView.vue", "GroupOptionItem.vue", "LoadingSpinner.vue", "LocaleSwitcher.vue")) or filename in entry.get("build_inputs", {}) and entry["stylesheet"]["name"] == "ModelPlazaView-BdN34fya.css"):
                     css_files.append(embedded / "assets" / entry["stylesheet"]["name"])
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename

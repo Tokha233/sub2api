@@ -1,7 +1,7 @@
 <template>
-  <div class="card p-4">
-    <div class="mb-4 flex items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
+  <div class="card min-w-0 p-4">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <h3 class="shrink-0 text-sm font-semibold text-gray-900 dark:text-white">
         {{ title || t('usage.endpointDistribution') }}
       </h3>
       <div class="flex flex-wrap items-center justify-end gap-2">
@@ -108,13 +108,31 @@
                   {{ formatTokens(item.total_tokens) }}
                 </td>
                 <td class="py-1.5 text-right text-green-600 dark:text-green-400">
-                  ${{ formatCost(item.actual_cost) }}
+                  <div>${{ formatCost(item.actual_cost) }}</div>
+                  <div
+                    v-if="hasInclusiveCost(item.actual_cost, item.actual_cost_including_zero_output)"
+                    class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                    :title="t('usage.includingZeroOutput')"
+                  >
+                    {{ t('usage.includingZeroOutput') }} ${{ formatCost(item.actual_cost_including_zero_output ?? 0) }}
+                  </div>
                 </td>
                 <td v-if="showAccountCost" class="py-1.5 text-right text-orange-500 dark:text-orange-400">
                   ${{ formatCost(item.account_cost ?? 0) }}
                 </td>
+                <!-- The deployed account-cost row renders this value in two adjacent cells. -->
+                <td v-if="showAccountCost" class="py-1.5 text-right text-orange-500 dark:text-orange-400">
+                  ${{ formatCost(item.account_cost ?? 0) }}
+                </td>
                 <td class="py-1.5 text-right text-gray-400 dark:text-gray-500">
-                  ${{ formatCost(item.cost) }}
+                  <div>${{ formatCost(item.cost) }}</div>
+                  <div
+                    v-if="hasInclusiveCost(item.cost, item.cost_including_zero_output)"
+                    class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                    :title="t('usage.includingZeroOutput')"
+                  >
+                    {{ t('usage.includingZeroOutput') }} ${{ formatCost(item.cost_including_zero_output ?? 0) }}
+                  </div>
                 </td>
               </tr>
               <tr v-if="expandedKey === item.endpoint">
@@ -139,6 +157,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { hasInclusiveCost } from '@/utils/usageCosts'
 import { useI18n } from 'vue-i18n'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import { Doughnut } from 'vue-chartjs'
@@ -272,13 +291,28 @@ const doughnutOptions = computed(() => ({
     tooltip: {
       callbacks: {
         label: (context: any) => {
-          const value = context.raw as number
-          const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0)
+          const rawValue = Number(context.raw)
+          const value = Number.isFinite(rawValue) ? rawValue : 0
+          const total = context.dataset.data.reduce((sum: number, part: unknown) => {
+            const amount = Number(part)
+            return sum + (Number.isFinite(amount) ? amount : 0)
+          }, 0)
           const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
-          const formattedValue = props.metric === 'actual_cost'
-            ? `$${formatCost(value)}`
-            : formatTokens(value)
-          return `${context.label}: ${formattedValue} (${percentage}%)`
+          const row = displayEndpointStats.value[context.dataIndex]
+          if (props.metric !== 'actual_cost' || !row || !hasInclusiveCost(row.actual_cost, row.actual_cost_including_zero_output)) {
+            const formatted = props.metric === 'actual_cost' ? `$${formatCost(value)}` : formatTokens(value)
+            return `${context.label}: ${formatted} (${percentage}%)`
+          }
+          const inclusive = Number(row.actual_cost_including_zero_output)
+          const inclusiveTotal = displayEndpointStats.value.reduce((sum, item) => {
+            const amount = Number(item.actual_cost_including_zero_output)
+            return sum + (Number.isFinite(amount) ? amount : Number(item.actual_cost) || 0)
+          }, 0)
+          const inclusiveShare = inclusiveTotal > 0 ? ((inclusive / inclusiveTotal) * 100).toFixed(1) : '0.0'
+          return [
+            `${context.label} - ${t('usage.excludingZeroOutput')}: $${formatCost(value)} (${percentage}%)`,
+            `${t('usage.includingZeroOutput')}: $${formatCost(inclusive)} (${inclusiveShare}%)`,
+          ]
         }
       }
     }

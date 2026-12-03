@@ -31,37 +31,31 @@ func NewDashboardHandler(dashboardService *service.DashboardService, aggregation
 	}
 }
 
-// parseTimeRange parses start_date, end_date query parameters
-// Uses user's timezone if provided, otherwise falls back to server timezone
+// parseUsageEndBound converts the inclusive UI selection to the exclusive SQL bound.
+func parseUsageEndBound(value, userTZ string) (time.Time, error) {
+	end, hasTime, err := timezone.ParseTimeBoundInUserLocation(value, userTZ)
+	if err != nil {
+		return time.Time{}, err
+	}
+	if hasTime {
+		return end.Add(time.Second), nil
+	}
+	return end.AddDate(0, 0, 1), nil
+}
+
+// Dashboard readers default each missing or invalid bound independently.
 func parseTimeRange(c *gin.Context) (time.Time, time.Time) {
-	userTZ := c.Query("timezone") // Get user's timezone from request
+	userTZ := c.Query("timezone")
 	now := timezone.NowInUserLocation(userTZ)
-	startDate := c.Query("start_date")
-	endDate := c.Query("end_date")
-
-	var startTime, endTime time.Time
-
-	if startDate != "" {
-		if t, err := timezone.ParseInUserLocation("2006-01-02", startDate, userTZ); err == nil {
-			startTime = t
-		} else {
-			startTime = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, -7), userTZ)
-		}
-	} else {
-		startTime = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, -7), userTZ)
+	start, _, err := timezone.ParseTimeBoundInUserLocation(c.Query("start_date"), userTZ)
+	if err != nil {
+		start = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, -7), userTZ)
 	}
-
-	if endDate != "" {
-		if t, err := timezone.ParseInUserLocation("2006-01-02", endDate, userTZ); err == nil {
-			endTime = t.Add(24 * time.Hour) // Include the end date
-		} else {
-			endTime = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, 1), userTZ)
-		}
-	} else {
-		endTime = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, 1), userTZ)
+	end, err := parseUsageEndBound(c.Query("end_date"), userTZ)
+	if err != nil {
+		end = timezone.StartOfDayInUserLocation(now.AddDate(0, 0, 1), userTZ)
 	}
-
-	return startTime, endTime
+	return start, end
 }
 
 func parseOptionalBoolDashboardFilter(c *gin.Context, name string) (*bool, error) {

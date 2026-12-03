@@ -34,6 +34,24 @@ func TestParseTimeRange(t *testing.T) {
 	require.False(t, end.IsZero())
 }
 
+func TestParseUsageEndBound(t *testing.T) {
+	for _, tc := range []struct{ input, wantUTC string }{
+		{"2026-03-08", "2026-03-09T04:00:00Z"},
+		{"2026-11-01", "2026-11-02T05:00:00Z"},
+		{"2026-03-08T01:30", "2026-03-08T06:30:01Z"},
+		{"2026-03-08T01:30:00.5", "2026-03-08T06:30:01.5Z"},
+		{"2026-03-08T14:30:00+08:00", "2026-03-08T06:30:01Z"},
+	} {
+		t.Run(tc.input, func(t *testing.T) {
+			got, err := parseUsageEndBound(tc.input, "America/New_York")
+			require.NoError(t, err)
+			require.Equal(t, tc.wantUTC, got.UTC().Format(time.RFC3339Nano))
+		})
+	}
+	_, err := parseUsageEndBound("2026-03-08 01:30", "America/New_York")
+	require.Error(t, err)
+}
+
 func TestParseOpsViewParam(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	w := httptest.NewRecorder()

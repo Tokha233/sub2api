@@ -1,12 +1,12 @@
 <template>
-  <div class="card p-4">
+  <div class="card min-w-0 p-4">
     <h3 class="mb-4 text-sm font-semibold text-gray-900 dark:text-white">
       {{ t('admin.dashboard.tokenUsageTrend') }}
     </h3>
     <div v-if="loading" class="flex h-48 items-center justify-center">
       <LoadingSpinner />
     </div>
-    <div v-else-if="trendData.length > 0 && chartData" class="h-48">
+    <div v-else-if="trendData.length > 0 && chartData" class="relative h-48 min-w-0">
       <Line :data="chartData" :options="lineOptions" />
     </div>
     <div
@@ -20,6 +20,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { hasInclusiveCost } from '@/utils/usageCosts'
+import { useTheme } from '@/composables/useTheme'
 import { useI18n } from 'vue-i18n'
 import {
   Chart as ChartJS,
@@ -49,14 +51,13 @@ ChartJS.register(
 
 const { t } = useI18n()
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   trendData: TrendDataPoint[]
   loading?: boolean
-}>()
+  showActualCost?: boolean
+}>(), { showActualCost: true })
 
-const isDarkMode = computed(() => {
-  return document.documentElement.classList.contains('dark')
-})
+const { isDark: isDarkMode } = useTheme()
 
 const chartColors = computed(() => ({
   text: isDarkMode.value ? '#e5e7eb' : '#374151',
@@ -155,7 +156,16 @@ const lineOptions = computed(() => ({
           const dataIndex = tooltipItems[0]?.dataIndex
           if (dataIndex !== undefined && props.trendData[dataIndex]) {
             const data = props.trendData[dataIndex]
-            return `Actual: $${formatCost(data.actual_cost)} | Standard: $${formatCost(data.cost)}`
+            const actual = props.showActualCost ? `${t('usage.actualCost')} $${formatCost(data.actual_cost)} | ` : ''
+            const lines = [`${t('usage.excludingZeroOutput')}: ${actual}${t('usage.standardCost')} $${formatCost(data.cost)}`]
+            if ((props.showActualCost && hasInclusiveCost(data.actual_cost, data.actual_cost_including_zero_output)) ||
+                hasInclusiveCost(data.cost, data.cost_including_zero_output)) {
+              const inclusiveActual = props.showActualCost
+                ? `${t('usage.actualCost')} $${formatCost(data.actual_cost_including_zero_output ?? data.actual_cost)} | `
+                : ''
+              lines.push(`${t('usage.includingZeroOutput')}: ${inclusiveActual}${t('usage.standardCost')} $${formatCost(data.cost_including_zero_output ?? data.cost)}`)
+            }
+            return lines
           }
           return ''
         }

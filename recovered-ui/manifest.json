@@ -136,8 +136,20 @@
     "editable_sha256": "dc1e435a7f2a97dc492354d0ad72b41c627feb621467bf2f419a845aae12c080"
   },
   "EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js": {
+    "dependencies": {
+      "@/components/charts/EndpointDistributionChart.vue": {
+        "sha256": "ef1a2cebe8efb53fa5b96c98f7dbcb34101d4b36b4c892a0427e241628f5de9d",
+        "source": "frontend/src/components/charts/EndpointDistributionChart.vue"
+      },
+      "@/utils/formatters": {
+        "sha256": "229b32511a7cf96511cc0b2736a00733d814a381d99d1d389f2867fbfe65cc16",
+        "source": "frontend/src/utils/formatters.ts"
+      }
+    },
     "deployed_sha256": "e66fe113668770252fd8f1e403ce72c6e5f94efdc0714c1b691cda23a8627f9e",
-    "editable_sha256": "bfa0f575c5585f512a82c44926350ed26f59665aa29292adccdfb63f506f0455"
+    "editable_sha256": "c8da4c0feee85addf25399b4eb14e084a962518d76c16a8bcc2fd972b9785760",
+    "javascript_sha256": "bfa0f575c5585f512a82c44926350ed26f59665aa29292adccdfb63f506f0455",
+    "typescript_source": "recovered-ui/entries/endpointDistribution.ts"
   },
   "GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js": {
     "deployed_sha256": "59ceee90b93da382e75a40f01aaa29fe5f4d20c4dbcc5ed4ef4d5181d72eff94",
@@ -439,7 +451,10 @@
   },
   "TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js": {
     "deployed_sha256": "02b43e37c5228d26daa5a9ee8e17132bbf1c4e97f089f8d46c053320037e8e0c",
-    "editable_sha256": "22cd9f8a74b73426f8964f1eef79cde05b759026a4568e60c0d40939d46074db"
+    "editable_sha256": "cc04bc137d7f049f8802e54191f7ce0edb8bb9231f3959d5996475271c7bde73",
+    "javascript_sha256": "22cd9f8a74b73426f8964f1eef79cde05b759026a4568e60c0d40939d46074db",
+    "vue_export": "_",
+    "vue_source": "frontend/src/components/charts/TokenUsageTrend.vue"
   },
   "UsageFilterBar.vue_vue_type_script_setup_true_lang-b1rWxaIm.js": {
     "deployed_sha256": "a639f60bd88ddafa8dddab24d1fe7d102134406e41e8adc535c40f507776951c",
@@ -631,8 +646,16 @@
     "typescript_source": "recovered-ui/entries/usage.ts"
   },
   "usageCosts-BmMZdH4W.js": {
+    "dependencies": {
+      "@/utils/usageCosts": {
+        "sha256": "aa520cee52f7951a21fbb0f0fcfaad0f46911f05176d43e8b5f5923349504f1d",
+        "source": "frontend/src/utils/usageCosts.ts"
+      }
+    },
     "deployed_sha256": "7067a0d851d1cf33f9dfadfea1017af46a6dfbf139097fc3b94162dce1d17194",
-    "editable_sha256": "4ead67e051baff05c2a95655033f0cd42ad962969c315350530558a4d59ac49e"
+    "editable_sha256": "69be72bb69f17f89b911dc7bea82848bcd63db123e519aa2fe14c3a9321c811d",
+    "javascript_sha256": "4ead67e051baff05c2a95655033f0cd42ad962969c315350530558a4d59ac49e",
+    "typescript_source": "recovered-ui/entries/usageCosts.ts"
   },
   "usagePricing-EFfMOfrW.js": {
     "deployed_sha256": "ed7918d9e0c5850813b8dc92c8792dcd63e390a0d03105e3d20f667cab2a6c51",
@@ -671,8 +694,25 @@
     "typescript_source": "recovered-ui/entries/tableSelection.ts"
   },
   "useTheme-1yewvvvG.js": {
+    "dependencies": {
+      "@/components/common/LocaleSwitcher.vue": {
+        "scope_id": "d7d560d3",
+        "sha256": "f36ed655e8a245ceb922e643423be6323840afb2f99d81e1f3b3e245e7260f9f",
+        "source": "frontend/src/components/common/LocaleSwitcher.vue"
+      },
+      "@/composables/useTheme": {
+        "sha256": "7c269a774ac862fa04f3a399d66311c97c83054fd850f7521e1721f0692ded37",
+        "source": "frontend/src/composables/useTheme.ts"
+      }
+    },
     "deployed_sha256": "e494524fce85948d83ab6a61a4eba40e912a256e793aba40629240be10115ecb",
-    "editable_sha256": "8a94407696abaedf3a563fcc5621bd89540bdd8d635da2b8ab3bcb95c64c02e7"
+    "editable_sha256": "e674a61d196d2b4ca275912ca2d381a7971a5e9770eb916764688d863264cad7",
+    "javascript_sha256": "8a94407696abaedf3a563fcc5621bd89540bdd8d635da2b8ab3bcb95c64c02e7",
+    "stylesheet": {
+      "deployed_sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c",
+      "name": "LocaleSwitcher-D_RVO6EU.css"
+    },
+    "typescript_source": "recovered-ui/entries/themeLocale.ts"
   },
   "wxpay-UHDvuORB.js": {
     "dependencies": {
