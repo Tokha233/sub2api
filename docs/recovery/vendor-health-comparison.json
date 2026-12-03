@@ -1,0 +1,103 @@
+{
+  "compiled_linux_sha256": "9becfcf21c0ee0692698da7f8d3b005f6dec5df1cb70b1acd256aa30fe5e896d",
+  "default_linux_sha256": "ebc9a6f99060c099f2d1f882c0975e25a7335feb14db9f4c9ee455ea34762711",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "editable_modules": 85,
+  "embedded_assets": 230,
+  "evidence": "vendor-health-results.json.gz",
+  "evidence_sha256": "d61328fbaa1c2d3f8072703b52bc08f8e9e562305d5fbeb110b3652006980c2e",
+  "go_tests_including_subtests": 26,
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "linked_modules": 177,
+  "matched_cases_per_pair": {
+    "manual_hold": 18,
+    "ordinary_controls": 2,
+    "stream_endings_with_ledger": 8,
+    "vendor_clear_error": 12,
+    "version_guard": 3
+  },
+  "ordinary_stream_examples": {
+    "cached_input": 2,
+    "charged": "0.00006500",
+    "input": 11,
+    "output": 4,
+    "uncached_input": 9,
+    "uncompleted_text_with_no_reported_tokens": "0.00000000"
+  },
+  "outstanding": [
+    "Vendor recover-state is measured on the deployment only, including audit flags and scheduling after a local error.",
+    "Restored administrator recovery does not yet reproduce the scheduling change for a previously unschedulable account in error.",
+    "The 503 clear-error result is specific to the available deployment configuration. A provider-backed clear operation has not been observed.",
+    "A failed health write is rolled back in the restored transaction. The deployed failure policy has not been measured."
+  ],
+  "prior_build_mismatched_samples": {
+    "recovery": 13,
+    "vendor": 12
+  },
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r888-vendor-health",
+  "restore_only": {
+    "concurrent_hold": {
+      "state": "t|t|f|t",
+      "status": 200,
+      "waited_for_row": true
+    },
+    "failed_health_write": {
+      "account_unchanged": true,
+      "outbox_unchanged": true,
+      "status": 500
+    }
+  },
+  "runtime_routes": {
+    "only_comparison": 0,
+    "only_deployed": 109,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 41,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    },
+    "present_in_both": 888,
+    "shared_same_handler_name": 811
+  },
+  "source_commit": "f3166d2640f6e5060324e54e170c66111e67b178",
+  "typescript_entries": 18,
+  "vue_entries": 30
+}
