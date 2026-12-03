@@ -9,8 +9,6 @@ import (
 	"log/slog"
 	"math/rand/v2"
 	"net/http"
-	"os"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -334,7 +332,7 @@ type ClaudeUsageFetcher interface {
 
 // AccountUsageService 账号使用量查询服务
 type AccountUsageService struct {
-	quotaReadSettings       SettingRepository
+	quotaReadSettings       *SettingService
 	accountRepo             AccountRepository
 	usageLogRepo            UsageLogRepository
 	usageFetcher            ClaudeUsageFetcher
@@ -800,7 +798,7 @@ func (s *AccountUsageService) getOpenAIUsage(ctx context.Context, account *Accou
 	applyExtraToUsage(usage, account.Extra, now)
 
 	// Idle primary accounts keep their last observed quota until an explicit refresh.
-	if !force && !account.IsShadow() && (account.LastUsedAt == nil || now.Sub(*account.LastUsedAt) > 30*time.Minute) && s.useStoredIdleQuota(ctx) {
+	if !force && !account.IsShadow() && (account.LastUsedAt == nil || now.Sub(*account.LastUsedAt) > 30*time.Minute) && s.quotaReadSettings.codexModeIsEnabled(ctx) {
 		return s.finishOpenAIUsage(ctx, account, usage, now)
 	}
 
@@ -855,22 +853,6 @@ func (s *AccountUsageService) getOpenAIUsage(ctx context.Context, account *Accou
 	}
 
 	return s.finishOpenAIUsage(ctx, account, usage, now)
-}
-
-// This switch affects whether an idle quota read uses its stored observation.
-func (s *AccountUsageService) useStoredIdleQuota(ctx context.Context) bool {
-	if s.quotaReadSettings == nil {
-		return false
-	}
-	if raw, err := s.quotaReadSettings.GetValue(ctx, "codex_wire_enabled"); err == nil {
-		if enabled, err := strconv.ParseBool(strings.TrimSpace(raw)); err == nil {
-			return enabled
-		}
-	}
-	if enabled, err := strconv.ParseBool(strings.TrimSpace(os.Getenv("CODEX_WIRE_ENABLED"))); err == nil {
-		return enabled
-	}
-	return true
 }
 
 func (s *AccountUsageService) finishOpenAIUsage(ctx context.Context, account *Account, usage *UsageInfo, now time.Time) (*UsageInfo, error) {

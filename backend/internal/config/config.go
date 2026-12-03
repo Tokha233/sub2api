@@ -1047,8 +1047,14 @@ const (
 	ImageConcurrencyOverflowModeWait   = "wait"
 )
 
+type CodexWireConfig struct {
+	Enabled bool `mapstructure:"enabled"`
+}
+
 // GatewayConfig API网关相关配置
 type GatewayConfig struct {
+	CodexWire CodexWireConfig `mapstructure:"codex_wire"`
+
 	// MinOutputTokens is the minimum max_output_tokens used when
 	// converting Chat Completions or Anthropic requests to Responses.
 	MinOutputTokens int `mapstructure:"min_output_tokens"`
@@ -2130,6 +2136,7 @@ func configureConfigSource(setConfigFile, addConfigPath func(string)) {
 
 func setDefaults() {
 	viper.SetDefault("run_mode", RunModeStandard)
+	viper.SetDefault("gateway.codex_wire.enabled", true)
 	viper.SetDefault("gateway.min_output_tokens", 128)
 	viper.SetDefault("simple_mode.auto_create_default_groups", true)
 	viper.SetDefault("simple_mode_key_rate_limit_enabled", false)
