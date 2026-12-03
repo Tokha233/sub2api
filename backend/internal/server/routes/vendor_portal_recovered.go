@@ -34,6 +34,8 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.POST("/scheduled-test-plans", h.CreateVendorScheduledTestPlan)
 	private.PUT("/scheduled-test-plans/:id", h.UpdateVendorScheduledTestPlan)
 	private.DELETE("/scheduled-test-plans/:id", h.DeleteVendorScheduledTestPlan)
+	private.GET("/accounts/gemini/oauth/capabilities", h.GetVendorGeminiOAuthCapabilities)
+	private.GET("/accounts/grok/oauth/capabilities", h.GetVendorGrokOAuthCapabilities)
 	private.GET("/accounts/:id", h.GetManagedAccount)
 	private.POST("/accounts/:id/pause", h.PauseManagedAccount)
 	private.POST("/accounts/:id/resume", h.ResumeManagedAccount)
