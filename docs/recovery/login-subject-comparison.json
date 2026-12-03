@@ -1,0 +1,102 @@
+{
+  "source_commit": "34daa38d5ac8422f14a2be383df0396f59e247f0",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r884-login-subject",
+  "evidence": "login-subject-results.json.gz",
+  "evidence_sha256": "398ad384d86d9c54c28cdaf1e8776513f2e0e83f0c9a307ec702398d88f4a0aa",
+  "default_linux_sha256": "636b3fa46de0f6868d51378b76fe33a7b4f20f6725002c8a7533318a30df7440",
+  "compiled_linux_sha256": "8193a05d4e9772492c2cdc086e0c852fef0e4aa0298e85ada08139ddb6051b2a",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "vue_entries": 28,
+  "typescript_entries": 13,
+  "runtime_routes": {
+    "present_in_both": 884,
+    "shared_same_handler_name": 807,
+    "only_deployed": 113,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "policy": {
+    "field": "email",
+    "key": "auth-login-subject",
+    "limit": 10,
+    "window_ns": 900000000000,
+    "failure_mode": 1
+  },
+  "compiled_function_bodies": 7,
+  "nonpadding_instructions": 864,
+  "function_bytes_including_padding": 4224,
+  "go_tests_including_subtests": 450,
+  "distinct_auth_cases": 6,
+  "distinct_ingress_regression_cases": 40,
+  "measured_requests_across_four_process_runs": 184,
+  "route_lengths": {
+    "default": {
+      "named": 876,
+      "chain_length_matched": 767,
+      "auth": 57,
+      "auth_matched": 57,
+      "unmatched": 109,
+      "login_chain_lengths": {
+        "stage": 15,
+        "deployed": 15
+      }
+    },
+    "compiled": {
+      "named": 876,
+      "chain_length_matched": 767,
+      "auth": 57,
+      "auth_matched": 57,
+      "unmatched": 109,
+      "login_chain_lengths": {
+        "stage": 15,
+        "deployed": 15
+      }
+    }
+  },
+  "previous_named_matched": 766,
+  "previous_auth_matched": 56,
+  "scope": "Compare instruction encodings after resolving external call names and replacing static address displacements by section and alias identity. Data bytes at all such addresses are not compared. Independently decode captured login policy and compare normal HTTP sessions, fixed-window expiry, Redis counters, Retry-After and body-size boundaries."
+}
