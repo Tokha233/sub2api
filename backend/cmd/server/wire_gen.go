@@ -300,7 +300,7 @@ func initializeApplication(buildInfo handler.BuildInfo) (*Application, error) {
 	vendorService := service.NewVendorService(vendorRepository)
 	vendorHandler := admin.NewVendorHandler(vendorService)
 	modelMappings := service.NewClaudeOpenAIModelMappingService(repository.NewClaudeOpenAIModelMappingRepository(db))
-	vendorPortalHandler := handler.NewVendorPortalHandler(userService, channelRepository, adminService, modelMappings, vendorService, vendorRepository, opsService, concurrencyService, rpmCache, configConfig)
+	vendorPortalHandler := handler.NewVendorPortalHandler(userService, channelRepository, adminService, modelMappings, vendorService, vendorRepository, opsService, concurrencyService, rpmCache, settingService, openCodeGoUsageService, ollamaCloudUsageService, configConfig)
 	lifecycleRepository := repository.NewAccountLifecycleRepository(db)
 	lifecycleService := service.NewAccountLifecycleService(lifecycleRepository)
 	lifecycleHandler := admin.NewAccountLifecycleHandler(lifecycleService)

@@ -39,6 +39,8 @@ func RegisterAdminRoutes(
 		admin.GET("/vendor-usage", h.Admin.Vendor.Usage)
 		admin.GET("/vendors/:id/self-service-policy", h.Admin.Vendor.GetSelfServicePolicy)
 		admin.GET("/vendors", h.Admin.Vendor.List)
+		admin.GET("/vendors/:id/accounts", h.VendorPortal.ListAdminVendorAccounts)
+		admin.GET("/vendors/:id/proxies", h.Admin.Vendor.GetProxies)
 		admin.POST("/vendors", h.Admin.Vendor.Create)
 		admin.PATCH("/vendors/:id", h.Admin.Vendor.Update)
 		admin.PUT("/vendors/:id", h.Admin.Vendor.Update)
