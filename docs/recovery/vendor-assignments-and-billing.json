@@ -1,0 +1,2988 @@
+{
+  "source_commit": "d6b9decebcdba977919093a305bf551c01aef626",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r834",
+  "reference": "omnixai 0.2.25 / d4a484d",
+  "reference_linux_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "recovered_linux_sha256": "6cbc32c484b3652f46938b2551e73cf9b6f460b174e7bb66827431ae1a7e4d57",
+  "migrations": {
+    "vreference": "354",
+    "latest": "352"
+  },
+  "guest_network_adapters": 0,
+  "routes": {
+    "utc": "2026-12-03T07:40:40.859914+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "6cbc32c484b3652f46938b2551e73cf9b6f460b174e7bb66827431ae1a7e4d57",
+        "total": 834,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 834,
+        "shared_same_handler_name": 757,
+        "only_deployed": 163,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/account-policy-templates": 6,
+          "/api/v1/admin/accounts": 5,
+          "/api/v1/admin/alerts": 1,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/log-export": 4,
+          "/api/v1/admin/onboarding": 12,
+          "/api/v1/admin/ops": 12,
+          "/api/v1/admin/policy-templates": 7,
+          "/api/v1/admin/vendors": 2,
+          "/api/v1/vendor/accounts": 48,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/me": 1,
+          "/api/v1/vendor/onboarding": 12,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/policy-templates": 4,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "new_routes": [
+    [
+      "DELETE /api/v1/admin/accounts/:id/vendor",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).ClearAccountVendor-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).ClearAccountVendor-fm",
+      "7",
+      "7"
+    ],
+    [
+      "POST /api/v1/admin/accounts/vendors",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).CreateAccountVendor-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).CreateAccountVendor-fm",
+      "7",
+      "7"
+    ],
+    [
+      "POST /api/v1/admin/vendors/:id/assign-proxies",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*VendorHandler).AssignProxies-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*VendorHandler).AssignProxies-fm",
+      "7",
+      "7"
+    ],
+    [
+      "PUT /api/v1/admin/accounts/:id/vendor",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).SetAccountVendor-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AccountHandler).SetAccountVendor-fm",
+      "7",
+      "7"
+    ]
+  ],
+  "case_counts": {
+    "create": 21,
+    "ownership": 34,
+    "account-list": 20,
+    "proxies": 21
+  },
+  "assignments": [
+    {
+      "case": "create/trim",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "96716ae98586ec20cab137425f179209132921d093b4fad13aabc66750a14bdf",
+        "96716ae98586ec20cab137425f179209132921d093b4fad13aabc66750a14bdf"
+      ]
+    },
+    {
+      "case": "create/case-username",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "af06229be81b69478e8360a59605679076d9ef5e47ea8e2e0097e4fdbb6da9f4",
+        "af06229be81b69478e8360a59605679076d9ef5e47ea8e2e0097e4fdbb6da9f4"
+      ]
+    },
+    {
+      "case": "create/plus",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "137d403871cdc596e75d529509aadc2cdae6ea220bf8dc390961faa708d9451d",
+        "137d403871cdc596e75d529509aadc2cdae6ea220bf8dc390961faa708d9451d"
+      ]
+    },
+    {
+      "case": "create/user-conflict",
+      "passed": true,
+      "status": [
+        409,
+        409
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "9bb375f6584aa7817a569a58f163a4841e818b4cd5980a41db5c77fb90177c0e",
+        "9bb375f6584aa7817a569a58f163a4841e818b4cd5980a41db5c77fb90177c0e"
+      ]
+    },
+    {
+      "case": "create/email-conflict",
+      "passed": true,
+      "status": [
+        409,
+        409
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "9bb375f6584aa7817a569a58f163a4841e818b4cd5980a41db5c77fb90177c0e",
+        "9bb375f6584aa7817a569a58f163a4841e818b4cd5980a41db5c77fb90177c0e"
+      ]
+    },
+    {
+      "case": "create/blank-user",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/empty-email",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/invalid",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/display-name",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/unicode-255",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "babcc3851e5053c4ddf082ac3a6bafc792d8615107ced4900188f1060b23de3c",
+        "babcc3851e5053c4ddf082ac3a6bafc792d8615107ced4900188f1060b23de3c"
+      ]
+    },
+    {
+      "case": "create/unicode-256",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/email255",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "116cd6435f62deb86ab5e752d37211ee75fdd75b9a64507d574b938f9b168d19",
+        "116cd6435f62deb86ab5e752d37211ee75fdd75b9a64507d574b938f9b168d19"
+      ]
+    },
+    {
+      "case": "create/email256",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/bad-payload-0",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/bad-payload-1",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc",
+        "2761fe8ea2680437ef989ba7e80db944f286d5c89f661c0c30b15bde7a40cccc"
+      ]
+    },
+    {
+      "case": "create/bad-payload-2",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "48b69ad864ed39594ef474398c3d27717e1b6f6977c79f2a2da7eb08bd19a19e",
+        "48b69ad864ed39594ef474398c3d27717e1b6f6977c79f2a2da7eb08bd19a19e"
+      ]
+    },
+    {
+      "case": "create/bad-payload-3",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "30b7eec2f01ad18509598d21b1941068a17c9419f645d83544ff7d675e017d76",
+        "30b7eec2f01ad18509598d21b1941068a17c9419f645d83544ff7d675e017d76"
+      ]
+    },
+    {
+      "case": "create/bad-payload-4",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "92f5d5a244091657a6a579481deef5bbdcf77aa81ad3461d97c84769c800d13a",
+        "92f5d5a244091657a6a579481deef5bbdcf77aa81ad3461d97c84769c800d13a"
+      ]
+    },
+    {
+      "case": "create/bad-payload-5",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "62550ed7fc3e5abbf1d203598da93fc9d00915ed69f2b4a49a40c41cf8f1ee3e",
+        "62550ed7fc3e5abbf1d203598da93fc9d00915ed69f2b4a49a40c41cf8f1ee3e"
+      ]
+    },
+    {
+      "case": "create/vendor",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253",
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253"
+      ]
+    },
+    {
+      "case": "create/anonymous",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710",
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710"
+      ]
+    },
+    {
+      "case": "ownership/0PUT",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/0DELETE",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/-1PUT",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/-1DELETE",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/textPUT",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/textDELETE",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/9223372036854775808PUT",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/9223372036854775808DELETE",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0",
+        "c44752accfd4427cc19a7076c3c1c093f597dc33ddb15f767a2c00e4fabe61a0"
+      ]
+    },
+    {
+      "case": "ownership/invalid-0",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328",
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328"
+      ]
+    },
+    {
+      "case": "ownership/invalid-1",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328",
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328"
+      ]
+    },
+    {
+      "case": "ownership/invalid-2",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328",
+        "5d70495217137a3b31e4ba1bd0225793ccd08dfb0dd1be9341621c15adda5328"
+      ]
+    },
+    {
+      "case": "ownership/invalid-3",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "0a8e19b15a46bd5a29cbf8eb2a551e1faf9d4ac395c09d22b5e9fb329cf30408",
+        "0a8e19b15a46bd5a29cbf8eb2a551e1faf9d4ac395c09d22b5e9fb329cf30408"
+      ]
+    },
+    {
+      "case": "ownership/invalid-4",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "e73fa95cd0167a94696c7c86d136733f5c25d14f0394c6a8ebbbdc41de7605d8",
+        "e73fa95cd0167a94696c7c86d136733f5c25d14f0394c6a8ebbbdc41de7605d8"
+      ]
+    },
+    {
+      "case": "ownership/invalid-5",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "fd8dff1adf88f1208e26e66f2336bd519f4ef6835e07f5056dd59c34573a13ff",
+        "fd8dff1adf88f1208e26e66f2336bd519f4ef6835e07f5056dd59c34573a13ff"
+      ]
+    },
+    {
+      "case": "ownership/set-731001",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "785820efb6fb710023b710252e5d982f820b8729028f42f37776c131e480d85d",
+        "785820efb6fb710023b710252e5d982f820b8729028f42f37776c131e480d85d"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731001/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731001/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731002/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731002/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "ownership/set-731001",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "785820efb6fb710023b710252e5d982f820b8729028f42f37776c131e480d85d",
+        "785820efb6fb710023b710252e5d982f820b8729028f42f37776c131e480d85d"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731001/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731001/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731002/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/set-731001/731002/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "ownership/set-731002",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "e5f68a25d57901eee55ec1ce12196866fd28a255c6099c436e195968ba74ecff",
+        "e5f68a25d57901eee55ec1ce12196866fd28a255c6099c436e195968ba74ecff"
+      ]
+    },
+    {
+      "case": "account-list/set-731002/731001/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/set-731002/731001/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/set-731002/731002/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "account-list/set-731002/731002/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb",
+        "4aede6334a2bfcdff3f1da30c563e87f6365e4c2f878900e08949e4d878ed2eb"
+      ]
+    },
+    {
+      "case": "ownership/inactive",
+      "passed": true,
+      "status": [
+        404,
+        404
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443",
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443"
+      ]
+    },
+    {
+      "case": "ownership/unknown-vendor",
+      "passed": true,
+      "status": [
+        404,
+        404
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443",
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443"
+      ]
+    },
+    {
+      "case": "ownership/unknown-account",
+      "passed": true,
+      "status": [
+        404,
+        404
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443",
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443"
+      ]
+    },
+    {
+      "case": "ownership/deleted-account",
+      "passed": true,
+      "status": [
+        404,
+        404
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443",
+        "c12491e41bad4cf266bcf609fb4ac239cbb681f688e000e2617c1abd33980443"
+      ]
+    },
+    {
+      "case": "ownership/vendorPUT",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253",
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253"
+      ]
+    },
+    {
+      "case": "ownership/vendorDELETE",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253",
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253"
+      ]
+    },
+    {
+      "case": "ownership/anonymousPUT",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710",
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710"
+      ]
+    },
+    {
+      "case": "ownership/anonymousDELETE",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710",
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710"
+      ]
+    },
+    {
+      "case": "ownership/clear-0",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "fe5aefb265dda1f1107c96fbe9a23a1b3e4fd6f9a1c1abc06f8c73e851da3418",
+        "fe5aefb265dda1f1107c96fbe9a23a1b3e4fd6f9a1c1abc06f8c73e851da3418"
+      ]
+    },
+    {
+      "case": "ownership/clear-1",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "fe5aefb265dda1f1107c96fbe9a23a1b3e4fd6f9a1c1abc06f8c73e851da3418",
+        "fe5aefb265dda1f1107c96fbe9a23a1b3e4fd6f9a1c1abc06f8c73e851da3418"
+      ]
+    },
+    {
+      "case": "ownership/clear-unknown",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "a698824e7184e4d91c63d4ab7ce09c0f905b296b7a36faa2466f8e711af47ac1",
+        "a698824e7184e4d91c63d4ab7ce09c0f905b296b7a36faa2466f8e711af47ac1"
+      ]
+    },
+    {
+      "case": "account-list/cleared/731001/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/cleared/731001/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/cleared/731002/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/cleared/731002/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "ownership/at-quota",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "5e3378f3aa1ad1abf02f5882cb54463c2c00e9772c3788bfb91340a399f82ef7",
+        "5e3378f3aa1ad1abf02f5882cb54463c2c00e9772c3788bfb91340a399f82ef7"
+      ]
+    },
+    {
+      "case": "ownership/at-quota-retry",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "5e3378f3aa1ad1abf02f5882cb54463c2c00e9772c3788bfb91340a399f82ef7",
+        "5e3378f3aa1ad1abf02f5882cb54463c2c00e9772c3788bfb91340a399f82ef7"
+      ]
+    },
+    {
+      "case": "ownership/over-quota",
+      "passed": true,
+      "status": [
+        500,
+        500
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f97d4984b95962fcbc7b03f8f881c9e529fe5476fb1a50080d76edfe557cba13",
+        "f97d4984b95962fcbc7b03f8f881c9e529fe5476fb1a50080d76edfe557cba13"
+      ]
+    },
+    {
+      "case": "account-list/at-limit/731001/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "18d30d5d137f0b306d12cb8872375624ec947b3442cd3ae9eb14bc15da2d9914",
+        "18d30d5d137f0b306d12cb8872375624ec947b3442cd3ae9eb14bc15da2d9914"
+      ]
+    },
+    {
+      "case": "account-list/at-limit/731001/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "18d30d5d137f0b306d12cb8872375624ec947b3442cd3ae9eb14bc15da2d9914",
+        "18d30d5d137f0b306d12cb8872375624ec947b3442cd3ae9eb14bc15da2d9914"
+      ]
+    },
+    {
+      "case": "account-list/at-limit/731002/admin",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "account-list/at-limit/731002/vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91",
+        "f9d0579ed3d7527f8f24665efcc9a6ae4c66760d55067b5b5d3d7ea87b424e91"
+      ]
+    },
+    {
+      "case": "ownership/release-slot",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "e7240c7e6f97bd763187b6cb6b2b1570cab2f45557802a704e137fc49667176a",
+        "e7240c7e6f97bd763187b6cb6b2b1570cab2f45557802a704e137fc49667176a"
+      ]
+    },
+    {
+      "case": "ownership/use-slot",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "c186818410470e79b408501cb476797da1b436e856938f56c290569b3c93bd4f",
+        "c186818410470e79b408501cb476797da1b436e856938f56c290569b3c93bd4f"
+      ]
+    },
+    {
+      "case": "ownership/trimmed-status",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "296f5f8ab5577954b58f43a73c54ac8d7bfa8517eecf87d0b1de9858d66ac5e6",
+        "296f5f8ab5577954b58f43a73c54ac8d7bfa8517eecf87d0b1de9858d66ac5e6"
+      ]
+    },
+    {
+      "case": "proxies/replace-0",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-1",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-2",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-3",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-4",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-5",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/replace-6",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/other-vendor",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/null",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/missing",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/empty-0",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/empty--1",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/empty-99999999",
+      "passed": true,
+      "status": [
+        200,
+        200
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17",
+        "2fa045d423d1bc4b357a0cd77a3306d2aefdd0f711d30554569a93300e9fdb17"
+      ]
+    },
+    {
+      "case": "proxies/json-0",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "48b69ad864ed39594ef474398c3d27717e1b6f6977c79f2a2da7eb08bd19a19e",
+        "48b69ad864ed39594ef474398c3d27717e1b6f6977c79f2a2da7eb08bd19a19e"
+      ]
+    },
+    {
+      "case": "proxies/json-1",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "353fefe145ea57cbdf43ecbeda293c3a4143a5f7299cd393925da90d5796692b",
+        "353fefe145ea57cbdf43ecbeda293c3a4143a5f7299cd393925da90d5796692b"
+      ]
+    },
+    {
+      "case": "proxies/json-2",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "a07d8a05e7d9391ef3b870e0fe36ed63551a39f2da278bff5cef6a41d6f28e54",
+        "a07d8a05e7d9391ef3b870e0fe36ed63551a39f2da278bff5cef6a41d6f28e54"
+      ]
+    },
+    {
+      "case": "proxies/json-3",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "86d33a91559e30d4d2b5e1b7fdcbe4ac751386cbecb3873fadd642e965766a07",
+        "86d33a91559e30d4d2b5e1b7fdcbe4ac751386cbecb3873fadd642e965766a07"
+      ]
+    },
+    {
+      "case": "proxies/json-4",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "538d5638ce6014876570ac76055ea0dc5fcf63cf0fc0b4f414fac0cd3c525bac",
+        "538d5638ce6014876570ac76055ea0dc5fcf63cf0fc0b4f414fac0cd3c525bac"
+      ]
+    },
+    {
+      "case": "proxies/invalid-id",
+      "passed": true,
+      "status": [
+        400,
+        400
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "1e7bf7c70f41ff5b02fbe2ff121c21e844fe69c5f114769dd5a857a86f2008b3",
+        "1e7bf7c70f41ff5b02fbe2ff121c21e844fe69c5f114769dd5a857a86f2008b3"
+      ]
+    },
+    {
+      "case": "proxies/vendor",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253",
+        "4e2b279b4dc7c37d14b233dda43e47a361120ec8ce45ed609e39068d4e7f7253"
+      ]
+    },
+    {
+      "case": "proxies/anonymous",
+      "passed": true,
+      "status": [
+        401,
+        401
+      ],
+      "oracle": [
+        true,
+        true
+      ],
+      "response_or_state_sha256": [
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710",
+        "cb9feb366f24d2471e42416147ae06aa881921e3cd22669ee56aa6e468929710"
+      ]
+    }
+  ],
+  "transfer_billing": [
+    {
+      "case": "unassigned",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "unassigned",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "19c1c904c45e25a345c84cef66c4e66781dc0c8ed35a1fa1985a4d4c92082596",
+        "19c1c904c45e25a345c84cef66c4e66781dc0c8ed35a1fa1985a4d4c92082596"
+      ],
+      "requests": 14,
+      "account_cost": 17.5,
+      "account_cost_including_zero_output": 17.5,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "35c5b9ac1e5231054a72a7af13aa9396016c857196d99536baffcdffe3c80566",
+        "35c5b9ac1e5231054a72a7af13aa9396016c857196d99536baffcdffe3c80566"
+      ],
+      "requests": 56,
+      "account_cost": 96.25,
+      "account_cost_including_zero_output": 175.0,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "9d6ed4d813abca7d8160a8f4a5e9f71de987685a3bffc38b861af851b470659b",
+        "9d6ed4d813abca7d8160a8f4a5e9f71de987685a3bffc38b861af851b470659b"
+      ],
+      "requests": 98,
+      "account_cost": 182.375,
+      "account_cost_including_zero_output": 285.875,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "ca8229a6a5fdc94f2fc3a89e3fdb1b956de3b073265cd6e6b918c57aeef55f76",
+        "ca8229a6a5fdc94f2fc3a89e3fdb1b956de3b073265cd6e6b918c57aeef55f76"
+      ],
+      "requests": 136,
+      "account_cost": 263.0,
+      "account_cost_including_zero_output": 415.25,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "f688e9c7f3649cb577120f21ba0bdac83d44e202ff1ee51c2cec704541ceebfb",
+        "f688e9c7f3649cb577120f21ba0bdac83d44e202ff1ee51c2cec704541ceebfb"
+      ],
+      "requests": 160,
+      "account_cost": 289.25,
+      "account_cost_including_zero_output": 460.625,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "d6d28904c495f534252f4876f8ce7952609f278332758de1a3d8540e7ae9b8c1",
+        "d6d28904c495f534252f4876f8ce7952609f278332758de1a3d8540e7ae9b8c1"
+      ],
+      "requests": 7,
+      "account_cost": 2.125,
+      "account_cost_including_zero_output": 9.625,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "674a2e416fef4662a4a465e4ecff5bb7323d20cd376009f57ac1732aea3491f3",
+        "674a2e416fef4662a4a465e4ecff5bb7323d20cd376009f57ac1732aea3491f3"
+      ],
+      "requests": 28,
+      "account_cost": 51.125,
+      "account_cost_including_zero_output": 139.125,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "a72e6a07e640237737ddd55a661c7582b9aa95cf61bbf5d920803df9ac8f7872",
+        "a72e6a07e640237737ddd55a661c7582b9aa95cf61bbf5d920803df9ac8f7872"
+      ],
+      "requests": 49,
+      "account_cost": 125.625,
+      "account_cost_including_zero_output": 244.25,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "c40d1939e8975c455fa28e6254dcf94a84e5a3f3467274ed9e75d426e6cab8da",
+        "c40d1939e8975c455fa28e6254dcf94a84e5a3f3467274ed9e75d426e6cab8da"
+      ],
+      "requests": 68,
+      "account_cost": 172.375,
+      "account_cost_including_zero_output": 363.0,
+      "passed": true
+    },
+    {
+      "case": "initial",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "62f8b3985bb520dd017d6022ac6b56c7212c71367e5e522b3ae1cc31c12faa17",
+        "62f8b3985bb520dd017d6022ac6b56c7212c71367e5e522b3ae1cc31c12faa17"
+      ],
+      "requests": 80,
+      "account_cost": 180.5,
+      "account_cost_including_zero_output": 399.75,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "147620aeca0a9b4d3fd3690bb23a8350bf57a9cf03909a48f9136387b4520a7f",
+        "147620aeca0a9b4d3fd3690bb23a8350bf57a9cf03909a48f9136387b4520a7f"
+      ],
+      "requests": 7,
+      "account_cost": 17.5,
+      "account_cost_including_zero_output": 17.5,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "af8f2073163d6f045308fe62d8b9e6d3a35139632895d77837b24d698a1d397f",
+        "af8f2073163d6f045308fe62d8b9e6d3a35139632895d77837b24d698a1d397f"
+      ],
+      "requests": 28,
+      "account_cost": 96.25,
+      "account_cost_including_zero_output": 96.25,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b67234f6ede10d6f5b4c54a71ddc064a2a8f3bb5197a4caa0b7e50620477cd53",
+        "b67234f6ede10d6f5b4c54a71ddc064a2a8f3bb5197a4caa0b7e50620477cd53"
+      ],
+      "requests": 49,
+      "account_cost": 178.25,
+      "account_cost_including_zero_output": 178.25,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "8cd93b8d3e05d3b423edb03d9c2f7e7ea20ffd987605227333f06e934803f4ae",
+        "8cd93b8d3e05d3b423edb03d9c2f7e7ea20ffd987605227333f06e934803f4ae"
+      ],
+      "requests": 68,
+      "account_cost": 239.75,
+      "account_cost_including_zero_output": 239.75,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "6321a6f37eb972e507aa5a771b9aff848fae5f2938f682c5043817523fc1aec6",
+        "6321a6f37eb972e507aa5a771b9aff848fae5f2938f682c5043817523fc1aec6"
+      ],
+      "requests": 80,
+      "account_cost": 266.0,
+      "account_cost_including_zero_output": 266.0,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402",
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402"
+      ],
+      "requests": 14,
+      "account_cost": 2.125,
+      "account_cost_including_zero_output": 9.625,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de",
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de"
+      ],
+      "requests": 56,
+      "account_cost": 51.125,
+      "account_cost_including_zero_output": 217.875,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6",
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6"
+      ],
+      "requests": 98,
+      "account_cost": 129.75,
+      "account_cost_including_zero_output": 351.875,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40",
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40"
+      ],
+      "requests": 136,
+      "account_cost": 195.625,
+      "account_cost_including_zero_output": 538.5,
+      "passed": true
+    },
+    {
+      "case": "transfer",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6",
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6"
+      ],
+      "requests": 160,
+      "account_cost": 203.75,
+      "account_cost_including_zero_output": 594.375,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "147620aeca0a9b4d3fd3690bb23a8350bf57a9cf03909a48f9136387b4520a7f",
+        "147620aeca0a9b4d3fd3690bb23a8350bf57a9cf03909a48f9136387b4520a7f"
+      ],
+      "requests": 7,
+      "account_cost": 17.5,
+      "account_cost_including_zero_output": 17.5,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "af8f2073163d6f045308fe62d8b9e6d3a35139632895d77837b24d698a1d397f",
+        "af8f2073163d6f045308fe62d8b9e6d3a35139632895d77837b24d698a1d397f"
+      ],
+      "requests": 28,
+      "account_cost": 96.25,
+      "account_cost_including_zero_output": 96.25,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b67234f6ede10d6f5b4c54a71ddc064a2a8f3bb5197a4caa0b7e50620477cd53",
+        "b67234f6ede10d6f5b4c54a71ddc064a2a8f3bb5197a4caa0b7e50620477cd53"
+      ],
+      "requests": 49,
+      "account_cost": 178.25,
+      "account_cost_including_zero_output": 178.25,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "8cd93b8d3e05d3b423edb03d9c2f7e7ea20ffd987605227333f06e934803f4ae",
+        "8cd93b8d3e05d3b423edb03d9c2f7e7ea20ffd987605227333f06e934803f4ae"
+      ],
+      "requests": 68,
+      "account_cost": 239.75,
+      "account_cost_including_zero_output": 239.75,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "6321a6f37eb972e507aa5a771b9aff848fae5f2938f682c5043817523fc1aec6",
+        "6321a6f37eb972e507aa5a771b9aff848fae5f2938f682c5043817523fc1aec6"
+      ],
+      "requests": 80,
+      "account_cost": 266.0,
+      "account_cost_including_zero_output": 266.0,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402",
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402"
+      ],
+      "requests": 14,
+      "account_cost": 2.125,
+      "account_cost_including_zero_output": 9.625,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de",
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de"
+      ],
+      "requests": 56,
+      "account_cost": 51.125,
+      "account_cost_including_zero_output": 217.875,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6",
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6"
+      ],
+      "requests": 98,
+      "account_cost": 129.75,
+      "account_cost_including_zero_output": 351.875,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40",
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40"
+      ],
+      "requests": 136,
+      "account_cost": 195.625,
+      "account_cost_including_zero_output": 538.5,
+      "passed": true
+    },
+    {
+      "case": "retry",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6",
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6"
+      ],
+      "requests": 160,
+      "account_cost": 203.75,
+      "account_cost_including_zero_output": 594.375,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402",
+        "4fd360a9de8c00c2ea6d639e930d7de3dd004da1e593dfc676de37b62808c402"
+      ],
+      "requests": 14,
+      "account_cost": 2.125,
+      "account_cost_including_zero_output": 9.625,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de",
+        "30d4b612aed1681581815f59db7a96b9d988c294aa324ea7be1bb698247154de"
+      ],
+      "requests": 56,
+      "account_cost": 51.125,
+      "account_cost_including_zero_output": 217.875,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6",
+        "e2e8363d6523ed0682ff4dd66ce1ee0821e2a1caaf6977a142bf1c8d239b3bd6"
+      ],
+      "requests": 98,
+      "account_cost": 129.75,
+      "account_cost_including_zero_output": 351.875,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40",
+        "b8731d682a34a49d9def52fd9f3ac5d63c2d3c224e196c5e3d625efde8ee8a40"
+      ],
+      "requests": 136,
+      "account_cost": 195.625,
+      "account_cost_including_zero_output": 538.5,
+      "passed": true
+    },
+    {
+      "case": "release",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6",
+        "989c458d44b1b098020bdad941e14cfc9abd4a127f1ed310534f96099fba99a6"
+      ],
+      "requests": 160,
+      "account_cost": 203.75,
+      "account_cost_including_zero_output": 594.375,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745",
+        "7e9e23720f5ec4222f027e0d839b91a7c3d53b1ff0fadf1fc978a5540cd54745"
+      ],
+      "requests": 0,
+      "account_cost": 0,
+      "account_cost_including_zero_output": 0,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "b58359a8f6b7d9fd8111635ee08a66fe2eda2aa7707c583b523cae6a60c748d3",
+        "b58359a8f6b7d9fd8111635ee08a66fe2eda2aa7707c583b523cae6a60c748d3"
+      ],
+      "requests": 21,
+      "account_cost": 19.625,
+      "account_cost_including_zero_output": 27.125,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "66c22a312667cb992c6bd3f5c2974dba44c25521e9d061ee783ba1f263d2199a",
+        "66c22a312667cb992c6bd3f5c2974dba44c25521e9d061ee783ba1f263d2199a"
+      ],
+      "requests": 84,
+      "account_cost": 147.375,
+      "account_cost_including_zero_output": 314.125,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "e35ed29e0814b560fcf85fdc1902b5bc7331ecc095dc4a62f63eeaa9314bf762",
+        "e35ed29e0814b560fcf85fdc1902b5bc7331ecc095dc4a62f63eeaa9314bf762"
+      ],
+      "requests": 147,
+      "account_cost": 308.0,
+      "account_cost_including_zero_output": 530.125,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "f70592a0f177b7c4731671e50b3abbb00a7fbaf12ab325c7d42f695b46feeabc",
+        "f70592a0f177b7c4731671e50b3abbb00a7fbaf12ab325c7d42f695b46feeabc"
+      ],
+      "requests": 204,
+      "account_cost": 435.375,
+      "account_cost_including_zero_output": 778.25,
+      "passed": true
+    },
+    {
+      "case": "assign-after-release",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "e9236e2b0d92f8bc31fe95462cba1c3337076ecdd37ebceef345db992cc15ef7",
+        "e9236e2b0d92f8bc31fe95462cba1c3337076ecdd37ebceef345db992cc15ef7"
+      ],
+      "requests": 240,
+      "account_cost": 469.75,
+      "account_cost_including_zero_output": 860.375,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731001,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "d6d28904c495f534252f4876f8ce7952609f278332758de1a3d8540e7ae9b8c1",
+        "d6d28904c495f534252f4876f8ce7952609f278332758de1a3d8540e7ae9b8c1"
+      ],
+      "requests": 7,
+      "account_cost": 2.125,
+      "account_cost_including_zero_output": 9.625,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731001,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "674a2e416fef4662a4a465e4ecff5bb7323d20cd376009f57ac1732aea3491f3",
+        "674a2e416fef4662a4a465e4ecff5bb7323d20cd376009f57ac1732aea3491f3"
+      ],
+      "requests": 28,
+      "account_cost": 51.125,
+      "account_cost_including_zero_output": 139.125,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731001,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "a72e6a07e640237737ddd55a661c7582b9aa95cf61bbf5d920803df9ac8f7872",
+        "a72e6a07e640237737ddd55a661c7582b9aa95cf61bbf5d920803df9ac8f7872"
+      ],
+      "requests": 49,
+      "account_cost": 125.625,
+      "account_cost_including_zero_output": 244.25,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731001,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "c40d1939e8975c455fa28e6254dcf94a84e5a3f3467274ed9e75d426e6cab8da",
+        "c40d1939e8975c455fa28e6254dcf94a84e5a3f3467274ed9e75d426e6cab8da"
+      ],
+      "requests": 68,
+      "account_cost": 172.375,
+      "account_cost_including_zero_output": 363.0,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731001,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "62f8b3985bb520dd017d6022ac6b56c7212c71367e5e522b3ae1cc31c12faa17",
+        "62f8b3985bb520dd017d6022ac6b56c7212c71367e5e522b3ae1cc31c12faa17"
+      ],
+      "requests": 80,
+      "account_cost": 180.5,
+      "account_cost_including_zero_output": 399.75,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731002,
+      "days": 1,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "19c1c904c45e25a345c84cef66c4e66781dc0c8ed35a1fa1985a4d4c92082596",
+        "19c1c904c45e25a345c84cef66c4e66781dc0c8ed35a1fa1985a4d4c92082596"
+      ],
+      "requests": 14,
+      "account_cost": 17.5,
+      "account_cost_including_zero_output": 17.5,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731002,
+      "days": 7,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "35c5b9ac1e5231054a72a7af13aa9396016c857196d99536baffcdffe3c80566",
+        "35c5b9ac1e5231054a72a7af13aa9396016c857196d99536baffcdffe3c80566"
+      ],
+      "requests": 56,
+      "account_cost": 96.25,
+      "account_cost_including_zero_output": 175.0,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731002,
+      "days": 30,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "9d6ed4d813abca7d8160a8f4a5e9f71de987685a3bffc38b861af851b470659b",
+        "9d6ed4d813abca7d8160a8f4a5e9f71de987685a3bffc38b861af851b470659b"
+      ],
+      "requests": 98,
+      "account_cost": 182.375,
+      "account_cost_including_zero_output": 285.875,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731002,
+      "days": 90,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "ca8229a6a5fdc94f2fc3a89e3fdb1b956de3b073265cd6e6b918c57aeef55f76",
+        "ca8229a6a5fdc94f2fc3a89e3fdb1b956de3b073265cd6e6b918c57aeef55f76"
+      ],
+      "requests": 136,
+      "account_cost": 263.0,
+      "account_cost_including_zero_output": 415.25,
+      "passed": true
+    },
+    {
+      "case": "reverse",
+      "vendor": 731002,
+      "days": 366,
+      "matches_independent_oracle": [
+        true,
+        true
+      ],
+      "complete_responses_equal": true,
+      "response_sha256": [
+        "f688e9c7f3649cb577120f21ba0bdac83d44e202ff1ee51c2cec704541ceebfb",
+        "f688e9c7f3649cb577120f21ba0bdac83d44e202ff1ee51c2cec704541ceebfb"
+      ],
+      "requests": 160,
+      "account_cost": 289.25,
+      "account_cost_including_zero_output": 460.625,
+      "passed": true
+    }
+  ],
+  "synthetic_bills": 240,
+  "client_protocols": {
+    "openai": {
+      "http_equal_after_checking_response_clock": 96,
+      "request_pairs": 96,
+      "header_relation_equal": 96,
+      "header_to_stored_trace_original": 96,
+      "http_both_200": 96,
+      "complete_http_equal": 95,
+      "ledger_rows_both": 96,
+      "ledger_full_business_equal": 96,
+      "upstream_path_equal": 96
+    },
+    "simple_price_oracle": {
+      "simple_priced_cases": 11,
+      "tokens_equal": 11,
+      "total_cost_equal": 11,
+      "actual_cost_equal": 11
+    },
+    "anthropic_and_gemini": {
+      "anthropic": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      },
+      "gemini": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      }
+    },
+    "initial_entries": 96,
+    "initial_chat_fingerprint_differences": 12,
+    "final_entries": 176,
+    "final_fingerprints_equal": 152,
+    "per_database_openai_fingerprints_recomputed": {
+      "reference": 96,
+      "reconstruction": 96
+    },
+    "all_wallet_summary_fields_except_random_id_derived_digest_equal": true,
+    "wallet_debit": "0.30985207",
+    "rounding_residual_vs_individually_rounded_rows": "-8E-8"
+  },
+  "go": {
+    "unit": [
+      "TestAdminService_ListAccounts_ExhaustedCodexExtraDoesNotSetRateLimit",
+      "TestVendorAccountReviewTransitions/approve_account_in_error",
+      "TestVendorAccountReviewTransitions/reject_active_account",
+      "TestVendorAccountReviewTransitions/pause_pending_account",
+      "TestVendorAccountReviewTransitions/repeat_vendor_pause",
+      "TestVendorAccountReviewTransitions/admin_pause_blocks_vendor",
+      "TestVendorAccountReviewTransitions/resume_after_vendor_pause",
+      "TestVendorAccountReviewTransitions/resume_requires_prior_pause",
+      "TestVendorAccountReviewTransitions/resume_requires_active_status",
+      "TestVendorAccountReviewTransitions/resume_requires_approval",
+      "TestVendorAccountReviewTransitions/retire_suspended_account",
+      "TestVendorAccountReviewTransitions/retirement_is_terminal",
+      "TestVendorAccountReviewTransitions",
+      "TestVendorCatalogNestedCredentialProjection"
+    ],
+    "protocol": [
+      "TestOpenAIChatCompletionsImageModelRejectionDoesNotAcquireConcurrency",
+      "TestNormalizeIdempotencyKeyAndFingerprint",
+      "TestOpenAIGatewayHandlerChatCompletions_InvalidServiceTierRejected400",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_CompactSkipsChatOnlyAccount",
+      "TestOpenAIHandleStreamingAwareError_ChatCompletionsStreamingKeepsLegacy",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_DefaultDisabled_EmbeddingsSkipsChatOnlyAccount",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_DefaultDisabled_AllowsGrokChatAccount",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_Enabled_EmbeddingsSkipsChatOnlyAccount",
+      "TestOpenAIGatewayService_SelectAccountWithScheduler_Enabled_EmbeddingsSkipsChatOnlyStickyBindings",
+      "TestOpenAIAgentIdentityChatRecoveryKeepsAutoDerivedSessionIsolationStable",
+      "TestOpenAIGatewayService_Forward_TextResponsesBillingModelMatchesChatCompletions",
+      "TestOpenAISetupTokenChatCompletionsUsesCodexTransform",
+      "TestNormalizeKeepsFingerprintDerivedFromRawAmounts",
+      "TestNormalizePreservesExplicitFingerprint",
+      "TestUsageBillingCommandFingerprintIgnoresAccountQuotaPeriodHints"
+    ],
+    "postgres": [
+      "TestVendorProxyReplacementTransactions/concurrent_complete_sets",
+      "TestVendorProxyReplacementTransactions/insert_failure_rolls_back_preceding_removal",
+      "TestVendorProxyReplacementTransactions",
+      "TestRecoveredVendorStore"
+    ]
+  },
+  "proxy_assignment_scope": "Normal grants of existing resources are compared with the original. The recovered write serializes replacements and checks that referenced resources exist. The failure-injection and concurrent checks run against the recovered repository only."
+}
