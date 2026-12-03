@@ -1,0 +1,209 @@
+{
+  "baseline_different_cases": 71,
+  "baseline_linux_sha256": "37f888cf9c7562746b0fb156b3d383c52b2c2d285a6a218aa2870b0f9ed6b5f2",
+  "builds": {
+    "compiled": {
+      "account_read_regressions": 271,
+      "admin_write_regressions": 65,
+      "directory_regressions": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "b7afb16bbb6c10e328183cd3882399da85aeee8ec9e31b7a2ba86087911aa153",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "b7afb16bbb6c10e328183cd3882399da85aeee8ec9e31b7a2ba86087911aa153",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "routes": {
+        "only_comparison": 0,
+        "only_deployed": 106,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 39,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 891,
+        "shared_same_handler_name": 814
+      },
+      "ui-edit_verified_assets": 81,
+      "ui_verified_assets": 81,
+      "vendor_create_regressions": 65,
+      "vendor_edit_cases": 71,
+      "vendor_edit_exact": 70,
+      "vendor_edit_known_differences": 1,
+      "vendor_edit_registration": [
+        "PUT /api/v1/vendor/accounts/:id",
+        "both",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "11",
+        "11"
+      ]
+    },
+    "default": {
+      "account_read_regressions": 271,
+      "admin_write_regressions": 65,
+      "directory_regressions": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "0ff6cbd882d3765aaa4b70cf881fd3b6cc867926acbd7c9aec5736d315c06a4e",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "0ff6cbd882d3765aaa4b70cf881fd3b6cc867926acbd7c9aec5736d315c06a4e",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "routes": {
+        "only_comparison": 0,
+        "only_deployed": 106,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 39,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 891,
+        "shared_same_handler_name": 814
+      },
+      "ui-edit_verified_assets": 81,
+      "ui_verified_assets": 81,
+      "vendor_create_regressions": 65,
+      "vendor_edit_cases": 71,
+      "vendor_edit_exact": 70,
+      "vendor_edit_known_differences": 1,
+      "vendor_edit_registration": [
+        "PUT /api/v1/vendor/accounts/:id",
+        "both",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "11",
+        "11"
+      ]
+    },
+    "native": {
+      "account_read_regressions": 271,
+      "admin_write_regressions": 65,
+      "directory_regressions": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "f97628e4b82e8baea8a125c04534340e86443084aca0bcee61c0d725b633a06b",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "f97628e4b82e8baea8a125c04534340e86443084aca0bcee61c0d725b633a06b",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "routes": {
+        "only_comparison": 0,
+        "only_deployed": 106,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 39,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 891,
+        "shared_same_handler_name": 814
+      },
+      "vendor_create_regressions": 65,
+      "vendor_edit_cases": 71,
+      "vendor_edit_exact": 70,
+      "vendor_edit_known_differences": 1,
+      "vendor_edit_registration": [
+        "PUT /api/v1/vendor/accounts/:id",
+        "both",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).UpdateManagedAccount-fm",
+        "11",
+        "11"
+      ]
+    }
+  },
+  "compiled_linux_sha256": "b7afb16bbb6c10e328183cd3882399da85aeee8ec9e31b7a2ba86087911aa153",
+  "default_linux_sha256": "0ff6cbd882d3765aaa4b70cf881fd3b6cc867926acbd7c9aec5736d315c06a4e",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "evidence": "vendor-edit-results.json.gz",
+  "evidence_sha256": "3b6c56179d76c38f098035d5db354055c7fae53d2bc263eaf44665e63694e24d",
+  "go_tests": [
+    "TestVendorEditCredentialPermission",
+    "TestVendorInventoryPreservesReviewState",
+    "TestVendorCatalogRuntimePreservesLedgerRPMAndUsesPerAccountTimeout",
+    "TestVendorPoolSearchUsesProjectedOwnerFields",
+    "TestVendorPoolCoolingExpiresAtDeadline",
+    "TestAccountHandlerSimpleModeUsesMinimalGroupReferences",
+    "TestAccountHandlerSimpleModeLitePreservesCompactShapeAndETag",
+    "TestAccountHandlerSimpleModeRejectsCompositeGroupBindingsBeforeWrites",
+    "TestAccountHandlerSimpleModePreservesBasicGroupBinding",
+    "TestAccountHandlerSimpleModeBatchPrevalidatesAllGroupsAtomically",
+    "TestAccountWriteOutcomeInFullResponse"
+  ],
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "method": "Paired HTTP reads and writes, full JSON, PostgreSQL account/owner/review/group/audit and historical usage snapshots. Per-guest time checks. Eight concurrent ordinary note updates. Browser saves and reopens the same vendor account after reloading, on the two builds with the deployed supplier frontend.",
+  "native_linux_sha256": "f97628e4b82e8baea8a125c04534340e86443084aca0bcee61c0d725b633a06b",
+  "outstanding": [
+    "Duplicate group IDs yield the same HTTP 500, retained groups and audit count. The original changes updated_at. The restored transaction rolls back that timestamp. Counted as one difference.",
+    "Configuration writes require the vendor credential-edit permission. Enabling upstream billing probes or rate sync and applying client templates are outside verified behavior.",
+    "The standalone Vite supplier frontend remains unresolved. Runtime registered routes 891/997 and executed migrations 352/354."
+  ],
+  "release_tag": "recovery-omnixai-0.2.25-20261204-r891-vendor-edit",
+  "scope": "Supplier-owned ordinary API key account edits, input validation, assigned resources, fee precision, configuration merges, authorization, persisted group order and audit.",
+  "source_commit": "7fcee350164cc9d9a420d8e24641a249441d4418"
+}
