@@ -185,6 +185,16 @@ func CacheCreationCost(v float64) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldEQ(FieldCacheCreationCost, v))
 }
 
+// CacheCreation5mCost applies equality check predicate on the "cache_creation_5m_cost" field. It's identical to CacheCreation5mCostEQ.
+func CacheCreation5mCost(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation1hCost applies equality check predicate on the "cache_creation_1h_cost" field. It's identical to CacheCreation1hCostEQ.
+func CacheCreation1hCost(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldCacheCreation1hCost, v))
+}
+
 // CacheReadCost applies equality check predicate on the "cache_read_cost" field. It's identical to CacheReadCostEQ.
 func CacheReadCost(v float64) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldEQ(FieldCacheReadCost, v))
@@ -293,6 +303,11 @@ func CacheTTLOverridden(v bool) predicate.UsageLog {
 // CreatedAt applies equality check predicate on the "created_at" field. It's identical to CreatedAtEQ.
 func CreatedAt(v time.Time) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldEQ(FieldCreatedAt, v))
+}
+
+// TraceID applies equality check predicate on the "trace_id" field. It's identical to TraceIDEQ.
+func TraceID(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldTraceID, v))
 }
 
 // UserIDEQ applies the EQ predicate on the "user_id" field.
@@ -1505,6 +1520,106 @@ func CacheCreationCostLTE(v float64) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldLTE(FieldCacheCreationCost, v))
 }
 
+// CacheCreation5mCostEQ applies the EQ predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostEQ(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostNEQ applies the NEQ predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostNEQ(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNEQ(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostIn applies the In predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostIn(vs ...float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIn(FieldCacheCreation5mCost, vs...))
+}
+
+// CacheCreation5mCostNotIn applies the NotIn predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostNotIn(vs ...float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotIn(FieldCacheCreation5mCost, vs...))
+}
+
+// CacheCreation5mCostGT applies the GT predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostGT(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGT(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostGTE applies the GTE predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostGTE(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGTE(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostLT applies the LT predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostLT(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLT(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostLTE applies the LTE predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostLTE(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLTE(FieldCacheCreation5mCost, v))
+}
+
+// CacheCreation5mCostIsNil applies the IsNil predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostIsNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIsNull(FieldCacheCreation5mCost))
+}
+
+// CacheCreation5mCostNotNil applies the NotNil predicate on the "cache_creation_5m_cost" field.
+func CacheCreation5mCostNotNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotNull(FieldCacheCreation5mCost))
+}
+
+// CacheCreation1hCostEQ applies the EQ predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostEQ(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostNEQ applies the NEQ predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostNEQ(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNEQ(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostIn applies the In predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostIn(vs ...float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIn(FieldCacheCreation1hCost, vs...))
+}
+
+// CacheCreation1hCostNotIn applies the NotIn predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostNotIn(vs ...float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotIn(FieldCacheCreation1hCost, vs...))
+}
+
+// CacheCreation1hCostGT applies the GT predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostGT(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGT(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostGTE applies the GTE predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostGTE(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGTE(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostLT applies the LT predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostLT(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLT(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostLTE applies the LTE predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostLTE(v float64) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLTE(FieldCacheCreation1hCost, v))
+}
+
+// CacheCreation1hCostIsNil applies the IsNil predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostIsNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIsNull(FieldCacheCreation1hCost))
+}
+
+// CacheCreation1hCostNotNil applies the NotNil predicate on the "cache_creation_1h_cost" field.
+func CacheCreation1hCostNotNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotNull(FieldCacheCreation1hCost))
+}
+
 // CacheReadCostEQ applies the EQ predicate on the "cache_read_cost" field.
 func CacheReadCostEQ(v float64) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldEQ(FieldCacheReadCost, v))
@@ -1543,6 +1658,16 @@ func CacheReadCostLT(v float64) predicate.UsageLog {
 // CacheReadCostLTE applies the LTE predicate on the "cache_read_cost" field.
 func CacheReadCostLTE(v float64) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldLTE(FieldCacheReadCost, v))
+}
+
+// PricingSnapshotIsNil applies the IsNil predicate on the "pricing_snapshot" field.
+func PricingSnapshotIsNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIsNull(FieldPricingSnapshot))
+}
+
+// PricingSnapshotNotNil applies the NotNil predicate on the "pricing_snapshot" field.
+func PricingSnapshotNotNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotNull(FieldPricingSnapshot))
 }
 
 // TotalCostEQ applies the EQ predicate on the "total_cost" field.
@@ -2588,6 +2713,81 @@ func CreatedAtLT(v time.Time) predicate.UsageLog {
 // CreatedAtLTE applies the LTE predicate on the "created_at" field.
 func CreatedAtLTE(v time.Time) predicate.UsageLog {
 	return predicate.UsageLog(sql.FieldLTE(FieldCreatedAt, v))
+}
+
+// TraceIDEQ applies the EQ predicate on the "trace_id" field.
+func TraceIDEQ(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEQ(FieldTraceID, v))
+}
+
+// TraceIDNEQ applies the NEQ predicate on the "trace_id" field.
+func TraceIDNEQ(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNEQ(FieldTraceID, v))
+}
+
+// TraceIDIn applies the In predicate on the "trace_id" field.
+func TraceIDIn(vs ...string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIn(FieldTraceID, vs...))
+}
+
+// TraceIDNotIn applies the NotIn predicate on the "trace_id" field.
+func TraceIDNotIn(vs ...string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotIn(FieldTraceID, vs...))
+}
+
+// TraceIDGT applies the GT predicate on the "trace_id" field.
+func TraceIDGT(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGT(FieldTraceID, v))
+}
+
+// TraceIDGTE applies the GTE predicate on the "trace_id" field.
+func TraceIDGTE(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldGTE(FieldTraceID, v))
+}
+
+// TraceIDLT applies the LT predicate on the "trace_id" field.
+func TraceIDLT(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLT(FieldTraceID, v))
+}
+
+// TraceIDLTE applies the LTE predicate on the "trace_id" field.
+func TraceIDLTE(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldLTE(FieldTraceID, v))
+}
+
+// TraceIDContains applies the Contains predicate on the "trace_id" field.
+func TraceIDContains(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldContains(FieldTraceID, v))
+}
+
+// TraceIDHasPrefix applies the HasPrefix predicate on the "trace_id" field.
+func TraceIDHasPrefix(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldHasPrefix(FieldTraceID, v))
+}
+
+// TraceIDHasSuffix applies the HasSuffix predicate on the "trace_id" field.
+func TraceIDHasSuffix(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldHasSuffix(FieldTraceID, v))
+}
+
+// TraceIDIsNil applies the IsNil predicate on the "trace_id" field.
+func TraceIDIsNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldIsNull(FieldTraceID))
+}
+
+// TraceIDNotNil applies the NotNil predicate on the "trace_id" field.
+func TraceIDNotNil() predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldNotNull(FieldTraceID))
+}
+
+// TraceIDEqualFold applies the EqualFold predicate on the "trace_id" field.
+func TraceIDEqualFold(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldEqualFold(FieldTraceID, v))
+}
+
+// TraceIDContainsFold applies the ContainsFold predicate on the "trace_id" field.
+func TraceIDContainsFold(v string) predicate.UsageLog {
+	return predicate.UsageLog(sql.FieldContainsFold(FieldTraceID, v))
 }
 
 // HasUser applies the HasEdge predicate on the "user" edge.

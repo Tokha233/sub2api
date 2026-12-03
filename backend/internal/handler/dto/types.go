@@ -596,12 +596,15 @@ type BatchUpdateRedeemCodesRequest struct {
 
 // UsageLog 是普通用户接口使用的 usage log DTO（不包含管理员字段）。
 type UsageLog struct {
-	ID        int64  `json:"id"`
-	UserID    int64  `json:"user_id"`
-	APIKeyID  int64  `json:"api_key_id"`
-	AccountID int64  `json:"account_id"`
-	RequestID string `json:"request_id"`
-	Model     string `json:"model"`
+	ID          int64  `json:"id"`
+	UserID      int64  `json:"user_id"`
+	APIKeyID    int64  `json:"api_key_id"`
+	AccountID   int64  `json:"account_id"`
+	RequestID   string `json:"request_id"`
+	TraceID     string `json:"trace_id,omitempty"`
+	MRTraceID   string `json:"mr_trace_id,omitempty"`
+	MRRequestID string `json:"mr_request_id,omitempty"`
+	Model       string `json:"model"`
 	// ServiceTier records the OpenAI service tier used for billing, e.g. "priority" / "flex".
 	ServiceTier *string `json:"service_tier,omitempty"`
 	// ReasoningEffort is the client-requested effort (mapping-hidden, like Model).
@@ -626,14 +629,17 @@ type UsageLog struct {
 	CacheCreation30mTokens int `json:"cache_creation_30m_tokens"`
 	CacheCreation12hTokens int `json:"cache_creation_12h_tokens"`
 
-	InputCost                 float64 `json:"input_cost"`
-	OutputCost                float64 `json:"output_cost"`
-	CacheCreationCost         float64 `json:"cache_creation_cost"`
-	CacheReadCost             float64 `json:"cache_read_cost"`
-	TotalCost                 float64 `json:"total_cost"`
-	ActualCost                float64 `json:"actual_cost"`
-	RateMultiplier            float64 `json:"rate_multiplier"`
-	LongContextBillingApplied bool    `json:"long_context_billing_applied"`
+	InputCost                 float64                  `json:"input_cost"`
+	OutputCost                float64                  `json:"output_cost"`
+	CacheCreationCost         float64                  `json:"cache_creation_cost"`
+	CacheCreation5mCost       *float64                 `json:"cache_creation_5m_cost,omitempty"`
+	CacheCreation1hCost       *float64                 `json:"cache_creation_1h_cost,omitempty"`
+	CacheReadCost             float64                  `json:"cache_read_cost"`
+	TotalCost                 float64                  `json:"total_cost"`
+	ActualCost                float64                  `json:"actual_cost"`
+	RateMultiplier            float64                  `json:"rate_multiplier"`
+	LongContextBillingApplied bool                     `json:"long_context_billing_applied"`
+	PricingSnapshot           *service.PricingSnapshot `json:"pricing_snapshot,omitempty"`
 
 	BillingType  int8   `json:"billing_type"`
 	RequestType  string `json:"request_type"`

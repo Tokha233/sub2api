@@ -4,6 +4,7 @@ package ent
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"errors"
 	"fmt"
 	"time"
@@ -351,6 +352,34 @@ func (_c *UsageLogCreate) SetNillableCacheCreationCost(v *float64) *UsageLogCrea
 	return _c
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (_c *UsageLogCreate) SetCacheCreation5mCost(v float64) *UsageLogCreate {
+	_c.mutation.SetCacheCreation5mCost(v)
+	return _c
+}
+
+// SetNillableCacheCreation5mCost sets the "cache_creation_5m_cost" field if the given value is not nil.
+func (_c *UsageLogCreate) SetNillableCacheCreation5mCost(v *float64) *UsageLogCreate {
+	if v != nil {
+		_c.SetCacheCreation5mCost(*v)
+	}
+	return _c
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (_c *UsageLogCreate) SetCacheCreation1hCost(v float64) *UsageLogCreate {
+	_c.mutation.SetCacheCreation1hCost(v)
+	return _c
+}
+
+// SetNillableCacheCreation1hCost sets the "cache_creation_1h_cost" field if the given value is not nil.
+func (_c *UsageLogCreate) SetNillableCacheCreation1hCost(v *float64) *UsageLogCreate {
+	if v != nil {
+		_c.SetCacheCreation1hCost(*v)
+	}
+	return _c
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (_c *UsageLogCreate) SetCacheReadCost(v float64) *UsageLogCreate {
 	_c.mutation.SetCacheReadCost(v)
@@ -362,6 +391,12 @@ func (_c *UsageLogCreate) SetNillableCacheReadCost(v *float64) *UsageLogCreate {
 	if v != nil {
 		_c.SetCacheReadCost(*v)
 	}
+	return _c
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (_c *UsageLogCreate) SetPricingSnapshot(v jsontext.Value) *UsageLogCreate {
+	_c.mutation.SetPricingSnapshot(v)
 	return _c
 }
 
@@ -661,6 +696,20 @@ func (_c *UsageLogCreate) SetCreatedAt(v time.Time) *UsageLogCreate {
 func (_c *UsageLogCreate) SetNillableCreatedAt(v *time.Time) *UsageLogCreate {
 	if v != nil {
 		_c.SetCreatedAt(*v)
+	}
+	return _c
+}
+
+// SetTraceID sets the "trace_id" field.
+func (_c *UsageLogCreate) SetTraceID(v string) *UsageLogCreate {
+	_c.mutation.SetTraceID(v)
+	return _c
+}
+
+// SetNillableTraceID sets the "trace_id" field if the given value is not nil.
+func (_c *UsageLogCreate) SetNillableTraceID(v *string) *UsageLogCreate {
+	if v != nil {
+		_c.SetTraceID(*v)
 	}
 	return _c
 }
@@ -973,6 +1022,11 @@ func (_c *UsageLogCreate) check() error {
 	if _, ok := _c.mutation.CreatedAt(); !ok {
 		return &ValidationError{Name: "created_at", err: errors.New(`ent: missing required field "UsageLog.created_at"`)}
 	}
+	if v, ok := _c.mutation.TraceID(); ok {
+		if err := usagelog.TraceIDValidator(v); err != nil {
+			return &ValidationError{Name: "trace_id", err: fmt.Errorf(`ent: validator failed for field "UsageLog.trace_id": %w`, err)}
+		}
+	}
 	if len(_c.mutation.UserIDs()) == 0 {
 		return &ValidationError{Name: "user", err: errors.New(`ent: missing required edge "UsageLog.user"`)}
 	}
@@ -1093,9 +1147,21 @@ func (_c *UsageLogCreate) createSpec() (*UsageLog, *sqlgraph.CreateSpec) {
 		_spec.SetField(usagelog.FieldCacheCreationCost, field.TypeFloat64, value)
 		_node.CacheCreationCost = value
 	}
+	if value, ok := _c.mutation.CacheCreation5mCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64, value)
+		_node.CacheCreation5mCost = &value
+	}
+	if value, ok := _c.mutation.CacheCreation1hCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64, value)
+		_node.CacheCreation1hCost = &value
+	}
 	if value, ok := _c.mutation.CacheReadCost(); ok {
 		_spec.SetField(usagelog.FieldCacheReadCost, field.TypeFloat64, value)
 		_node.CacheReadCost = value
+	}
+	if value, ok := _c.mutation.PricingSnapshot(); ok {
+		_spec.SetField(usagelog.FieldPricingSnapshot, field.TypeJSON, value)
+		_node.PricingSnapshot = value
 	}
 	if value, ok := _c.mutation.TotalCost(); ok {
 		_spec.SetField(usagelog.FieldTotalCost, field.TypeFloat64, value)
@@ -1184,6 +1250,10 @@ func (_c *UsageLogCreate) createSpec() (*UsageLog, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.CreatedAt(); ok {
 		_spec.SetField(usagelog.FieldCreatedAt, field.TypeTime, value)
 		_node.CreatedAt = value
+	}
+	if value, ok := _c.mutation.TraceID(); ok {
+		_spec.SetField(usagelog.FieldTraceID, field.TypeString, value)
+		_node.TraceID = &value
 	}
 	if nodes := _c.mutation.UserIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
@@ -1766,6 +1836,54 @@ func (u *UsageLogUpsert) AddCacheCreationCost(v float64) *UsageLogUpsert {
 	return u
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsert) SetCacheCreation5mCost(v float64) *UsageLogUpsert {
+	u.Set(usagelog.FieldCacheCreation5mCost, v)
+	return u
+}
+
+// UpdateCacheCreation5mCost sets the "cache_creation_5m_cost" field to the value that was provided on create.
+func (u *UsageLogUpsert) UpdateCacheCreation5mCost() *UsageLogUpsert {
+	u.SetExcluded(usagelog.FieldCacheCreation5mCost)
+	return u
+}
+
+// AddCacheCreation5mCost adds v to the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsert) AddCacheCreation5mCost(v float64) *UsageLogUpsert {
+	u.Add(usagelog.FieldCacheCreation5mCost, v)
+	return u
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsert) ClearCacheCreation5mCost() *UsageLogUpsert {
+	u.SetNull(usagelog.FieldCacheCreation5mCost)
+	return u
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsert) SetCacheCreation1hCost(v float64) *UsageLogUpsert {
+	u.Set(usagelog.FieldCacheCreation1hCost, v)
+	return u
+}
+
+// UpdateCacheCreation1hCost sets the "cache_creation_1h_cost" field to the value that was provided on create.
+func (u *UsageLogUpsert) UpdateCacheCreation1hCost() *UsageLogUpsert {
+	u.SetExcluded(usagelog.FieldCacheCreation1hCost)
+	return u
+}
+
+// AddCacheCreation1hCost adds v to the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsert) AddCacheCreation1hCost(v float64) *UsageLogUpsert {
+	u.Add(usagelog.FieldCacheCreation1hCost, v)
+	return u
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsert) ClearCacheCreation1hCost() *UsageLogUpsert {
+	u.SetNull(usagelog.FieldCacheCreation1hCost)
+	return u
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (u *UsageLogUpsert) SetCacheReadCost(v float64) *UsageLogUpsert {
 	u.Set(usagelog.FieldCacheReadCost, v)
@@ -1781,6 +1899,24 @@ func (u *UsageLogUpsert) UpdateCacheReadCost() *UsageLogUpsert {
 // AddCacheReadCost adds v to the "cache_read_cost" field.
 func (u *UsageLogUpsert) AddCacheReadCost(v float64) *UsageLogUpsert {
 	u.Add(usagelog.FieldCacheReadCost, v)
+	return u
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (u *UsageLogUpsert) SetPricingSnapshot(v jsontext.Value) *UsageLogUpsert {
+	u.Set(usagelog.FieldPricingSnapshot, v)
+	return u
+}
+
+// UpdatePricingSnapshot sets the "pricing_snapshot" field to the value that was provided on create.
+func (u *UsageLogUpsert) UpdatePricingSnapshot() *UsageLogUpsert {
+	u.SetExcluded(usagelog.FieldPricingSnapshot)
+	return u
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (u *UsageLogUpsert) ClearPricingSnapshot() *UsageLogUpsert {
+	u.SetNull(usagelog.FieldPricingSnapshot)
 	return u
 }
 
@@ -2165,6 +2301,24 @@ func (u *UsageLogUpsert) SetCacheTTLOverridden(v bool) *UsageLogUpsert {
 // UpdateCacheTTLOverridden sets the "cache_ttl_overridden" field to the value that was provided on create.
 func (u *UsageLogUpsert) UpdateCacheTTLOverridden() *UsageLogUpsert {
 	u.SetExcluded(usagelog.FieldCacheTTLOverridden)
+	return u
+}
+
+// SetTraceID sets the "trace_id" field.
+func (u *UsageLogUpsert) SetTraceID(v string) *UsageLogUpsert {
+	u.Set(usagelog.FieldTraceID, v)
+	return u
+}
+
+// UpdateTraceID sets the "trace_id" field to the value that was provided on create.
+func (u *UsageLogUpsert) UpdateTraceID() *UsageLogUpsert {
+	u.SetExcluded(usagelog.FieldTraceID)
+	return u
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (u *UsageLogUpsert) ClearTraceID() *UsageLogUpsert {
+	u.SetNull(usagelog.FieldTraceID)
 	return u
 }
 
@@ -2731,6 +2885,62 @@ func (u *UsageLogUpsertOne) UpdateCacheCreationCost() *UsageLogUpsertOne {
 	})
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertOne) SetCacheCreation5mCost(v float64) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetCacheCreation5mCost(v)
+	})
+}
+
+// AddCacheCreation5mCost adds v to the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertOne) AddCacheCreation5mCost(v float64) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.AddCacheCreation5mCost(v)
+	})
+}
+
+// UpdateCacheCreation5mCost sets the "cache_creation_5m_cost" field to the value that was provided on create.
+func (u *UsageLogUpsertOne) UpdateCacheCreation5mCost() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateCacheCreation5mCost()
+	})
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertOne) ClearCacheCreation5mCost() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearCacheCreation5mCost()
+	})
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertOne) SetCacheCreation1hCost(v float64) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetCacheCreation1hCost(v)
+	})
+}
+
+// AddCacheCreation1hCost adds v to the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertOne) AddCacheCreation1hCost(v float64) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.AddCacheCreation1hCost(v)
+	})
+}
+
+// UpdateCacheCreation1hCost sets the "cache_creation_1h_cost" field to the value that was provided on create.
+func (u *UsageLogUpsertOne) UpdateCacheCreation1hCost() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateCacheCreation1hCost()
+	})
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertOne) ClearCacheCreation1hCost() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearCacheCreation1hCost()
+	})
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (u *UsageLogUpsertOne) SetCacheReadCost(v float64) *UsageLogUpsertOne {
 	return u.Update(func(s *UsageLogUpsert) {
@@ -2749,6 +2959,27 @@ func (u *UsageLogUpsertOne) AddCacheReadCost(v float64) *UsageLogUpsertOne {
 func (u *UsageLogUpsertOne) UpdateCacheReadCost() *UsageLogUpsertOne {
 	return u.Update(func(s *UsageLogUpsert) {
 		s.UpdateCacheReadCost()
+	})
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (u *UsageLogUpsertOne) SetPricingSnapshot(v jsontext.Value) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetPricingSnapshot(v)
+	})
+}
+
+// UpdatePricingSnapshot sets the "pricing_snapshot" field to the value that was provided on create.
+func (u *UsageLogUpsertOne) UpdatePricingSnapshot() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdatePricingSnapshot()
+	})
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (u *UsageLogUpsertOne) ClearPricingSnapshot() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearPricingSnapshot()
 	})
 }
 
@@ -3197,6 +3428,27 @@ func (u *UsageLogUpsertOne) SetCacheTTLOverridden(v bool) *UsageLogUpsertOne {
 func (u *UsageLogUpsertOne) UpdateCacheTTLOverridden() *UsageLogUpsertOne {
 	return u.Update(func(s *UsageLogUpsert) {
 		s.UpdateCacheTTLOverridden()
+	})
+}
+
+// SetTraceID sets the "trace_id" field.
+func (u *UsageLogUpsertOne) SetTraceID(v string) *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetTraceID(v)
+	})
+}
+
+// UpdateTraceID sets the "trace_id" field to the value that was provided on create.
+func (u *UsageLogUpsertOne) UpdateTraceID() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateTraceID()
+	})
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (u *UsageLogUpsertOne) ClearTraceID() *UsageLogUpsertOne {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearTraceID()
 	})
 }
 
@@ -3929,6 +4181,62 @@ func (u *UsageLogUpsertBulk) UpdateCacheCreationCost() *UsageLogUpsertBulk {
 	})
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertBulk) SetCacheCreation5mCost(v float64) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetCacheCreation5mCost(v)
+	})
+}
+
+// AddCacheCreation5mCost adds v to the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertBulk) AddCacheCreation5mCost(v float64) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.AddCacheCreation5mCost(v)
+	})
+}
+
+// UpdateCacheCreation5mCost sets the "cache_creation_5m_cost" field to the value that was provided on create.
+func (u *UsageLogUpsertBulk) UpdateCacheCreation5mCost() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateCacheCreation5mCost()
+	})
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (u *UsageLogUpsertBulk) ClearCacheCreation5mCost() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearCacheCreation5mCost()
+	})
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertBulk) SetCacheCreation1hCost(v float64) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetCacheCreation1hCost(v)
+	})
+}
+
+// AddCacheCreation1hCost adds v to the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertBulk) AddCacheCreation1hCost(v float64) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.AddCacheCreation1hCost(v)
+	})
+}
+
+// UpdateCacheCreation1hCost sets the "cache_creation_1h_cost" field to the value that was provided on create.
+func (u *UsageLogUpsertBulk) UpdateCacheCreation1hCost() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateCacheCreation1hCost()
+	})
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (u *UsageLogUpsertBulk) ClearCacheCreation1hCost() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearCacheCreation1hCost()
+	})
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (u *UsageLogUpsertBulk) SetCacheReadCost(v float64) *UsageLogUpsertBulk {
 	return u.Update(func(s *UsageLogUpsert) {
@@ -3947,6 +4255,27 @@ func (u *UsageLogUpsertBulk) AddCacheReadCost(v float64) *UsageLogUpsertBulk {
 func (u *UsageLogUpsertBulk) UpdateCacheReadCost() *UsageLogUpsertBulk {
 	return u.Update(func(s *UsageLogUpsert) {
 		s.UpdateCacheReadCost()
+	})
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (u *UsageLogUpsertBulk) SetPricingSnapshot(v jsontext.Value) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetPricingSnapshot(v)
+	})
+}
+
+// UpdatePricingSnapshot sets the "pricing_snapshot" field to the value that was provided on create.
+func (u *UsageLogUpsertBulk) UpdatePricingSnapshot() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdatePricingSnapshot()
+	})
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (u *UsageLogUpsertBulk) ClearPricingSnapshot() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearPricingSnapshot()
 	})
 }
 
@@ -4395,6 +4724,27 @@ func (u *UsageLogUpsertBulk) SetCacheTTLOverridden(v bool) *UsageLogUpsertBulk {
 func (u *UsageLogUpsertBulk) UpdateCacheTTLOverridden() *UsageLogUpsertBulk {
 	return u.Update(func(s *UsageLogUpsert) {
 		s.UpdateCacheTTLOverridden()
+	})
+}
+
+// SetTraceID sets the "trace_id" field.
+func (u *UsageLogUpsertBulk) SetTraceID(v string) *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.SetTraceID(v)
+	})
+}
+
+// UpdateTraceID sets the "trace_id" field to the value that was provided on create.
+func (u *UsageLogUpsertBulk) UpdateTraceID() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.UpdateTraceID()
+	})
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (u *UsageLogUpsertBulk) ClearTraceID() *UsageLogUpsertBulk {
+	return u.Update(func(s *UsageLogUpsert) {
+		s.ClearTraceID()
 	})
 }
 

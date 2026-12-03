@@ -1181,11 +1181,13 @@ func (r *accountRepository) ListOpsAccountsForStats(ctx context.Context, platfor
 			dbaccount.FieldID,
 			dbaccount.FieldName,
 			dbaccount.FieldPlatform,
+			dbaccount.FieldType, dbaccount.FieldCredentials, dbaccount.FieldExtra, dbaccount.FieldProxyID,
 			dbaccount.FieldConcurrency,
 			dbaccount.FieldLoadFactor,
 			dbaccount.FieldStatus,
 			dbaccount.FieldErrorMessage,
 			dbaccount.FieldSchedulable,
+			dbaccount.FieldExpiresAt, dbaccount.FieldAutoPauseOnExpired,
 			dbaccount.FieldRateLimitResetAt,
 			dbaccount.FieldOverloadUntil,
 			dbaccount.FieldTempUnschedulableUntil,
@@ -1195,7 +1197,14 @@ func (r *accountRepository) ListOpsAccountsForStats(ctx context.Context, platfor
 	if err != nil {
 		return nil, err
 	}
-	return r.accountsToService(ctx, accounts)
+	converted, err := r.accountsToService(ctx, accounts)
+	if err != nil {
+		return nil, err
+	}
+	if err := r.loadCapacityProxyHealth(ctx, converted); err != nil {
+		return nil, err
+	}
+	return converted, nil
 }
 
 func accountListOrder(params pagination.PaginationParams) []func(*entsql.Selector) {

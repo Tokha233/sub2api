@@ -15,6 +15,10 @@ func (r *opsRepository) ListRequestDetails(ctx context.Context, filter *service.
 		return nil, 0, fmt.Errorf("nil ops repository")
 	}
 
+	if filter != nil && filter.VendorID != nil {
+		return r.listVendorRequestDetails(ctx, filter)
+	}
+
 	page, pageSize, startTime, endTime := filter.Normalize()
 	offset := (page - 1) * pageSize
 

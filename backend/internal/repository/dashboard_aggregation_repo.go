@@ -329,10 +329,11 @@ func (r *dashboardAggregationRepository) insertHourlyActiveUsers(ctx context.Con
 	query := `
 		INSERT INTO usage_dashboard_hourly_users (bucket_start, user_id)
 		SELECT DISTINCT
-			date_trunc('hour', created_at AT TIME ZONE $3) AT TIME ZONE $3 AS bucket_start,
-			user_id
-		FROM usage_logs
-		WHERE created_at >= $1 AND created_at < $2
+			date_trunc('hour', ul.created_at AT TIME ZONE $3) AT TIME ZONE $3 AS bucket_start,
+			ul.user_id
+		FROM usage_logs ul
+		WHERE ul.created_at >= $1 AND ul.created_at < $2
+		  AND TRUE
 		ON CONFLICT DO NOTHING
 	`
 	_, err := r.sql.ExecContext(ctx, query, start, end, tzName)
@@ -359,18 +360,22 @@ func (r *dashboardAggregationRepository) upsertHourlyAggregates(ctx context.Cont
 	query := `
 		WITH hourly AS (
 			SELECT
-				date_trunc('hour', created_at AT TIME ZONE $3) AT TIME ZONE $3 AS bucket_start,
+				date_trunc('hour', ul.created_at AT TIME ZONE $3) AT TIME ZONE $3 AS bucket_start,
 				COUNT(*) AS total_requests,
-				COALESCE(SUM(input_tokens), 0) AS input_tokens,
-				COALESCE(SUM(output_tokens), 0) AS output_tokens,
-				COALESCE(SUM(cache_creation_tokens), 0) AS cache_creation_tokens,
-				COALESCE(SUM(cache_read_tokens), 0) AS cache_read_tokens,
-				COALESCE(SUM(total_cost), 0) AS total_cost,
-				COALESCE(SUM(actual_cost), 0) AS actual_cost,
-				COALESCE(SUM(COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1)), 0) AS account_cost,
-				COALESCE(SUM(COALESCE(duration_ms, 0)), 0) AS total_duration_ms
-			FROM usage_logs
-			WHERE created_at >= $1 AND created_at < $2
+				COALESCE(SUM(ul.input_tokens), 0) AS input_tokens,
+				COALESCE(SUM(ul.output_tokens), 0) AS output_tokens,
+				COALESCE(SUM(ul.cache_creation_tokens), 0) AS cache_creation_tokens,
+				COALESCE(SUM(ul.cache_read_tokens), 0) AS cache_read_tokens,
+				COALESCE(SUM(` + usageLogBillableCostExpression("total_cost", "ul") + `), 0) AS total_cost,
+				COALESCE(SUM(` + usageLogBillableCostExpression("actual_cost", "ul") + `), 0) AS actual_cost,
+				COALESCE(SUM(` + usageLogAccountCostExpression("ul") + `), 0) AS account_cost,
+				COALESCE(SUM(ul.total_cost), 0) AS total_cost_including_zero_output,
+				COALESCE(SUM(ul.actual_cost), 0) AS actual_cost_including_zero_output,
+				COALESCE(SUM(COALESCE(ul.account_stats_cost, ul.total_cost) * COALESCE(ul.account_rate_multiplier, 1)), 0) AS account_cost_including_zero_output,
+				COALESCE(SUM(COALESCE(ul.duration_ms, 0)), 0) AS total_duration_ms
+			FROM usage_logs ul
+			WHERE ul.created_at >= $1 AND ul.created_at < $2
+			  AND TRUE
 			GROUP BY 1
 		),
 		user_counts AS (
@@ -386,10 +391,13 @@ func (r *dashboardAggregationRepository) upsertHourlyAggregates(ctx context.Cont
 			output_tokens,
 			cache_creation_tokens,
 			cache_read_tokens,
-			total_cost,
-			actual_cost,
-			account_cost,
-			total_duration_ms,
+				total_cost,
+				actual_cost,
+				account_cost,
+				total_cost_including_zero_output,
+				actual_cost_including_zero_output,
+				account_cost_including_zero_output,
+				total_duration_ms,
 			active_users,
 			computed_at
 		)
@@ -400,10 +408,13 @@ func (r *dashboardAggregationRepository) upsertHourlyAggregates(ctx context.Cont
 			hourly.output_tokens,
 			hourly.cache_creation_tokens,
 			hourly.cache_read_tokens,
-			hourly.total_cost,
-			hourly.actual_cost,
-			hourly.account_cost,
-			hourly.total_duration_ms,
+				hourly.total_cost,
+				hourly.actual_cost,
+				hourly.account_cost,
+				hourly.total_cost_including_zero_output,
+				hourly.actual_cost_including_zero_output,
+				hourly.account_cost_including_zero_output,
+				hourly.total_duration_ms,
 			COALESCE(user_counts.active_users, 0) AS active_users,
 			NOW()
 		FROM hourly
@@ -415,10 +426,13 @@ func (r *dashboardAggregationRepository) upsertHourlyAggregates(ctx context.Cont
 			output_tokens = EXCLUDED.output_tokens,
 			cache_creation_tokens = EXCLUDED.cache_creation_tokens,
 			cache_read_tokens = EXCLUDED.cache_read_tokens,
-			total_cost = EXCLUDED.total_cost,
-			actual_cost = EXCLUDED.actual_cost,
-			account_cost = EXCLUDED.account_cost,
-			total_duration_ms = EXCLUDED.total_duration_ms,
+				total_cost = EXCLUDED.total_cost,
+				actual_cost = EXCLUDED.actual_cost,
+				account_cost = EXCLUDED.account_cost,
+				total_cost_including_zero_output = EXCLUDED.total_cost_including_zero_output,
+				actual_cost_including_zero_output = EXCLUDED.actual_cost_including_zero_output,
+				account_cost_including_zero_output = EXCLUDED.account_cost_including_zero_output,
+				total_duration_ms = EXCLUDED.total_duration_ms,
 			active_users = EXCLUDED.active_users,
 			computed_at = EXCLUDED.computed_at
 	`
@@ -440,6 +454,9 @@ func (r *dashboardAggregationRepository) upsertDailyAggregates(ctx context.Conte
 				COALESCE(SUM(total_cost), 0) AS total_cost,
 				COALESCE(SUM(actual_cost), 0) AS actual_cost,
 				COALESCE(SUM(account_cost), 0) AS account_cost,
+				COALESCE(SUM(total_cost_including_zero_output), 0) AS total_cost_including_zero_output,
+				COALESCE(SUM(actual_cost_including_zero_output), 0) AS actual_cost_including_zero_output,
+				COALESCE(SUM(account_cost_including_zero_output), 0) AS account_cost_including_zero_output,
 				COALESCE(SUM(total_duration_ms), 0) AS total_duration_ms
 			FROM usage_dashboard_hourly
 			WHERE bucket_start >= $1 AND bucket_start < $2
@@ -458,10 +475,13 @@ func (r *dashboardAggregationRepository) upsertDailyAggregates(ctx context.Conte
 			output_tokens,
 			cache_creation_tokens,
 			cache_read_tokens,
-			total_cost,
-			actual_cost,
-			account_cost,
-			total_duration_ms,
+				total_cost,
+				actual_cost,
+				account_cost,
+				total_cost_including_zero_output,
+				actual_cost_including_zero_output,
+				account_cost_including_zero_output,
+				total_duration_ms,
 			active_users,
 			computed_at
 		)
@@ -472,10 +492,13 @@ func (r *dashboardAggregationRepository) upsertDailyAggregates(ctx context.Conte
 			daily.output_tokens,
 			daily.cache_creation_tokens,
 			daily.cache_read_tokens,
-			daily.total_cost,
-			daily.actual_cost,
-			daily.account_cost,
-			daily.total_duration_ms,
+				daily.total_cost,
+				daily.actual_cost,
+				daily.account_cost,
+				daily.total_cost_including_zero_output,
+				daily.actual_cost_including_zero_output,
+				daily.account_cost_including_zero_output,
+				daily.total_duration_ms,
 			COALESCE(user_counts.active_users, 0) AS active_users,
 			NOW()
 		FROM daily
@@ -487,10 +510,13 @@ func (r *dashboardAggregationRepository) upsertDailyAggregates(ctx context.Conte
 			output_tokens = EXCLUDED.output_tokens,
 			cache_creation_tokens = EXCLUDED.cache_creation_tokens,
 			cache_read_tokens = EXCLUDED.cache_read_tokens,
-			total_cost = EXCLUDED.total_cost,
-			actual_cost = EXCLUDED.actual_cost,
-			account_cost = EXCLUDED.account_cost,
-			total_duration_ms = EXCLUDED.total_duration_ms,
+				total_cost = EXCLUDED.total_cost,
+				actual_cost = EXCLUDED.actual_cost,
+				account_cost = EXCLUDED.account_cost,
+				total_cost_including_zero_output = EXCLUDED.total_cost_including_zero_output,
+				actual_cost_including_zero_output = EXCLUDED.actual_cost_including_zero_output,
+				account_cost_including_zero_output = EXCLUDED.account_cost_including_zero_output,
+				total_duration_ms = EXCLUDED.total_duration_ms,
 			active_users = EXCLUDED.active_users,
 			computed_at = EXCLUDED.computed_at
 	`

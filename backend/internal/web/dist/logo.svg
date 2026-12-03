@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">OmnixAI</title>
+  <desc id="desc">OmnixAI infinity network mark.</desc>
+  <defs>
+    <linearGradient id="omnix" x1="82" y1="116" x2="430" y2="394" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7247f5"/>
+      <stop offset=".5" stop-color="#1677f2"/>
+      <stop offset="1" stop-color="#2edbd0"/>
+    </linearGradient>
+  </defs>
+  <path d="M88 314c0-77 78-126 145-88l118 67c42 24 82-8 82-47 0-47-54-72-91-43l-119 94c-64 51-159 6-159-76 0-85 97-134 165-84l194 143" fill="none" stroke="url(#omnix)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="89" cy="314" r="24" fill="#7247f5"/>
+  <circle cx="433" cy="246" r="24" fill="#2edbd0"/>
+</svg>

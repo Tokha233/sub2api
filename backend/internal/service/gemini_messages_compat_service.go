@@ -3122,11 +3122,23 @@ func extractGeminiUsage(data []byte) *ClaudeUsage {
 		})
 	}
 
+	imageInputTokens := 0
+	promptDetails := usage.Get("promptTokensDetails")
+	if promptDetails.Exists() {
+		promptDetails.ForEach(func(_, detail gjson.Result) bool {
+			if detail.Get("modality").String() == "IMAGE" {
+				imageInputTokens += int(detail.Get("tokenCount").Int())
+			}
+			return true
+		})
+	}
+
 	// 注意：Gemini 的 promptTokenCount 包含 cachedContentTokenCount，
 	// 但 Claude 的 input_tokens 不包含 cache_read_input_tokens，需要减去。
 	// prompt 被拦截时上游可能只报 cachedContentTokenCount，差值下限为 0。
 	return &ClaudeUsage{
 		InputTokens:          max(prompt-cached, 0),
+		ImageInputTokens:     imageInputTokens,
 		OutputTokens:         cand + thoughts,
 		CacheReadInputTokens: cached,
 		ImageOutputTokens:    imageTokens,

@@ -364,6 +364,21 @@ func isOpenAICompatibleModelNotFoundBody(respBody []byte) bool {
 		strings.Contains(msg, "model is not supported")
 }
 
+// IsOpenAICompatibleModelNotFound404 identifies an upstream model error for the client-facing response.
+func IsOpenAICompatibleModelNotFound404(body []byte) bool {
+	if isOpenAICompatibleModelNotFoundBody(body) {
+		return true
+	}
+	if strings.TrimSpace(extractUpstreamErrorCode(body)) != "" {
+		return false
+	}
+	message := strings.ToLower(strings.TrimSpace(extractUpstreamErrorMessage(body)))
+	if message == "" && !gjson.ValidBytes(body) {
+		message = strings.ToLower(strings.TrimSpace(string(body)))
+	}
+	return strings.Contains(message, "model does not exist") || strings.Contains(message, "does not exist or you do not have access")
+}
+
 // IsOpenAICompatibleModelNotFound400 reports whether an OpenAI-compatible 400
 // is an account-specific missing-model response eligible for failover.
 func IsOpenAICompatibleModelNotFound400(respBody []byte) bool {

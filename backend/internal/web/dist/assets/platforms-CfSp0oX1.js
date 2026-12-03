@@ -1,0 +1,1 @@
+import{o as l}from"./index-BTWvRt85.js";import{p as s,R as c}from"./vendor-vue-mZacBF33.js";const a=s([]),o=s([]);c(()=>{const e=l().map(t=>({value:t.id,label:t.display_name}));a.splice(0,a.length,...e),o.splice(0,o.length,...e,{value:"composite",label:"Composite"})});export{a as C,o as G};

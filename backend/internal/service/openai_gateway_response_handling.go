@@ -1624,7 +1624,13 @@ func openAIUsageFromGJSON(value gjson.Result) (OpenAIUsage, bool) {
 	}
 	cacheReadTokens := openAICacheReadTokensFromUsage(value)
 	cacheCreationTokens := openAICacheCreationTokensFromUsage(value)
-	cache30m, cache12h := openAICacheCreationTTLTokensFromUsage(value, cacheCreationTokens)
+	cache5m := openAICacheCreationTTLTokenFromUsage(value, "5m")
+	cache1h := openAICacheCreationTTLTokenFromUsage(value, "1h")
+	cache30m := openAICacheCreationTTLTokenFromUsage(value, "30m")
+	cache12h := openAICacheCreationTTLTokenFromUsage(value, "12h")
+	if cacheCreationTokens == 0 {
+		cacheCreationTokens = cache5m + cache1h
+	}
 	imageOutputTokens := value.Get("output_tokens_details.image_tokens").Int()
 	if imageOutputTokens == 0 {
 		imageOutputTokens = value.Get("completion_tokens_details.image_tokens").Int()
@@ -1643,11 +1649,38 @@ func openAIUsageFromGJSON(value gjson.Result) (OpenAIUsage, bool) {
 		CacheCreationInputTokens:    cacheCreationTokens,
 		CacheCreation30mInputTokens: cache30m,
 		CacheCreation12hInputTokens: cache12h,
+		CacheCreation5mTokens:       cache5m,
+		CacheCreation1hTokens:       cache1h,
 		CacheReadInputTokens:        cacheReadTokens,
 		ImageOutputTokens:           int(imageOutputTokens),
 	}, true
 }
 
+// The earliest present field is authoritative, including an explicitly reported zero.
+func openAICacheCreationTTLTokenFromUsage(value gjson.Result, ttl string) int {
+	if !value.Exists() || !value.IsObject() {
+		return 0
+	}
+	for _, key := range []string{
+		"input_tokens_details.cache_creation_" + ttl + "_tokens",
+		"prompt_tokens_details.cache_creation_" + ttl + "_tokens",
+		"input_tokens_details.cache_write_" + ttl + "_tokens",
+		"prompt_tokens_details.cache_write_" + ttl + "_tokens",
+		"input_tokens_details.ephemeral_" + ttl + "_input_tokens",
+		"prompt_tokens_details.ephemeral_" + ttl + "_input_tokens",
+		"cache_creation.ephemeral_" + ttl + "_input_tokens",
+		"cache_creation_" + ttl + "_tokens",
+		"cache_creation_" + ttl + "_input_tokens",
+		"cache_write_" + ttl + "_tokens",
+		"cache_write_" + ttl + "_input_tokens",
+		"ephemeral_" + ttl + "_input_tokens",
+	} {
+		if n := value.Get(key); n.Exists() {
+			return max(int(n.Int()), 0)
+		}
+	}
+	return 0
+}
 func openAICacheReadTokensFromUsage(value gjson.Result) int {
 	for _, nested := range []gjson.Result{
 		value.Get("input_tokens_details.cached_tokens"),

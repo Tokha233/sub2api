@@ -18,42 +18,49 @@ var (
 )
 
 type dashboardTrendCacheKey struct {
-	StartTime             string `json:"start_time"`
-	EndTime               string `json:"end_time"`
-	Granularity           string `json:"granularity"`
-	UserID                int64  `json:"user_id"`
-	APIKeyID              int64  `json:"api_key_id"`
-	AccountID             int64  `json:"account_id"`
-	GroupID               int64  `json:"group_id"`
-	Model                 string `json:"model"`
-	RequestType           *int16 `json:"request_type"`
-	Stream                *bool  `json:"stream"`
-	NativeCompactionV2    *bool  `json:"native_compaction_v2"`
-	BillingType           *int8  `json:"billing_type"`
-	UpstreamModelMismatch *bool  `json:"upstream_model_mismatch"`
+	AccountScope          usagestats.AccountScope `json:"account_scope"`
+	BillingMode           string                  `json:"billing_mode"`
+	StartTime             string                  `json:"start_time"`
+	EndTime               string                  `json:"end_time"`
+	Granularity           string                  `json:"granularity"`
+	UserID                int64                   `json:"user_id"`
+	APIKeyID              int64                   `json:"api_key_id"`
+	AccountID             int64                   `json:"account_id"`
+	GroupID               int64                   `json:"group_id"`
+	Model                 string                  `json:"model"`
+	RequestType           *int16                  `json:"request_type"`
+	Stream                *bool                   `json:"stream"`
+	NativeCompactionV2    *bool                   `json:"native_compaction_v2"`
+	BillingType           *int8                   `json:"billing_type"`
+	UpstreamModelMismatch *bool                   `json:"upstream_model_mismatch"`
 }
 
 type dashboardModelGroupCacheKey struct {
-	StartTime             string `json:"start_time"`
-	EndTime               string `json:"end_time"`
-	UserID                int64  `json:"user_id"`
-	APIKeyID              int64  `json:"api_key_id"`
-	AccountID             int64  `json:"account_id"`
-	GroupID               int64  `json:"group_id"`
-	ModelSource           string `json:"model_source,omitempty"`
-	RequestType           *int16 `json:"request_type"`
-	Stream                *bool  `json:"stream"`
-	NativeCompactionV2    *bool  `json:"native_compaction_v2"`
-	BillingType           *int8  `json:"billing_type"`
-	UpstreamModelMismatch *bool  `json:"upstream_model_mismatch"`
+	AccountScope          usagestats.AccountScope `json:"account_scope"`
+	StartTime             string                  `json:"start_time"`
+	EndTime               string                  `json:"end_time"`
+	UserID                int64                   `json:"user_id"`
+	APIKeyID              int64                   `json:"api_key_id"`
+	AccountID             int64                   `json:"account_id"`
+	GroupID               int64                   `json:"group_id"`
+	ModelSource           string                  `json:"model_source,omitempty"`
+	Model                 string                  `json:"model"`
+	BillingMode           string                  `json:"billing_mode"`
+	RequestType           *int16                  `json:"request_type"`
+	Stream                *bool                   `json:"stream"`
+	NativeCompactionV2    *bool                   `json:"native_compaction_v2"`
+	BillingType           *int8                   `json:"billing_type"`
+	UpstreamModelMismatch *bool                   `json:"upstream_model_mismatch"`
 }
 
 type dashboardEntityTrendCacheKey struct {
-	StartTime   string `json:"start_time"`
-	EndTime     string `json:"end_time"`
-	Granularity string `json:"granularity"`
-	Limit       int    `json:"limit"`
-	Metric      string `json:"metric,omitempty"`
+	AccountScope usagestats.AccountScope `json:"account_scope"`
+	UserID       int64                   `json:"user_id"`
+	StartTime    string                  `json:"start_time"`
+	EndTime      string                  `json:"end_time"`
+	Granularity  string                  `json:"granularity"`
+	Limit        int                     `json:"limit"`
+	Metric       string                  `json:"metric,omitempty"`
 }
 
 func cacheStatusValue(hit bool) string {
@@ -91,8 +98,9 @@ func (h *DashboardHandler) getUsageTrendCached(
 	nativeCompactionV2 *bool,
 	billingType *int8,
 	upstreamModelMismatch *bool,
+	scope usagestats.AccountScope, billingMode string,
 ) ([]usagestats.TrendDataPoint, bool, error) {
-	key := mustMarshalDashboardCacheKey(dashboardTrendCacheKey{
+	key := mustMarshalDashboardCacheKey(dashboardTrendCacheKey{AccountScope: scope, BillingMode: billingMode,
 		StartTime:             startTime.UTC().Format(time.RFC3339),
 		EndTime:               endTime.UTC().Format(time.RFC3339),
 		Granularity:           granularity,
@@ -108,7 +116,7 @@ func (h *DashboardHandler) getUsageTrendCached(
 		UpstreamModelMismatch: upstreamModelMismatch,
 	})
 	entry, hit, err := dashboardTrendCache.GetOrLoad(key, func() (any, error) {
-		return h.dashboardService.GetUsageTrendWithUsageFilters(ctx, startTime, endTime, granularity, usagestats.UsageLogFilters{
+		return h.dashboardService.GetUsageTrendWithUsageFilters(ctx, startTime, endTime, granularity, usagestats.UsageLogFilters{ModelFilterSource: usagestats.ModelSourceRequested, AccountScope: scope, BillingMode: billingMode,
 			UserID: userID, APIKeyID: apiKeyID, AccountID: accountID, GroupID: groupID,
 			Model: model, RequestType: requestType, Stream: stream, NativeCompactionV2: nativeCompactionV2, BillingType: billingType,
 			UpstreamModelMismatch: upstreamModelMismatch,
@@ -131,8 +139,9 @@ func (h *DashboardHandler) getModelStatsCached(
 	nativeCompactionV2 *bool,
 	billingType *int8,
 	upstreamModelMismatch *bool,
+	scope usagestats.AccountScope, model, billingMode string,
 ) ([]usagestats.ModelStat, bool, error) {
-	key := mustMarshalDashboardCacheKey(dashboardModelGroupCacheKey{
+	key := mustMarshalDashboardCacheKey(dashboardModelGroupCacheKey{AccountScope: scope, Model: model, BillingMode: billingMode,
 		StartTime:             startTime.UTC().Format(time.RFC3339),
 		EndTime:               endTime.UTC().Format(time.RFC3339),
 		UserID:                userID,
@@ -147,7 +156,7 @@ func (h *DashboardHandler) getModelStatsCached(
 		UpstreamModelMismatch: upstreamModelMismatch,
 	})
 	entry, hit, err := dashboardModelStatsCache.GetOrLoad(key, func() (any, error) {
-		return h.dashboardService.GetModelStatsWithUsageFiltersBySource(ctx, startTime, endTime, usagestats.UsageLogFilters{
+		return h.dashboardService.GetModelStatsWithUsageFiltersBySource(ctx, startTime, endTime, usagestats.UsageLogFilters{AccountScope: scope, Model: model, BillingMode: billingMode,
 			UserID: userID, APIKeyID: apiKeyID, AccountID: accountID, GroupID: groupID,
 			RequestType: requestType, Stream: stream, NativeCompactionV2: nativeCompactionV2, BillingType: billingType,
 			UpstreamModelMismatch: upstreamModelMismatch,
@@ -169,8 +178,9 @@ func (h *DashboardHandler) getGroupStatsCached(
 	nativeCompactionV2 *bool,
 	billingType *int8,
 	upstreamModelMismatch *bool,
+	scope usagestats.AccountScope, model, billingMode string,
 ) ([]usagestats.GroupStat, bool, error) {
-	key := mustMarshalDashboardCacheKey(dashboardModelGroupCacheKey{
+	key := mustMarshalDashboardCacheKey(dashboardModelGroupCacheKey{AccountScope: scope, Model: model, BillingMode: billingMode,
 		StartTime:             startTime.UTC().Format(time.RFC3339),
 		EndTime:               endTime.UTC().Format(time.RFC3339),
 		UserID:                userID,
@@ -184,7 +194,7 @@ func (h *DashboardHandler) getGroupStatsCached(
 		UpstreamModelMismatch: upstreamModelMismatch,
 	})
 	entry, hit, err := dashboardGroupStatsCache.GetOrLoad(key, func() (any, error) {
-		return h.dashboardService.GetGroupStatsWithUsageFilters(ctx, startTime, endTime, usagestats.UsageLogFilters{
+		return h.dashboardService.GetGroupStatsWithUsageFilters(ctx, startTime, endTime, usagestats.UsageLogFilters{AccountScope: scope, Model: model, BillingMode: billingMode,
 			UserID: userID, APIKeyID: apiKeyID, AccountID: accountID, GroupID: groupID,
 			RequestType: requestType, Stream: stream, NativeCompactionV2: nativeCompactionV2, BillingType: billingType,
 			UpstreamModelMismatch: upstreamModelMismatch,
@@ -214,8 +224,8 @@ func (h *DashboardHandler) getAPIKeyUsageTrendCached(ctx context.Context, startT
 	return trend, hit, err
 }
 
-func (h *DashboardHandler) getUserUsageTrendCached(ctx context.Context, startTime, endTime time.Time, granularity string, limit int, metric string) ([]usagestats.UserUsageTrendPoint, bool, error) {
-	key := mustMarshalDashboardCacheKey(dashboardEntityTrendCacheKey{
+func (h *DashboardHandler) getUserUsageTrendWithUsageFiltersCached(ctx context.Context, startTime, endTime time.Time, granularity string, limit int, metric string, filters usagestats.UsageLogFilters) ([]usagestats.UserUsageTrendPoint, bool, error) {
+	key := mustMarshalDashboardCacheKey(dashboardEntityTrendCacheKey{AccountScope: filters.AccountScope, UserID: filters.UserID,
 		StartTime:   startTime.UTC().Format(time.RFC3339),
 		EndTime:     endTime.UTC().Format(time.RFC3339),
 		Granularity: granularity,
@@ -223,7 +233,7 @@ func (h *DashboardHandler) getUserUsageTrendCached(ctx context.Context, startTim
 		Metric:      metric,
 	})
 	entry, hit, err := dashboardUsersTrendCache.GetOrLoad(key, func() (any, error) {
-		return h.dashboardService.GetUserUsageTrend(ctx, startTime, endTime, granularity, limit, metric)
+		return h.dashboardService.GetUserUsageTrendWithUsageFilters(ctx, startTime, endTime, granularity, limit, metric, filters)
 	})
 	if err != nil {
 		return nil, hit, err

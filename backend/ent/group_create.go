@@ -92,6 +92,20 @@ func (_c *GroupCreate) SetNillableDescription(v *string) *GroupCreate {
 	return _c
 }
 
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (_c *GroupCreate) SetVendorAssignable(v bool) *GroupCreate {
+	_c.mutation.SetVendorAssignable(v)
+	return _c
+}
+
+// SetNillableVendorAssignable sets the "vendor_assignable" field if the given value is not nil.
+func (_c *GroupCreate) SetNillableVendorAssignable(v *bool) *GroupCreate {
+	if v != nil {
+		_c.SetVendorAssignable(*v)
+	}
+	return _c
+}
+
 // SetI18n sets the "i18n" field.
 func (_c *GroupCreate) SetI18n(v domain.GroupI18n) *GroupCreate {
 	_c.mutation.SetI18n(v)
@@ -1081,6 +1095,10 @@ func (_c *GroupCreate) defaults() error {
 		v := group.DefaultUpdatedAt()
 		_c.mutation.SetUpdatedAt(v)
 	}
+	if _, ok := _c.mutation.VendorAssignable(); !ok {
+		v := group.DefaultVendorAssignable
+		_c.mutation.SetVendorAssignable(v)
+	}
 	if _, ok := _c.mutation.I18n(); !ok {
 		v := group.DefaultI18n
 		_c.mutation.SetI18n(v)
@@ -1275,6 +1293,9 @@ func (_c *GroupCreate) check() error {
 		if err := group.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Group.name": %w`, err)}
 		}
+	}
+	if _, ok := _c.mutation.VendorAssignable(); !ok {
+		return &ValidationError{Name: "vendor_assignable", err: errors.New(`ent: missing required field "Group.vendor_assignable"`)}
 	}
 	if _, ok := _c.mutation.I18n(); !ok {
 		return &ValidationError{Name: "i18n", err: errors.New(`ent: missing required field "Group.i18n"`)}
@@ -1519,6 +1540,10 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Description(); ok {
 		_spec.SetField(group.FieldDescription, field.TypeString, value)
 		_node.Description = &value
+	}
+	if value, ok := _c.mutation.VendorAssignable(); ok {
+		_spec.SetField(group.FieldVendorAssignable, field.TypeBool, value)
+		_node.VendorAssignable = value
 	}
 	if value, ok := _c.mutation.I18n(); ok {
 		_spec.SetField(group.FieldI18n, field.TypeJSON, value)
@@ -1989,6 +2014,18 @@ func (u *GroupUpsert) UpdateDescription() *GroupUpsert {
 // ClearDescription clears the value of the "description" field.
 func (u *GroupUpsert) ClearDescription() *GroupUpsert {
 	u.SetNull(group.FieldDescription)
+	return u
+}
+
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (u *GroupUpsert) SetVendorAssignable(v bool) *GroupUpsert {
+	u.Set(group.FieldVendorAssignable, v)
+	return u
+}
+
+// UpdateVendorAssignable sets the "vendor_assignable" field to the value that was provided on create.
+func (u *GroupUpsert) UpdateVendorAssignable() *GroupUpsert {
+	u.SetExcluded(group.FieldVendorAssignable)
 	return u
 }
 
@@ -3139,6 +3176,20 @@ func (u *GroupUpsertOne) UpdateDescription() *GroupUpsertOne {
 func (u *GroupUpsertOne) ClearDescription() *GroupUpsertOne {
 	return u.Update(func(s *GroupUpsert) {
 		s.ClearDescription()
+	})
+}
+
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (u *GroupUpsertOne) SetVendorAssignable(v bool) *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetVendorAssignable(v)
+	})
+}
+
+// UpdateVendorAssignable sets the "vendor_assignable" field to the value that was provided on create.
+func (u *GroupUpsertOne) UpdateVendorAssignable() *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateVendorAssignable()
 	})
 }
 
@@ -4627,6 +4678,20 @@ func (u *GroupUpsertBulk) UpdateDescription() *GroupUpsertBulk {
 func (u *GroupUpsertBulk) ClearDescription() *GroupUpsertBulk {
 	return u.Update(func(s *GroupUpsert) {
 		s.ClearDescription()
+	})
+}
+
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (u *GroupUpsertBulk) SetVendorAssignable(v bool) *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetVendorAssignable(v)
+	})
+}
+
+// UpdateVendorAssignable sets the "vendor_assignable" field to the value that was provided on create.
+func (u *GroupUpsertBulk) UpdateVendorAssignable() *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateVendorAssignable()
 	})
 }
 

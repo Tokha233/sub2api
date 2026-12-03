@@ -1,0 +1,363 @@
+{
+  "ChannelLimits": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "DailyLimit",
+        "Offset": 0,
+        "Tag": "json:\"dailyLimit,omitempty\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "SingleMin",
+        "Offset": 8,
+        "Tag": "json:\"singleMin,omitempty\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "SingleMax",
+        "Offset": 16,
+        "Tag": "json:\"singleMax,omitempty\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "CreatePaymentRequest": {
+    "Size": 152,
+    "Fields": [
+      {
+        "Name": "OrderID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "PaymentType",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Subject",
+        "Offset": 48,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "NotifyURL",
+        "Offset": 64,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "ReturnURL",
+        "Offset": 80,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "OpenID",
+        "Offset": 96,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "ClientIP",
+        "Offset": 112,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "IsMobile",
+        "Offset": 128,
+        "Tag": "",
+        "Type": "bool"
+      },
+      {
+        "Name": "AlipayMobilePrecreate",
+        "Offset": 129,
+        "Tag": "",
+        "Type": "bool"
+      },
+      {
+        "Name": "InstanceSubMethods",
+        "Offset": 136,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "InstanceSelection": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "InstanceID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "ProviderKey",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Config",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "map[string]string"
+      },
+      {
+        "Name": "SupportedTypes",
+        "Offset": 40,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "PaymentMode",
+        "Offset": 56,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "PaymentNotification": {
+    "Size": 80,
+    "Fields": [
+      {
+        "Name": "TradeNo",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "OrderID",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "float64"
+      },
+      {
+        "Name": "Status",
+        "Offset": 40,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "RawData",
+        "Offset": 56,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Metadata",
+        "Offset": 72,
+        "Tag": "",
+        "Type": "map[string]string"
+      }
+    ]
+  },
+  "QueryOrderResponse": {
+    "Size": 64,
+    "Fields": [
+      {
+        "Name": "TradeNo",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Status",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "float64"
+      },
+      {
+        "Name": "PaidAt",
+        "Offset": 40,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Metadata",
+        "Offset": 56,
+        "Tag": "",
+        "Type": "map[string]string"
+      }
+    ]
+  },
+  "RefundQueryRequest": {
+    "Size": 88,
+    "Fields": [
+      {
+        "Name": "TradeNo",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "OrderID",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "RefundID",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 48,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "RequestedAt",
+        "Offset": 64,
+        "Tag": "",
+        "Type": "time.Time"
+      }
+    ]
+  },
+  "RefundRequest": {
+    "Size": 64,
+    "Fields": [
+      {
+        "Name": "TradeNo",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "OrderID",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Reason",
+        "Offset": 48,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "RefundResponse": {
+    "Size": 32,
+    "Fields": [
+      {
+        "Name": "RefundID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Status",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "WechatJSAPIPayload": {
+    "Size": 96,
+    "Fields": [
+      {
+        "Name": "AppID",
+        "Offset": 0,
+        "Tag": "json:\"appId,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "TimeStamp",
+        "Offset": 16,
+        "Tag": "json:\"timeStamp,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "NonceStr",
+        "Offset": 32,
+        "Tag": "json:\"nonceStr,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Package",
+        "Offset": 48,
+        "Tag": "json:\"package,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "SignType",
+        "Offset": 64,
+        "Tag": "json:\"signType,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "PaySign",
+        "Offset": 80,
+        "Tag": "json:\"paySign,omitempty\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "paymentCurrencyAmountUnit": {
+    "Size": 16,
+    "Fields": [
+      {
+        "Name": "apiMinorUnit",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "int"
+      },
+      {
+        "Name": "maxFractionDigits",
+        "Offset": 8,
+        "Tag": "",
+        "Type": "int"
+      }
+    ]
+  },
+  "row": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "InstanceID",
+        "Offset": 0,
+        "Tag": "json:\"provider_instance_id\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Sum",
+        "Offset": 16,
+        "Tag": "json:\"sum\"",
+        "Type": "float64"
+      }
+    ]
+  }
+}

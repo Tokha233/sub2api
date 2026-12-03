@@ -1,0 +1,238 @@
+{
+  "BillingPeriod": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Type",
+        "Offset": 0,
+        "Tag": "json:\"type,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Start",
+        "Offset": 16,
+        "Tag": "json:\"start,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "End",
+        "Offset": 32,
+        "Tag": "json:\"end,omitempty\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "BillingProductSummary": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "Product",
+        "Offset": 0,
+        "Tag": "json:\"product\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UsagePercent",
+        "Offset": 16,
+        "Tag": "json:\"usage_percent,omitempty\"",
+        "Type": "*float64"
+      }
+    ]
+  },
+  "BillingProductUsage": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "Product",
+        "Offset": 0,
+        "Tag": "json:\"product,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UsagePercent",
+        "Offset": 16,
+        "Tag": "json:\"usagePercent,omitempty\"",
+        "Type": "*float64"
+      }
+    ]
+  },
+  "BillingSummary": {
+    "Size": 360,
+    "Fields": [
+      {
+        "Name": "PeriodType",
+        "Offset": 0,
+        "Tag": "json:\"period_type,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UsagePercent",
+        "Offset": 16,
+        "Tag": "json:\"usage_percent,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "PeriodStart",
+        "Offset": 24,
+        "Tag": "json:\"period_start,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "PeriodEnd",
+        "Offset": 40,
+        "Tag": "json:\"period_end,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ProductUsage",
+        "Offset": 56,
+        "Tag": "json:\"product_usage,omitempty\"",
+        "Type": "[]xai.BillingProductSummary"
+      },
+      {
+        "Name": "MonthlyLimitCents",
+        "Offset": 80,
+        "Tag": "json:\"monthly_limit_cents,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "UsedCents",
+        "Offset": 88,
+        "Tag": "json:\"used_cents,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "IncludedUsedCents",
+        "Offset": 96,
+        "Tag": "json:\"included_used_cents,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "BillingPeriodStart",
+        "Offset": 104,
+        "Tag": "json:\"billing_period_start,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "BillingPeriodEnd",
+        "Offset": 120,
+        "Tag": "json:\"billing_period_end,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UsedPercent",
+        "Offset": 136,
+        "Tag": "json:\"used_percent,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "PrepaidBalance",
+        "Offset": 144,
+        "Tag": "json:\"prepaid_balance,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "MonthlyLimit",
+        "Offset": 152,
+        "Tag": "json:\"monthly_limit,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "MonthlyUsed",
+        "Offset": 160,
+        "Tag": "json:\"monthly_used,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OnDemandCap",
+        "Offset": 168,
+        "Tag": "json:\"on_demand_cap,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OnDemandUsed",
+        "Offset": 176,
+        "Tag": "json:\"on_demand_used,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "TopUpMethod",
+        "Offset": 184,
+        "Tag": "json:\"top_up_method,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "IsUnifiedBillingUser",
+        "Offset": 200,
+        "Tag": "json:\"is_unified_billing_user,omitempty\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "Plan",
+        "Offset": 208,
+        "Tag": "json:\"plan,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "StatusCode",
+        "Offset": 224,
+        "Tag": "json:\"status_code,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "WeeklyStatusCode",
+        "Offset": 232,
+        "Tag": "json:\"weekly_status_code,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "MonthlyStatusCode",
+        "Offset": 240,
+        "Tag": "json:\"monthly_status_code,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "Source",
+        "Offset": 248,
+        "Tag": "json:\"source,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "FetchedAt",
+        "Offset": 264,
+        "Tag": "json:\"fetched_at,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UpdatedAt",
+        "Offset": 280,
+        "Tag": "json:\"updated_at,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "WeeklyUpdatedAt",
+        "Offset": 296,
+        "Tag": "json:\"weekly_updated_at,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "MonthlyUpdatedAt",
+        "Offset": 312,
+        "Tag": "json:\"monthly_updated_at,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Partial",
+        "Offset": 328,
+        "Tag": "json:\"partial,omitempty\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "FailedWindows",
+        "Offset": 336,
+        "Tag": "json:\"failed_windows,omitempty\"",
+        "Type": "[]string"
+      }
+    ]
+  }
+}

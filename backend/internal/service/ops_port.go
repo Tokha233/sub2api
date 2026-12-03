@@ -6,6 +6,8 @@ import (
 )
 
 type OpsRepository interface {
+	GetAdminMetrics(ctx context.Context, since, until time.Time) (*AdminMetricsSnapshot, error)
+
 	InsertErrorLog(ctx context.Context, input *OpsInsertErrorLogInput) (int64, error)
 	BatchInsertErrorLogs(ctx context.Context, inputs []*OpsInsertErrorLogInput) (int64, error)
 	ListErrorLogs(ctx context.Context, filter *OpsErrorLogFilter) (*OpsErrorLogList, error)

@@ -1,0 +1,60 @@
+{
+  "groupUsageRollupBuildPlan": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "startDate",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "targetDate",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "retainedDate",
+        "Offset": 32,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "rowsFrom",
+        "Offset": 48,
+        "Tag": "",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "rowsBefore",
+        "Offset": 72,
+        "Tag": "",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "timezoneName",
+        "Offset": 96,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "usageBillingRequestKey": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "requestID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "apiKeyID",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "int64"
+      }
+    ]
+  }
+}

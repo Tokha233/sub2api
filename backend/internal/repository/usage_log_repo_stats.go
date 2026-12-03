@@ -18,7 +18,7 @@ import (
 
 // GetUserStatsAggregated returns aggregated usage statistics for a user using database-level aggregation
 func (r *usageLogRepository) GetUserStatsAggregated(ctx context.Context, userID int64, startTime, endTime time.Time) (*usagestats.UsageStats, error) {
-	query := `
+	query := fmt.Sprintf(`
 		SELECT
 			COUNT(*) as total_requests,
 			COALESCE(SUM(input_tokens), 0) as total_input_tokens,
@@ -26,12 +26,19 @@ func (r *usageLogRepository) GetUserStatsAggregated(ctx context.Context, userID 
 			COALESCE(SUM(cache_creation_tokens + cache_read_tokens), 0) as total_cache_tokens,
 			COALESCE(SUM(cache_creation_tokens), 0) as total_cache_creation_tokens,
 			COALESCE(SUM(cache_read_tokens), 0) as total_cache_read_tokens,
-			COALESCE(SUM(total_cost), 0) as total_cost,
-			COALESCE(SUM(actual_cost), 0) as total_actual_cost,
+			COALESCE(SUM(%s), 0) as total_cost,
+			COALESCE(SUM(%s), 0) as total_actual_cost,
+			COALESCE(SUM(total_cost), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(%s), 0) as total_actual_cost_including_zero_output,
 			COALESCE(AVG(COALESCE(duration_ms, 0)), 0) as avg_duration_ms
 		FROM usage_logs
-		WHERE user_id = $1 AND created_at >= $2 AND created_at < $3
-	`
+		WHERE user_id = $1 AND created_at >= $2 AND created_at < $3 AND %s
+	`,
+		usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""),
+		usageLogActualCostIncludingZeroOutputExpression(""),
+		"TRUE",
+	)
 
 	var stats usagestats.UsageStats
 	if err := scanSingleRow(
@@ -47,6 +54,8 @@ func (r *usageLogRepository) GetUserStatsAggregated(ctx context.Context, userID 
 		&stats.TotalCacheReadTokens,
 		&stats.TotalCost,
 		&stats.TotalActualCost,
+		&stats.TotalCostIncludingZeroOutput,
+		&stats.TotalActualCostIncludingZeroOutput,
 		&stats.AverageDurationMs,
 	); err != nil {
 		return nil, err
@@ -57,7 +66,7 @@ func (r *usageLogRepository) GetUserStatsAggregated(ctx context.Context, userID 
 
 // GetAPIKeyStatsAggregated returns aggregated usage statistics for an API key using database-level aggregation
 func (r *usageLogRepository) GetAPIKeyStatsAggregated(ctx context.Context, apiKeyID int64, startTime, endTime time.Time) (*usagestats.UsageStats, error) {
-	query := `
+	query := fmt.Sprintf(`
 		SELECT
 			COUNT(*) as total_requests,
 			COALESCE(SUM(input_tokens), 0) as total_input_tokens,
@@ -65,12 +74,19 @@ func (r *usageLogRepository) GetAPIKeyStatsAggregated(ctx context.Context, apiKe
 			COALESCE(SUM(cache_creation_tokens + cache_read_tokens), 0) as total_cache_tokens,
 			COALESCE(SUM(cache_creation_tokens), 0) as total_cache_creation_tokens,
 			COALESCE(SUM(cache_read_tokens), 0) as total_cache_read_tokens,
-			COALESCE(SUM(total_cost), 0) as total_cost,
-			COALESCE(SUM(actual_cost), 0) as total_actual_cost,
+			COALESCE(SUM(%s), 0) as total_cost,
+			COALESCE(SUM(%s), 0) as total_actual_cost,
+			COALESCE(SUM(total_cost), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(%s), 0) as total_actual_cost_including_zero_output,
 			COALESCE(AVG(COALESCE(duration_ms, 0)), 0) as avg_duration_ms
 		FROM usage_logs
-		WHERE api_key_id = $1 AND created_at >= $2 AND created_at < $3
-	`
+		WHERE api_key_id = $1 AND created_at >= $2 AND created_at < $3 AND %s
+	`,
+		usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""),
+		usageLogActualCostIncludingZeroOutputExpression(""),
+		"TRUE",
+	)
 
 	var stats usagestats.UsageStats
 	if err := scanSingleRow(
@@ -86,6 +102,8 @@ func (r *usageLogRepository) GetAPIKeyStatsAggregated(ctx context.Context, apiKe
 		&stats.TotalCacheReadTokens,
 		&stats.TotalCost,
 		&stats.TotalActualCost,
+		&stats.TotalCostIncludingZeroOutput,
+		&stats.TotalActualCostIncludingZeroOutput,
 		&stats.AverageDurationMs,
 	); err != nil {
 		return nil, err
@@ -106,7 +124,7 @@ func (r *usageLogRepository) GetAPIKeyStatsAggregated(ctx context.Context, apiKe
 // 2. 只返回单行聚合结果，大幅减少数据传输量
 // 3. 利用数据库索引优化聚合查询性能
 func (r *usageLogRepository) GetAccountStatsAggregated(ctx context.Context, accountID int64, startTime, endTime time.Time) (*usagestats.UsageStats, error) {
-	query := `
+	query := fmt.Sprintf(`
 		SELECT
 			COUNT(*) as total_requests,
 			COALESCE(SUM(input_tokens), 0) as total_input_tokens,
@@ -114,12 +132,19 @@ func (r *usageLogRepository) GetAccountStatsAggregated(ctx context.Context, acco
 			COALESCE(SUM(cache_creation_tokens + cache_read_tokens), 0) as total_cache_tokens,
 			COALESCE(SUM(cache_creation_tokens), 0) as total_cache_creation_tokens,
 			COALESCE(SUM(cache_read_tokens), 0) as total_cache_read_tokens,
-			COALESCE(SUM(total_cost), 0) as total_cost,
-			COALESCE(SUM(actual_cost), 0) as total_actual_cost,
+			COALESCE(SUM(%s), 0) as total_cost,
+			COALESCE(SUM(%s), 0) as total_actual_cost,
+			COALESCE(SUM(total_cost), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(%s), 0) as total_actual_cost_including_zero_output,
 			COALESCE(AVG(COALESCE(duration_ms, 0)), 0) as avg_duration_ms
 		FROM usage_logs
-		WHERE account_id = $1 AND created_at >= $2 AND created_at < $3
-	`
+		WHERE account_id = $1 AND created_at >= $2 AND created_at < $3 AND %s
+	`,
+		usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""),
+		usageLogActualCostIncludingZeroOutputExpression(""),
+		"TRUE",
+	)
 
 	var stats usagestats.UsageStats
 	if err := scanSingleRow(
@@ -135,6 +160,8 @@ func (r *usageLogRepository) GetAccountStatsAggregated(ctx context.Context, acco
 		&stats.TotalCacheReadTokens,
 		&stats.TotalCost,
 		&stats.TotalActualCost,
+		&stats.TotalCostIncludingZeroOutput,
+		&stats.TotalActualCostIncludingZeroOutput,
 		&stats.AverageDurationMs,
 	); err != nil {
 		return nil, err
@@ -154,12 +181,20 @@ func (r *usageLogRepository) GetModelStatsAggregated(ctx context.Context, modelN
 			COALESCE(SUM(cache_creation_tokens + cache_read_tokens), 0) as total_cache_tokens,
 			COALESCE(SUM(cache_creation_tokens), 0) as total_cache_creation_tokens,
 			COALESCE(SUM(cache_read_tokens), 0) as total_cache_read_tokens,
-			COALESCE(SUM(total_cost), 0) as total_cost,
-			COALESCE(SUM(actual_cost), 0) as total_actual_cost,
+			COALESCE(SUM(%s), 0) as total_cost,
+			COALESCE(SUM(%s), 0) as total_actual_cost,
+			COALESCE(SUM(total_cost), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(%s), 0) as total_actual_cost_including_zero_output,
 			COALESCE(AVG(COALESCE(duration_ms, 0)), 0) as avg_duration_ms
 		FROM usage_logs
-		WHERE %s = $1 AND created_at >= $2 AND created_at < $3
-	`, rawUsageLogModelColumn)
+		WHERE %s = $1 AND created_at >= $2 AND created_at < $3 AND %s
+	`,
+		usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""),
+		usageLogActualCostIncludingZeroOutputExpression(""),
+		rawUsageLogModelColumn,
+		"TRUE",
+	)
 
 	var stats usagestats.UsageStats
 	if err := scanSingleRow(
@@ -175,6 +210,8 @@ func (r *usageLogRepository) GetModelStatsAggregated(ctx context.Context, modelN
 		&stats.TotalCacheReadTokens,
 		&stats.TotalCost,
 		&stats.TotalActualCost,
+		&stats.TotalCostIncludingZeroOutput,
+		&stats.TotalActualCostIncludingZeroOutput,
 		&stats.AverageDurationMs,
 	); err != nil {
 		return nil, err
@@ -572,11 +609,14 @@ func (r *usageLogRepository) GetBatchAPIKeyUsageStats(ctx context.Context, apiKe
 	query := `
 		SELECT
 			api_key_id,
-			COALESCE(SUM(actual_cost) FILTER (WHERE created_at >= $2 AND created_at < $3), 0) as total_cost,
-			COALESCE(SUM(actual_cost) FILTER (WHERE created_at >= $4), 0) as today_cost
+			COALESCE(SUM(` + usageLogBillableCostExpression("actual_cost", "") + `) FILTER (WHERE created_at >= $2 AND created_at < $3), 0) as total_cost,
+			COALESCE(SUM(` + usageLogBillableCostExpression("actual_cost", "") + `) FILTER (WHERE created_at >= $4), 0) as today_cost,
+			COALESCE(SUM(actual_cost) FILTER (WHERE created_at >= $2 AND created_at < $3), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(actual_cost) FILTER (WHERE created_at >= $4), 0) as today_cost_including_zero_output
 		FROM usage_logs
 		WHERE api_key_id = ANY($1)
 		  AND created_at >= LEAST($2, $4)
+		  AND TRUE
 		GROUP BY api_key_id
 	`
 	today := timezone.Today()
@@ -584,17 +624,31 @@ func (r *usageLogRepository) GetBatchAPIKeyUsageStats(ctx context.Context, apiKe
 	if err != nil {
 		return nil, err
 	}
+	columns, err := rows.Columns()
+	if err != nil {
+		_ = rows.Close()
+		return nil, err
+	}
 	for rows.Next() {
 		var apiKeyID int64
 		var total float64
 		var todayTotal float64
-		if err := rows.Scan(&apiKeyID, &total, &todayTotal); err != nil {
+		var inclusive, todayInclusive float64
+		dest := []any{&apiKeyID, &total, &todayTotal}
+		if len(columns) >= 5 {
+			dest = append(dest, &inclusive, &todayInclusive)
+		}
+		if err := rows.Scan(dest...); err != nil {
 			_ = rows.Close()
 			return nil, err
 		}
 		if stats, ok := result[apiKeyID]; ok {
 			stats.TotalActualCost = total
 			stats.TodayActualCost = todayTotal
+			if len(columns) >= 5 {
+				stats.TotalActualCostIncludingZeroOutput = inclusive
+				stats.TodayActualCostIncludingZeroOutput = todayInclusive
+			}
 		}
 	}
 	if err := rows.Close(); err != nil {
@@ -621,18 +675,25 @@ func resolveEndpointColumn(endpointType string) string {
 
 // GetGlobalStats gets usage statistics for all users within a time range
 func (r *usageLogRepository) GetGlobalStats(ctx context.Context, startTime, endTime time.Time) (*UsageStats, error) {
-	query := `
+	query := fmt.Sprintf(`
 		SELECT
 			COUNT(*) as total_requests,
 			COALESCE(SUM(input_tokens), 0) as total_input_tokens,
 			COALESCE(SUM(output_tokens), 0) as total_output_tokens,
 			COALESCE(SUM(cache_creation_tokens + cache_read_tokens), 0) as total_cache_tokens,
-			COALESCE(SUM(total_cost), 0) as total_cost,
-			COALESCE(SUM(actual_cost), 0) as total_actual_cost,
+			COALESCE(SUM(%s), 0) as total_cost,
+			COALESCE(SUM(%s), 0) as total_actual_cost,
+			COALESCE(SUM(total_cost), 0) as total_cost_including_zero_output,
+			COALESCE(SUM(%s), 0) as total_actual_cost_including_zero_output,
 			COALESCE(AVG(duration_ms), 0) as avg_duration_ms
 		FROM usage_logs
-		WHERE created_at >= $1 AND created_at < $2
-	`
+		WHERE created_at >= $1 AND created_at < $2 AND %s
+	`,
+		usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""),
+		usageLogActualCostIncludingZeroOutputExpression(""),
+		"TRUE",
+	)
 
 	stats := &UsageStats{}
 	if err := scanSingleRow(
@@ -646,6 +707,8 @@ func (r *usageLogRepository) GetGlobalStats(ctx context.Context, startTime, endT
 		&stats.TotalCacheTokens,
 		&stats.TotalCost,
 		&stats.TotalActualCost,
+		&stats.TotalCostIncludingZeroOutput,
+		&stats.TotalActualCostIncludingZeroOutput,
 		&stats.AverageDurationMs,
 	); err != nil {
 		return nil, err
@@ -695,19 +758,23 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 		args = append(args, *filters.EndTime)
 	}
 
+	zeroOutput := usageLogZeroOutputTokenCondition("")
 	query := fmt.Sprintf(`
 		WITH scoped AS (
 			SELECT
 				COALESCE(NULLIF(TRIM(inbound_endpoint), ''), 'unknown') AS inbound_endpoint,
 				COALESCE(NULLIF(TRIM(upstream_endpoint), ''), 'unknown') AS upstream_endpoint,
-				input_tokens,
-				output_tokens,
-				cache_creation_tokens,
-				cache_read_tokens,
-				total_cost,
-				actual_cost,
-				COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1) AS account_cost,
-				duration_ms
+			input_tokens,
+			output_tokens,
+			cache_creation_tokens,
+			cache_read_tokens,
+			CASE WHEN NOT `+zeroOutput+` THEN COALESCE(total_cost, 0) ELSE 0 END AS total_cost,
+			CASE WHEN NOT `+zeroOutput+` THEN COALESCE(actual_cost, 0) ELSE 0 END AS actual_cost,
+			CASE WHEN NOT `+zeroOutput+` THEN COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1) ELSE 0 END AS account_cost,
+			COALESCE(total_cost, 0) AS total_cost_including_zero_output,
+			COALESCE(actual_cost, 0) AS actual_cost_including_zero_output,
+			COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1) AS account_cost_including_zero_output,
+			duration_ms
 			FROM usage_logs
 			%s
 		)
@@ -724,6 +791,9 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 			COALESCE(SUM(total_cost), 0) AS cost,
 			COALESCE(SUM(actual_cost), 0) AS actual_cost,
 			COALESCE(SUM(account_cost), 0) AS account_cost,
+			COALESCE(SUM(total_cost_including_zero_output), 0) AS cost_including_zero_output,
+			COALESCE(SUM(actual_cost_including_zero_output), 0) AS actual_cost_including_zero_output,
+			COALESCE(SUM(account_cost_including_zero_output), 0) AS account_cost_including_zero_output,
 			COALESCE(AVG(duration_ms), 0) AS avg_duration_ms
 		FROM scoped
 		GROUP BY GROUPING SETS (
@@ -735,7 +805,7 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 	`, buildWhere(conditions))
 
 	stats := &UsageStats{}
-	var totalAccountCost float64
+	var totalAccountCost, totalAccountCostIncludingZeroOutput float64
 	rows, err := r.sql.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err
@@ -744,10 +814,11 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 
 	for rows.Next() {
 		var (
-			inboundGrouped, upstreamGrouped                                      int
-			inboundEndpoint, upstreamEndpoint                                    sql.NullString
-			requests, inputTokens, outputTokens, cacheCreationTokens, cacheReads int64
-			cost, actualCost, accountCost, averageDurationMs                     float64
+			inboundGrouped, upstreamGrouped                                                        int
+			inboundEndpoint, upstreamEndpoint                                                      sql.NullString
+			requests, inputTokens, outputTokens, cacheCreationTokens, cacheReads                   int64
+			cost, actualCost, accountCost, averageDurationMs                                       float64
+			costIncludingZeroOutput, actualCostIncludingZeroOutput, accountCostIncludingZeroOutput float64
 		)
 		if err := rows.Scan(
 			&inboundGrouped,
@@ -762,6 +833,9 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 			&cost,
 			&actualCost,
 			&accountCost,
+			&costIncludingZeroOutput,
+			&actualCostIncludingZeroOutput,
+			&accountCostIncludingZeroOutput,
 			&averageDurationMs,
 		); err != nil {
 			return nil, err
@@ -780,21 +854,27 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 			stats.TotalCost = cost
 			stats.TotalActualCost = actualCost
 			totalAccountCost = accountCost
+			stats.TotalCostIncludingZeroOutput = costIncludingZeroOutput
+			stats.TotalActualCostIncludingZeroOutput = actualCostIncludingZeroOutput
+			totalAccountCostIncludingZeroOutput = accountCostIncludingZeroOutput
 			stats.AverageDurationMs = averageDurationMs
 		case inboundGrouped == 0 && upstreamGrouped == 1:
 			stats.Endpoints = append(stats.Endpoints, EndpointStat{
 				Endpoint: inboundEndpoint.String, Requests: requests, TotalTokens: totalTokens,
 				Cost: cost, ActualCost: actualCost, AccountCost: accountCost,
+				CostIncludingZeroOutput: costIncludingZeroOutput, ActualCostIncludingZeroOutput: actualCostIncludingZeroOutput,
 			})
 		case inboundGrouped == 1 && upstreamGrouped == 0:
 			stats.UpstreamEndpoints = append(stats.UpstreamEndpoints, EndpointStat{
 				Endpoint: upstreamEndpoint.String, Requests: requests, TotalTokens: totalTokens,
 				Cost: cost, ActualCost: actualCost, AccountCost: accountCost,
+				CostIncludingZeroOutput: costIncludingZeroOutput, ActualCostIncludingZeroOutput: actualCostIncludingZeroOutput,
 			})
 		case inboundGrouped == 0 && upstreamGrouped == 0:
 			stats.EndpointPaths = append(stats.EndpointPaths, EndpointStat{
 				Endpoint: inboundEndpoint.String + " -> " + upstreamEndpoint.String,
 				Requests: requests, TotalTokens: totalTokens, Cost: cost, ActualCost: actualCost, AccountCost: accountCost,
+				CostIncludingZeroOutput: costIncludingZeroOutput, ActualCostIncludingZeroOutput: actualCostIncludingZeroOutput,
 			})
 		}
 	}
@@ -815,6 +895,7 @@ func (r *usageLogRepository) GetStatsWithFilters(ctx context.Context, filters Us
 	sortEndpointStats(stats.EndpointPaths)
 
 	stats.TotalAccountCost = &totalAccountCost
+	stats.TotalAccountCostIncludingZeroOutput = &totalAccountCostIncludingZeroOutput
 	stats.TotalTokens = stats.TotalInputTokens + stats.TotalOutputTokens + stats.TotalCacheTokens
 
 	return stats, nil

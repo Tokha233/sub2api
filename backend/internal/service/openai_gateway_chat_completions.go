@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -424,7 +425,7 @@ func (s *OpenAIGatewayService) forwardAsChatCompletions(
 		if account.Type == AccountTypeAPIKey &&
 			!account.routesByModel() &&
 			openai_compat.ResolveResponsesSupport(account.Extra) == openai_compat.ResponsesSupportUnknown &&
-			!isResponsesEndpointSupportedByStatus(resp.StatusCode) {
+			isOpenAIResponsesEndpointUnsupported(resp.StatusCode, respBody) {
 			logger.L().Info("openai chat_completions: /responses unsupported, falling back to raw chat completions",
 				zap.Int64("account_id", account.ID),
 				zap.Int("upstream_status", resp.StatusCode),
@@ -723,8 +724,7 @@ func (s *OpenAIGatewayService) handleChatBufferedStreamingResponse(
 	}
 
 	if finalResponse == nil {
-		writeChatCompletionsError(c, http.StatusBadGateway, "api_error", "Upstream stream ended without a terminal response event")
-		return nil, fmt.Errorf("upstream stream ended without terminal event")
+		return nil, s.newOpenAICompatBufferedReadFailoverError(c, account, resp, requestID, &openAICompatBufferedReadError{cause: io.ErrUnexpectedEOF})
 	}
 	observer := upstreamResponseModelObserverFromContext(c)
 	if observer == nil {
@@ -1065,6 +1065,11 @@ func (s *OpenAIGatewayService) handleChatStreamingResponse(
 						zap.Error(err),
 						zap.String("request_id", requestID),
 					)
+					continue
+				}
+				// A role-only opening event can still be followed by an upstream read error.
+				if !clientOutputStarted && event.Type == "response.created" {
+					pendingSSE = append(pendingSSE, sse)
 					continue
 				}
 				if !clientOutputStarted && !refusalDetector.ShouldReleaseClientOutput() {

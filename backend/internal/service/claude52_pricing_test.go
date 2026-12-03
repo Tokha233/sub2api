@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/stretchr/testify/require"
@@ -58,6 +59,7 @@ func TestClaude52Pricing(t *testing.T) {
 						if tier != "" {
 							multiplier = 2
 						}
+						started := time.Now()
 						cost, err := svc.CalculateCostWithServiceTier(model, tokens, 1.5, tier)
 						require.NoError(t, err)
 						require.InDelta(t, 2*multiplier, cost.InputCost, 1e-12)
@@ -74,7 +76,7 @@ func TestClaude52Pricing(t *testing.T) {
 						})
 						require.NoError(t, err)
 						cost.BillingMode = string(BillingModeToken)
-						require.Equal(t, cost, unified)
+						requireEquivalentCapturedCosts(t, cost, unified, started)
 					})
 				}
 			})
@@ -111,4 +113,23 @@ func TestClaude52CatalogOverridesAndVersionBoundaries(t *testing.T) {
 			require.NotEqual(t, 8e-6, pricing.InputPricePerToken)
 		})
 	}
+}
+
+// Each calculation captures its own instant. Both captures must fall inside the observed interval.
+func requireEquivalentCapturedCosts(t *testing.T, a, b *CostBreakdown, started time.Time) {
+	t.Helper()
+	finished := time.Now()
+	require.NotNil(t, a)
+	require.NotNil(t, b)
+	require.NotNil(t, a.PricingSnapshot)
+	require.NotNil(t, b.PricingSnapshot)
+	ca, cb := *a, *b
+	sa, sb := *a.PricingSnapshot, *b.PricingSnapshot
+	require.WithinRange(t, sa.CapturedAt, started, finished)
+	require.WithinRange(t, sb.CapturedAt, started, finished)
+	sa.CapturedAt = time.Time{}
+	sb.CapturedAt = time.Time{}
+	ca.PricingSnapshot = &sa
+	cb.PricingSnapshot = &sb
+	require.Equal(t, ca, cb)
 }

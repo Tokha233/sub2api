@@ -50,26 +50,32 @@ type DashboardStats struct {
 	OverloadAccounts  int64 `json:"overload_accounts"`  // 过载账户数
 
 	// 累计 Token 使用统计
-	TotalRequests            int64   `json:"total_requests"`
-	TotalInputTokens         int64   `json:"total_input_tokens"`
-	TotalOutputTokens        int64   `json:"total_output_tokens"`
-	TotalCacheCreationTokens int64   `json:"total_cache_creation_tokens"`
-	TotalCacheReadTokens     int64   `json:"total_cache_read_tokens"`
-	TotalTokens              int64   `json:"total_tokens"`
-	TotalCost                float64 `json:"total_cost"`         // 累计标准计费
-	TotalActualCost          float64 `json:"total_actual_cost"`  // 累计实际扣除
-	TotalAccountCost         float64 `json:"total_account_cost"` // 累计账号成本
+	TotalRequests                       int64   `json:"total_requests"`
+	TotalInputTokens                    int64   `json:"total_input_tokens"`
+	TotalOutputTokens                   int64   `json:"total_output_tokens"`
+	TotalCacheCreationTokens            int64   `json:"total_cache_creation_tokens"`
+	TotalCacheReadTokens                int64   `json:"total_cache_read_tokens"`
+	TotalTokens                         int64   `json:"total_tokens"`
+	TotalCost                           float64 `json:"total_cost"`         // 累计标准计费
+	TotalActualCost                     float64 `json:"total_actual_cost"`  // 累计实际扣除
+	TotalAccountCost                    float64 `json:"total_account_cost"` // 累计账号成本
+	TotalCostIncludingZeroOutput        float64 `json:"total_cost_including_zero_output"`
+	TotalActualCostIncludingZeroOutput  float64 `json:"total_actual_cost_including_zero_output"`
+	TotalAccountCostIncludingZeroOutput float64 `json:"total_account_cost_including_zero_output"`
 
 	// 今日 Token 使用统计
-	TodayRequests            int64   `json:"today_requests"`
-	TodayInputTokens         int64   `json:"today_input_tokens"`
-	TodayOutputTokens        int64   `json:"today_output_tokens"`
-	TodayCacheCreationTokens int64   `json:"today_cache_creation_tokens"`
-	TodayCacheReadTokens     int64   `json:"today_cache_read_tokens"`
-	TodayTokens              int64   `json:"today_tokens"`
-	TodayCost                float64 `json:"today_cost"`         // 今日标准计费
-	TodayActualCost          float64 `json:"today_actual_cost"`  // 今日实际扣除
-	TodayAccountCost         float64 `json:"today_account_cost"` // 今日账号成本
+	TodayRequests                       int64   `json:"today_requests"`
+	TodayInputTokens                    int64   `json:"today_input_tokens"`
+	TodayOutputTokens                   int64   `json:"today_output_tokens"`
+	TodayCacheCreationTokens            int64   `json:"today_cache_creation_tokens"`
+	TodayCacheReadTokens                int64   `json:"today_cache_read_tokens"`
+	TodayTokens                         int64   `json:"today_tokens"`
+	TodayCost                           float64 `json:"today_cost"`         // 今日标准计费
+	TodayActualCost                     float64 `json:"today_actual_cost"`  // 今日实际扣除
+	TodayAccountCost                    float64 `json:"today_account_cost"` // 今日账号成本
+	TodayCostIncludingZeroOutput        float64 `json:"today_cost_including_zero_output"`
+	TodayActualCostIncludingZeroOutput  float64 `json:"today_actual_cost_including_zero_output"`
+	TodayAccountCostIncludingZeroOutput float64 `json:"today_account_cost_including_zero_output"`
 
 	// 系统运行统计
 	AverageDurationMs float64 `json:"average_duration_ms"` // 平均响应时间
@@ -81,39 +87,46 @@ type DashboardStats struct {
 
 // TrendDataPoint represents a single point in trend data
 type TrendDataPoint struct {
-	Date                string  `json:"date"`
-	Requests            int64   `json:"requests"`
-	InputTokens         int64   `json:"input_tokens"`
-	OutputTokens        int64   `json:"output_tokens"`
-	CacheCreationTokens int64   `json:"cache_creation_tokens"`
-	CacheReadTokens     int64   `json:"cache_read_tokens"`
-	TotalTokens         int64   `json:"total_tokens"`
-	Cost                float64 `json:"cost"`        // 标准计费
-	ActualCost          float64 `json:"actual_cost"` // 实际扣除
+	Date                          string  `json:"date"`
+	Requests                      int64   `json:"requests"`
+	InputTokens                   int64   `json:"input_tokens"`
+	OutputTokens                  int64   `json:"output_tokens"`
+	CacheCreationTokens           int64   `json:"cache_creation_tokens"`
+	CacheReadTokens               int64   `json:"cache_read_tokens"`
+	TotalTokens                   int64   `json:"total_tokens"`
+	Cost                          float64 `json:"cost"`        // 标准计费
+	ActualCost                    float64 `json:"actual_cost"` // 实际扣除
+	CostIncludingZeroOutput       float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
 }
 
 // ModelStat represents usage statistics for a single model
 type ModelStat struct {
-	Model               string  `json:"model"`
-	Requests            int64   `json:"requests"`
-	InputTokens         int64   `json:"input_tokens"`
-	OutputTokens        int64   `json:"output_tokens"`
-	CacheCreationTokens int64   `json:"cache_creation_tokens"`
-	CacheReadTokens     int64   `json:"cache_read_tokens"`
-	TotalTokens         int64   `json:"total_tokens"`
-	Cost                float64 `json:"cost"`         // 标准计费
-	ActualCost          float64 `json:"actual_cost"`  // 实际扣除
-	AccountCost         float64 `json:"account_cost"` // 账号成本
+	Model                          string  `json:"model"`
+	Requests                       int64   `json:"requests"`
+	InputTokens                    int64   `json:"input_tokens"`
+	OutputTokens                   int64   `json:"output_tokens"`
+	CacheCreationTokens            int64   `json:"cache_creation_tokens"`
+	CacheReadTokens                int64   `json:"cache_read_tokens"`
+	TotalTokens                    int64   `json:"total_tokens"`
+	Cost                           float64 `json:"cost"`
+	ActualCost                     float64 `json:"actual_cost"`
+	AccountCost                    float64 `json:"account_cost"`
+	CostIncludingZeroOutput        float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput  float64 `json:"actual_cost_including_zero_output"`
+	AccountCostIncludingZeroOutput float64 `json:"account_cost_including_zero_output"`
 }
 
 // EndpointStat represents usage statistics for a single request endpoint.
 type EndpointStat struct {
-	Endpoint    string  `json:"endpoint"`
-	Requests    int64   `json:"requests"`
-	TotalTokens int64   `json:"total_tokens"`
-	Cost        float64 `json:"cost"`                   // 标准计费
-	ActualCost  float64 `json:"actual_cost"`            // 实际扣除
-	AccountCost float64 `json:"account_cost,omitempty"` // 账号成本（仅管理员接口返回）
+	Endpoint                      string  `json:"endpoint"`
+	Requests                      int64   `json:"requests"`
+	TotalTokens                   int64   `json:"total_tokens"`
+	Cost                          float64 `json:"cost"`        // 标准计费
+	ActualCost                    float64 `json:"actual_cost"` // 实际扣除
+	CostIncludingZeroOutput       float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
+	AccountCost                   float64 `json:"account_cost,omitempty"` // 账号成本（仅管理员接口返回）
 }
 
 // GroupUsageSummary represents today's, yesterday's, and cumulative cost for a single group.
@@ -126,76 +139,88 @@ type GroupUsageSummary struct {
 
 // GroupStat represents usage statistics for a single group
 type GroupStat struct {
-	GroupID     int64   `json:"group_id"`
-	GroupName   string  `json:"group_name"`
-	Requests    int64   `json:"requests"`
-	TotalTokens int64   `json:"total_tokens"`
-	Cost        float64 `json:"cost"`         // 标准计费
-	ActualCost  float64 `json:"actual_cost"`  // 实际扣除
-	AccountCost float64 `json:"account_cost"` // 账号成本
+	GroupID                        int64   `json:"group_id"`
+	GroupName                      string  `json:"group_name"`
+	Requests                       int64   `json:"requests"`
+	TotalTokens                    int64   `json:"total_tokens"`
+	Cost                           float64 `json:"cost"`
+	ActualCost                     float64 `json:"actual_cost"`
+	AccountCost                    float64 `json:"account_cost"`
+	CostIncludingZeroOutput        float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput  float64 `json:"actual_cost_including_zero_output"`
+	AccountCostIncludingZeroOutput float64 `json:"account_cost_including_zero_output"`
 }
 
 // UserUsageTrendPoint represents user usage trend data point
 type UserUsageTrendPoint struct {
-	Date       string  `json:"date"`
-	UserID     int64   `json:"user_id"`
-	Email      string  `json:"email"`
-	Username   string  `json:"username"`
-	Requests   int64   `json:"requests"`
-	Tokens     int64   `json:"tokens"`
-	Cost       float64 `json:"cost"`        // 标准计费
-	ActualCost float64 `json:"actual_cost"` // 实际扣除
+	Date                          string  `json:"date"`
+	UserID                        int64   `json:"user_id"`
+	Email                         string  `json:"email"`
+	Username                      string  `json:"username"`
+	Requests                      int64   `json:"requests"`
+	Tokens                        int64   `json:"tokens"`
+	Cost                          float64 `json:"cost"`
+	ActualCost                    float64 `json:"actual_cost"`
+	CostIncludingZeroOutput       float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
 }
 
 // UserSpendingRankingItem represents a user spending ranking row.
 type UserSpendingRankingItem struct {
-	UserID     int64   `json:"user_id"`
-	Email      string  `json:"email"`
-	Username   string  `json:"username"`
-	ActualCost float64 `json:"actual_cost"` // 实际扣除
-	Requests   int64   `json:"requests"`
-	Tokens     int64   `json:"tokens"`
+	UserID                        int64   `json:"user_id"`
+	Email                         string  `json:"email"`
+	Username                      string  `json:"username"`
+	ActualCost                    float64 `json:"actual_cost"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
+	Requests                      int64   `json:"requests"`
+	Tokens                        int64   `json:"tokens"`
 }
 
 // UserSpendingRankingResponse represents ranking rows plus total spend for the time range.
 type UserSpendingRankingResponse struct {
-	Ranking         []UserSpendingRankingItem `json:"ranking"`
-	TotalActualCost float64                   `json:"total_actual_cost"`
-	TotalRequests   int64                     `json:"total_requests"`
-	TotalTokens     int64                     `json:"total_tokens"`
+	Ranking                            []UserSpendingRankingItem `json:"ranking"`
+	TotalActualCost                    float64                   `json:"total_actual_cost"`
+	TotalActualCostIncludingZeroOutput float64                   `json:"total_actual_cost_including_zero_output"`
+	TotalRequests                      int64                     `json:"total_requests"`
+	TotalTokens                        int64                     `json:"total_tokens"`
 }
 
 // UserBreakdownItem represents per-user usage breakdown within a dimension (group, model, endpoint).
 type UserBreakdownItem struct {
-	UserID       int64   `json:"user_id"`
-	Email        string  `json:"email"`
-	Requests     int64   `json:"requests"`
-	InputTokens  int64   `json:"input_tokens"`  // 输入 token 累计
-	OutputTokens int64   `json:"output_tokens"` // 输出 token 累计
-	CacheTokens  int64   `json:"cache_tokens"`  // 缓存创建 + 读取 token 累计
-	TotalTokens  int64   `json:"total_tokens"`  // 输入+输出+缓存 token 累计
-	Cost         float64 `json:"cost"`          // 标准计费
-	ActualCost   float64 `json:"actual_cost"`   // 实际扣除
-	AccountCost  float64 `json:"account_cost"`  // 账号成本
+	UserID                         int64   `json:"user_id"`
+	Email                          string  `json:"email"`
+	Requests                       int64   `json:"requests"`
+	InputTokens                    int64   `json:"input_tokens"`
+	OutputTokens                   int64   `json:"output_tokens"`
+	CacheTokens                    int64   `json:"cache_tokens"`
+	TotalTokens                    int64   `json:"total_tokens"`
+	Cost                           float64 `json:"cost"`
+	ActualCost                     float64 `json:"actual_cost"`
+	AccountCost                    float64 `json:"account_cost"`
+	CostIncludingZeroOutput        float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput  float64 `json:"actual_cost_including_zero_output"`
+	AccountCostIncludingZeroOutput float64 `json:"account_cost_including_zero_output"`
 }
 
 // UserBreakdownDimension specifies the dimension to filter for user breakdown.
 type UserBreakdownDimension struct {
-	GroupID      int64  // filter by group_id (>0 to enable)
-	Model        string // filter by model name (non-empty to enable)
-	ModelType    string // "requested", "upstream", or "mapping"
-	Endpoint     string // filter by endpoint value (non-empty to enable)
-	EndpointType string // "inbound", "upstream", or "path"
-	// Additional filter conditions
-	UserID             int64  // filter by user_id (>0 to enable)
-	APIKeyID           int64  // filter by api_key_id (>0 to enable)
-	AccountID          int64  // filter by account_id (>0 to enable)
-	RequestType        *int16 // filter by request_type (non-nil to enable)
-	Stream             *bool  // filter by stream flag (non-nil to enable)
-	NativeCompactionV2 *bool  // filter by native compaction v2 flag (non-nil to enable)
-	BillingType        *int8  // filter by billing_type (non-nil to enable)
-	// SortBy 指定排序列(空 = 默认按 actual_cost)。合法值由 repo 层 allowlist 校验。
-	SortBy string
+	GroupID               int64
+	Model                 string
+	FilterModel           string
+	ModelType             string
+	Endpoint              string
+	EndpointType          string
+	UserID                int64
+	APIKeyID              int64
+	AccountID             int64
+	AccountScope          AccountScope
+	RequestType           *int16
+	Stream                *bool
+	NativeCompactionV2    *bool
+	BillingType           *int8
+	BillingMode           string
+	UpstreamModelMismatch *bool
+	SortBy                string
 }
 
 // APIKeyUsageTrendPoint represents API key usage trend data point
@@ -270,12 +295,14 @@ type PlatformDashboardStats struct {
 
 // UsageLogFilters represents filters for usage log queries
 type UsageLogFilters struct {
-	UserID    int64
-	APIKeyID  int64
-	AccountID int64
-	GroupID   int64
-	RequestID string
-	Model     string
+	UserID       int64
+	APIKeyID     int64
+	AccountID    int64
+	GroupID      int64
+	AccountScope AccountScope `json:"account_scope"`
+	RequestID    string
+	TraceID      string
+	Model        string
 	// ModelFilterSource controls how Model is matched. Empty preserves raw usage_logs.model semantics.
 	ModelFilterSource     string
 	RequestType           *int16
@@ -292,20 +319,23 @@ type UsageLogFilters struct {
 
 // UsageStats represents usage statistics
 type UsageStats struct {
-	TotalRequests            int64          `json:"total_requests"`
-	TotalInputTokens         int64          `json:"total_input_tokens"`
-	TotalOutputTokens        int64          `json:"total_output_tokens"`
-	TotalCacheTokens         int64          `json:"total_cache_tokens"`
-	TotalCacheCreationTokens int64          `json:"total_cache_creation_tokens"`
-	TotalCacheReadTokens     int64          `json:"total_cache_read_tokens"`
-	TotalTokens              int64          `json:"total_tokens"`
-	TotalCost                float64        `json:"total_cost"`
-	TotalActualCost          float64        `json:"total_actual_cost"`
-	TotalAccountCost         *float64       `json:"total_account_cost,omitempty"`
-	AverageDurationMs        float64        `json:"average_duration_ms"`
-	Endpoints                []EndpointStat `json:"endpoints,omitempty"`
-	UpstreamEndpoints        []EndpointStat `json:"upstream_endpoints,omitempty"`
-	EndpointPaths            []EndpointStat `json:"endpoint_paths,omitempty"`
+	TotalRequests                       int64          `json:"total_requests"`
+	TotalInputTokens                    int64          `json:"total_input_tokens"`
+	TotalOutputTokens                   int64          `json:"total_output_tokens"`
+	TotalCacheTokens                    int64          `json:"total_cache_tokens"`
+	TotalCacheCreationTokens            int64          `json:"total_cache_creation_tokens"`
+	TotalCacheReadTokens                int64          `json:"total_cache_read_tokens"`
+	TotalTokens                         int64          `json:"total_tokens"`
+	TotalCost                           float64        `json:"total_cost"`
+	TotalActualCost                     float64        `json:"total_actual_cost"`
+	TotalAccountCost                    *float64       `json:"total_account_cost,omitempty"`
+	TotalCostIncludingZeroOutput        float64        `json:"total_cost_including_zero_output"`
+	TotalActualCostIncludingZeroOutput  float64        `json:"total_actual_cost_including_zero_output"`
+	TotalAccountCostIncludingZeroOutput *float64       `json:"total_account_cost_including_zero_output,omitempty"`
+	AverageDurationMs                   float64        `json:"average_duration_ms"`
+	Endpoints                           []EndpointStat `json:"endpoints,omitempty"`
+	UpstreamEndpoints                   []EndpointStat `json:"upstream_endpoints,omitempty"`
+	EndpointPaths                       []EndpointStat `json:"endpoint_paths,omitempty"`
 }
 
 // PlatformUsage 表示某用户/某 API key 在单个"有效平台"维度的用量明细。
@@ -326,9 +356,11 @@ type BatchUserUsageStats struct {
 
 // BatchAPIKeyUsageStats represents usage stats for a single API key
 type BatchAPIKeyUsageStats struct {
-	APIKeyID        int64   `json:"api_key_id"`
-	TodayActualCost float64 `json:"today_actual_cost"`
-	TotalActualCost float64 `json:"total_actual_cost"`
+	APIKeyID                           int64   `json:"api_key_id"`
+	TodayActualCost                    float64 `json:"today_actual_cost"`
+	TotalActualCost                    float64 `json:"total_actual_cost"`
+	TodayActualCostIncludingZeroOutput float64 `json:"today_actual_cost_including_zero_output"`
+	TotalActualCostIncludingZeroOutput float64 `json:"total_actual_cost_including_zero_output"`
 }
 
 // AccountUsageHistory represents daily usage history for an account

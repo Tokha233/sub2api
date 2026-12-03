@@ -2290,6 +2290,8 @@ type AccountMutation struct {
 	deleted_at                  *time.Time
 	name                        *string
 	notes                       *string
+	created_by                  *int64
+	addcreated_by               *int64
 	platform                    *string
 	_type                       *string
 	credentials                 *map[string]interface{}
@@ -2640,6 +2642,76 @@ func (m *AccountMutation) NotesCleared() bool {
 func (m *AccountMutation) ResetNotes() {
 	m.notes = nil
 	delete(m.clearedFields, account.FieldNotes)
+}
+
+// SetCreatedBy sets the "created_by" field.
+func (m *AccountMutation) SetCreatedBy(i int64) {
+	m.created_by = &i
+	m.addcreated_by = nil
+}
+
+// CreatedBy returns the value of the "created_by" field in the mutation.
+func (m *AccountMutation) CreatedBy() (r int64, exists bool) {
+	v := m.created_by
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedBy returns the old "created_by" field's value of the Account entity.
+// If the Account object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *AccountMutation) OldCreatedBy(ctx context.Context) (v *int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedBy is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedBy requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedBy: %w", err)
+	}
+	return oldValue.CreatedBy, nil
+}
+
+// AddCreatedBy adds i to the "created_by" field.
+func (m *AccountMutation) AddCreatedBy(i int64) {
+	if m.addcreated_by != nil {
+		*m.addcreated_by += i
+	} else {
+		m.addcreated_by = &i
+	}
+}
+
+// AddedCreatedBy returns the value that was added to the "created_by" field in this mutation.
+func (m *AccountMutation) AddedCreatedBy() (r int64, exists bool) {
+	v := m.addcreated_by
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearCreatedBy clears the value of the "created_by" field.
+func (m *AccountMutation) ClearCreatedBy() {
+	m.created_by = nil
+	m.addcreated_by = nil
+	m.clearedFields[account.FieldCreatedBy] = struct{}{}
+}
+
+// CreatedByCleared returns if the "created_by" field was cleared in this mutation.
+func (m *AccountMutation) CreatedByCleared() bool {
+	_, ok := m.clearedFields[account.FieldCreatedBy]
+	return ok
+}
+
+// ResetCreatedBy resets all changes to the "created_by" field.
+func (m *AccountMutation) ResetCreatedBy() {
+	m.created_by = nil
+	m.addcreated_by = nil
+	delete(m.clearedFields, account.FieldCreatedBy)
 }
 
 // SetPlatform sets the "platform" field.
@@ -4138,7 +4210,7 @@ func (m *AccountMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *AccountMutation) Fields() []string {
-	fields := make([]string, 0, 31)
+	fields := make([]string, 0, 32)
 	if m.created_at != nil {
 		fields = append(fields, account.FieldCreatedAt)
 	}
@@ -4153,6 +4225,9 @@ func (m *AccountMutation) Fields() []string {
 	}
 	if m.notes != nil {
 		fields = append(fields, account.FieldNotes)
+	}
+	if m.created_by != nil {
+		fields = append(fields, account.FieldCreatedBy)
 	}
 	if m.platform != nil {
 		fields = append(fields, account.FieldPlatform)
@@ -4250,6 +4325,8 @@ func (m *AccountMutation) Field(name string) (ent.Value, bool) {
 		return m.Name()
 	case account.FieldNotes:
 		return m.Notes()
+	case account.FieldCreatedBy:
+		return m.CreatedBy()
 	case account.FieldPlatform:
 		return m.Platform()
 	case account.FieldType:
@@ -4321,6 +4398,8 @@ func (m *AccountMutation) OldField(ctx context.Context, name string) (ent.Value,
 		return m.OldName(ctx)
 	case account.FieldNotes:
 		return m.OldNotes(ctx)
+	case account.FieldCreatedBy:
+		return m.OldCreatedBy(ctx)
 	case account.FieldPlatform:
 		return m.OldPlatform(ctx)
 	case account.FieldType:
@@ -4416,6 +4495,13 @@ func (m *AccountMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetNotes(v)
+		return nil
+	case account.FieldCreatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedBy(v)
 		return nil
 	case account.FieldPlatform:
 		v, ok := value.(string)
@@ -4607,6 +4693,9 @@ func (m *AccountMutation) SetField(name string, value ent.Value) error {
 // this mutation.
 func (m *AccountMutation) AddedFields() []string {
 	var fields []string
+	if m.addcreated_by != nil {
+		fields = append(fields, account.FieldCreatedBy)
+	}
 	if m.addproxy_fallback_origin_id != nil {
 		fields = append(fields, account.FieldProxyFallbackOriginID)
 	}
@@ -4630,6 +4719,8 @@ func (m *AccountMutation) AddedFields() []string {
 // was not set, or was not defined in the schema.
 func (m *AccountMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
+	case account.FieldCreatedBy:
+		return m.AddedCreatedBy()
 	case account.FieldProxyFallbackOriginID:
 		return m.AddedProxyFallbackOriginID()
 	case account.FieldConcurrency:
@@ -4649,6 +4740,13 @@ func (m *AccountMutation) AddedField(name string) (ent.Value, bool) {
 // type.
 func (m *AccountMutation) AddField(name string, value ent.Value) error {
 	switch name {
+	case account.FieldCreatedBy:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCreatedBy(v)
+		return nil
 	case account.FieldProxyFallbackOriginID:
 		v, ok := value.(int64)
 		if !ok {
@@ -4697,6 +4795,9 @@ func (m *AccountMutation) ClearedFields() []string {
 	}
 	if m.FieldCleared(account.FieldNotes) {
 		fields = append(fields, account.FieldNotes)
+	}
+	if m.FieldCleared(account.FieldCreatedBy) {
+		fields = append(fields, account.FieldCreatedBy)
 	}
 	if m.FieldCleared(account.FieldProxyID) {
 		fields = append(fields, account.FieldProxyID)
@@ -4762,6 +4863,9 @@ func (m *AccountMutation) ClearField(name string) error {
 		return nil
 	case account.FieldNotes:
 		m.ClearNotes()
+		return nil
+	case account.FieldCreatedBy:
+		m.ClearCreatedBy()
 		return nil
 	case account.FieldProxyID:
 		m.ClearProxyID()
@@ -4830,6 +4934,9 @@ func (m *AccountMutation) ResetField(name string) error {
 		return nil
 	case account.FieldNotes:
 		m.ResetNotes()
+		return nil
+	case account.FieldCreatedBy:
+		m.ResetCreatedBy()
 		return nil
 	case account.FieldPlatform:
 		m.ResetPlatform()
@@ -22086,6 +22193,7 @@ type GroupMutation struct {
 	deleted_at                              *time.Time
 	name                                    *string
 	description                             *string
+	vendor_assignable                       *bool
 	i18n                                    *domain.GroupI18n
 	rate_multiplier                         *float64
 	addrate_multiplier                      *float64
@@ -22506,6 +22614,42 @@ func (m *GroupMutation) DescriptionCleared() bool {
 func (m *GroupMutation) ResetDescription() {
 	m.description = nil
 	delete(m.clearedFields, group.FieldDescription)
+}
+
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (m *GroupMutation) SetVendorAssignable(b bool) {
+	m.vendor_assignable = &b
+}
+
+// VendorAssignable returns the value of the "vendor_assignable" field in the mutation.
+func (m *GroupMutation) VendorAssignable() (r bool, exists bool) {
+	v := m.vendor_assignable
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldVendorAssignable returns the old "vendor_assignable" field's value of the Group entity.
+// If the Group object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *GroupMutation) OldVendorAssignable(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldVendorAssignable is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldVendorAssignable requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldVendorAssignable: %w", err)
+	}
+	return oldValue.VendorAssignable, nil
+}
+
+// ResetVendorAssignable resets all changes to the "vendor_assignable" field.
+func (m *GroupMutation) ResetVendorAssignable() {
+	m.vendor_assignable = nil
 }
 
 // SetI18n sets the "i18n" field.
@@ -26032,7 +26176,7 @@ func (m *GroupMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *GroupMutation) Fields() []string {
-	fields := make([]string, 0, 69)
+	fields := make([]string, 0, 70)
 	if m.created_at != nil {
 		fields = append(fields, group.FieldCreatedAt)
 	}
@@ -26047,6 +26191,9 @@ func (m *GroupMutation) Fields() []string {
 	}
 	if m.description != nil {
 		fields = append(fields, group.FieldDescription)
+	}
+	if m.vendor_assignable != nil {
+		fields = append(fields, group.FieldVendorAssignable)
 	}
 	if m.i18n != nil {
 		fields = append(fields, group.FieldI18n)
@@ -26258,6 +26405,8 @@ func (m *GroupMutation) Field(name string) (ent.Value, bool) {
 		return m.Name()
 	case group.FieldDescription:
 		return m.Description()
+	case group.FieldVendorAssignable:
+		return m.VendorAssignable()
 	case group.FieldI18n:
 		return m.I18n()
 	case group.FieldRateMultiplier:
@@ -26405,6 +26554,8 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 		return m.OldName(ctx)
 	case group.FieldDescription:
 		return m.OldDescription(ctx)
+	case group.FieldVendorAssignable:
+		return m.OldVendorAssignable(ctx)
 	case group.FieldI18n:
 		return m.OldI18n(ctx)
 	case group.FieldRateMultiplier:
@@ -26576,6 +26727,13 @@ func (m *GroupMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetDescription(v)
+		return nil
+	case group.FieldVendorAssignable:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetVendorAssignable(v)
 		return nil
 	case group.FieldI18n:
 		v, ok := value.(domain.GroupI18n)
@@ -27550,6 +27708,9 @@ func (m *GroupMutation) ResetField(name string) error {
 		return nil
 	case group.FieldDescription:
 		m.ResetDescription()
+		return nil
+	case group.FieldVendorAssignable:
+		m.ResetVendorAssignable()
 		return nil
 	case group.FieldI18n:
 		m.ResetI18n()
@@ -44812,8 +44973,14 @@ type UsageLogMutation struct {
 	addoutput_cost               *float64
 	cache_creation_cost          *float64
 	addcache_creation_cost       *float64
+	cache_creation_5m_cost       *float64
+	addcache_creation_5m_cost    *float64
+	cache_creation_1h_cost       *float64
+	addcache_creation_1h_cost    *float64
 	cache_read_cost              *float64
 	addcache_read_cost           *float64
+	pricing_snapshot             *jsontext.Value
+	appendpricing_snapshot       jsontext.Value
 	total_cost                   *float64
 	addtotal_cost                *float64
 	actual_cost                  *float64
@@ -44846,6 +45013,7 @@ type UsageLogMutation struct {
 	addvideo_duration_seconds    *int
 	cache_ttl_overridden         *bool
 	created_at                   *time.Time
+	trace_id                     *string
 	clearedFields                map[string]struct{}
 	user                         *int64
 	cleareduser                  bool
@@ -46267,6 +46435,146 @@ func (m *UsageLogMutation) ResetCacheCreationCost() {
 	m.addcache_creation_cost = nil
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (m *UsageLogMutation) SetCacheCreation5mCost(f float64) {
+	m.cache_creation_5m_cost = &f
+	m.addcache_creation_5m_cost = nil
+}
+
+// CacheCreation5mCost returns the value of the "cache_creation_5m_cost" field in the mutation.
+func (m *UsageLogMutation) CacheCreation5mCost() (r float64, exists bool) {
+	v := m.cache_creation_5m_cost
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCacheCreation5mCost returns the old "cache_creation_5m_cost" field's value of the UsageLog entity.
+// If the UsageLog object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UsageLogMutation) OldCacheCreation5mCost(ctx context.Context) (v *float64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCacheCreation5mCost is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCacheCreation5mCost requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCacheCreation5mCost: %w", err)
+	}
+	return oldValue.CacheCreation5mCost, nil
+}
+
+// AddCacheCreation5mCost adds f to the "cache_creation_5m_cost" field.
+func (m *UsageLogMutation) AddCacheCreation5mCost(f float64) {
+	if m.addcache_creation_5m_cost != nil {
+		*m.addcache_creation_5m_cost += f
+	} else {
+		m.addcache_creation_5m_cost = &f
+	}
+}
+
+// AddedCacheCreation5mCost returns the value that was added to the "cache_creation_5m_cost" field in this mutation.
+func (m *UsageLogMutation) AddedCacheCreation5mCost() (r float64, exists bool) {
+	v := m.addcache_creation_5m_cost
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (m *UsageLogMutation) ClearCacheCreation5mCost() {
+	m.cache_creation_5m_cost = nil
+	m.addcache_creation_5m_cost = nil
+	m.clearedFields[usagelog.FieldCacheCreation5mCost] = struct{}{}
+}
+
+// CacheCreation5mCostCleared returns if the "cache_creation_5m_cost" field was cleared in this mutation.
+func (m *UsageLogMutation) CacheCreation5mCostCleared() bool {
+	_, ok := m.clearedFields[usagelog.FieldCacheCreation5mCost]
+	return ok
+}
+
+// ResetCacheCreation5mCost resets all changes to the "cache_creation_5m_cost" field.
+func (m *UsageLogMutation) ResetCacheCreation5mCost() {
+	m.cache_creation_5m_cost = nil
+	m.addcache_creation_5m_cost = nil
+	delete(m.clearedFields, usagelog.FieldCacheCreation5mCost)
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (m *UsageLogMutation) SetCacheCreation1hCost(f float64) {
+	m.cache_creation_1h_cost = &f
+	m.addcache_creation_1h_cost = nil
+}
+
+// CacheCreation1hCost returns the value of the "cache_creation_1h_cost" field in the mutation.
+func (m *UsageLogMutation) CacheCreation1hCost() (r float64, exists bool) {
+	v := m.cache_creation_1h_cost
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCacheCreation1hCost returns the old "cache_creation_1h_cost" field's value of the UsageLog entity.
+// If the UsageLog object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UsageLogMutation) OldCacheCreation1hCost(ctx context.Context) (v *float64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCacheCreation1hCost is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCacheCreation1hCost requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCacheCreation1hCost: %w", err)
+	}
+	return oldValue.CacheCreation1hCost, nil
+}
+
+// AddCacheCreation1hCost adds f to the "cache_creation_1h_cost" field.
+func (m *UsageLogMutation) AddCacheCreation1hCost(f float64) {
+	if m.addcache_creation_1h_cost != nil {
+		*m.addcache_creation_1h_cost += f
+	} else {
+		m.addcache_creation_1h_cost = &f
+	}
+}
+
+// AddedCacheCreation1hCost returns the value that was added to the "cache_creation_1h_cost" field in this mutation.
+func (m *UsageLogMutation) AddedCacheCreation1hCost() (r float64, exists bool) {
+	v := m.addcache_creation_1h_cost
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (m *UsageLogMutation) ClearCacheCreation1hCost() {
+	m.cache_creation_1h_cost = nil
+	m.addcache_creation_1h_cost = nil
+	m.clearedFields[usagelog.FieldCacheCreation1hCost] = struct{}{}
+}
+
+// CacheCreation1hCostCleared returns if the "cache_creation_1h_cost" field was cleared in this mutation.
+func (m *UsageLogMutation) CacheCreation1hCostCleared() bool {
+	_, ok := m.clearedFields[usagelog.FieldCacheCreation1hCost]
+	return ok
+}
+
+// ResetCacheCreation1hCost resets all changes to the "cache_creation_1h_cost" field.
+func (m *UsageLogMutation) ResetCacheCreation1hCost() {
+	m.cache_creation_1h_cost = nil
+	m.addcache_creation_1h_cost = nil
+	delete(m.clearedFields, usagelog.FieldCacheCreation1hCost)
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (m *UsageLogMutation) SetCacheReadCost(f float64) {
 	m.cache_read_cost = &f
@@ -46321,6 +46629,71 @@ func (m *UsageLogMutation) AddedCacheReadCost() (r float64, exists bool) {
 func (m *UsageLogMutation) ResetCacheReadCost() {
 	m.cache_read_cost = nil
 	m.addcache_read_cost = nil
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (m *UsageLogMutation) SetPricingSnapshot(j jsontext.Value) {
+	m.pricing_snapshot = &j
+	m.appendpricing_snapshot = nil
+}
+
+// PricingSnapshot returns the value of the "pricing_snapshot" field in the mutation.
+func (m *UsageLogMutation) PricingSnapshot() (r jsontext.Value, exists bool) {
+	v := m.pricing_snapshot
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldPricingSnapshot returns the old "pricing_snapshot" field's value of the UsageLog entity.
+// If the UsageLog object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UsageLogMutation) OldPricingSnapshot(ctx context.Context) (v jsontext.Value, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldPricingSnapshot is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldPricingSnapshot requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldPricingSnapshot: %w", err)
+	}
+	return oldValue.PricingSnapshot, nil
+}
+
+// AppendPricingSnapshot adds j to the "pricing_snapshot" field.
+func (m *UsageLogMutation) AppendPricingSnapshot(j jsontext.Value) {
+	m.appendpricing_snapshot = append(m.appendpricing_snapshot, j...)
+}
+
+// AppendedPricingSnapshot returns the list of values that were appended to the "pricing_snapshot" field in this mutation.
+func (m *UsageLogMutation) AppendedPricingSnapshot() (jsontext.Value, bool) {
+	if len(m.appendpricing_snapshot) == 0 {
+		return nil, false
+	}
+	return m.appendpricing_snapshot, true
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (m *UsageLogMutation) ClearPricingSnapshot() {
+	m.pricing_snapshot = nil
+	m.appendpricing_snapshot = nil
+	m.clearedFields[usagelog.FieldPricingSnapshot] = struct{}{}
+}
+
+// PricingSnapshotCleared returns if the "pricing_snapshot" field was cleared in this mutation.
+func (m *UsageLogMutation) PricingSnapshotCleared() bool {
+	_, ok := m.clearedFields[usagelog.FieldPricingSnapshot]
+	return ok
+}
+
+// ResetPricingSnapshot resets all changes to the "pricing_snapshot" field.
+func (m *UsageLogMutation) ResetPricingSnapshot() {
+	m.pricing_snapshot = nil
+	m.appendpricing_snapshot = nil
+	delete(m.clearedFields, usagelog.FieldPricingSnapshot)
 }
 
 // SetTotalCost sets the "total_cost" field.
@@ -47475,6 +47848,55 @@ func (m *UsageLogMutation) ResetCreatedAt() {
 	m.created_at = nil
 }
 
+// SetTraceID sets the "trace_id" field.
+func (m *UsageLogMutation) SetTraceID(s string) {
+	m.trace_id = &s
+}
+
+// TraceID returns the value of the "trace_id" field in the mutation.
+func (m *UsageLogMutation) TraceID() (r string, exists bool) {
+	v := m.trace_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldTraceID returns the old "trace_id" field's value of the UsageLog entity.
+// If the UsageLog object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *UsageLogMutation) OldTraceID(ctx context.Context) (v *string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldTraceID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldTraceID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldTraceID: %w", err)
+	}
+	return oldValue.TraceID, nil
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (m *UsageLogMutation) ClearTraceID() {
+	m.trace_id = nil
+	m.clearedFields[usagelog.FieldTraceID] = struct{}{}
+}
+
+// TraceIDCleared returns if the "trace_id" field was cleared in this mutation.
+func (m *UsageLogMutation) TraceIDCleared() bool {
+	_, ok := m.clearedFields[usagelog.FieldTraceID]
+	return ok
+}
+
+// ResetTraceID resets all changes to the "trace_id" field.
+func (m *UsageLogMutation) ResetTraceID() {
+	m.trace_id = nil
+	delete(m.clearedFields, usagelog.FieldTraceID)
+}
+
 // ClearUser clears the "user" edge to the User entity.
 func (m *UsageLogMutation) ClearUser() {
 	m.cleareduser = true
@@ -47644,7 +48066,7 @@ func (m *UsageLogMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *UsageLogMutation) Fields() []string {
-	fields := make([]string, 0, 49)
+	fields := make([]string, 0, 53)
 	if m.user != nil {
 		fields = append(fields, usagelog.FieldUserID)
 	}
@@ -47723,8 +48145,17 @@ func (m *UsageLogMutation) Fields() []string {
 	if m.cache_creation_cost != nil {
 		fields = append(fields, usagelog.FieldCacheCreationCost)
 	}
+	if m.cache_creation_5m_cost != nil {
+		fields = append(fields, usagelog.FieldCacheCreation5mCost)
+	}
+	if m.cache_creation_1h_cost != nil {
+		fields = append(fields, usagelog.FieldCacheCreation1hCost)
+	}
 	if m.cache_read_cost != nil {
 		fields = append(fields, usagelog.FieldCacheReadCost)
+	}
+	if m.pricing_snapshot != nil {
+		fields = append(fields, usagelog.FieldPricingSnapshot)
 	}
 	if m.total_cost != nil {
 		fields = append(fields, usagelog.FieldTotalCost)
@@ -47792,6 +48223,9 @@ func (m *UsageLogMutation) Fields() []string {
 	if m.created_at != nil {
 		fields = append(fields, usagelog.FieldCreatedAt)
 	}
+	if m.trace_id != nil {
+		fields = append(fields, usagelog.FieldTraceID)
+	}
 	return fields
 }
 
@@ -47852,8 +48286,14 @@ func (m *UsageLogMutation) Field(name string) (ent.Value, bool) {
 		return m.OutputCost()
 	case usagelog.FieldCacheCreationCost:
 		return m.CacheCreationCost()
+	case usagelog.FieldCacheCreation5mCost:
+		return m.CacheCreation5mCost()
+	case usagelog.FieldCacheCreation1hCost:
+		return m.CacheCreation1hCost()
 	case usagelog.FieldCacheReadCost:
 		return m.CacheReadCost()
+	case usagelog.FieldPricingSnapshot:
+		return m.PricingSnapshot()
 	case usagelog.FieldTotalCost:
 		return m.TotalCost()
 	case usagelog.FieldActualCost:
@@ -47898,6 +48338,8 @@ func (m *UsageLogMutation) Field(name string) (ent.Value, bool) {
 		return m.CacheTTLOverridden()
 	case usagelog.FieldCreatedAt:
 		return m.CreatedAt()
+	case usagelog.FieldTraceID:
+		return m.TraceID()
 	}
 	return nil, false
 }
@@ -47959,8 +48401,14 @@ func (m *UsageLogMutation) OldField(ctx context.Context, name string) (ent.Value
 		return m.OldOutputCost(ctx)
 	case usagelog.FieldCacheCreationCost:
 		return m.OldCacheCreationCost(ctx)
+	case usagelog.FieldCacheCreation5mCost:
+		return m.OldCacheCreation5mCost(ctx)
+	case usagelog.FieldCacheCreation1hCost:
+		return m.OldCacheCreation1hCost(ctx)
 	case usagelog.FieldCacheReadCost:
 		return m.OldCacheReadCost(ctx)
+	case usagelog.FieldPricingSnapshot:
+		return m.OldPricingSnapshot(ctx)
 	case usagelog.FieldTotalCost:
 		return m.OldTotalCost(ctx)
 	case usagelog.FieldActualCost:
@@ -48005,6 +48453,8 @@ func (m *UsageLogMutation) OldField(ctx context.Context, name string) (ent.Value
 		return m.OldCacheTTLOverridden(ctx)
 	case usagelog.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
+	case usagelog.FieldTraceID:
+		return m.OldTraceID(ctx)
 	}
 	return nil, fmt.Errorf("unknown UsageLog field %s", name)
 }
@@ -48196,12 +48646,33 @@ func (m *UsageLogMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetCacheCreationCost(v)
 		return nil
+	case usagelog.FieldCacheCreation5mCost:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCacheCreation5mCost(v)
+		return nil
+	case usagelog.FieldCacheCreation1hCost:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCacheCreation1hCost(v)
+		return nil
 	case usagelog.FieldCacheReadCost:
 		v, ok := value.(float64)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetCacheReadCost(v)
+		return nil
+	case usagelog.FieldPricingSnapshot:
+		v, ok := value.(jsontext.Value)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetPricingSnapshot(v)
 		return nil
 	case usagelog.FieldTotalCost:
 		v, ok := value.(float64)
@@ -48357,6 +48828,13 @@ func (m *UsageLogMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetCreatedAt(v)
 		return nil
+	case usagelog.FieldTraceID:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetTraceID(v)
+		return nil
 	}
 	return fmt.Errorf("unknown UsageLog field %s", name)
 }
@@ -48400,6 +48878,12 @@ func (m *UsageLogMutation) AddedFields() []string {
 	}
 	if m.addcache_creation_cost != nil {
 		fields = append(fields, usagelog.FieldCacheCreationCost)
+	}
+	if m.addcache_creation_5m_cost != nil {
+		fields = append(fields, usagelog.FieldCacheCreation5mCost)
+	}
+	if m.addcache_creation_1h_cost != nil {
+		fields = append(fields, usagelog.FieldCacheCreation1hCost)
 	}
 	if m.addcache_read_cost != nil {
 		fields = append(fields, usagelog.FieldCacheReadCost)
@@ -48466,6 +48950,10 @@ func (m *UsageLogMutation) AddedField(name string) (ent.Value, bool) {
 		return m.AddedOutputCost()
 	case usagelog.FieldCacheCreationCost:
 		return m.AddedCacheCreationCost()
+	case usagelog.FieldCacheCreation5mCost:
+		return m.AddedCacheCreation5mCost()
+	case usagelog.FieldCacheCreation1hCost:
+		return m.AddedCacheCreation1hCost()
 	case usagelog.FieldCacheReadCost:
 		return m.AddedCacheReadCost()
 	case usagelog.FieldTotalCost:
@@ -48580,6 +49068,20 @@ func (m *UsageLogMutation) AddField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.AddCacheCreationCost(v)
+		return nil
+	case usagelog.FieldCacheCreation5mCost:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCacheCreation5mCost(v)
+		return nil
+	case usagelog.FieldCacheCreation1hCost:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCacheCreation1hCost(v)
 		return nil
 	case usagelog.FieldCacheReadCost:
 		v, ok := value.(float64)
@@ -48696,6 +49198,15 @@ func (m *UsageLogMutation) ClearedFields() []string {
 	if m.FieldCleared(usagelog.FieldSubscriptionID) {
 		fields = append(fields, usagelog.FieldSubscriptionID)
 	}
+	if m.FieldCleared(usagelog.FieldCacheCreation5mCost) {
+		fields = append(fields, usagelog.FieldCacheCreation5mCost)
+	}
+	if m.FieldCleared(usagelog.FieldCacheCreation1hCost) {
+		fields = append(fields, usagelog.FieldCacheCreation1hCost)
+	}
+	if m.FieldCleared(usagelog.FieldPricingSnapshot) {
+		fields = append(fields, usagelog.FieldPricingSnapshot)
+	}
 	if m.FieldCleared(usagelog.FieldAccountRateMultiplier) {
 		fields = append(fields, usagelog.FieldAccountRateMultiplier)
 	}
@@ -48731,6 +49242,9 @@ func (m *UsageLogMutation) ClearedFields() []string {
 	}
 	if m.FieldCleared(usagelog.FieldVideoDurationSeconds) {
 		fields = append(fields, usagelog.FieldVideoDurationSeconds)
+	}
+	if m.FieldCleared(usagelog.FieldTraceID) {
+		fields = append(fields, usagelog.FieldTraceID)
 	}
 	return fields
 }
@@ -48776,6 +49290,15 @@ func (m *UsageLogMutation) ClearField(name string) error {
 	case usagelog.FieldSubscriptionID:
 		m.ClearSubscriptionID()
 		return nil
+	case usagelog.FieldCacheCreation5mCost:
+		m.ClearCacheCreation5mCost()
+		return nil
+	case usagelog.FieldCacheCreation1hCost:
+		m.ClearCacheCreation1hCost()
+		return nil
+	case usagelog.FieldPricingSnapshot:
+		m.ClearPricingSnapshot()
+		return nil
 	case usagelog.FieldAccountRateMultiplier:
 		m.ClearAccountRateMultiplier()
 		return nil
@@ -48811,6 +49334,9 @@ func (m *UsageLogMutation) ClearField(name string) error {
 		return nil
 	case usagelog.FieldVideoDurationSeconds:
 		m.ClearVideoDurationSeconds()
+		return nil
+	case usagelog.FieldTraceID:
+		m.ClearTraceID()
 		return nil
 	}
 	return fmt.Errorf("unknown UsageLog nullable field %s", name)
@@ -48898,8 +49424,17 @@ func (m *UsageLogMutation) ResetField(name string) error {
 	case usagelog.FieldCacheCreationCost:
 		m.ResetCacheCreationCost()
 		return nil
+	case usagelog.FieldCacheCreation5mCost:
+		m.ResetCacheCreation5mCost()
+		return nil
+	case usagelog.FieldCacheCreation1hCost:
+		m.ResetCacheCreation1hCost()
+		return nil
 	case usagelog.FieldCacheReadCost:
 		m.ResetCacheReadCost()
+		return nil
+	case usagelog.FieldPricingSnapshot:
+		m.ResetPricingSnapshot()
 		return nil
 	case usagelog.FieldTotalCost:
 		m.ResetTotalCost()
@@ -48966,6 +49501,9 @@ func (m *UsageLogMutation) ResetField(name string) error {
 		return nil
 	case usagelog.FieldCreatedAt:
 		m.ResetCreatedAt()
+		return nil
+	case usagelog.FieldTraceID:
+		m.ResetTraceID()
 		return nil
 	}
 	return fmt.Errorf("unknown UsageLog field %s", name)

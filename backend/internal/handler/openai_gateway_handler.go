@@ -255,6 +255,11 @@ func usageRecordContext(parent context.Context, base context.Context) context.Co
 	if clientRequestID, _ := parent.Value(ctxkey.ClientRequestID).(string); strings.TrimSpace(clientRequestID) != "" {
 		base = context.WithValue(base, ctxkey.ClientRequestID, strings.TrimSpace(clientRequestID))
 	}
+	for _, key := range []ctxkey.Key{ctxkey.ConsumerTraceID, ctxkey.MRTraceID, ctxkey.MRRequestID} {
+		if v, ok := parent.Value(key).(string); ok && v != "" {
+			base = context.WithValue(base, key, v)
+		}
+	}
 	if requestID, _ := parent.Value(ctxkey.RequestID).(string); strings.TrimSpace(requestID) != "" {
 		base = context.WithValue(base, ctxkey.RequestID, strings.TrimSpace(requestID))
 	}
@@ -3699,7 +3704,8 @@ func (h *OpenAIGatewayHandler) handleFailoverExhausted(c *gin.Context, failoverE
 	}
 	statusCode := failoverErr.StatusCode
 	responseBody := failoverErr.ResponseBody
-	if statusCode == http.StatusBadRequest && service.IsOpenAICompatibleModelNotFound400(responseBody) && !streamStarted {
+	if ((statusCode == http.StatusBadRequest && service.IsOpenAICompatibleModelNotFound400(responseBody)) ||
+		(statusCode == http.StatusNotFound && service.IsOpenAICompatibleModelNotFound404(responseBody))) && !streamStarted {
 		upstreamMsg := service.SanitizeUpstreamErrorMessage(service.ExtractUpstreamErrorMessage(responseBody))
 		service.SetOpsUpstreamError(c, statusCode, upstreamMsg, "")
 		service.WriteOpenAIUpstreamClientError(c, statusCode, responseBody, upstreamMsg)

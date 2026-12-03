@@ -502,7 +502,7 @@ func isMigrationChecksumCompatible(name, dbChecksum, fileChecksum string) bool {
 
 func validateMigrationExecutionMode(name, content string) (bool, error) {
 	normalizedName := strings.ToLower(strings.TrimSpace(name))
-	upperContent := strings.ToUpper(content)
+	upperContent := strings.ToUpper(stripSQLLiteralsAndComments(content))
 	nonTx := strings.HasSuffix(normalizedName, nonTransactionalMigrationSuffix)
 
 	if !nonTx {
@@ -518,7 +518,7 @@ func validateMigrationExecutionMode(name, content string) (bool, error) {
 
 	statements := splitSQLStatements(content)
 	for _, stmt := range statements {
-		normalizedStmt := strings.ToUpper(stripSQLLineComment(strings.TrimSpace(stmt)))
+		normalizedStmt := strings.ToUpper(stripSQLLiteralsAndComments(strings.TrimSpace(stmt)))
 		if normalizedStmt == "" {
 			continue
 		}

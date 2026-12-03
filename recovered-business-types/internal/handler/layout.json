@@ -1,0 +1,616 @@
+{
+  "PaymentOrderResult": {
+    "Size": 248,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "UserID",
+        "Offset": 8,
+        "Tag": "json:\"user_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Amount",
+        "Offset": 16,
+        "Tag": "json:\"amount\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "PayAmount",
+        "Offset": 24,
+        "Tag": "json:\"pay_amount\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "FeeRate",
+        "Offset": 32,
+        "Tag": "json:\"fee_rate\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "BonusAmount",
+        "Offset": 40,
+        "Tag": "json:\"bonus_amount\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Currency",
+        "Offset": 48,
+        "Tag": "json:\"currency\"",
+        "Type": "string"
+      },
+      {
+        "Name": "PaymentType",
+        "Offset": 64,
+        "Tag": "json:\"payment_type\"",
+        "Type": "string"
+      },
+      {
+        "Name": "OutTradeNo",
+        "Offset": 80,
+        "Tag": "json:\"out_trade_no\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Status",
+        "Offset": 96,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "OrderType",
+        "Offset": 112,
+        "Tag": "json:\"order_type\"",
+        "Type": "string"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 128,
+        "Tag": "json:\"created_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "ExpiresAt",
+        "Offset": 152,
+        "Tag": "json:\"expires_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "PaidAt",
+        "Offset": 176,
+        "Tag": "json:\"paid_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "CompletedAt",
+        "Offset": 184,
+        "Tag": "json:\"completed_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "RefundAmount",
+        "Offset": 192,
+        "Tag": "json:\"refund_amount\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "RefundReason",
+        "Offset": 200,
+        "Tag": "json:\"refund_reason,omitempty\"",
+        "Type": "*string"
+      },
+      {
+        "Name": "RefundRequestedAt",
+        "Offset": 208,
+        "Tag": "json:\"refund_requested_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "RefundRequestedBy",
+        "Offset": 216,
+        "Tag": "json:\"refund_requested_by,omitempty\"",
+        "Type": "*string"
+      },
+      {
+        "Name": "RefundRequestReason",
+        "Offset": 224,
+        "Tag": "json:\"refund_request_reason,omitempty\"",
+        "Type": "*string"
+      },
+      {
+        "Name": "PlanID",
+        "Offset": 232,
+        "Tag": "json:\"plan_id,omitempty\"",
+        "Type": "*int64"
+      },
+      {
+        "Name": "ProviderInstanceID",
+        "Offset": 240,
+        "Tag": "json:\"provider_instance_id,omitempty\"",
+        "Type": "*string"
+      }
+    ]
+  },
+  "modelPlazaOfficialPricing": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "InputPrice",
+        "Offset": 0,
+        "Tag": "json:\"input_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OutputPrice",
+        "Offset": 8,
+        "Tag": "json:\"output_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWritePrice",
+        "Offset": 16,
+        "Tag": "json:\"cache_write_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite1hPrice",
+        "Offset": 24,
+        "Tag": "json:\"cache_write_1h_price,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite12hPrice",
+        "Offset": 32,
+        "Tag": "json:\"cache_write_12h_price,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheReadPrice",
+        "Offset": 40,
+        "Tag": "json:\"cache_read_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "Intervals",
+        "Offset": 48,
+        "Tag": "json:\"intervals,omitempty\"",
+        "Type": "[]handler.userPricingIntervalDTO"
+      }
+    ]
+  },
+  "modelPlazaTimePricing": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Timezone",
+        "Offset": 0,
+        "Tag": "json:\"timezone\"",
+        "Type": "string"
+      },
+      {
+        "Name": "WeekdaysOnly",
+        "Offset": 16,
+        "Tag": "json:\"weekdays_only,omitempty\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "Periods",
+        "Offset": 24,
+        "Tag": "json:\"periods\"",
+        "Type": "[]handler.modelPlazaTimePricingPeriod"
+      }
+    ]
+  },
+  "modelPlazaTimePricingPeriod": {
+    "Size": 40,
+    "Fields": [
+      {
+        "Name": "StartTime",
+        "Offset": 0,
+        "Tag": "json:\"start_time\"",
+        "Type": "string"
+      },
+      {
+        "Name": "EndTime",
+        "Offset": 16,
+        "Tag": "json:\"end_time\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Multiplier",
+        "Offset": 32,
+        "Tag": "json:\"multiplier\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "userPricingIntervalDTO": {
+    "Size": 120,
+    "Fields": [
+      {
+        "Name": "MinTokens",
+        "Offset": 0,
+        "Tag": "json:\"min_tokens\"",
+        "Type": "int"
+      },
+      {
+        "Name": "MaxTokens",
+        "Offset": 8,
+        "Tag": "json:\"max_tokens\"",
+        "Type": "*int"
+      },
+      {
+        "Name": "TierLabel",
+        "Offset": 16,
+        "Tag": "json:\"tier_label,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "InputPrice",
+        "Offset": 32,
+        "Tag": "json:\"input_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OutputPrice",
+        "Offset": 40,
+        "Tag": "json:\"output_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWritePrice",
+        "Offset": 48,
+        "Tag": "json:\"cache_write_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite1hPrice",
+        "Offset": 56,
+        "Tag": "json:\"cache_write_1h_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite12hPrice",
+        "Offset": 64,
+        "Tag": "json:\"cache_write_12h_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheReadPrice",
+        "Offset": 72,
+        "Tag": "json:\"cache_read_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "InputMultiplier",
+        "Offset": 80,
+        "Tag": "json:\"input_multiplier\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OutputMultiplier",
+        "Offset": 88,
+        "Tag": "json:\"output_multiplier\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWriteMultiplier",
+        "Offset": 96,
+        "Tag": "json:\"cache_write_multiplier\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheReadMultiplier",
+        "Offset": 104,
+        "Tag": "json:\"cache_read_multiplier\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "PerRequestPrice",
+        "Offset": 112,
+        "Tag": "json:\"per_request_price\"",
+        "Type": "*float64"
+      }
+    ]
+  },
+  "userSupportedModelPricing": {
+    "Size": 120,
+    "Fields": [
+      {
+        "Name": "BillingMode",
+        "Offset": 0,
+        "Tag": "json:\"billing_mode\"",
+        "Type": "string"
+      },
+      {
+        "Name": "InputPrice",
+        "Offset": 16,
+        "Tag": "json:\"input_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "OutputPrice",
+        "Offset": 24,
+        "Tag": "json:\"output_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWritePrice",
+        "Offset": 32,
+        "Tag": "json:\"cache_write_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite1hPrice",
+        "Offset": 40,
+        "Tag": "json:\"cache_write_1h_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheWrite12hPrice",
+        "Offset": 48,
+        "Tag": "json:\"cache_write_12h_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "CacheReadPrice",
+        "Offset": 56,
+        "Tag": "json:\"cache_read_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "ReasoningEffortMultipliers",
+        "Offset": 64,
+        "Tag": "json:\"reasoning_effort_multipliers,omitempty\"",
+        "Type": "map[string]float64"
+      },
+      {
+        "Name": "ImageInputPrice",
+        "Offset": 72,
+        "Tag": "json:\"image_input_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "ImageOutputPrice",
+        "Offset": 80,
+        "Tag": "json:\"image_output_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "PerRequestPrice",
+        "Offset": 88,
+        "Tag": "json:\"per_request_price\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "Intervals",
+        "Offset": 96,
+        "Tag": "json:\"intervals\"",
+        "Type": "[]handler.userPricingIntervalDTO"
+      }
+    ]
+  },
+  "vendorAlertLogResponse": {
+    "Size": 200,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 8,
+        "Tag": "json:\"created_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "RequestID",
+        "Offset": 32,
+        "Tag": "json:\"request_id,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Phase",
+        "Offset": 48,
+        "Tag": "json:\"phase,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Type",
+        "Offset": 64,
+        "Tag": "json:\"type,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ErrorOwner",
+        "Offset": 80,
+        "Tag": "json:\"error_owner,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ErrorSource",
+        "Offset": 96,
+        "Tag": "json:\"error_source,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Severity",
+        "Offset": 112,
+        "Tag": "json:\"severity,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "StatusCode",
+        "Offset": 128,
+        "Tag": "json:\"status_code\"",
+        "Type": "int"
+      },
+      {
+        "Name": "Platform",
+        "Offset": 136,
+        "Tag": "json:\"platform,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Model",
+        "Offset": 152,
+        "Tag": "json:\"model,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Message",
+        "Offset": 168,
+        "Tag": "json:\"message,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Resolved",
+        "Offset": 184,
+        "Tag": "json:\"resolved\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "ResolvedAt",
+        "Offset": 192,
+        "Tag": "json:\"resolved_at,omitempty\"",
+        "Type": "*time.Time"
+      }
+    ]
+  },
+  "vendorChannelResponse": {
+    "Size": 160,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Name",
+        "Offset": 8,
+        "Tag": "json:\"name\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Description",
+        "Offset": 24,
+        "Tag": "json:\"description\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Status",
+        "Offset": 40,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "BillingModelSource",
+        "Offset": 56,
+        "Tag": "json:\"billing_model_source\"",
+        "Type": "string"
+      },
+      {
+        "Name": "RestrictModels",
+        "Offset": 72,
+        "Tag": "json:\"restrict_models\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "GroupIDs",
+        "Offset": 80,
+        "Tag": "json:\"group_ids\"",
+        "Type": "[]int64"
+      },
+      {
+        "Name": "PricingCount",
+        "Offset": 104,
+        "Tag": "json:\"pricing_count\"",
+        "Type": "int"
+      },
+      {
+        "Name": "ModelCount",
+        "Offset": 112,
+        "Tag": "json:\"model_count\"",
+        "Type": "int"
+      },
+      {
+        "Name": "MappingCount",
+        "Offset": 120,
+        "Tag": "json:\"mapping_count\"",
+        "Type": "int"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 128,
+        "Tag": "json:\"created_at\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UpdatedAt",
+        "Offset": 144,
+        "Tag": "json:\"updated_at\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "vendorMixedChannelCheckRequest": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Platform",
+        "Offset": 0,
+        "Tag": "json:\"platform\" binding:\"required\"",
+        "Type": "string"
+      },
+      {
+        "Name": "GroupIDs",
+        "Offset": 16,
+        "Tag": "json:\"group_ids\"",
+        "Type": "[]int64"
+      },
+      {
+        "Name": "AccountID",
+        "Offset": 40,
+        "Tag": "json:\"account_id\"",
+        "Type": "*int64"
+      }
+    ]
+  },
+  "vendorUsageResponse": {
+    "Size": 40,
+    "Fields": [
+      {
+        "Name": "Period",
+        "Offset": 0,
+        "Tag": "json:\"period\"",
+        "Type": "string"
+      },
+      {
+        "Name": "TotalCost",
+        "Offset": 16,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 24,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCount",
+        "Offset": 32,
+        "Tag": "json:\"account_count\"",
+        "Type": "int64"
+      }
+    ]
+  }
+}

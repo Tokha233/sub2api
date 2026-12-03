@@ -1,0 +1,1635 @@
+{
+  "AccountScope": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "AdminID",
+        "Offset": 0,
+        "Tag": "json:\"admin_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "VendorID",
+        "Offset": 8,
+        "Tag": "json:\"vendor_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "AccountID",
+        "Offset": 16,
+        "Tag": "json:\"account_id\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "AccountStats": {
+    "Size": 64,
+    "Fields": [
+      {
+        "Name": "Requests",
+        "Offset": 0,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 8,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 16,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "StandardCost",
+        "Offset": 24,
+        "Tag": "json:\"standard_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "UserCost",
+        "Offset": 32,
+        "Tag": "json:\"user_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 40,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "StandardCostIncludingZeroOutput",
+        "Offset": 48,
+        "Tag": "json:\"standard_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "UserCostIncludingZeroOutput",
+        "Offset": 56,
+        "Tag": "json:\"user_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "AccountUsageHistory": {
+    "Size": 104,
+    "Fields": [
+      {
+        "Name": "Date",
+        "Offset": 0,
+        "Tag": "json:\"date\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Label",
+        "Offset": 16,
+        "Tag": "json:\"label\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 32,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 40,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 48,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "StandardCost",
+        "Offset": 56,
+        "Tag": "json:\"standard_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 64,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "UserCost",
+        "Offset": 72,
+        "Tag": "json:\"user_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "StandardCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"standard_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "UserCostIncludingZeroOutput",
+        "Offset": 96,
+        "Tag": "json:\"user_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "BatchUserUsageStats": {
+    "Size": 64,
+    "Fields": [
+      {
+        "Name": "UserID",
+        "Offset": 0,
+        "Tag": "json:\"user_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayActualCost",
+        "Offset": 8,
+        "Tag": "json:\"today_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 16,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCostIncludingZeroOutput",
+        "Offset": 24,
+        "Tag": "json:\"today_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 32,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ByPlatform",
+        "Offset": 40,
+        "Tag": "json:\"by_platform,omitempty\"",
+        "Type": "[]usagestats.PlatformUsage"
+      }
+    ]
+  },
+  "DashboardAdminScopeOption": {
+    "Size": 56,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Username",
+        "Offset": 8,
+        "Tag": "json:\"username\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Email",
+        "Offset": 24,
+        "Tag": "json:\"email\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Name",
+        "Offset": 40,
+        "Tag": "json:\"name\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "DashboardScopeOption": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Name",
+        "Offset": 8,
+        "Tag": "json:\"name\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "DashboardScopeOptions": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "Admins",
+        "Offset": 0,
+        "Tag": "json:\"admins\"",
+        "Type": "[]usagestats.DashboardAdminScopeOption"
+      },
+      {
+        "Name": "Vendors",
+        "Offset": 24,
+        "Tag": "json:\"vendors\"",
+        "Type": "[]usagestats.DashboardScopeOption"
+      },
+      {
+        "Name": "Accounts",
+        "Offset": 48,
+        "Tag": "json:\"accounts\"",
+        "Type": "[]usagestats.DashboardScopeOption"
+      }
+    ]
+  },
+  "DashboardStats": {
+    "Size": 328,
+    "Fields": [
+      {
+        "Name": "TotalUsers",
+        "Offset": 0,
+        "Tag": "json:\"total_users\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayNewUsers",
+        "Offset": 8,
+        "Tag": "json:\"today_new_users\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "ActiveUsers",
+        "Offset": 16,
+        "Tag": "json:\"active_users\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "HourlyActiveUsers",
+        "Offset": 24,
+        "Tag": "json:\"hourly_active_users\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "StatsUpdatedAt",
+        "Offset": 32,
+        "Tag": "json:\"stats_updated_at\"",
+        "Type": "string"
+      },
+      {
+        "Name": "StatsStale",
+        "Offset": 48,
+        "Tag": "json:\"stats_stale\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "TotalAPIKeys",
+        "Offset": 56,
+        "Tag": "json:\"total_api_keys\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "ActiveAPIKeys",
+        "Offset": 64,
+        "Tag": "json:\"active_api_keys\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalAccounts",
+        "Offset": 72,
+        "Tag": "json:\"total_accounts\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "NormalAccounts",
+        "Offset": 80,
+        "Tag": "json:\"normal_accounts\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "ErrorAccounts",
+        "Offset": 88,
+        "Tag": "json:\"error_accounts\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "RateLimitAccounts",
+        "Offset": 96,
+        "Tag": "json:\"ratelimit_accounts\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OverloadAccounts",
+        "Offset": 104,
+        "Tag": "json:\"overload_accounts\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalRequests",
+        "Offset": 112,
+        "Tag": "json:\"total_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalInputTokens",
+        "Offset": 120,
+        "Tag": "json:\"total_input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalOutputTokens",
+        "Offset": 128,
+        "Tag": "json:\"total_output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheCreationTokens",
+        "Offset": 136,
+        "Tag": "json:\"total_cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheReadTokens",
+        "Offset": 144,
+        "Tag": "json:\"total_cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 152,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCost",
+        "Offset": 160,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 168,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalAccountCost",
+        "Offset": 176,
+        "Tag": "json:\"total_account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 184,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 192,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalAccountCostIncludingZeroOutput",
+        "Offset": 200,
+        "Tag": "json:\"total_account_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayRequests",
+        "Offset": 208,
+        "Tag": "json:\"today_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayInputTokens",
+        "Offset": 216,
+        "Tag": "json:\"today_input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayOutputTokens",
+        "Offset": 224,
+        "Tag": "json:\"today_output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCacheCreationTokens",
+        "Offset": 232,
+        "Tag": "json:\"today_cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCacheReadTokens",
+        "Offset": 240,
+        "Tag": "json:\"today_cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayTokens",
+        "Offset": 248,
+        "Tag": "json:\"today_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCost",
+        "Offset": 256,
+        "Tag": "json:\"today_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCost",
+        "Offset": 264,
+        "Tag": "json:\"today_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayAccountCost",
+        "Offset": 272,
+        "Tag": "json:\"today_account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayCostIncludingZeroOutput",
+        "Offset": 280,
+        "Tag": "json:\"today_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCostIncludingZeroOutput",
+        "Offset": 288,
+        "Tag": "json:\"today_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayAccountCostIncludingZeroOutput",
+        "Offset": 296,
+        "Tag": "json:\"today_account_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AverageDurationMs",
+        "Offset": 304,
+        "Tag": "json:\"average_duration_ms\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Rpm",
+        "Offset": 312,
+        "Tag": "json:\"rpm\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tpm",
+        "Offset": 320,
+        "Tag": "json:\"tpm\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "EndpointStat": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "Endpoint",
+        "Offset": 0,
+        "Tag": "json:\"endpoint\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 16,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 24,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 32,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 40,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 48,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 56,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 64,
+        "Tag": "json:\"account_cost,omitempty\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "GroupStat": {
+    "Size": 88,
+    "Fields": [
+      {
+        "Name": "GroupID",
+        "Offset": 0,
+        "Tag": "json:\"group_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "GroupName",
+        "Offset": 8,
+        "Tag": "json:\"group_name\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 24,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 32,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 40,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 48,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 56,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 64,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 72,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "GroupUsageSummary": {
+    "Size": 56,
+    "Fields": [
+      {
+        "Name": "GroupID",
+        "Offset": 0,
+        "Tag": "json:\"group_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCost",
+        "Offset": 8,
+        "Tag": "json:\"today_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "YesterdayCost",
+        "Offset": 16,
+        "Tag": "json:\"yesterday_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCost",
+        "Offset": 24,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayCostIncludingZeroOutput",
+        "Offset": 32,
+        "Tag": "json:\"today_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "YesterdayCostIncludingZeroOutput",
+        "Offset": 40,
+        "Tag": "json:\"yesterday_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 48,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "ModelStat": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "Model",
+        "Offset": 0,
+        "Tag": "json:\"model\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 16,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "InputTokens",
+        "Offset": 24,
+        "Tag": "json:\"input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OutputTokens",
+        "Offset": 32,
+        "Tag": "json:\"output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheCreationTokens",
+        "Offset": 40,
+        "Tag": "json:\"cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheReadTokens",
+        "Offset": 48,
+        "Tag": "json:\"cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 56,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 64,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 72,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 80,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 96,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 104,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "PlatformDashboardStats": {
+    "Size": 80,
+    "Fields": [
+      {
+        "Name": "Platform",
+        "Offset": 0,
+        "Tag": "json:\"platform\"",
+        "Type": "string"
+      },
+      {
+        "Name": "TotalRequests",
+        "Offset": 16,
+        "Tag": "json:\"total_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 24,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 32,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 40,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayRequests",
+        "Offset": 48,
+        "Tag": "json:\"today_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayTokens",
+        "Offset": 56,
+        "Tag": "json:\"today_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayActualCost",
+        "Offset": 64,
+        "Tag": "json:\"today_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCostIncludingZeroOutput",
+        "Offset": 72,
+        "Tag": "json:\"today_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "PlatformUsage": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Platform",
+        "Offset": 0,
+        "Tag": "json:\"platform\"",
+        "Type": "string"
+      },
+      {
+        "Name": "TodayActualCost",
+        "Offset": 16,
+        "Tag": "json:\"today_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 24,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCostIncludingZeroOutput",
+        "Offset": 32,
+        "Tag": "json:\"today_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 40,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "TrendDataPoint": {
+    "Size": 96,
+    "Fields": [
+      {
+        "Name": "Date",
+        "Offset": 0,
+        "Tag": "json:\"date\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 16,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "InputTokens",
+        "Offset": 24,
+        "Tag": "json:\"input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OutputTokens",
+        "Offset": 32,
+        "Tag": "json:\"output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheCreationTokens",
+        "Offset": 40,
+        "Tag": "json:\"cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheReadTokens",
+        "Offset": 48,
+        "Tag": "json:\"cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 56,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 64,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 72,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "UsageLogFilters": {
+    "Size": 200,
+    "Fields": [
+      {
+        "Name": "UserID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "APIKeyID",
+        "Offset": 8,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "AccountID",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "GroupID",
+        "Offset": 24,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "AccountScope",
+        "Offset": 32,
+        "Tag": "json:\"account_scope\"",
+        "Type": "usagestats.AccountScope"
+      },
+      {
+        "Name": "RequestID",
+        "Offset": 56,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "TraceID",
+        "Offset": 72,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Model",
+        "Offset": 88,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "ModelFilterSource",
+        "Offset": 104,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "RequestType",
+        "Offset": 120,
+        "Tag": "",
+        "Type": "*int16"
+      },
+      {
+        "Name": "Stream",
+        "Offset": 128,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "NativeCompactionV2",
+        "Offset": 136,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "BillingType",
+        "Offset": 144,
+        "Tag": "",
+        "Type": "*int8"
+      },
+      {
+        "Name": "BillingMode",
+        "Offset": 152,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "UpstreamModelMismatch",
+        "Offset": 168,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "StartTime",
+        "Offset": 176,
+        "Tag": "",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "EndTime",
+        "Offset": 184,
+        "Tag": "",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "ExactTotal",
+        "Offset": 192,
+        "Tag": "",
+        "Type": "bool"
+      }
+    ]
+  },
+  "UsageStats": {
+    "Size": 184,
+    "Fields": [
+      {
+        "Name": "TotalRequests",
+        "Offset": 0,
+        "Tag": "json:\"total_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalInputTokens",
+        "Offset": 8,
+        "Tag": "json:\"total_input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalOutputTokens",
+        "Offset": 16,
+        "Tag": "json:\"total_output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheTokens",
+        "Offset": 24,
+        "Tag": "json:\"total_cache_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheCreationTokens",
+        "Offset": 32,
+        "Tag": "json:\"total_cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheReadTokens",
+        "Offset": 40,
+        "Tag": "json:\"total_cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 48,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCost",
+        "Offset": 56,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 64,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalAccountCost",
+        "Offset": 72,
+        "Tag": "json:\"total_account_cost,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalAccountCostIncludingZeroOutput",
+        "Offset": 96,
+        "Tag": "json:\"total_account_cost_including_zero_output,omitempty\"",
+        "Type": "*float64"
+      },
+      {
+        "Name": "AverageDurationMs",
+        "Offset": 104,
+        "Tag": "json:\"average_duration_ms\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Endpoints",
+        "Offset": 112,
+        "Tag": "json:\"endpoints,omitempty\"",
+        "Type": "[]usagestats.EndpointStat"
+      },
+      {
+        "Name": "UpstreamEndpoints",
+        "Offset": 136,
+        "Tag": "json:\"upstream_endpoints,omitempty\"",
+        "Type": "[]usagestats.EndpointStat"
+      },
+      {
+        "Name": "EndpointPaths",
+        "Offset": 160,
+        "Tag": "json:\"endpoint_paths,omitempty\"",
+        "Type": "[]usagestats.EndpointStat"
+      }
+    ]
+  },
+  "UserBreakdownDimension": {
+    "Size": 208,
+    "Fields": [
+      {
+        "Name": "GroupID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "Model",
+        "Offset": 8,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "FilterModel",
+        "Offset": 24,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "ModelType",
+        "Offset": 40,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "Endpoint",
+        "Offset": 56,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "EndpointType",
+        "Offset": 72,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "UserID",
+        "Offset": 88,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "APIKeyID",
+        "Offset": 96,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "AccountID",
+        "Offset": 104,
+        "Tag": "",
+        "Type": "int64"
+      },
+      {
+        "Name": "AccountScope",
+        "Offset": 112,
+        "Tag": "",
+        "Type": "usagestats.AccountScope"
+      },
+      {
+        "Name": "RequestType",
+        "Offset": 136,
+        "Tag": "",
+        "Type": "*int16"
+      },
+      {
+        "Name": "Stream",
+        "Offset": 144,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "NativeCompactionV2",
+        "Offset": 152,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "BillingType",
+        "Offset": 160,
+        "Tag": "",
+        "Type": "*int8"
+      },
+      {
+        "Name": "BillingMode",
+        "Offset": 168,
+        "Tag": "",
+        "Type": "string"
+      },
+      {
+        "Name": "UpstreamModelMismatch",
+        "Offset": 184,
+        "Tag": "",
+        "Type": "*bool"
+      },
+      {
+        "Name": "SortBy",
+        "Offset": 192,
+        "Tag": "",
+        "Type": "string"
+      }
+    ]
+  },
+  "UserBreakdownItem": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "UserID",
+        "Offset": 0,
+        "Tag": "json:\"user_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Email",
+        "Offset": 8,
+        "Tag": "json:\"email\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 24,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "InputTokens",
+        "Offset": 32,
+        "Tag": "json:\"input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OutputTokens",
+        "Offset": 40,
+        "Tag": "json:\"output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheTokens",
+        "Offset": 48,
+        "Tag": "json:\"cache_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 56,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 64,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 72,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 80,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 96,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 104,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "UserDashboardStats": {
+    "Size": 224,
+    "Fields": [
+      {
+        "Name": "TotalAPIKeys",
+        "Offset": 0,
+        "Tag": "json:\"total_api_keys\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "ActiveAPIKeys",
+        "Offset": 8,
+        "Tag": "json:\"active_api_keys\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalRequests",
+        "Offset": 16,
+        "Tag": "json:\"total_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalInputTokens",
+        "Offset": 24,
+        "Tag": "json:\"total_input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalOutputTokens",
+        "Offset": 32,
+        "Tag": "json:\"total_output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheCreationTokens",
+        "Offset": 40,
+        "Tag": "json:\"total_cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCacheReadTokens",
+        "Offset": 48,
+        "Tag": "json:\"total_cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 56,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalCost",
+        "Offset": 64,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 72,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayRequests",
+        "Offset": 96,
+        "Tag": "json:\"today_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayInputTokens",
+        "Offset": 104,
+        "Tag": "json:\"today_input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayOutputTokens",
+        "Offset": 112,
+        "Tag": "json:\"today_output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCacheCreationTokens",
+        "Offset": 120,
+        "Tag": "json:\"today_cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCacheReadTokens",
+        "Offset": 128,
+        "Tag": "json:\"today_cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayTokens",
+        "Offset": 136,
+        "Tag": "json:\"today_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TodayCost",
+        "Offset": 144,
+        "Tag": "json:\"today_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCost",
+        "Offset": 152,
+        "Tag": "json:\"today_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayCostIncludingZeroOutput",
+        "Offset": 160,
+        "Tag": "json:\"today_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayActualCostIncludingZeroOutput",
+        "Offset": 168,
+        "Tag": "json:\"today_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AverageDurationMs",
+        "Offset": 176,
+        "Tag": "json:\"average_duration_ms\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Rpm",
+        "Offset": 184,
+        "Tag": "json:\"rpm\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tpm",
+        "Offset": 192,
+        "Tag": "json:\"tpm\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "ByPlatform",
+        "Offset": 200,
+        "Tag": "json:\"by_platform,omitempty\"",
+        "Type": "[]usagestats.PlatformDashboardStats"
+      }
+    ]
+  },
+  "UserSpendingRankingItem": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "UserID",
+        "Offset": 0,
+        "Tag": "json:\"user_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Email",
+        "Offset": 8,
+        "Tag": "json:\"email\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Username",
+        "Offset": 24,
+        "Tag": "json:\"username\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 40,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 48,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 56,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 64,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "UserSpendingRankingResponse": {
+    "Size": 56,
+    "Fields": [
+      {
+        "Name": "Ranking",
+        "Offset": 0,
+        "Tag": "json:\"ranking\"",
+        "Type": "[]usagestats.UserSpendingRankingItem"
+      },
+      {
+        "Name": "TotalActualCost",
+        "Offset": 24,
+        "Tag": "json:\"total_actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalActualCostIncludingZeroOutput",
+        "Offset": 32,
+        "Tag": "json:\"total_actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalRequests",
+        "Offset": 40,
+        "Tag": "json:\"total_requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 48,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "UserUsageTrendPoint": {
+    "Size": 104,
+    "Fields": [
+      {
+        "Name": "Date",
+        "Offset": 0,
+        "Tag": "json:\"date\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UserID",
+        "Offset": 16,
+        "Tag": "json:\"user_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Email",
+        "Offset": 24,
+        "Tag": "json:\"email\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Username",
+        "Offset": 40,
+        "Tag": "json:\"username\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 56,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 64,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 72,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 80,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 96,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  }
+}

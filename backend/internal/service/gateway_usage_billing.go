@@ -1274,13 +1274,16 @@ func (usage ClaudeUsage) billingUsageTokens() UsageTokens {
 		creationTokens = max(usage.CacheCreation5mTokens, 0) + max(usage.CacheCreation1hTokens, 0)
 	}
 	tokens := UsageTokens{
-		InputTokens:           usage.InputTokens,
-		OutputTokens:          usage.OutputTokens,
-		CacheCreationTokens:   creationTokens,
-		CacheReadTokens:       usage.CacheReadInputTokens,
-		CacheCreation5mTokens: usage.CacheCreation5mTokens,
-		CacheCreation1hTokens: usage.CacheCreation1hTokens,
-		ImageOutputTokens:     usage.ImageOutputTokens,
+		InputTokens:            usage.InputTokens,
+		ImageInputTokens:       usage.ImageInputTokens,
+		OutputTokens:           usage.OutputTokens,
+		CacheCreationTokens:    creationTokens,
+		CacheReadTokens:        usage.CacheReadInputTokens,
+		CacheCreation5mTokens:  usage.CacheCreation5mTokens,
+		CacheCreation1hTokens:  usage.CacheCreation1hTokens,
+		CacheCreation30mTokens: usage.CacheCreation30mInputTokens,
+		CacheCreation12hTokens: usage.CacheCreation12hInputTokens,
+		ImageOutputTokens:      usage.ImageOutputTokens,
 	}
 	return tokens
 }
@@ -1356,6 +1359,9 @@ func (s *GatewayService) buildRecordUsageLog(
 		APIKeyID:                 apiKey.ID,
 		AccountID:                account.ID,
 		RequestID:                requestID,
+		TraceID:                  usageTraceIDOrContext(ctx, ""),
+		MRTraceID:                usageMRCorrelationOrContext(ctx, nil, ctxkey.MRTraceID),
+		MRRequestID:              usageMRCorrelationOrContext(ctx, nil, ctxkey.MRRequestID),
 		UpstreamRequestID:        usageUpstreamRequestIDPtr(account, result.UpstreamHeaders, false),
 		Model:                    result.Model,
 		RequestedModel:           requestedModel,
@@ -1368,11 +1374,14 @@ func (s *GatewayService) buildRecordUsageLog(
 		InboundEndpoint:          optionalTrimmedStringPtr(input.InboundEndpoint),
 		UpstreamEndpoint:         optionalTrimmedStringPtr(input.UpstreamEndpoint),
 		InputTokens:              result.Usage.InputTokens,
+		ImageInputTokens:         result.Usage.ImageInputTokens,
 		OutputTokens:             result.Usage.OutputTokens,
 		CacheCreationTokens:      result.Usage.CacheCreationInputTokens,
 		CacheReadTokens:          result.Usage.CacheReadInputTokens,
 		CacheCreation5mTokens:    result.Usage.CacheCreation5mTokens,
 		CacheCreation1hTokens:    result.Usage.CacheCreation1hTokens,
+		CacheCreation30mTokens:   result.Usage.CacheCreation30mInputTokens,
+		CacheCreation12hTokens:   result.Usage.CacheCreation12hInputTokens,
 		ImageOutputTokens:        result.Usage.ImageOutputTokens,
 		RateMultiplier:           multiplier,
 		AccountRateMultiplier:    &accountRateMultiplier,
@@ -1401,10 +1410,16 @@ func (s *GatewayService) buildRecordUsageLog(
 		usageLog.RateMultiplier = imageMultiplier
 	}
 	if cost != nil {
+		usageLog.PricingSnapshot = cost.PricingSnapshot
 		usageLog.InputCost = cost.InputCost
+		usageLog.ImageInputCost = cost.ImageInputCost
 		usageLog.OutputCost = cost.OutputCost
 		usageLog.ImageOutputCost = cost.ImageOutputCost
 		usageLog.CacheCreationCost = cost.CacheCreationCost
+		if cost.CacheCreationCostsKnown {
+			shortCost, longCost := cost.CacheCreation5mCost, cost.CacheCreation1hCost
+			usageLog.CacheCreation5mCost, usageLog.CacheCreation1hCost = &shortCost, &longCost
+		}
 		usageLog.CacheReadCost = cost.CacheReadCost
 		usageLog.TotalCost = cost.TotalCost
 		usageLog.ActualCost = cost.ActualCost

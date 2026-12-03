@@ -31,6 +31,7 @@ func ClientRequestID() gin.HandlerFunc {
 			}
 			c.Header(clientRequestIDHeader, v)
 			ctx := context.WithValue(c.Request.Context(), ctxkey.ClientRequestID, v)
+			ctx = setConsumerTraceID(c, ctx, v)
 			c.Request = c.Request.WithContext(ctx)
 			c.Next()
 			return
@@ -39,9 +40,22 @@ func ClientRequestID() gin.HandlerFunc {
 		id := uuid.New().String()
 		c.Header(clientRequestIDHeader, id)
 		ctx := context.WithValue(c.Request.Context(), ctxkey.ClientRequestID, id)
+		ctx = setConsumerTraceID(c, ctx, id)
 		requestLogger := logger.FromContext(ctx).With(zap.String("client_request_id", strings.TrimSpace(id)))
 		ctx = logger.IntoContext(ctx, requestLogger)
 		c.Request = c.Request.WithContext(ctx)
 		c.Next()
 	}
+}
+
+func setConsumerTraceID(c *gin.Context, ctx context.Context, clientID string) context.Context {
+	trace := ctxkey.ConsumerTrace(c.GetHeader("X-Consumer-Trace-ID"))
+	if trace == "" {
+		trace = ctxkey.ConsumerTrace("ccg-" + strings.TrimSpace(clientID))
+	}
+	if trace == "" {
+		trace = "ccg-" + uuid.NewString()
+	}
+	c.Header("X-Consumer-Trace-ID", trace)
+	return context.WithValue(ctx, ctxkey.ConsumerTraceID, trace)
 }

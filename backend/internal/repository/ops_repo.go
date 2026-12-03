@@ -395,6 +395,17 @@ LIMIT $` + itoa(len(args)+1) + ` OFFSET $` + itoa(len(args)+2)
 }
 
 func (r *opsRepository) GetErrorLogByID(ctx context.Context, id int64) (*service.OpsErrorLogDetail, error) {
+	return r.getErrorLogByID(ctx, id, nil)
+}
+
+func (r *opsRepository) GetErrorLogByIDForVendor(ctx context.Context, vendorID, id int64) (*service.OpsErrorLogDetail, error) {
+	if vendorID <= 0 {
+		return nil, fmt.Errorf("invalid vendor id")
+	}
+	return r.getErrorLogByID(ctx, id, &vendorID)
+}
+
+func (r *opsRepository) getErrorLogByID(ctx context.Context, id int64, vendorID *int64) (*service.OpsErrorLogDetail, error) {
 	if r == nil || r.db == nil {
 		return nil, fmt.Errorf("nil ops repository")
 	}
@@ -455,8 +466,22 @@ LEFT JOIN users u ON e.user_id = u.id
 LEFT JOIN accounts a ON e.account_id = a.id
 LEFT JOIN groups g ON e.group_id = g.id
 LEFT JOIN api_keys ak ON ak.id = e.api_key_id
-WHERE e.id = $1
-LIMIT 1`
+WHERE e.id = $1`
+	args := []any{id}
+	if vendorID != nil {
+		q += `
+  AND EXISTS (
+    SELECT 1
+    FROM vendor_account_bindings scope_vendor_accounts
+    JOIN accounts scope_vendor_scope_accounts
+      ON scope_vendor_scope_accounts.id = scope_vendor_accounts.account_id
+     AND scope_vendor_scope_accounts.deleted_at IS NULL
+    WHERE scope_vendor_accounts.account_id = e.account_id
+      AND scope_vendor_accounts.vendor_id = $2
+  )`
+		args = append(args, *vendorID)
+	}
+	q += "\nLIMIT 1"
 
 	var out service.OpsErrorLogDetail
 	var statusCode sql.NullInt64
@@ -477,7 +502,7 @@ LIMIT 1`
 	var detailAPIKeyName string
 	var detailAPIKeyDeletedAt sql.NullTime
 
-	err := r.db.QueryRowContext(ctx, q, id).Scan(
+	err := r.db.QueryRowContext(ctx, q, args...).Scan(
 		&out.ID,
 		&out.CreatedAt,
 		&out.Phase,
@@ -938,6 +963,23 @@ func buildOpsErrorLogsWhere(filter *service.OpsErrorLogFilter) (string, []any) {
 	if filter.AccountID != nil && *filter.AccountID > 0 {
 		args = append(args, *filter.AccountID)
 		clauses = append(clauses, "e.account_id = $"+itoa(len(args)))
+	}
+	if filter.AdminID != nil && *filter.AdminID > 0 {
+		args = append(args, *filter.AdminID)
+		clauses = append(clauses, `EXISTS (
+				SELECT 1 FROM accounts scope_accounts
+				WHERE scope_accounts.id = e.account_id
+				  AND scope_accounts.deleted_at IS NULL
+				  AND scope_accounts.created_by = $`+itoa(len(args))+`
+			)`)
+	}
+	if filter.VendorID != nil && *filter.VendorID > 0 {
+		args = append(args, *filter.VendorID)
+		clauses = append(clauses, `EXISTS (
+				SELECT 1 FROM vendor_account_bindings scope_vendor_accounts
+				WHERE scope_vendor_accounts.account_id = e.account_id
+				  AND scope_vendor_accounts.vendor_id = $`+itoa(len(args))+`
+			)`)
 	}
 	if phase := phaseFilter; phase != "" {
 		args = append(args, phase)
