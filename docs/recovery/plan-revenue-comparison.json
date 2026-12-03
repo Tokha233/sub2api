@@ -1,0 +1,117 @@
+{
+  "source_commit": "dc6b2c44898f311d44d24dce79e2adc7e4e2242e",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-plan-revenue",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "d3c02f6081a8db34438c3ade44312eeabe2d54c9807ef65b3270939081646d40",
+  "evidence": "plan-revenue-results.json.gz",
+  "evidence_sha256": "3022a79a622de2291006b3d17b8f906c6b1a4236cae61c3c2f5b79f16ca30b3f",
+  "new_source_entries": {
+    "AdminPaymentPlansView-B4i-R3So.js": {
+      "vreference": "069874a4871b5c93797089514963793f335e1d989ba5985ca781ee30034e2ec0",
+      "latest": "8dd7d5c13a53bc1d01317b3d4b8e3f6612d5da598ae61e7dfde1d99328c1b4a3"
+    },
+    "AdminPaymentDashboardView-dcOhRyGW.js": {
+      "vreference": "c35c724b34d9bea236cccbc2cb293b7c1197a16f0879a1dfde45031bdb7af08d",
+      "latest": "e80d2180dfce0496c3ee272137ef4fc506b645d38e5abb85ac3481474f0fed2e"
+    },
+    "LoadingSpinner-QBNI-TwV.js": {
+      "vreference": "654331845bc138c14eee914ebae114cee36a52e6a99ff5862bd75cedabb105da",
+      "latest": "79e97ac94441bc742088e8696d803e8ffdec9606bc2f395aae5f1e994ede9174"
+    }
+  },
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "editable_javascript_files": 73,
+  "vue_entries": 28,
+  "typescript_entries": 13,
+  "previous_recompiled_entries_identical": 38,
+  "runtime_routes": {
+    "present_in_both": 882,
+    "shared_same_handler_name": 805,
+    "only_deployed": 115,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 44,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "synthetic_historic_orders": 22,
+  "settled_window": {
+    "CNY": 81.65
+  },
+  "period_total": {
+    "1": {
+      "CNY": 81.65,
+      "USD": 1266
+    },
+    "7": {
+      "CNY": 81.65,
+      "EUR": 17.81,
+      "USD": 1269.14
+    },
+    "30": {
+      "CNY": 81.65,
+      "EUR": 51.28,
+      "JPY": 1300,
+      "USD": 1269.14
+    },
+    "90": {
+      "CNY": 81.65,
+      "EUR": 51.28,
+      "JPY": 2800,
+      "USD": 1281.35
+    }
+  },
+  "plan_preview": "CNY channel charge preview: ¥86.38 (2.5% fee included: ¥88.54)",
+  "permissions": {
+    "guest GET /dashboard": 401,
+    "customer GET /dashboard": 403,
+    "guest GET /plans": 401,
+    "customer GET /plans": 403,
+    "guest POST /plans": 401,
+    "customer POST /plans": 403
+  },
+  "spinner_variants": 17,
+  "frontend_tests": 25,
+  "go_tests": 46,
+  "scope": "No-NIC guest, two real executables and independent test databases. Ordinary six-order mock-merchant settlement and browser plan CRUD. Historical dates and additional currencies used seeded test rows. Ranking ties and exact midnight boundary untested."
+}
