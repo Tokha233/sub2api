@@ -184,3 +184,9 @@ func (r *alertWebhookRepository) DeleteRule(ctx context.Context, id int64) error
 	_, err := r.db.ExecContext(ctx, `DELETE FROM alert_rules WHERE id = $1`, id)
 	return err
 }
+
+func (r *alertWebhookRepository) CreateDeliveryLog(ctx context.Context, v *model.AlertDeliveryLog) error {
+	_, err := r.db.ExecContext(ctx, `INSERT INTO alert_delivery_logs(rule_id,channel_id,payload_json,status,http_status,response_body,elapsed_ms,error_msg)
+ VALUES($1,$2,$3::jsonb,$4,$5,$6,$7,$8)`, v.RuleID, v.ChannelID, v.PayloadJSON, v.Status, v.HTTPStatus, v.ResponseBody, v.ElapsedMS, v.ErrorMsg)
+	return err
+}

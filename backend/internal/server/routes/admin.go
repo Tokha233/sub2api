@@ -78,6 +78,7 @@ func RegisterAdminRoutes(
 		admin.GET("/alerts/channels", h.Admin.AlertWebhook.ListChannels)
 		admin.POST("/alerts/channels", h.Admin.AlertWebhook.CreateChannel)
 		admin.PUT("/alerts/channels/:id", h.Admin.AlertWebhook.UpdateChannel)
+		admin.POST("/alerts/channels/:id/test", h.Admin.AlertWebhook.TestChannel)
 		admin.DELETE("/alerts/channels/:id", h.Admin.AlertWebhook.DeleteChannel)
 		admin.GET("/alerts/rules", h.Admin.AlertWebhook.ListRules)
 		admin.POST("/alerts/rules", h.Admin.AlertWebhook.CreateRule)

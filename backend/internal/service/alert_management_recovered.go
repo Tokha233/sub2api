@@ -3,6 +3,9 @@ package service
 import (
 	"context"
 	"errors"
+	"net/http"
+
+	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/Wei-Shaw/sub2api/internal/model"
 )
 
@@ -17,12 +20,17 @@ type AlertWebhookRepository interface {
 	CreateRule(context.Context, *model.AlertRule) error
 	UpdateRule(context.Context, *model.AlertRule) error
 	DeleteRule(context.Context, int64) error
+	CreateDeliveryLog(context.Context, *model.AlertDeliveryLog) error
 	ListDeliveryLogs(context.Context, model.AlertDeliveryLogFilter) ([]*model.AlertDeliveryLog, int64, error)
 }
-type AlertWebhookService struct{ repo AlertWebhookRepository }
+type AlertWebhookService struct {
+	repo   AlertWebhookRepository
+	client *http.Client
+	policy config.URLAllowlistConfig
+}
 
 func NewAlertWebhookService(repo AlertWebhookRepository) *AlertWebhookService {
-	return &AlertWebhookService{repo: repo}
+	return ProvideAlertWebhookService(repo, nil)
 }
 func (s *AlertWebhookService) ListDeliveryLogs(ctx context.Context, f model.AlertDeliveryLogFilter) ([]*model.AlertDeliveryLog, int64, error) {
 	return s.repo.ListDeliveryLogs(ctx, f)

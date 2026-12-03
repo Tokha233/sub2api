@@ -71,7 +71,6 @@ func (h *AlertWebhookHandler) ListChannels(c *gin.Context) {
 	response.Success(c, items)
 }
 
-
 func (h *AlertWebhookHandler) CreateChannel(c *gin.Context) {
 	v := &model.AlertWebhookChannel{Enabled: true}
 	var req createAlertChannelRequest
@@ -92,7 +91,6 @@ func (h *AlertWebhookHandler) CreateChannel(c *gin.Context) {
 	}
 	response.Success(c, v)
 }
-
 
 func (h *AlertWebhookHandler) UpdateChannel(c *gin.Context) {
 	id, ok := alertPathID(c, "channel")
@@ -255,4 +253,16 @@ func (h *AlertWebhookHandler) DeleteRule(c *gin.Context) {
 		return
 	}
 	response.Success(c, gin.H{"message": "rule deleted"})
+}
+
+func (h *AlertWebhookHandler) TestChannel(c *gin.Context) {
+	id, ok := alertPathID(c, "channel")
+	if !ok {
+		return
+	}
+	if err := h.s.TestChannel(c.Request.Context(), id); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"message": "test message sent"})
 }
