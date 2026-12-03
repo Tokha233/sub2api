@@ -13,6 +13,7 @@ import (
 func ProvideAdminHandlers(
 	onboarding *admin.OnboardingHandler,
 	hostMetrics *admin.HostMetricsHandler,
+	policyTemplate *admin.PolicyTemplateHandler,
 	mappingHandler *admin.ClaudeOpenAIModelMappingHandler,
 	alertHandler *admin.AlertWebhookHandler,
 	dashboardHandler *admin.DashboardHandler,
@@ -63,6 +64,7 @@ func ProvideAdminHandlers(
 	accountHandler.SetOpenCodeGoUsageService(opencodeGoUsage)
 	accountHandler.SetClaudeResetCreditService(claudeResetCredits)
 	return &AdminHandlers{
+		PolicyTemplate:           policyTemplate,
 		Onboarding:               onboarding,
 		ClaudeOpenAIModelMapping: mappingHandler,
 		HostMetrics:              hostMetrics,
@@ -289,6 +291,7 @@ var ProviderSet = wire.NewSet(
 	admin.NewCNProviderHandler,
 	admin.NewProxyHandler,
 	NewVendorPortalHandler,
+	admin.NewPolicyTemplateHandler,
 	admin.NewClaudeOpenAIModelMappingHandler,
 	admin.NewAlertWebhookHandler,
 	admin.NewVendorHandler,

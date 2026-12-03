@@ -35,6 +35,16 @@ func RegisterAdminRoutes(
 	{
 		// 部署与运营合规确认
 		registerAdminComplianceRoutes(admin, h)
+		for _, prefix := range []string{"/policy-templates", "/account-policy-templates"} {
+			templates := admin.Group(prefix)
+			templates.GET("", h.Admin.PolicyTemplate.List)
+			templates.POST("", h.Admin.PolicyTemplate.Create)
+			templates.GET("/:id", h.Admin.PolicyTemplate.Get)
+			templates.PATCH("/:id", h.Admin.PolicyTemplate.UpdatePatch)
+			templates.POST("/:id/set-default", h.Admin.PolicyTemplate.SetDefault)
+			templates.DELETE("/:id", h.Admin.PolicyTemplate.Delete)
+		}
+		admin.PUT("/policy-templates/:id", h.Admin.PolicyTemplate.Update)
 		admin.GET("/host-metrics", h.Admin.HostMetrics.GetMetrics)
 		admin.GET("/vendor-usage", h.Admin.Vendor.Usage)
 		admin.GET("/onboarding/rules", h.Admin.Onboarding.ListRules)

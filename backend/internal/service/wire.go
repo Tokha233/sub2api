@@ -876,6 +876,7 @@ var ProviderSet = wire.NewSet(
 	NewCompositeRouteResolver,
 	NewAccountService,
 	NewProxyService,
+	NewPolicyTemplateService,
 	NewClaudeOpenAIModelMappingService,
 	NewAlertWebhookService,
 	NewVendorService,
