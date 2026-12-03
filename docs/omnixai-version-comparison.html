@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sub2api 版本与业务逻辑逐项对比</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:66px}body{margin:0;background:#f5f3ed;color:#202e35;font:16px/1.76 Inter,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#192e3c;color:#f4f3ec}header>div,main,.nav-inner{max-width:1190px;margin:auto;padding-left:clamp(17px,5vw,68px);padding-right:clamp(17px,5vw,68px)}header>div{padding-top:39px;padding-bottom:34px}h1,h2{font-family:"Source Sans 3","PingFang SC",sans-serif;line-height:1.3;letter-spacing:-.035em}h1{font-size:clamp(29px,4.5vw,49px);margin:0 0 12px}header p{margin:0;color:#cee3e5}nav{position:sticky;top:0;background:#faf9f3;z-index:2;box-shadow:0 1px 0 #cbd1cd}.nav-inner{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:10px;padding-bottom:10px}a{color:#006659;text-underline-offset:3px;overflow-wrap:anywhere}.nav-inner a{color:#213c46;text-decoration:none;font-weight:600;font-size:14px}main{padding-top:18px;padding-bottom:50px}section{margin:16px 0 24px;padding:clamp(17px,3.2vw,36px);background:#fffef9;border:1px solid #ccd3ca;border-radius:10px}h2{font-size:clamp(22px,2.5vw,30px);margin:0 0 18px}p{margin:12px 0}code{font:0.9em "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}.table{overflow-x:auto;margin:17px 0}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.62}th,td{border-bottom:1px solid #dbe0d8;padding:11px;text-align:left;vertical-align:top}th{background:#e6eee8;color:#24423b}td:first-child{font-weight:650}.compare td:nth-child(1){width:15%}.compare td:nth-child(2){width:24%}.compare td:nth-child(3){width:45%}.compare td:nth-child(4){font-size:13px;color:#44575a}aside{background:#eef4eb;border-left:4px solid #43816d;padding:12px 17px;margin:16px 0}aside p{margin:3px 0}.sources{font-size:13px;color:#44575a;margin:16px 0 0}small{font-size:13px}@media(max-width:680px){html{scroll-padding-top:95px}.nav-inner{gap:5px 14px}.compare,.compare tbody,.compare tr,.compare td{display:block}.compare thead{display:none}.compare tr{border-top:1px solid #bcc9be;padding:8px 0}.compare td:nth-child(n){width:auto;border:0;padding:4px 0}.compare td:first-child{font-size:16px}.compare td:not(:first-child)::before{content:attr(data-label);display:block;font-size:12px;font-weight:650;color:#4f6a65}.table{margin:13px 0}}@media print{nav{position:static}.nav-inner{display:none}body,section,header{color:#172a30;background:white}header p{color:#263c40}section{border:0;padding:0}table{font-size:10pt}tr{break-inside:avoid}}</style>
+</head>
+<body><header><div><h1>sub2api 版本与业务逻辑逐项对比</h1>
+<p>香港旧中转站 · 开源 v0.2.25 与部署版 omnixai 0.2.25 · 2026 年 12 月 3 日</p></div></header>
+<nav aria-label="报告目录"><div class="nav-inner"><a href="#version">版本依据</a><a href="#codex">Codex</a><a href="#claude">Claude Code</a><a href="#billing">计费</a><a href="#business">业务功能</a><a href="#evidence">实验与覆盖</a></div>
+</nav>
+<main>
+<section id="version">
+<h2>基于哪个开源版本</h2>
+<p>最接近的公开发布版是 <b>Wei-Shaw/sub2api v0.2.25</b>，标签对应 <code>348997267</code>。部署程序自报 <code>omnixai 0.2.25</code>，私有构建号 <code>d4a484d</code>，构建于 2026 年 12 月 2 日 12:41:57（北京时间）。两份发布物的 Go 工具链同为 1.27.4，列出的 148 个第三方依赖条目一致。</p><div class="table">
+<table class="">
+<thead>
+<tr><th scope="col">公开标签</th><th scope="col">提交日期</th><th scope="col">函数位置吻合数</th><th scope="col">各标签间位置或存在性有变化的样本中吻合数</th><th scope="col">同名且逐字节相同的迁移 / 公开迁移</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="公开标签"><a href="https://github.com/Wei-Shaw/sub2api/tree/5af9afb588c4b014b3df9db7d4073af1f8ae01b6">v0.2.23</a></td><td data-label="提交日期">2026-11-18</td><td data-label="函数位置吻合数">5,775</td><td data-label="各标签间位置或存在性有变化的样本中吻合数">260</td><td data-label="同名且逐字节相同的迁移 / 公开迁移">304 / 305</td>
+</tr>
+<tr><td data-label="公开标签"><a href="https://github.com/Wei-Shaw/sub2api/tree/5c2982a81b46e2142d0143d2f83c1ce9c4da1d24">v0.2.24</a></td><td data-label="提交日期">2026-11-20</td><td data-label="函数位置吻合数">6,081</td><td data-label="各标签间位置或存在性有变化的样本中吻合数">566</td><td data-label="同名且逐字节相同的迁移 / 公开迁移">304 / 305</td>
+</tr>
+<tr><td data-label="公开标签"><a href="https://github.com/Wei-Shaw/sub2api/tree/348997267d756eab5729bb6b78a275a15d18796a">v0.2.25</a></td><td data-label="提交日期">2026-11-24</td><td data-label="函数位置吻合数">6,188</td><td data-label="各标签间位置或存在性有变化的样本中吻合数">673</td><td data-label="同名且逐字节相同的迁移 / 公开迁移">304 / 305</td>
+</tr>
+<tr><td data-label="公开标签"><a href="https://github.com/Wei-Shaw/sub2api/tree/9494105c7e350937a61bd78b3f913a5a10867f58">v0.2.26</a></td><td data-label="提交日期">2026-11-28</td><td data-label="函数位置吻合数">6,039</td><td data-label="各标签间位置或存在性有变化的样本中吻合数">524</td><td data-label="同名且逐字节相同的迁移 / 公开迁移">304 / 305</td>
+</tr>
+<tr><td data-label="公开标签"><a href="https://github.com/Wei-Shaw/sub2api/tree/4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5">v0.2.27</a></td><td data-label="提交日期">2026-12-02</td><td data-label="函数位置吻合数">5,860</td><td data-label="各标签间位置或存在性有变化的样本中吻合数">345</td><td data-label="同名且逐字节相同的迁移 / 公开迁移">304 / 305</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照覆盖服务、仓储、处理器、管理处理器、路由和配置六个目录。将原件的函数名、接收者、相对文件路径和起始行与公开 Go 声明逐一匹配。五个标签合计有 10,266 个可对应的声明，其中 2,424 个在不同标签间有变化。上表两列分别统计全部样本和这 2,424 个样本。五版迁移结果相同。拉开差距的是 Go 函数位置。</p>
+<p>把范围细化至 66 个公开提交后，7 个提交同获最高 6,188 项。部署网页还保留了一处能区分版本的细节。Gemini 分支向账号用量刷新键追加空数组。在 7 个同分提交中，只有 <code>348997267</code> 与 <code>0f6671457</code> 符合。后者只将 <code>backend/cmd/server/VERSION</code> 从 0.2.24 改为 0.2.25。两者的业务源码相同。原始私有分叉提交未保留在发布物中。</p>
+<p class="sources"><a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.25">公开发布</a> · <a href="https://github.com/Wei-Shaw/sub2api/compare/348997267d756eab5729bb6b78a275a15d18796a...0f6671457132425d1b84f3d80536b53e02942424">两个候选提交之间的唯一改动</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a>
+</p>
+</section>
+<section id="codex">
+<h2>Codex 与 OpenAI 兼容请求</h2><div class="table">
+<table class="compare">
+<thead>
+<tr><th scope="col">项目</th><th scope="col">开源 v0.2.25</th><th scope="col">线上 omnixai 0.2.25</th><th scope="col">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="项目">客户端与模型目录</td><td data-label="开源 v0.2.25">已有 Codex 模型目录、账号级 CLI 限制和 App Server 相关配置。</td><td data-label="线上 omnixai 0.2.25">保留原有入口，新增独立的 Codex 传输配置、事件和账号配额状态。部署版额外注册 13 条路径名含 codex-wire 的管理路由。</td><td data-label="依据">源码、路由注册</td>
+</tr>
+<tr><td data-label="项目">压缩上下文与流式格式</td><td data-label="开源 v0.2.25">compact 支持 JSON 和 SSE 之间的转换，重组完成事件、输出项和 usage。</td><td data-label="线上 omnixai 0.2.25">本轮两套源码均通过 19 项 compact 回归，覆盖输出项补全、结束事件、可解析的用量以及不完整用量。</td><td data-label="依据">两套 Go 源码回归</td>
+</tr>
+<tr><td data-label="项目">会话与上游传输</td><td data-label="开源 v0.2.25">已有 Responses、HTTP 和 WebSocket 的转发路径。</td><td data-label="线上 omnixai 0.2.25">部署构建增加按会话归并上下文、记录请求形态差异，以及针对 HTTP 和 WebSocket 的处理。服务可把观测结果写入独立事件表。</td><td data-label="依据">编译符号、入口调用、迁移</td>
+</tr>
+<tr><td data-label="项目">上游看到的请求</td><td data-label="开源 v0.2.25">开源已有 OpenAI 协议转换及账号选项。</td><td data-label="线上 omnixai 0.2.25">部署版在转发函数中额外读取入站信息，决定采用何种请求表示，并可重新构造发往上游的请求。这个处理属于客户端外观兼容，与将 Chat 翻译成 Responses、或将 JSON 换成 SSE 是不同的步骤。</td><td data-label="依据">原件转发函数的直接调用</td>
+</tr>
+<tr><td data-label="项目">账号运维</td><td data-label="开源 v0.2.25">管理员可以查看普通账号状态。</td><td data-label="线上 omnixai 0.2.25">增加 Codex 账号就绪列表、单账号状态及对应的异常事件，配额数据有单独的冷却与重置时间处理。运营人员可区分账号可用状态和某次请求的异常。</td><td data-label="依据">管理模块、仓储符号</td>
+</tr>
+<tr><td data-label="项目">配置发布与历史</td><td data-label="开源 v0.2.25">公开基线没有两张 Codex 专用的事件及配置包表。</td><td data-label="线上 omnixai 0.2.25">配置包保存上传时间、内容摘要和激活状态。同时只能激活一份。同一内容换一个声明摘要仍重复。不同内容可沿用同一声明摘要。历史记录可保留空内容摘要。</td><td data-label="依据">4 个数据库约束实验</td>
+</tr>
+<tr><td data-label="项目">事件如何查询</td><td data-label="开源 v0.2.25">常规运营告警有触发与解除等生命周期。</td><td data-label="线上 omnixai 0.2.25">Codex 专用事件一事一条，记时间、分类、原因及可选关联。列表支持按时间倒序或按分类再倒序，时间相同以记录 ID 区分。</td><td data-label="依据">原件嵌入迁移与索引</td>
+</tr>
+<tr><td data-label="项目">Chat 兼容入口的断流表现</td><td data-label="开源 v0.2.25">上游仅发 response.created 后断开时，通过 Chat 的流式入口返回 HTTP 200，非流式入口返回 502。</td><td data-label="线上 omnixai 0.2.25">同一上游脚本下，流式、非流式都返回 502。开启流式时两版都留下 1 条零 token、零费用账单，部署版另有追踪标识与价格快照。</td><td data-label="依据">开源后端与部署原件直接运行</td>
+</tr>
+<tr><td data-label="项目">配额与费用</td><td data-label="开源 v0.2.25">既有账号用量、模型定价与缓存读价。</td><td data-label="线上 omnixai 0.2.25">普通 Responses 在上游提供短期缓存写入明细时，还会将这部分从普通输入挪到缓存写入。下方列出实收字段。</td><td data-label="依据">编译符号、六组单变量实验</td>
+</tr>
+</tbody>
+</table></div>
+<p class="sources"><a href="https://github.com/Wei-Shaw/sub2api/blob/348997267d756eab5729bb6b78a275a15d18796a/backend/internal/service/openai_compact_stream_bridge.go">开源 compact 流式处理</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/migrations/284_create_codex_wire_events.sql">部署版事件表</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/migrations/286_codex_class_bundles_content_digest.sql">配置包内容唯一性</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a>
+</p>
+</section>
+<section id="claude">
+<h2>Claude Code 与 Anthropic Messages</h2><div class="table">
+<table class="compare">
+<thead>
+<tr><th scope="col">项目</th><th scope="col">开源 v0.2.25</th><th scope="col">线上 omnixai 0.2.25</th><th scope="col">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="项目">客户端准入与版本</td><td data-label="开源 v0.2.25">已有 Claude Code 专用分组、回退分组、客户端校验和稳定版本同步。</td><td data-label="线上 omnixai 0.2.25">这些属于继承能力。两份源码的版本同步回归均通过，涵盖向新版本推进、保持当前较高版本、拉取失败时保留已有版本。</td><td data-label="依据">公开迁移 029、24 项版本相关测试</td>
+</tr>
+<tr><td data-label="项目">请求进入账号池之前</td><td data-label="开源 v0.2.25">Messages 已执行并发控制、账号选择、等待与失败切换。</td><td data-label="线上 omnixai 0.2.25">Messages 入口新增请求复杂度分类，把分类放入请求上下文，并调用 setup-token 请求预算检查。另有账号池预热与节流处理。</td><td data-label="依据">两份 ELF 的入口调用及源文件记录</td>
+</tr>
+<tr><td data-label="项目">节流、恢复和账号预热</td><td data-label="开源 v0.2.25">已有网关并发限制和通用故障切换。</td><td data-label="线上 omnixai 0.2.25">Claude 路径另记录账号节流状态，可延长或清除节流。恢复放量时按槽位分配并释放容量。预热逻辑还读取账号池利用率、判断账号是否共享分组。</td><td data-label="依据">部署服务与 Redis 仓储符号</td>
+</tr>
+<tr><td data-label="项目">客户端外观与代理</td><td data-label="开源 v0.2.25">通过通用账号和代理配置连接上游。</td><td data-label="线上 omnixai 0.2.25">增加 Claude 专用传输层、请求代理回退和账号绑定的客户端配置。它与每个分组是否只接收 Claude Code 的入口规则分别生效。</td><td data-label="依据">部署编译路径、绑定迁移</td>
+</tr>
+<tr><td data-label="项目">上游不接受请求参数</td><td data-label="开源 v0.2.25">公开构建不含部署版的 Claude 专用参数修正模块。</td><td data-label="线上 omnixai 0.2.25">部署版有识别弃用参数、记住模型参数限制、限制 max_tokens，以及按上游错误修正请求的函数。在普通 API Key 两个受控错误样本中，两版都只联系上游 1 次并返回 400。</td><td data-label="依据">原件符号、2 组直接对照</td>
+</tr>
+<tr><td data-label="项目">工具和系统提示词</td><td data-label="开源 v0.2.25">已有 Messages 系统内容及工具请求的转发。</td><td data-label="线上 omnixai 0.2.25">在迁移 250 中，全局 Claude OAuth 系统提示词注入设为关闭。默认策略里的 tools 与 systemBlocks 覆盖均设为关闭。其他配置键及非默认策略保留原值。</td><td data-label="依据">将旧设置、默认及非默认策略放入临时表后执行原迁移</td>
+</tr>
+<tr><td data-label="项目">客户端配置模板</td><td data-label="开源 v0.2.25">已有分组与账号设置。</td><td data-label="线上 omnixai 0.2.25">新增独立的 Claude Code 配置模板、账号与模板绑定、默认策略及供应商授权。管理员可以管理模板。供应商资源目录按权限使用。</td><td data-label="依据">原件迁移、数据模型与路由</td>
+</tr>
+<tr><td data-label="项目">Claude 名称映射到 OpenAI 模型</td><td data-label="开源 v0.2.25">公开版没有这套独立的管理目录。</td><td data-label="线上 omnixai 0.2.25">按记录保存下游模型前缀、上游模型、账号类型、推理 effort 和启用状态。管理 API 创建时，账号类型省略取 oauth，启用状态省略取 false。底层表直接插入的 enabled 默认值为 true。供应商目录可返回停用项。</td><td data-label="依据">迁移 240。上轮 710 次目录接口实验</td>
+</tr>
+<tr><td data-label="项目">普通文本与缓存费用</td><td data-label="开源 v0.2.25">样本按输入、输出、缓存写入和缓存读取计价。</td><td data-label="线上 omnixai 0.2.25">本轮 12 个原生 Messages 样本两版都返回 200，四类 token 的账本与应计金额逐例相同。部署版额外记录价格快照、请求追踪标识。</td><td data-label="依据">同一组上游应答与独立 PostgreSQL 账本</td>
+</tr>
+</tbody>
+</table></div>
+<aside><strong>一笔实际实验账单</strong>
+<p>Claude 样本含普通输入 1,490、输出 7、缓存写入 29、缓存读取 374 个 token。两版应计均为 0.00481395，分组倍率 1.25，实扣均为 0.0060174375。部署版还可回查当次采用的价格。</p>
+</aside>
+<p class="sources"><a href="https://github.com/Wei-Shaw/sub2api/blob/348997267d756eab5729bb6b78a275a15d18796a/backend/internal/service/claude_code_version_sync_service.go">公开版本同步</a> · <a href="https://github.com/Wei-Shaw/sub2api/blob/348997267d756eab5729bb6b78a275a15d18796a/backend/migrations/029_add_group_claude_code_restriction.sql">分组与回退定义</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/migrations/250_disable_claude_prompt_injection.sql">默认策略升级</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/migrations/240_create_claude_openai_model_mappings.sql">模型映射目录</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a>
+</p>
+</section>
+<section id="billing">
+<h2>逐笔计费与看板口径</h2>
+<p>固定模型 gpt-4o-mini，输入 1,000、缓存命中 100、输出 20。每个给出的缓存写入期限增加 20 个 token，其他条件相同。通过同一个 Responses 接口读两边的实际落库记录。表中金额按实验价卡计算。</p><div class="table">
+<table class="">
+<thead>
+<tr><th scope="col">上游附带的写入期限</th><th scope="col">开源普通输入 / 缓存写入</th><th scope="col">部署普通输入 / 缓存写入</th><th scope="col">开源应计</th><th scope="col">部署应计</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="上游附带的写入期限">无</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">900 / 0</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001545</td>
+</tr>
+<tr><td data-label="上游附带的写入期限">5 分钟</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">880 / 20</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001515</td>
+</tr>
+<tr><td data-label="上游附带的写入期限">1 小时</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">880 / 20</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001515</td>
+</tr>
+<tr><td data-label="上游附带的写入期限">30 分钟</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">900 / 0</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001545</td>
+</tr>
+<tr><td data-label="上游附带的写入期限">12 小时</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">900 / 0</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001545</td>
+</tr>
+<tr><td data-label="上游附带的写入期限">5 分钟 + 1 小时</td><td data-label="开源普通输入 / 缓存写入">900 / 0</td><td data-label="部署普通输入 / 缓存写入">860 / 40</td><td data-label="开源应计">0.0001545</td><td data-label="部署应计">0.0001485</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个输入格式下，部署版把 5 分钟和 1 小时的写入单独归类。两种期限同时出现时共转出 40 个 token。30 分钟、12 小时这两项在同样的写法下保留原口径。另 16 个混合 Responses / Chat 样本中，两版 14 笔应计金额相同，2 笔的差额均对应短期缓存写入。</p><div class="table">
+<table class="compare">
+<thead>
+<tr><th scope="col">项目</th><th scope="col">开源 v0.2.25</th><th scope="col">线上 omnixai 0.2.25</th><th scope="col">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="项目">零输出在看板中如何计费</td><td data-label="开源 v0.2.25">该项看板按记录累加应计额、实扣额、账号成本。</td><td data-label="线上 omnixai 0.2.25">token 模式下，输出、图像数、视频数及图像输入输出 token 都不为正时，常规费用三项归零。“含零输出”的三项仍保留原值。空计费模式按 token 处理。</td><td data-label="依据">SQL 表达式、7 组账本复算</td>
+</tr>
+<tr><td data-label="项目">账号成本</td><td data-label="开源 v0.2.25">优先用账号统计成本，缺省回退到总成本，再乘账号倍率。</td><td data-label="线上 omnixai 0.2.25">继承相同的回退顺序，同时增加含零输出与常规两套账号成本。例如，统计成本 1.60、倍率 1.5，完整口径计 2.40。</td><td data-label="依据">公开看板源码、部署费用表达式</td>
+</tr>
+<tr><td data-label="项目">五分钟吞吐</td><td data-label="开源 v0.2.25">TPM 用普通输入与输出合计除以 5。</td><td data-label="线上 omnixai 0.2.25">同一看板的 TPM 还计入缓存创建和缓存读取。例如，100 输入、20 输出、30 写缓存、50 读缓存，开源为 24，部署为 40。</td><td data-label="依据">两版 getPerformanceStats 源码</td>
+</tr>
+<tr><td data-label="项目">历史价格与追踪</td><td data-label="开源 v0.2.25">已有费用金额及请求 ID。公开账单 INSERT 使用 64 个参数。</td><td data-label="线上 omnixai 0.2.25">部署 INSERT 使用 68 个参数，保存价格快照和追踪信息。快照可记录标准价卡、生效价卡及采集时间。部分已有列仍可读取，但该插入语句省略。</td><td data-label="依据">原件 SQL、两版实际账单</td>
+</tr>
+</tbody>
+</table></div>
+<p class="sources"><a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/internal/repository/usage_log_billing_predicates.go">部署费用表达式</a> · <a href="https://github.com/Wei-Shaw/sub2api/blob/348997267d756eab5729bb6b78a275a15d18796a/backend/internal/repository/usage_log_repo_dashboard.go">开源看板计算</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a>
+</p>
+</section>
+<section id="business">
+<h2>其他新增业务</h2><div class="table">
+<table class="compare">
+<thead>
+<tr><th scope="col">项目</th><th scope="col">开源 v0.2.25</th><th scope="col">线上 omnixai 0.2.25</th><th scope="col">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="项目">供应商门户</td><td data-label="开源 v0.2.25">公开版有用户与管理员入口。</td><td data-label="线上 omnixai 0.2.25">增加供应商独立登录、归属和资源绑定、分组与账号策略、使用明细、门户看板、告警、审计与请求记录。原件路由表中可识别出 132 条 /api/v1/vendor/ 路由。</td><td data-label="依据">路由注册、数据库迁移</td>
+</tr>
+<tr><td data-label="项目">供应商能看到哪些数据</td><td data-label="开源 v0.2.25">没有这套供应商门户。</td><td data-label="线上 omnixai 0.2.25">按供应商绑定账号筛选用量。已删除账号不出现在受管账号列表。运营指标分别读取成功账单和错误事件。账号期间没有产生请求，也可出现在绑定账号明细。</td><td data-label="依据">仓储 SQL、隔离账本</td>
+</tr>
+<tr><td data-label="项目">本轮补回的配额读取</td><td data-label="开源 v0.2.25">没有供应商独立配额入口。</td><td data-label="线上 omnixai 0.2.25">补回 OpenCode Go、Ollama Cloud 两条按账号读取已存用量的 GET。权限关闭返回 403。有权限但账号归属他人或已删除返回 404。可见但平台不匹配返回 200 并标记 eligible=false。</td><td data-label="依据">271 组成对 HTTP 检查</td>
+</tr>
+<tr><td data-label="项目">管理员归属、健康与告警</td><td data-label="开源 v0.2.25">已有用量与运营基础面板。</td><td data-label="线上 omnixai 0.2.25">增加管理员、供应商、账号、消费用户等筛选。模型容量结合账号到期、限流及代理健康计算可调度数。告警规则创建时默认启用，窗口 300 秒，冷却 3,600 秒。</td><td data-label="依据">管理看板、容量与告警实验</td>
+</tr>
+<tr><td data-label="项目">接入队列和请求审计</td><td data-label="开源 v0.2.25">公开版提供通用账号管理及运营日志。</td><td data-label="线上 omnixai 0.2.25">部署版还包含供应商接入队列、接入规则、Webhook 和请求诊断。诊断记录可按请求 ID 关联客户端入站、发往上游、上游返回、客户端出站四段。</td><td data-label="依据">编译模块、嵌入迁移及启动路由</td>
+</tr>
+<tr><td data-label="项目">前端与数据库</td><td data-label="开源 v0.2.25">官方发布版含 305 份迁移。</td><td data-label="线上 omnixai 0.2.25">部署原件有 354 份，304 份逐字节沿用，1 份只改末尾换行，49 份新增。已保留 230 个运行前端文件，其中 56 个业务模块有可编辑的发布代码。</td><td data-label="依据">嵌入文件及校验和</td>
+</tr>
+</tbody>
+</table></div>
+<p class="sources"><a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/internal/handler/vendor_provider_usage.go">供应商两项用量读取</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/internal/server/routes/vendor_portal_recovered.go">供应商门户</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/backend/migrations/254_ops_request_payloads.sql">请求审计数据结构</a>
+</p>
+</section>
+<section id="evidence">
+<h2>实验与源码覆盖</h2><div class="table">
+<table class="">
+<thead>
+<tr><th scope="col">实验对象</th><th scope="col">规模</th><th scope="col">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="实验对象">开源后端直接对部署原件</td><td data-label="规模">38 组普通协议与缓存样本</td><td data-label="结果">同一无外网客体、独立数据库、同一模拟上游。28 组正常文本、4 组中断或参数错误、6 组单变量缓存实验。</td>
+</tr>
+<tr><td data-label="实验对象">重建对部署原件</td><td data-label="规模">271 组供应商用量请求</td><td data-label="结果">271 组 HTTP 状态与完整 JSON 相同，覆盖四个合成身份、账号归属、软删除、权限、历史快照、存储暂时不可用。</td>
+</tr>
+<tr><td data-label="实验对象">重建对部署原件</td><td data-label="规模">60 组 Responses / Chat。24 组 Messages。24 组 Gemini</td><td data-label="结果">108 组均返回 200，相应账单业务字段逐组一致。</td>
+</tr>
+<tr><td data-label="实验对象">公开源码与重建源码分别运行</td><td data-label="规模">每边 34 个顶层 Go 测试。含子测试各 124 项</td><td data-label="结果">compact 19 项、Claude Code 版本相关 24 项、Claude 定价 81 项。</td>
+</tr>
+<tr><td data-label="实验对象">实际 PostgreSQL 结构与账本规则</td><td data-label="规模">12 组</td><td data-label="结果">4 个 Codex 配置约束、1 组 Claude 默认策略升级、7 组零输出账本复算。</td>
+</tr>
+<tr><td data-label="实验对象">启动时注册的路由</td><td data-label="规模">开源 739。部署 997。重建 794</td><td data-label="结果">本次比上轮增加 2 条。203 条部署路由尚待还原。13 条 Codex 专用运维路由属于这 203 条。Claude–OpenAI 模型目录的 4 条管理路由已恢复。</td>
+</tr>
+</tbody>
+</table></div>
+<p>报告中的“原件符号”记录编译进程序的函数。“直接运行”记录指定输入下两套程序的返回值和账本。普通协议实验使用模拟上游与合成账户。</p>
+<p class="sources"><a href="https://github.com/Tokha233/sub2api/tree/16d1636be4a4a9b31aa38709233f0deb637211d9">本轮可编译源码</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a> · <a href="https://github.com/Tokha233/sub2api/blob/0ece4df71bd9a04b1bd1f1b4fdab825badd3eaff/docs/omnixai-recovery.html">上次完整文件变更清单</a>
+</p>
+</section>
+</main>
+</body>
+</html>
