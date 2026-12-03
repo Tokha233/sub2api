@@ -8,7 +8,7 @@ const { parse, compileScript, compileStyle, compileStyleAsync, babelParse, versi
 
 const imports = {
   vue: ["vendor-vue-mZacBF33.js", {
-    defineComponent: "d", onMounted: "o", createBlock: "C", withCtx: "K",
+    defineComponent: "d", onMounted: "o", onUnmounted: "a", createBlock: "C", withCtx: "K",
     createElementVNode: "A", createVNode: "l", createElementBlock: "y",
     createCommentVNode: "D", toDisplayString: "E", unref: "u", ref: "r",
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
@@ -36,6 +36,30 @@ const imports = {
   "@/utils/peak-rate": ["peak-rate-qZGUWdry.js", { hasPeakRate: "h", formatPeakRateWindow: "f", serverTimezoneLabel: "s" }],
   "marked": ["vendor-misc-CMkc2-zc.js", { marked: "d" }],
   "dompurify": ["vendor-misc-CMkc2-zc.js", { default: "p" }],
+  "@/api": [null, {
+    keysAPI: ["AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js", "k"],
+    usageAPI: ["usage-BN25DJCt.js", "u"], userGroupsAPI: ["groups-BD01-wNu.js", "u"],
+  }],
+  "@/api/usage": ["usage-BN25DJCt.js", { getMyErrorDetail: "g" }],
+  "@/composables/usePersistedPageSize": ["usePersistedPageSize-x0WpaIWh.js", { getPersistedPageSize: "g" }],
+  "@/components/common/DateRangePicker.vue": ["DateRangePicker-BjHyxIR4.js", { default: "D" }],
+  "@/components/common/EmptyState.vue": ["EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js", { default: "_" }],
+  "@/components/common/IpGeoCell.vue": ["errorBadges-D1JwYEWI.js", { default: "a" }],
+  "@/components/common/IpGeoBatchToolbar.vue": ["errorBadges-D1JwYEWI.js", { default: "_" }],
+  "@/components/admin/usage/UsageStatsCards.vue": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { default: "_" }],
+  "@/components/admin/usage/UsageTable.vue": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { default: "b" }],
+  "@/components/charts/GroupDistributionChart.vue": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { default: "a" }],
+  "@/components/charts/ModelDistributionChart.vue": ["ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js", { default: "a" }],
+  "@/components/charts/EndpointDistributionChart.vue": ["EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js", { default: "_" }],
+  "@/components/charts/TokenUsageTrend.vue": ["TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js", { default: "_" }],
+  "@/utils/featureFlags": ["index-BTWvRt85.js", { FeatureFlags: "X", resolveFeatureFlag: "af" }],
+  "@/utils/format": ["index-BTWvRt85.js", { formatDateTime: "q", formatReasoningEffort: "as" }],
+  "@/utils/billingMode": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { getBillingModeLabel: "g", getDisplayBillingMode: "c" }],
+  "@/utils/usageRequestType": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { resolveUsageRequestType: "r", requestTypeToLegacyStream: "d" }],
+  "@/utils/errorBadges": ["errorBadges-D1JwYEWI.js", {
+    COMMON_ERROR_STATUS_CODES: "C", mapErrorSortKey: "m", numericRequestTypeKind: "n", statusCodeBadgeClass: "s",
+    requestTypeBadgeClass: "r", requestTypeLabelKey: "b",
+  }],
   "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
   "@/api/admin/payment": ["index-BTWvRt85.js", { adminPaymentAPI: "aq" }],
   "@/components/common/BaseDialog.vue": ["index-BTWvRt85.js", { default: "m" }],
@@ -63,14 +87,18 @@ function linkRuntimeImports(code, localFiles) {
     if (spec.startsWith("./") && spec.endsWith(".js")) continue;
     const target = imports[spec];
     if (!target) throw new Error("Missing deployed module mapping for " + spec);
-    const names = decl.specifiers.map((item) => {
+    const groups = new Map();
+    for (const item of decl.specifiers) {
       const name = item.type === "ImportDefaultSpecifier" ? "default" : item.imported?.name;
-      const exported = target[1][name];
-      if (!exported) throw new Error("Missing deployed export mapping for " + spec + "." + name);
-      return exported + " as " + item.local.name;
-    });
-    const source = JSON.stringify("./" + target[0]);
-    const mapped = names.length ? "import { " + names.join(", ") + " } from " + source : "import " + source;
+      const binding = target[1][name];
+      if (!binding) throw new Error("Missing deployed export mapping for " + spec + "." + name);
+      const [filename, exported] = Array.isArray(binding) ? binding : [target[0], binding];
+      if (!groups.has(filename)) groups.set(filename, []);
+      groups.get(filename).push(exported + " as " + item.local.name);
+    }
+    const mapped = groups.size
+      ? [...groups].map(([file, names]) => "import { " + names.join(", ") + " } from " + JSON.stringify("./" + file)).join(";\n")
+      : "import " + JSON.stringify("./" + target[0]);
     code = code.slice(0, decl.start) + mapped + ";" + code.slice(decl.end);
   }
   return code;
@@ -122,8 +150,8 @@ async function compile(filename, localFiles, exportName = "default", styles, dep
 // Some deployed chunks contain both a page and its local components. Rollup
 // combines those sources while leaving imports of existing release chunks intact.
 async function build(source, output, entry) {
-  const localFiles = entry.vue_dependencies || {};
-  if (!Object.keys(localFiles).length && !entry.stylesheet) {
+  const localFiles = entry.dependencies || entry.vue_dependencies || {};
+  if (source.endsWith(".vue") && !Object.keys(localFiles).length && !entry.stylesheet) {
     fs.writeFileSync(output, await compile(source, localFiles, entry.vue_export));
     return;
   }

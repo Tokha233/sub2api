@@ -52,13 +52,14 @@ def verify(repo, original_elf, compiled_elf, stage):
         for name, entry in manifest.items()
         if "vue_source" in entry
     }
+    typescripts = {name: entry["typescript_source"] for name, entry in manifest.items() if "typescript_source" in entry}
     public_files = [
         source for source in views.values() if source.startswith("frontend/")
     ]
     nested = {
         item["source"]
         for entry in manifest.values()
-        for item in entry.get("vue_dependencies", {}).values()
+        for item in entry.get("dependencies", entry.get("vue_dependencies", {})).values()
     }
     build_inputs = {path for entry in manifest.values() for path in entry.get("build_inputs", {})}
     for filename in ["frontend/package.json", *public_files, *sorted(nested | build_inputs)]:
@@ -75,15 +76,21 @@ def verify(repo, original_elf, compiled_elf, stage):
     normal = assemble(stage)
     assert (
         not normal["edited"]
-        and not normal["compiled_vue"]
+        and not normal["compiled_vue"] and not normal["compiled_typescript"]
         and hashes(embedded) == baseline
     )
-    forced = assemble(stage, "--compile-vue")
+    vue_only = assemble(stage, "--compile-vue")
+    assert vue_only["compiled_vue"] == sorted(views) and not vue_only["compiled_typescript"]
+    vue_baseline = hashes(embedded)
+    assert changed(baseline, vue_baseline) == sorted("assets/" + name for name in views)
+    forced = assemble(stage, "--compile-sources")
+    assert forced["compiled_typescript"] == sorted(typescripts) and forced["compiled_vue"] == sorted(views)
     compiled = hashes(embedded)
     compiled_names = changed(baseline, compiled)
     assert len(baseline) == 230 and forced["linked"] == 177
     stylesheets = [entry["stylesheet"]["name"] for entry in manifest.values() if "stylesheet" in entry]
-    assert compiled_names == sorted("assets/" + name for name in views)
+    assert compiled_names == sorted("assets/" + name for name in views | typescripts)
+    assert all(compiled["assets/" + n] == vue_baseline["assets/" + n] for n in views)
     assert all(compiled["assets/" + name] == baseline["assets/" + name] for name in stylesheets)
     verify_embedded(original_elf, original, baseline)
     verify_embedded(compiled_elf, embedded, compiled)
@@ -122,6 +129,9 @@ def verify(repo, original_elf, compiled_elf, stage):
         "frontend/src/components/payment/orderUtils.ts": ("toLocaleString()", "toISOString()"),
         "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
         "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
+        "frontend/src/api/usage.ts": ("'/usage/errors'", "'/usage/errors-edit-proof'"),
+        "frontend/src/utils/tablePreferences.ts": ("DEFAULT_TABLE_PAGE_SIZE = 20", "DEFAULT_TABLE_PAGE_SIZE = 25"),
+        "frontend/src/components/user/UserErrorDetailModal.vue": ('class="space-y-4 text-sm"', 'class="space-y-4 text-sm" data-edit-proof="1"'),
         "frontend/tailwind.config.js": ("200: '#d6d6d6'", "200: '#112244'"),
     }
     bundled_edits = {}
@@ -132,7 +142,7 @@ def verify(repo, original_elf, compiled_elf, stage):
         owners = []
         outputs = set()
         for name, entry in manifest.items():
-            dependencies = {item["source"] for item in entry.get("vue_dependencies", {}).values()}
+            dependencies = {item["source"] for item in entry.get("dependencies", entry.get("vue_dependencies", {})).values()}
             if filename in dependencies or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
@@ -141,7 +151,7 @@ def verify(repo, original_elf, compiled_elf, stage):
         assert owners, filename
         path.write_text(original_text.replace(before, after))
         result = assemble(stage)
-        assert result["compiled_vue"] == owners
+        assert sorted(result["compiled_vue"] + result["compiled_typescript"]) == sorted(owners)
         assert set(changed(baseline, hashes(embedded))) == outputs
         if filename.endswith("tailwind.config.js"):
             css = (embedded / "assets" / stylesheets[0]).read_text()
@@ -151,25 +161,26 @@ def verify(repo, original_elf, compiled_elf, stage):
         bundled_edits[filename] = owners
         path.write_text(original_text)
     # Existing callers can still edit the readable JavaScript directly.
-    name, entry = next((n, e) for n, e in manifest.items() if "javascript_sha256" in e)
-    js = ui / "modules" / name
-    old_js = js.read_bytes()
-    js.write_bytes(old_js + b"\n// edit-directly\n")
-    override = assemble(stage)
-    assert override["edited"] == [name] and not override["compiled_vue"]
-    assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
-    vue = stage / entry["vue_source"]
-    old_vue = vue.read_bytes()
-    vue.write_bytes(old_vue + b"\n<!-- concurrent source edit -->\n")
-    conflict = subprocess.run(
-        [sys.executable, str(ui / "build.py"), "--embed"],
-        capture_output=True,
-        check=False,
-    )
-    assert conflict.returncode and b"JavaScript override" in conflict.stderr
-    assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
-    js.write_bytes(old_js)
-    vue.write_bytes(old_vue)
+    for source_kind in ("vue_source", "typescript_source"):
+        name, entry = next((n, e) for n, e in manifest.items() if "javascript_sha256" in e and source_kind in e)
+        js = ui / "modules" / name
+        old_js = js.read_bytes()
+        js.write_bytes(old_js + b"\n// edit-directly\n")
+        override = assemble(stage)
+        assert override["edited"] == [name] and not override["compiled_vue"] and not override["compiled_typescript"]
+        assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
+        vue = stage / entry[source_kind]
+        old_vue = vue.read_bytes()
+        vue.write_bytes(old_vue + b"\n")
+        conflict = subprocess.run(
+            [sys.executable, str(ui / "build.py"), "--embed"],
+            capture_output=True,
+            check=False,
+        )
+        assert conflict.returncode and b"JavaScript override" in conflict.stderr
+        assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
+        js.write_bytes(old_js)
+        vue.write_bytes(old_vue)
     assemble(stage)
     assert hashes(embedded) == baseline
     return {
@@ -177,7 +188,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         "linked": forced["linked"],
         "editable_modules": len(manifest),
         "vue_sources": views,
-        "javascript_sources": len(manifest) - len(views),
+        "typescript_sources": typescripts,
+        "javascript_sources": len(manifest) - len(views) - len(typescripts),
         "forced_changed": compiled_names,
         "recompiled_identical_stylesheets": stylesheets,
         "source_edit_automatically_compiled": edited_page,
@@ -186,12 +198,13 @@ def verify(repo, original_elf, compiled_elf, stage):
         "editable_javascript_files": sum(
             1
             for e in manifest.values()
-            if "vue_source" not in e or "javascript_sha256" in e
+            if ("vue_source" not in e and "typescript_source" not in e) or "javascript_sha256" in e
         ),
         "invalid_edit_preserved_last_embedded_bytes": True,
         "restore_identical_across_all_files": True,
         "both_embedded_distributions_verified": True,
-        "forced_vue_sha256": {name: compiled[name] for name in compiled_names},
+        "forced_vue_sha256": {"assets/"+n: compiled["assets/"+n] for n in views},
+        "forced_typescript_sha256": {"assets/"+n: compiled["assets/"+n] for n in typescripts},
     }
 
 
@@ -206,5 +219,5 @@ if __name__ == "__main__":
         )
     args.evidence.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(
-        f"Verified {result['file_count']} files and {len(result['vue_sources'])} Vue entry modules"
+        f"Verified {result['file_count']} files and {len(result['vue_sources'])} Vue and {len(result['typescript_sources'])} TypeScript entry modules"
     )

@@ -25,10 +25,11 @@ def checked_source(filename, suffixes):
     return source
 
 
-def stage_modules(assets, compile_vue):
+def stage_modules(assets, compile_vue, compile_sources):
     manifest = json.loads((UI / "manifest.json").read_text())
     edited = []
     compiled_vue = []
+    compiled_typescript = []
     with tarfile.open(UI / "original-modules.tar.gz") as archive:
         for name, entry in manifest.items():
             if Path(name).name != name or not name.endswith(".js"):
@@ -45,43 +46,46 @@ def stage_modules(assets, compile_vue):
                 if digest(css) != stylesheet["deployed_sha256"]:
                     raise ValueError(f"Baseline checksum mismatch for {css_name}")
                 (assets / css_name).write_bytes(css)
-            vue_path = entry.get("vue_source")
+            source_path = entry.get("vue_source") or entry.get("typescript_source")
             javascript = UI / "modules" / name
-            if not vue_path:
+            if not source_path:
                 content = javascript.read_bytes()
                 changed = digest(content) != entry["editable_sha256"]
                 (assets / name).write_bytes(content if changed else original)
                 if changed:
                     edited.append(name)
                 continue
-            source = checked_source(vue_path, (".vue",))
-            vue_changed = digest(source.read_bytes()) != entry["editable_sha256"]
-            for dependency in entry.get("vue_dependencies", {}).values():
+            is_vue = "vue_source" in entry
+            source = checked_source(source_path, (".vue",) if is_vue else (".ts",))
+            force = compile_sources or (is_vue and compile_vue)
+            source_changed = digest(source.read_bytes()) != entry["editable_sha256"]
+            for dependency in entry.get("dependencies", entry.get("vue_dependencies", {})).values():
                 local = checked_source(dependency["source"], (".vue", ".ts"))
                 if digest(local.read_bytes()) != dependency["sha256"]:
-                    vue_changed = True
+                    source_changed = True
             for filename, expected in entry.get("build_inputs", {}).items():
                 config = checked_source(filename, (".js",))
                 if digest(config.read_bytes()) != expected:
-                    vue_changed = True
+                    source_changed = True
             javascript_override = None
             if "javascript_sha256" in entry:
                 content = javascript.read_bytes()
                 if digest(content) != entry["javascript_sha256"]:
                     javascript_override = content
-            if javascript_override is not None and (vue_changed or compile_vue):
-                raise ValueError(f"{name} has a JavaScript override and a Vue build requested; choose one source")
-            if vue_changed or javascript_override is not None:
+            if javascript_override is not None and (source_changed or force):
+                raise ValueError(f"{name} has a JavaScript override and a source build requested; choose one source")
+            if source_changed or javascript_override is not None:
                 edited.append(name)
-            if compile_vue or vue_changed:
+            if force or source_changed:
                 subprocess.run(
                     ["node", "--no-warnings", str(UI / "compile-vue.cjs"), str(source), str(assets / name), json.dumps(entry)],
                     check=True,
                 )
-                compiled_vue.append(name)
+                compiled = compiled_vue if is_vue else compiled_typescript
+                compiled.append(name)
             else:
                 (assets / name).write_bytes(original if javascript_override is None else javascript_override)
-    return edited, compiled_vue
+    return edited, compiled_vue, compiled_typescript
 
 
 def replace_embedded_modules(staged):
@@ -116,6 +120,7 @@ def main():
     mode.add_argument("--output", type=Path, help="directory for the complete assembled web release")
     mode.add_argument("--embed", action="store_true", help="apply checked changes to the Go embed directory")
     parser.add_argument("--compile-vue", action="store_true", help="compile every recovered Vue component, including unchanged sources")
+    parser.add_argument("--compile-sources", action="store_true", help="compile all recovered Vue and TypeScript entry modules")
     args = parser.parse_args()
     output = (args.output or ROOT / "build/recovered-ui").resolve()
     if not args.embed and (output == ROOT or output in ROOT.parents or output == EMBEDDED or EMBEDDED in output.parents):
@@ -123,7 +128,7 @@ def main():
     with tempfile.TemporaryDirectory() as temporary:
         stage = Path(temporary) / "dist"
         shutil.copytree(EMBEDDED, stage)
-        edited, compiled_vue = stage_modules(stage / "assets", args.compile_vue)
+        edited, compiled_vue, compiled_typescript = stage_modules(stage / "assets", args.compile_vue, args.compile_sources)
         check = subprocess.run(
             ["node", "--no-warnings", "--experimental-vm-modules", str(UI / "check-es-modules.cjs"), str(stage / "assets")],
             check=False, capture_output=True, text=True,
@@ -134,7 +139,7 @@ def main():
             replace_embedded_modules(stage / "assets")
         else:
             shutil.copytree(stage, output, dirs_exist_ok=True)
-    print(json.dumps({"output": str(EMBEDDED if args.embed else output), "edited": edited, "compiled_vue": compiled_vue, **json.loads(check.stdout)}, ensure_ascii=False))
+    print(json.dumps({"output": str(EMBEDDED if args.embed else output), "edited": edited, "compiled_vue": compiled_vue, "compiled_typescript": compiled_typescript, **json.loads(check.stdout)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
