@@ -83,7 +83,8 @@ def verify(repo, original_elf, compiled_elf, stage):
     compiled_names = changed(baseline, compiled)
     assert len(baseline) == 230 and forced["linked"] == 177
     stylesheets = [entry["stylesheet"]["name"] for entry in manifest.values() if "stylesheet" in entry]
-    assert compiled_names == sorted("assets/" + name for name in [*views, *stylesheets])
+    assert compiled_names == sorted("assets/" + name for name in views)
+    assert all(compiled["assets/" + name] == baseline["assets/" + name] for name in stylesheets)
     verify_embedded(original_elf, original, baseline)
     verify_embedded(compiled_elf, embedded, compiled)
 
@@ -135,7 +136,7 @@ def verify(repo, original_elf, compiled_elf, stage):
             if filename in dependencies or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry:
+                if "stylesheet" in entry and ("PlazaFilterBar.vue" in filename or filename in entry.get("build_inputs", {})):
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename
         path.write_text(original_text.replace(before, after))
@@ -178,6 +179,7 @@ def verify(repo, original_elf, compiled_elf, stage):
         "vue_sources": views,
         "javascript_sources": len(manifest) - len(views),
         "forced_changed": compiled_names,
+        "recompiled_identical_stylesheets": stylesheets,
         "source_edit_automatically_compiled": edited_page,
         "bundled_edits": bundled_edits,
         "javascript_override_and_conflict_verified": True,

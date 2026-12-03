@@ -15,7 +15,7 @@ corepack pnpm@9.15.9 --dir frontend install --frozen-lockfile
 python3 recovered-ui/build.py --compile-vue --output build/recovered-ui
 ```
 
-`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。模型广场的外部 CSS 从三个组件的作用域样式生成，Tailwind 按 `frontend/tailwind.config.js` 的主题展开 Markdown 样式中的 `@apply`。改变主题会触发页面与样式表一起重编。部署版的导航栏、Logo 变体和站名规则在 `views/PlazaNavBar.vue`、`views/BrandLogo.vue` 和 `views/branding.ts` 中。图片及其他未接入构建的资源来自 `backend/internal/web/dist`。
+`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。模型广场的外部 CSS 从三个组件的作用域样式生成，Tailwind 按 `frontend/tailwind.config.js` 的主题展开 Markdown 样式中的 `@apply`。构建沿用部署版的作用域标识和 Vite 5 的 CSS 压缩方式，未编辑时可逐字节复现发布的样式表。改变主题会触发页面与样式表一起重编。部署版的导航栏、Logo 变体和站名规则在 `views/PlazaNavBar.vue`、`views/BrandLogo.vue` 和 `views/branding.ts` 中。图片及其他未接入构建的资源来自 `backend/internal/web/dist`。
 
 要将修改编入 Go 程序，在工程根目录执行以下命令。给第一条命令加上 `--compile-vue` 可以强制嵌入 10 个重新编译的模块和模型广场的 CSS。
 

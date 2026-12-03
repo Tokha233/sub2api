@@ -76,7 +76,7 @@ function linkRuntimeImports(code, localFiles) {
   return code;
 }
 
-async function compile(filename, localFiles, exportName = "default", styles) {
+async function compile(filename, localFiles, exportName = "default", styles, deployedScope) {
   if (version !== "3.5.43") throw new Error("The deployment uses Vue 3.5.43, found " + version);
   const { descriptor, errors } = parse(fs.readFileSync(filename, "utf8"), { filename });
   if (errors.length) throw new Error(errors.join("\n"));
@@ -84,7 +84,7 @@ async function compile(filename, localFiles, exportName = "default", styles) {
   if (blocks.some((block) => block?.src) || descriptor.customBlocks.length) {
     throw new Error("External SFC blocks and custom blocks require a separate loader");
   }
-  const id = crypto.createHash("sha256").update(path.basename(filename)).digest("hex").slice(0, 12);
+  const id = deployedScope || crypto.createHash("sha256").update(path.basename(filename)).digest("hex").slice(0, 12);
   const scope = "data-v-" + id;
   const scoped = descriptor.styles.some((block) => block.scoped);
   const script = compileScript(descriptor, {
@@ -138,6 +138,9 @@ async function build(source, output, entry) {
   const rollup = requireBuildTool("rollup");
   if (rollup.VERSION !== "4.54.0") throw new Error("The deployment lockfile specifies Rollup 4.54.0, found " + rollup.VERSION);
   const styles = entry.stylesheet ? new Map() : undefined;
+  const scopeIDs = new Map(Object.values(localFiles).filter((dep) => dep.scope_id).map((dep) => [
+    path.resolve(__dirname, "..", dep.source), dep.scope_id,
+  ]));
   const bundle = await rollup.rollup({
     input: source,
     plugins: [{
@@ -149,7 +152,7 @@ async function build(source, output, entry) {
         throw new Error("Unknown local dependency: " + id);
       },
       load(id) {
-        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default", styles);
+        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default", styles, scopeIDs.get(id));
         if (id.endsWith(".ts")) return linkRuntimeImports(stripTypeScriptTypes(fs.readFileSync(id, "utf8"), { mode: "transform" }), localFiles);
         throw new Error("Unsupported file in component bundle: " + id);
       },
@@ -161,7 +164,11 @@ async function build(source, output, entry) {
     if (styles) {
       // Follow Rollup's dependency order so child styles precede their parent.
       const css = chunks[0].moduleIds.map((id) => styles.get(id)).filter(Boolean).join("\n");
-      fs.writeFileSync(path.join(path.dirname(output), entry.stylesheet.name), css);
+      const esbuild = requireBuildTool("esbuild");
+      // Vite 5 uses esbuild and its "modules" browser targets for release CSS.
+      const target = ["es2020", "edge88", "firefox78", "chrome87", "safari14"];
+      const release = await esbuild.transform(css, { loader: "css", minify: true, target });
+      fs.writeFileSync(path.join(path.dirname(output), entry.stylesheet.name), release.code);
     }
     fs.writeFileSync(output, chunks[0].code);
   } finally {

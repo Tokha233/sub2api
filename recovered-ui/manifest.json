@@ -149,7 +149,7 @@
   },
   "ModelPlazaView-COw0Z_oT.js": {
     "build_inputs": {
-      "frontend/tailwind.config.js": "45d4e4bd3d065f51acf3fe4499ef87f20dca5658c5899be0f4be018d2c56342e"
+      "frontend/tailwind.config.js": "6a39097295674b7560601ebe5a67c3ec30b547f1c3acf2d9e862c75ce62b1921"
     },
     "deployed_sha256": "0787d10ebae7244ae96145b4cf4c1f940e0f2169b3d02730cf4c2a9390019f8e",
     "editable_sha256": "d8ef090b1ba56c0d6784afb1c0af8953d4b9cd67bc239f8e174fc079a6256520",
@@ -159,6 +159,7 @@
     },
     "vue_dependencies": {
       "./PlazaFilterBar.vue": {
+        "scope_id": "5ec3be4c",
         "sha256": "373af112977fb2f66987a4031c6690c6950619729f5ba97b5b74820dd402770c",
         "source": "frontend/src/components/modelPlaza/PlazaFilterBar.vue"
       },
@@ -167,6 +168,7 @@
         "source": "frontend/src/components/modelPlaza/PlazaGroupSection.vue"
       },
       "./PlazaModelPricingTable.vue": {
+        "scope_id": "90eb2ef5",
         "sha256": "288f480f37e71c91dd909b39836016e3f00627ecf157aec4a3b7108a800c710b",
         "source": "frontend/src/components/modelPlaza/PlazaModelPricingTable.vue"
       },
@@ -179,6 +181,7 @@
         "source": "frontend/src/api/modelPlaza.ts"
       },
       "@/components/modelPlaza/ModelPlazaContent.vue": {
+        "scope_id": "10883807",
         "sha256": "c34c513f8ae322f6ef03bf58185314c2007cdf1c3589edc3024e4b40919f970e",
         "source": "frontend/src/components/modelPlaza/ModelPlazaContent.vue"
       },
