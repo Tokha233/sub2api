@@ -1,0 +1,73 @@
+{
+  "source_commit": "b1819b107688f2731d582e6632e554cc10545567",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-settlement",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "199c976d90829f17d898c0dc48f29d2e425107da7be31acb5638b71f8bbc780b",
+  "plaza_css_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+  "pagination_css_sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+  "evidence": "settlement-results.json.gz",
+  "evidence_sha256": "47f4c109048f2066bccd5a75e4d3748bd84ffded2ef3e6c086278d20d3b5a73e",
+  "source_modules_new_to_vue_or_typescript": {
+    "SubscriptionsView-DHFo5pTb.js": [
+      "d4d2616d6af7075c291adfe3423b87b4d36ee79a07306939a1362fba242d25a1",
+      "364e617878cdd208721526c585e4db2e834420ec3a513d9f0909d84b2024fb33"
+    ],
+    "rechargeBonus-BAzxu9fW.js": [
+      "ea80bd6e606f13bc48bc60c36768b341b31e1448a7545688f48b395e85699e26",
+      "948510b8e12515bd84fde6e88bf7b067b9762b9a0c3072a1e338dd52a746e3d9"
+    ],
+    "currency-DpW1WrYL.js": [
+      "16fe3e8cd402e6fb8a22118154a484564e5c0b3778bd2daa058be227f5b887e5",
+      "a0525510d0ae11e2a925f7059b32db28d2e33b454174f09421b062136b88b626"
+    ],
+    "payment-8kxkFfNf.js": [
+      "aa8439040d3d2e7aec1eec5da18a6d2008ec7b3e144622652dcd0cdc167db7a3",
+      "26eebe2262a2ef7cfe7bb0857ff51dc19466daba6c8b78b0673d203e4c334064"
+    ],
+    "payment-Cn_Btamo.js": [
+      "238ea6fd29a5f016c6e5a76bd4f211adceef5884549250c57244929401127af5",
+      "011dba887677971a34842705f85e14f81ae266395585789122446866ad6392b0"
+    ]
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 82,
+  "vue_entries": 19,
+  "typescript_entries": 10,
+  "javascript_sources": 73,
+  "prior_recompiled_entries_identical": 24,
+  "runtime_routes": {
+    "present_in_both": 882,
+    "shared_same_handler_name": 805,
+    "only_deployed": 115,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 44,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "financial_scenarios_per_build": {
+    "declined_order_creations": 3,
+    "settled_orders": 6,
+    "refund_attempt_scenarios": 5,
+    "additional_browser_settled_orders": 3
+  },
+  "browser_states_per_build": 23,
+  "price_quotes_per_build": 42,
+  "currency_format_cases": 14,
+  "frontend_tests": 70,
+  "go_tests": 145,
+  "scope": "Real application, database and order-verification endpoints. The EasyPay merchant is a loopback-only fixture. No real acquiring network or money movement."
+}

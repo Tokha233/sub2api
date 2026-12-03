@@ -1,0 +1,5 @@
+--- a/guest_rpc.go
++++ b/guest_rpc.go
+@@ -70,0 +71,2 @@
++	case "cashier-start", "cashier-receipt", "cashier-stat":
++		return fixtureCashier(q,r)
