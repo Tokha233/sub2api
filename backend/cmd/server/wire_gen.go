@@ -296,7 +296,7 @@ func initializeApplication(buildInfo handler.BuildInfo) (*Application, error) {
 	openCodeGoUsageService := service.ProvideOpenCodeGoUsageService(accountRepository, httpUpstream, settingService, leaderLockCache, db)
 	idempotencyCoordinator := service.ProvideIdempotencyCoordinator(idempotencyRepository, configConfig)
 	claudeResetCreditService := service.ProvideClaudeResetCreditService(accountRepository, claudeTokenProvider, proxyRepository, settingService, idempotencyCoordinator, leaderLockCache)
-	vendorRepository := repository.NewVendorRepository(db)
+	vendorRepository := repository.NewVendorRepository(db, accountRepository)
 	vendorService := service.NewVendorService(vendorRepository)
 	vendorHandler := admin.NewVendorHandler(vendorService)
 	modelMappings := service.NewClaudeOpenAIModelMappingService(repository.NewClaudeOpenAIModelMappingRepository(db))

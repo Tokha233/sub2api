@@ -13,7 +13,10 @@ import (
 	"github.com/lib/pq"
 )
 
-type vendorRepository struct{ db *sql.DB }
+type vendorRepository struct {
+	db        *sql.DB
+	snapshots *accountRepository
+}
 
 func (r *vendorRepository) GetByID(ctx context.Context, id int64) (*model.Vendor, error) {
 	row := r.db.QueryRowContext(ctx, `
@@ -271,8 +274,9 @@ func (r *vendorRepository) Delete(ctx context.Context, id int64) error {
 	return tx.Commit()
 }
 
-func NewVendorRepository(db *sql.DB) service.VendorRepository {
-	return &vendorRepository{db: db}
+func NewVendorRepository(db *sql.DB, accounts service.AccountRepository) service.VendorRepository {
+	snapshots, _ := accounts.(*accountRepository)
+	return &vendorRepository{db: db, snapshots: snapshots}
 }
 
 func (r *vendorRepository) GetVendorGrants(ctx context.Context, vendorID int64) (*model.VendorGrants, error) {
