@@ -1,0 +1,15 @@
+{
+  "deployed_total": 997,
+  "stage_total": 891,
+  "status": {
+    "aligned": 774,
+    "missing_named": 72,
+    "chain_differs": 109,
+    "missing_closure": 1,
+    "unlisted_anonymous": 33,
+    "unlisted_shared": 8
+  },
+  "missing_with_source_method": 4,
+  "missing_with_registration": 8,
+  "missing_with_frontend_refs": 66
+}
