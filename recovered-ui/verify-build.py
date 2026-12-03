@@ -60,7 +60,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         for entry in manifest.values()
         for item in entry.get("vue_dependencies", {}).values()
     }
-    for filename in ["frontend/package.json", *public_files, *sorted(nested)]:
+    build_inputs = {path for entry in manifest.values() for path in entry.get("build_inputs", {})}
+    for filename in ["frontend/package.json", *public_files, *sorted(nested | build_inputs)]:
         destination = stage / filename
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(repo / filename, destination)
@@ -81,7 +82,8 @@ def verify(repo, original_elf, compiled_elf, stage):
     compiled = hashes(embedded)
     compiled_names = changed(baseline, compiled)
     assert len(baseline) == 230 and forced["linked"] == 177
-    assert compiled_names == sorted("assets/" + name for name in views)
+    stylesheets = [entry["stylesheet"]["name"] for entry in manifest.values() if "stylesheet" in entry]
+    assert compiled_names == sorted("assets/" + name for name in [*views, *stylesheets])
     verify_embedded(original_elf, original, baseline)
     verify_embedded(compiled_elf, embedded, compiled)
 
@@ -112,25 +114,41 @@ def verify(repo, original_elf, compiled_elf, stage):
     page.write_bytes(initial)
     restored = assemble(stage)
     assert not restored["edited"] and hashes(embedded) == baseline
-    # Two source files are bundled with the admin orders page. Editing either
-    # one must update the parent chunk even when the page itself was untouched.
+    # Editing a shared helper must recompile every owning chunk. Styles are
+    # committed with the page script and restored from the same release.
+    edits = {
+        "frontend/src/components/admin/payment/AdminRefundDialog.vue": ('id="refund-form"', 'id="changed-refund-form"'),
+        "frontend/src/components/payment/orderUtils.ts": ("toLocaleString()", "toISOString()"),
+        "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
+        "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
+        "frontend/tailwind.config.js": ("200: '#d6d6d6'", "200: '#112244'"),
+    }
     bundled_edits = {}
-    for name, entry in manifest.items():
-        for item in entry.get("vue_dependencies", {}).values():
-            path = stage / item["source"]
-            old = path.read_text()
-            if path.suffix == ".vue":
-                updated = old.replace('id="refund-form"', 'id="changed-refund-form"', 1)
-            else:
-                updated = old.replace("toLocaleString()", "toISOString()", 1)
-            assert old != updated
-            path.write_text(updated)
-            nested_build = assemble(stage)
-            assert nested_build["compiled_vue"] == [name]
-            assert changed(baseline, hashes(embedded)) == ["assets/" + name]
-            bundled_edits[item["source"]] = name
-            path.write_text(old)
-
+    for filename, (before, after) in edits.items():
+        path = stage / filename
+        original_text = path.read_text()
+        assert before in original_text
+        owners = []
+        outputs = set()
+        for name, entry in manifest.items():
+            dependencies = {item["source"] for item in entry.get("vue_dependencies", {}).values()}
+            if filename in dependencies or filename in entry.get("build_inputs", {}):
+                owners.append(name)
+                outputs.add("assets/" + name)
+                if "stylesheet" in entry:
+                    outputs.add("assets/" + entry["stylesheet"]["name"])
+        assert owners, filename
+        path.write_text(original_text.replace(before, after))
+        result = assemble(stage)
+        assert result["compiled_vue"] == owners
+        assert set(changed(baseline, hashes(embedded))) == outputs
+        if filename.endswith("tailwind.config.js"):
+            css = (embedded / "assets" / stylesheets[0]).read_text()
+            assert "17 34 68" in css and "@apply" not in css
+        if filename.endswith("PlazaFilterBar.vue"):
+            assert "--fixture-accent" in (embedded / "assets" / stylesheets[0]).read_text()
+        bundled_edits[filename] = owners
+        path.write_text(original_text)
     # Existing callers can still edit the readable JavaScript directly.
     name, entry = next((n, e) for n, e in manifest.items() if "javascript_sha256" in e)
     js = ui / "modules" / name

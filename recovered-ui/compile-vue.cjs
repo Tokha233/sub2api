@@ -4,7 +4,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { createRequire, stripTypeScriptTypes } = require("node:module");
 const frontend = createRequire(path.join(__dirname, "../frontend/package.json"));
-const { parse, compileScript, compileStyle, babelParse, version } = frontend("vue/compiler-sfc");
+const { parse, compileScript, compileStyle, compileStyleAsync, babelParse, version } = frontend("vue/compiler-sfc");
 
 const imports = {
   vue: ["vendor-vue-mZacBF33.js", {
@@ -14,11 +14,28 @@ const imports = {
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
     renderList: "P", computed: "c", Fragment: "F", vModelSelect: "a0",
     normalizeClass: "z", openBlock: "B", createSlots: "O", renderSlot: "I",
-    watch: "w", reactive: "p", withModifiers: "W",
+    watch: "w", reactive: "p", withModifiers: "W", normalizeStyle: "V", resolveComponent: "$",
   }],
-  "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_" }],
+  "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_", useRoute: "Y" }],
   "@/stores": ["index-BTWvRt85.js", { useAppStore: "a" }],
   "@/stores/app": ["index-BTWvRt85.js", { useAppStore: "a" }],
+  "@/stores/auth": ["index-BTWvRt85.js", { useAuthStore: "u" }],
+  "@/utils/url": ["index-BTWvRt85.js", { sanitizeUrl: "b2" }],
+  "./client": ["index-BTWvRt85.js", { apiClient: "f" }],
+  "@/components/common/BrandLogo.vue": ["BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js", { default: "_" }],
+  "@/components/common/GroupBadge.vue": ["GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js", { default: "_" }],
+  "@/components/common/PlatformIcon.vue": ["PlatformIcon.vue_vue_type_script_setup_true_lang-Drwz3clY.js", { default: "_" }],
+  "@/utils/platformColors": ["platformColors-Br0PjGGz.js", {
+    platformAccentColor: "i", platformBadgeLightClass: "e", platformLabel: "b", platformBorderStrongClass: "j",
+  }],
+  "@/composables/useClipboard": ["useClipboard-BaJQEai9.js", { useClipboard: "u" }],
+  "@/utils/pricing": ["pricing-BBOTC-sZ.js", { formatScaled: "f", resolveIntervalPrices: "r" }],
+  "@/constants/channel": ["channel-SyyoV7lJ.js", {
+    BILLING_MODE_TOKEN: "B", REASONING_EFFORT_LEVELS: "R", BILLING_MODE_IMAGE: "b", BILLING_MODE_VIDEO: "c",
+  }],
+  "@/utils/peak-rate": ["peak-rate-qZGUWdry.js", { hasPeakRate: "h", formatPeakRateWindow: "f", serverTimezoneLabel: "s" }],
+  "marked": ["vendor-misc-CMkc2-zc.js", { marked: "d" }],
+  "dompurify": ["vendor-misc-CMkc2-zc.js", { default: "p" }],
   "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
   "@/api/admin/payment": ["index-BTWvRt85.js", { adminPaymentAPI: "aq" }],
   "@/components/common/BaseDialog.vue": ["index-BTWvRt85.js", { default: "m" }],
@@ -59,7 +76,7 @@ function linkRuntimeImports(code, localFiles) {
   return code;
 }
 
-function compile(filename, localFiles, exportName = "default") {
+async function compile(filename, localFiles, exportName = "default", styles) {
   if (version !== "3.5.43") throw new Error("The deployment uses Vue 3.5.43, found " + version);
   const { descriptor, errors } = parse(fs.readFileSync(filename, "utf8"), { filename });
   if (errors.length) throw new Error(errors.join("\n"));
@@ -78,13 +95,25 @@ function compile(filename, localFiles, exportName = "default") {
   if (script.lang === "ts") js = stripTypeScriptTypes(js, { mode: "transform" });
   js = linkRuntimeImports(js, localFiles);
   if (scoped) js += "\n__recoveredComponent.__scopeId = " + JSON.stringify(scope) + ";";
-  const css = descriptor.styles.map((block) => {
+  const blocksCSS = [];
+  for (const block of descriptor.styles) {
     if (block.module || block.lang && block.lang !== "css") throw new Error("CSS modules and preprocessors require a separate loader");
-    const style = compileStyle({ id: scope, filename, source: block.content, scoped: block.scoped, isProd: true });
+    const options = { id: scope, filename, source: block.content, scoped: block.scoped, isProd: true };
+    let style;
+    if (/@apply\b/.test(block.content)) {
+      const config = frontend("tailwindcss/loadConfig")(frontend.resolve("./tailwind.config.js"));
+      // @apply resolves utilities from the theme. The stylesheet has no utility layer to scan.
+      const tailwind = frontend("tailwindcss")({ ...config, content: [{ raw: "", extension: "html" }] });
+      style = await compileStyleAsync({ ...options, postcssPlugins: [tailwind, frontend("autoprefixer")()] });
+    } else {
+      style = compileStyle(options);
+    }
     if (style.errors.length) throw new Error(style.errors.join("\n"));
-    return style.code;
-  }).join("\n");
-  if (css) js += "\nconst style = document.createElement('style');\nstyle.textContent = " + JSON.stringify(css) + ";\ndocument.head.appendChild(style);";
+    blocksCSS.push(style.code);
+  }
+  const css = blocksCSS.join("\n");
+  if (styles) styles.set(filename, css);
+  else if (css) js += "\nconst style = document.createElement('style');\nstyle.textContent = " + JSON.stringify(css) + ";\ndocument.head.appendChild(style);";
   return js + (exportName === "default"
     ? "\nexport default __recoveredComponent;\n"
     : "\nexport { __recoveredComponent as " + exportName + " };\n");
@@ -94,8 +123,8 @@ function compile(filename, localFiles, exportName = "default") {
 // combines those sources while leaving imports of existing release chunks intact.
 async function build(source, output, entry) {
   const localFiles = entry.vue_dependencies || {};
-  if (!Object.keys(localFiles).length) {
-    fs.writeFileSync(output, compile(source, localFiles, entry.vue_export));
+  if (!Object.keys(localFiles).length && !entry.stylesheet) {
+    fs.writeFileSync(output, await compile(source, localFiles, entry.vue_export));
     return;
   }
   // Use the Rollup installed for Vite under pnpm's isolated dependency layout.
@@ -108,6 +137,7 @@ async function build(source, output, entry) {
   }
   const rollup = requireBuildTool("rollup");
   if (rollup.VERSION !== "4.54.0") throw new Error("The deployment lockfile specifies Rollup 4.54.0, found " + rollup.VERSION);
+  const styles = entry.stylesheet ? new Map() : undefined;
   const bundle = await rollup.rollup({
     input: source,
     plugins: [{
@@ -119,7 +149,7 @@ async function build(source, output, entry) {
         throw new Error("Unknown local dependency: " + id);
       },
       load(id) {
-        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default");
+        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default", styles);
         if (id.endsWith(".ts")) return linkRuntimeImports(stripTypeScriptTypes(fs.readFileSync(id, "utf8"), { mode: "transform" }), localFiles);
         throw new Error("Unsupported file in component bundle: " + id);
       },
@@ -128,6 +158,11 @@ async function build(source, output, entry) {
   try {
     const { output: chunks } = await bundle.generate({ format: "es" });
     if (chunks.length !== 1) throw new Error("Expected one deployed module for " + source);
+    if (styles) {
+      // Follow Rollup's dependency order so child styles precede their parent.
+      const css = chunks[0].moduleIds.map((id) => styles.get(id)).filter(Boolean).join("\n");
+      fs.writeFileSync(path.join(path.dirname(output), entry.stylesheet.name), css);
+    }
     fs.writeFileSync(output, chunks[0].code);
   } finally {
     await bundle.close();

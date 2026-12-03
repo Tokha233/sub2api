@@ -36,6 +36,15 @@ def stage_modules(assets, compile_vue):
             original = archive.extractfile(name).read()
             if digest(original) != entry["deployed_sha256"]:
                 raise ValueError(f"Baseline checksum mismatch for {name}")
+            stylesheet = entry.get("stylesheet")
+            if stylesheet:
+                css_name = stylesheet["name"]
+                if Path(css_name).name != css_name or not css_name.endswith(".css"):
+                    raise ValueError(f"Invalid stylesheet name {css_name!r}")
+                css = archive.extractfile(css_name).read()
+                if digest(css) != stylesheet["deployed_sha256"]:
+                    raise ValueError(f"Baseline checksum mismatch for {css_name}")
+                (assets / css_name).write_bytes(css)
             vue_path = entry.get("vue_source")
             javascript = UI / "modules" / name
             if not vue_path:
@@ -50,6 +59,10 @@ def stage_modules(assets, compile_vue):
             for dependency in entry.get("vue_dependencies", {}).values():
                 local = checked_source(dependency["source"], (".vue", ".ts"))
                 if digest(local.read_bytes()) != dependency["sha256"]:
+                    vue_changed = True
+            for filename, expected in entry.get("build_inputs", {}).items():
+                config = checked_source(filename, (".js",))
+                if digest(config.read_bytes()) != expected:
                     vue_changed = True
             javascript_override = None
             if "javascript_sha256" in entry:
@@ -74,7 +87,9 @@ def stage_modules(assets, compile_vue):
 def replace_embedded_modules(staged):
     assets = EMBEDDED / "assets"
     updates = {}
-    for name in json.loads((UI / "manifest.json").read_text()):
+    manifest = json.loads((UI / "manifest.json").read_text())
+    stylesheets = [entry["stylesheet"]["name"] for entry in manifest.values() if "stylesheet" in entry]
+    for name in [*manifest, *stylesheets]:
         before = (assets / name).read_bytes()
         after = (staged / name).read_bytes()
         if before != after:

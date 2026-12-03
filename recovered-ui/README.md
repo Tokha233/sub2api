@@ -1,6 +1,6 @@
 # 编辑部署版业务界面
 
-`manifest.json` 将 77 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。用户订单、管理订单、订单表格和状态徽标也直接编译公开源码。管理订单模块同时编入退款表单和日期格式化函数。共 8 个部署模块可由 9 个 Vue 文件和 1 个 TypeScript 工具文件生成。73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
+`manifest.json` 将 79 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。用户订单、管理订单、订单表格和状态徽标也直接编译公开源码。管理订单模块同时编入退款表单和日期格式化函数。模型广场页面从导航、筛选、分组、价格表和数据请求源码构建，共享的 BrandLogo 组件也可重编。10 个部署模块合计使用 16 个 Vue 文件和 3 个 TypeScript 文件。73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
 
 在工程根目录运行以下命令可生成完整前端。基线组装需要 Python 3 和 Node.js。修改或主动编译 Vue 组件还需 Node.js 24 和前端锁文件指定的 Vue 3.5.43。下面的命令使用部署 Dockerfile 指定的 pnpm 9.15.9。
 
@@ -8,16 +8,16 @@
 python3 recovered-ui/build.py --output build/recovered-ui
 ```
 
-未编辑的模块使用 `original-modules.tar.gz` 中经 SHA-256 校验的发布字节。编辑 JavaScript 或 Vue 文件后，重复运行构建即可使用改动。也可从 Vue 源文件重新生成全部 8 个部署模块，即使文件内容未变。
+未编辑的模块使用 `original-modules.tar.gz` 中经 SHA-256 校验的发布字节。编辑 JavaScript 或 Vue 文件后，重复运行构建即可使用改动。也可从 Vue 源文件重新生成全部 10 个部署模块，即使文件内容未变。
 
 ```sh
 corepack pnpm@9.15.9 --dir frontend install --frozen-lockfile
 python3 recovered-ui/build.py --compile-vue --output build/recovered-ui
 ```
 
-`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。样式、图片和其余依赖来自 `backend/internal/web/dist`。
+`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。模型广场的外部 CSS 从三个组件的作用域样式生成，Tailwind 按 `frontend/tailwind.config.js` 的主题展开 Markdown 样式中的 `@apply`。改变主题会触发页面与样式表一起重编。部署版的导航栏、Logo 变体和站名规则在 `views/PlazaNavBar.vue`、`views/BrandLogo.vue` 和 `views/branding.ts` 中。图片及其他未接入构建的资源来自 `backend/internal/web/dist`。
 
-要将修改编入 Go 程序，在工程根目录执行以下命令。给第一条命令加上 `--compile-vue` 可以强制嵌入 8 个重新编译的模块。
+要将修改编入 Go 程序，在工程根目录执行以下命令。给第一条命令加上 `--compile-vue` 可以强制嵌入 10 个重新编译的模块和模型广场的 CSS。
 
 ```sh
 python3 recovered-ui/build.py --embed
