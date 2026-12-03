@@ -12,7 +12,7 @@ import (
 )
 
 type onboardingLogRecorder struct {
-	service.OnboardingReportReader
+	service.OnboardingRepository
 	queries []service.OnboardingLogsQuery
 	scopes  []*int64
 }

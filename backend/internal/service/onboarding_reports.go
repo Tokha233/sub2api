@@ -27,11 +27,13 @@ type OnboardingLogsQuery struct {
 	Offset int    `form:"offset"`
 }
 
-// OnboardingReportReader reads global inventory for an administrator or the recorded vendor's own inventory.
-type OnboardingReportReader interface {
+// OnboardingRepository reads and removes queue records in the administrator or vendor scope.
+type OnboardingRepository interface {
 	ListRules(ctx context.Context, vendorID *int64) ([]OnboardingRule, error)
 	ListQueue(ctx context.Context, vendorID *int64, q QueueItemFilter) ([]OnboardingQueueItem, int64, error)
 	QueueStats(ctx context.Context, vendorID *int64) (OnboardingQueueStats, error)
 	ListLogs(ctx context.Context, vendorID *int64, q OnboardingLogsQuery) ([]OnboardingLog, int64, error)
 	WorkerEnabled(context.Context) bool
+	DeleteQueueItems(ctx context.Context, vendorID *int64, ids []int64) error
+	DeleteRule(ctx context.Context, vendorID *int64, id int64) error
 }

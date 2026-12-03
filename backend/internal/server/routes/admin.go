@@ -50,6 +50,8 @@ func RegisterAdminRoutes(
 		admin.GET("/onboarding/rules", h.Admin.Onboarding.ListRules)
 		admin.GET("/onboarding/logs", h.Admin.Onboarding.ListLogs)
 		admin.GET("/onboarding/queue", h.Admin.Onboarding.ListQueue)
+		admin.DELETE("/onboarding/queue", h.Admin.Onboarding.DeleteQueueItems)
+		admin.DELETE("/onboarding/rules/:id", h.Admin.Onboarding.DeleteRule)
 		admin.GET("/onboarding/queue/stats", h.Admin.Onboarding.GetQueueStats)
 		admin.GET("/onboarding/worker", h.Admin.Onboarding.GetWorkerStatus)
 		admin.GET("/vendors/:id/self-service-policy", h.Admin.Vendor.GetSelfServicePolicy)

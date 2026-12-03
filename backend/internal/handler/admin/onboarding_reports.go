@@ -1,16 +1,18 @@
 package admin
 
 import (
+	"strconv"
+
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/gin-gonic/gin"
 )
 
 type OnboardingHandler struct {
-	reports service.OnboardingReportReader
+	reports service.OnboardingRepository
 }
 
-func NewOnboardingHandler(reports service.OnboardingReportReader) *OnboardingHandler {
+func NewOnboardingHandler(reports service.OnboardingRepository) *OnboardingHandler {
 	return &OnboardingHandler{reports: reports}
 }
 
@@ -63,4 +65,29 @@ func (h *OnboardingHandler) ListQueue(c *gin.Context) {
 		return
 	}
 	response.Success(c, gin.H{"items": rows, "total": total})
+}
+
+func (h *OnboardingHandler) DeleteQueueItems(c *gin.Context) {
+	var req idListRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+	if err := h.reports.DeleteQueueItems(c.Request.Context(), nil, req.IDs); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"message": "Items deleted"})
+}
+func (h *OnboardingHandler) DeleteRule(c *gin.Context) {
+	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+	if err != nil {
+		response.BadRequest(c, "Invalid rule ID")
+		return
+	}
+	if err := h.reports.DeleteRule(c.Request.Context(), nil, id); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"message": "Rule deleted"})
 }

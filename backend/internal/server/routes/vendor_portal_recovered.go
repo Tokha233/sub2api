@@ -17,6 +17,8 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/onboarding/rules", h.ListVendorOnboardingRules)
 	private.GET("/onboarding/logs", h.ListVendorOnboardingLogs)
 	private.GET("/onboarding/queue", h.ListVendorOnboardingQueue)
+	private.DELETE("/onboarding/queue", h.DeleteVendorOnboardingItems)
+	private.DELETE("/onboarding/rules/:id", h.DeleteVendorOnboardingRule)
 	private.GET("/onboarding/queue/stats", h.GetVendorOnboardingQueueStats)
 	private.GET("/onboarding/worker", h.GetVendorOnboardingWorker)
 	private.GET("/accounts", h.GetAccounts)

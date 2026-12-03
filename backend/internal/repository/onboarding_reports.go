@@ -9,7 +9,7 @@ import (
 
 type onboardingReportRepository struct{ db *sql.DB }
 
-func NewOnboardingReportRepository(db *sql.DB) service.OnboardingReportReader {
+func NewOnboardingReportRepository(db *sql.DB) service.OnboardingRepository {
 	return &onboardingReportRepository{db: db}
 }
 
