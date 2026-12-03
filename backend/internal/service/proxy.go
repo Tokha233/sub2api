@@ -39,6 +39,11 @@ type Proxy struct {
 	NextProbeAt          *time.Time
 	FrozenAt             *time.Time
 	FreezeSource         string
+	IsDatacenter         bool
+	IsVPN                bool
+	IsTor                bool
+	IsCrawler            bool
+	IsAbuser             bool
 }
 
 func (p *Proxy) IsActive() bool {

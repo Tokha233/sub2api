@@ -268,6 +268,11 @@ apiClient.interceptors.response.use(
         reason: apiData.reason,
         error: apiData.error,
         message: apiData.message || apiData.detail || error.message,
+        ...(apiData.error === 'account_already_exists' ? {
+          overwrite_allowed: apiData.overwrite_allowed,
+          existing: apiData.existing,
+          replace_mode: apiData.replace_mode,
+        } : {}),
         metadata: apiData.metadata,
         retry_after_seconds: parseRetryAfterSeconds(error.response.headers),
       })

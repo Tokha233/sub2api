@@ -1266,6 +1266,8 @@ export interface GrokModelDiagnostics {
 }
 
 export interface Account {
+  overwritten?: boolean
+  restored_from_archive?: boolean
   id: number
   name: string
   notes?: string | null
@@ -1606,6 +1608,9 @@ export interface OpenAIResponsesState {
 }
 
 export interface CreateAccountRequest {
+  vendor_id?: number
+  overwrite_existing?: boolean
+  replace_outbound_proxy?: boolean
   name: string
   notes?: string | null
   platform: AccountPlatform

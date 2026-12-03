@@ -4137,6 +4137,26 @@
   </BaseDialog>
 
   <!-- Mixed Channel Warning Dialog -->
+  <BaseDialog
+    :show="!!duplicateAccount"
+    :title="t('admin.accounts.duplicateAccountTitle')"
+    width="narrow"
+    @close="duplicateAccount = null"
+  >
+    <template v-if="duplicateAccount">
+      <p>{{ t('admin.accounts.duplicateAccountMessage', { name: duplicateAccount.name }) }}</p>
+      <p class="mt-2 text-sm">{{ t(duplicateAccount.mode === 'restore' ? 'admin.accounts.replaceRestore' : 'admin.accounts.replaceOther') }}</p>
+      <label class="mt-4 flex items-center gap-2">
+        <input v-model="replaceOutboundProxy" type="checkbox" />
+        {{ t('admin.accounts.replaceProxyLabel') }}
+      </label>
+    </template>
+    <template #footer>
+      <button type="button" class="btn btn-secondary" @click="duplicateAccount = null">{{ t('common.cancel') }}</button>
+      <button type="button" class="btn btn-primary" :disabled="submitting" @click="confirmAccountOverwrite">{{ t('admin.accounts.confirmOverwrite') }}</button>
+    </template>
+  </BaseDialog>
+
   <ConfirmDialog
     :show="showMixedChannelWarning"
     :title="t('admin.accounts.mixedChannelWarningTitle')"
@@ -4436,6 +4456,8 @@ interface TempUnschedRuleForm {
 // State
 const step = ref(1)
 const submitting = ref(false)
+const duplicateAccount = ref<{ name: string; mode: string; payload: CreateAccountRequest } | null>(null)
+const replaceOutboundProxy = ref(false)
 const accountCategory = ref<'oauth-based' | 'apikey' | 'bedrock' | 'service_account'>('oauth-based') // UI selection for account category
 const addMethod = ref<AddMethod>('oauth') // For oauth-based: 'oauth' or 'setup-token'
 const apiKeyBaseUrl = ref('https://api.anthropic.com')
@@ -5658,10 +5680,18 @@ const submitCreateAccount = async (payload: CreateAccountRequest) => {
         appStore.showWarning(t('admin.accounts.upstreamBilling.probeFailed'))
       }
     }
-    appStore.showSuccess(t('admin.accounts.accountCreated'))
+    const message = account.restored_from_archive ? 'admin.accounts.restoredFromArchive'
+      : account.overwritten ? 'admin.accounts.overwritten' : 'admin.accounts.accountCreated'
+    appStore.showSuccess(t(message))
     emit('created')
     handleClose()
   } catch (error: any) {
+    if (error.status === 409 && error.error === 'account_already_exists' && error.overwrite_allowed === true &&
+        typeof error.existing?.id === 'number' && typeof error.existing.name === 'string') {
+      duplicateAccount.value = { name: error.existing.name, mode: error.replace_mode, payload }
+      replaceOutboundProxy.value = false
+      return
+    }
     if (error.response?.status === 409 && error.response?.data?.error === 'mixed_channel_warning' && needsMixedChannelCheck(form.platform)) {
       openMixedChannelDialog({
         message: error.response?.data?.message,
@@ -5672,14 +5702,22 @@ const submitCreateAccount = async (payload: CreateAccountRequest) => {
       })
       return
     }
-    appStore.showError(error.response?.data?.message || error.response?.data?.detail || t('admin.accounts.failedToCreate'))
+    appStore.showError(error.response?.data?.message || error.response?.data?.detail || error.message || t('admin.accounts.failedToCreate'))
   } finally {
     submitting.value = false
   }
 }
 
+const confirmAccountOverwrite = async () => {
+  const conflict = duplicateAccount.value
+  if (!conflict || submitting.value) return
+  duplicateAccount.value = null
+  await submitCreateAccount({ ...conflict.payload, overwrite_existing: true, replace_outbound_proxy: replaceOutboundProxy.value })
+}
+
 // Methods
 const resetForm = () => {
+  duplicateAccount.value = null
   step.value = 1
   form.name = ''
   form.notes = ''
@@ -5804,6 +5842,7 @@ const resetForm = () => {
 }
 
 const handleClose = () => {
+  duplicateAccount.value = null
   antigravityMixedChannelConfirmed.value = false
   clearMixedChannelDialog()
   emit('close')

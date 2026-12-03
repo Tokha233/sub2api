@@ -453,10 +453,25 @@ type Proxy struct {
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
 
-	ExpiresAt      *time.Time `json:"expires_at"`
-	FallbackMode   string     `json:"fallback_mode"`
-	BackupProxyID  *int64     `json:"backup_proxy_id"`
-	ExpiryWarnDays int        `json:"expiry_warn_days"`
+	ExpiresAt            *time.Time `json:"expires_at"`
+	FallbackMode         string     `json:"fallback_mode"`
+	BackupProxyID        *int64     `json:"backup_proxy_id"`
+	ExpiryWarnDays       int        `json:"expiry_warn_days"`
+	HealthStatus         string     `json:"health_status"`
+	HealthReason         string     `json:"health_reason,omitempty"`
+	ConsecutiveFailures  int        `json:"consecutive_failures"`
+	ConsecutiveSuccesses int        `json:"consecutive_successes"`
+	LastFailureAt        *time.Time `json:"last_failure_at,omitempty"`
+	LastSuccessAt        *time.Time `json:"last_success_at,omitempty"`
+	LastProbeAt          *time.Time `json:"last_probe_at,omitempty"`
+	NextProbeAt          *time.Time `json:"next_probe_at,omitempty"`
+	FrozenAt             *time.Time `json:"frozen_at,omitempty"`
+	FreezeSource         string     `json:"freeze_source,omitempty"`
+	IsDatacenter         bool       `json:"is_datacenter"`
+	IsVPN                bool       `json:"is_vpn"`
+	IsTor                bool       `json:"is_tor"`
+	IsCrawler            bool       `json:"is_crawler"`
+	IsAbuser             bool       `json:"is_abuser"`
 }
 
 type ProxyWithAccountCount struct {

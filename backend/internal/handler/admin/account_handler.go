@@ -29,6 +29,7 @@ import (
 	"github.com/Wei-Shaw/sub2api/internal/pkg/timezone"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/typesafe"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/xai"
+	"github.com/Wei-Shaw/sub2api/internal/server/middleware"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -122,6 +123,9 @@ func NewAccountHandler(
 
 // CreateAccountRequest represents create account request
 type CreateAccountRequest struct {
+	VendorID                *int64         `json:"vendor_id,omitempty"`
+	OverwriteExisting       bool           `json:"overwrite_existing,omitempty"`
+	ReplaceOutboundProxy    bool           `json:"replace_outbound_proxy,omitempty"`
 	Name                    string         `json:"name" binding:"required"`
 	Notes                   *string        `json:"notes"`
 	Platform                string         `json:"platform" binding:"required"`
@@ -980,6 +984,14 @@ func (h *AccountHandler) GetByID(c *gin.Context) {
 	response.Success(c, result)
 }
 
+func accountRequestCreator(c *gin.Context) *int64 {
+	subject, ok := middleware.GetAuthSubjectFromContext(c)
+	if !ok || subject.UserID <= 0 {
+		return nil
+	}
+	return &subject.UserID
+}
+
 // CheckMixedChannel handles checking mixed channel risk for account-group binding.
 // POST /api/v1/admin/accounts/check-mixed-channel
 func (h *AccountHandler) CheckMixedChannel(c *gin.Context) {
@@ -1056,6 +1068,8 @@ func (h *AccountHandler) Create(c *gin.Context) {
 
 	result, err := executeAdminIdempotent(c, "admin.accounts.create", req, service.DefaultWriteIdempotencyTTL(), func(ctx context.Context) (any, error) {
 		account, execErr := h.adminService.CreateAccount(ctx, &service.CreateAccountInput{
+			AccountCreateOptions:  service.AccountCreateOptions{VendorID: req.VendorID, OverwriteExisting: req.OverwriteExisting, ReplaceOutboundProxy: req.ReplaceOutboundProxy},
+			CreatedBy:             accountRequestCreator(c),
 			Name:                  req.Name,
 			Notes:                 req.Notes,
 			Platform:              req.Platform,
@@ -1085,6 +1099,17 @@ func (h *AccountHandler) Create(c *gin.Context) {
 		return h.buildAccountResponseWithRuntime(ctx, account), nil
 	})
 	if err != nil {
+		if problem := infraerrors.FromError(err); problem.Reason == "account_already_exists" {
+			body := gin.H{"error": problem.Reason, "message": problem.Message, "overwrite_allowed": false}
+			if problem.Metadata["overwrite_allowed"] == "true" {
+				var existing service.ExistingAccountReference
+				if json.Unmarshal([]byte(problem.Metadata["existing"]), &existing) == nil {
+					body["overwrite_allowed"], body["existing"], body["replace_mode"] = true, existing, problem.Metadata["replace_mode"]
+				}
+			}
+			c.JSON(http.StatusConflict, body)
+			return
+		}
 		// 检查是否为混合渠道错误
 		var mixedErr *service.MixedChannelError
 		if errors.As(err, &mixedErr) {
@@ -2055,6 +2080,8 @@ func (h *AccountHandler) BatchCreate(c *gin.Context) {
 			skipCheck := item.ConfirmMixedChannelRisk != nil && *item.ConfirmMixedChannelRisk
 
 			account, err := h.adminService.CreateAccount(ctx, &service.CreateAccountInput{
+				AccountCreateOptions:  service.AccountCreateOptions{VendorID: item.VendorID, OverwriteExisting: item.OverwriteExisting, ReplaceOutboundProxy: item.ReplaceOutboundProxy},
+				CreatedBy:             accountRequestCreator(c),
 				Name:                  item.Name,
 				Notes:                 item.Notes,
 				Platform:              item.Platform,
