@@ -1,0 +1,116 @@
+{
+  "source_commit": "cdcc7c1be31ffbf1d15d83183556fab892a20244",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r887-vendor-quota",
+  "evidence": "vendor-quota-results.json.gz",
+  "evidence_sha256": "bf97cf64e1b9d18a261dbbe69e5dfbc1605a595df7ce755197c966b5f3a3610a",
+  "default_linux_sha256": "58581d711de0c5a56913ff331f4ef312a141262a5fc7beef11c38ff054f61488",
+  "compiled_linux_sha256": "660205c20b3b0fa7d50d1d8d181dafdd89aeadc69e0b15200b6c3582d6f501cd",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "vue_entries": 28,
+  "typescript_entries": 13,
+  "runtime_routes": {
+    "present_in_both": 887,
+    "shared_same_handler_name": 810,
+    "only_deployed": 110,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "new_routes": {
+    "GET /api/v1/vendor/openai/accounts/:id/quota": {
+      "handler": "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).QueryVendorOpenAIQuota-fm",
+      "handlers": 11
+    },
+    "POST /api/v1/vendor/openai/accounts/:id/quota/refresh": {
+      "handler": "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).RefreshVendorOpenAIQuota-fm",
+      "handlers": 11
+    },
+    "GET /api/v1/vendor/grok/accounts/:id/quota": {
+      "handler": "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).QueryVendorGrokQuota-fm",
+      "handlers": 11
+    }
+  },
+  "chain_lengths": {
+    "named": 879,
+    "matched": 770,
+    "mismatched": 109
+  },
+  "distinct_quota_scenarios": 52,
+  "distinct_ingress_scenarios": 40,
+  "scenario_requests_across_four_runs": 368,
+  "go_tests_including_subtests": 105,
+  "local_billing_windows": {
+    "local_usage_7d": {
+      "requests": 2,
+      "tokens": 160,
+      "cost": 3,
+      "standard_cost": 4,
+      "user_cost": 3,
+      "cost_including_zero_output": 13,
+      "standard_cost_including_zero_output": 10,
+      "user_cost_including_zero_output": 7
+    },
+    "local_usage_monthly": {
+      "requests": 3,
+      "tokens": 232,
+      "cost": 7,
+      "standard_cost": 12,
+      "user_cost": 9,
+      "cost_including_zero_output": 17,
+      "standard_cost_including_zero_output": 18,
+      "user_cost_including_zero_output": 13
+    }
+  },
+  "permission_and_response_codes": {
+    "401": 3,
+    "403": 15,
+    "404": 6,
+    "409": 3,
+    "400": 13,
+    "200": 10,
+    "502": 2
+  },
+  "scope": "Quota-card reads, explicit cache refresh and audit, separate credit-balance and reset-credit snapshots, configured detail fetching, ownership, permission and billing window aggregates. Uses a zero-NIC guest, synthetic ledgers and fixed local billing responses. No live-provider integration was measured."
+}
