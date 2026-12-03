@@ -95,6 +95,11 @@ func Type(v string) predicate.Account {
 	return predicate.Account(sql.FieldEQ(FieldType, v))
 }
 
+// CcTemplateID applies equality check predicate on the "cc_template_id" field. It's identical to CcTemplateIDEQ.
+func CcTemplateID(v int64) predicate.Account {
+	return predicate.Account(sql.FieldEQ(FieldCcTemplateID, v))
+}
+
 // ProxyID applies equality check predicate on the "proxy_id" field. It's identical to ProxyIDEQ.
 func ProxyID(v int64) predicate.Account {
 	return predicate.Account(sql.FieldEQ(FieldProxyID, v))
@@ -648,6 +653,56 @@ func TypeEqualFold(v string) predicate.Account {
 // TypeContainsFold applies the ContainsFold predicate on the "type" field.
 func TypeContainsFold(v string) predicate.Account {
 	return predicate.Account(sql.FieldContainsFold(FieldType, v))
+}
+
+// CcTemplateIDEQ applies the EQ predicate on the "cc_template_id" field.
+func CcTemplateIDEQ(v int64) predicate.Account {
+	return predicate.Account(sql.FieldEQ(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDNEQ applies the NEQ predicate on the "cc_template_id" field.
+func CcTemplateIDNEQ(v int64) predicate.Account {
+	return predicate.Account(sql.FieldNEQ(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDIn applies the In predicate on the "cc_template_id" field.
+func CcTemplateIDIn(vs ...int64) predicate.Account {
+	return predicate.Account(sql.FieldIn(FieldCcTemplateID, vs...))
+}
+
+// CcTemplateIDNotIn applies the NotIn predicate on the "cc_template_id" field.
+func CcTemplateIDNotIn(vs ...int64) predicate.Account {
+	return predicate.Account(sql.FieldNotIn(FieldCcTemplateID, vs...))
+}
+
+// CcTemplateIDGT applies the GT predicate on the "cc_template_id" field.
+func CcTemplateIDGT(v int64) predicate.Account {
+	return predicate.Account(sql.FieldGT(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDGTE applies the GTE predicate on the "cc_template_id" field.
+func CcTemplateIDGTE(v int64) predicate.Account {
+	return predicate.Account(sql.FieldGTE(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDLT applies the LT predicate on the "cc_template_id" field.
+func CcTemplateIDLT(v int64) predicate.Account {
+	return predicate.Account(sql.FieldLT(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDLTE applies the LTE predicate on the "cc_template_id" field.
+func CcTemplateIDLTE(v int64) predicate.Account {
+	return predicate.Account(sql.FieldLTE(FieldCcTemplateID, v))
+}
+
+// CcTemplateIDIsNil applies the IsNil predicate on the "cc_template_id" field.
+func CcTemplateIDIsNil() predicate.Account {
+	return predicate.Account(sql.FieldIsNull(FieldCcTemplateID))
+}
+
+// CcTemplateIDNotNil applies the NotNil predicate on the "cc_template_id" field.
+func CcTemplateIDNotNil() predicate.Account {
+	return predicate.Account(sql.FieldNotNull(FieldCcTemplateID))
 }
 
 // ProxyIDEQ applies the EQ predicate on the "proxy_id" field.

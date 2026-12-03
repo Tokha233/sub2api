@@ -2296,6 +2296,8 @@ type AccountMutation struct {
 	_type                       *string
 	credentials                 *map[string]interface{}
 	extra                       *map[string]interface{}
+	cc_template_id              *int64
+	addcc_template_id           *int64
 	proxy_fallback_origin_id    *int64
 	addproxy_fallback_origin_id *int64
 	concurrency                 *int
@@ -2856,6 +2858,76 @@ func (m *AccountMutation) OldExtra(ctx context.Context) (v map[string]interface{
 // ResetExtra resets all changes to the "extra" field.
 func (m *AccountMutation) ResetExtra() {
 	m.extra = nil
+}
+
+// SetCcTemplateID sets the "cc_template_id" field.
+func (m *AccountMutation) SetCcTemplateID(i int64) {
+	m.cc_template_id = &i
+	m.addcc_template_id = nil
+}
+
+// CcTemplateID returns the value of the "cc_template_id" field in the mutation.
+func (m *AccountMutation) CcTemplateID() (r int64, exists bool) {
+	v := m.cc_template_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCcTemplateID returns the old "cc_template_id" field's value of the Account entity.
+// If the Account object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *AccountMutation) OldCcTemplateID(ctx context.Context) (v *int64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCcTemplateID is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCcTemplateID requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCcTemplateID: %w", err)
+	}
+	return oldValue.CcTemplateID, nil
+}
+
+// AddCcTemplateID adds i to the "cc_template_id" field.
+func (m *AccountMutation) AddCcTemplateID(i int64) {
+	if m.addcc_template_id != nil {
+		*m.addcc_template_id += i
+	} else {
+		m.addcc_template_id = &i
+	}
+}
+
+// AddedCcTemplateID returns the value that was added to the "cc_template_id" field in this mutation.
+func (m *AccountMutation) AddedCcTemplateID() (r int64, exists bool) {
+	v := m.addcc_template_id
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (m *AccountMutation) ClearCcTemplateID() {
+	m.cc_template_id = nil
+	m.addcc_template_id = nil
+	m.clearedFields[account.FieldCcTemplateID] = struct{}{}
+}
+
+// CcTemplateIDCleared returns if the "cc_template_id" field was cleared in this mutation.
+func (m *AccountMutation) CcTemplateIDCleared() bool {
+	_, ok := m.clearedFields[account.FieldCcTemplateID]
+	return ok
+}
+
+// ResetCcTemplateID resets all changes to the "cc_template_id" field.
+func (m *AccountMutation) ResetCcTemplateID() {
+	m.cc_template_id = nil
+	m.addcc_template_id = nil
+	delete(m.clearedFields, account.FieldCcTemplateID)
 }
 
 // SetProxyID sets the "proxy_id" field.
@@ -4210,7 +4282,7 @@ func (m *AccountMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *AccountMutation) Fields() []string {
-	fields := make([]string, 0, 32)
+	fields := make([]string, 0, 33)
 	if m.created_at != nil {
 		fields = append(fields, account.FieldCreatedAt)
 	}
@@ -4240,6 +4312,9 @@ func (m *AccountMutation) Fields() []string {
 	}
 	if m.extra != nil {
 		fields = append(fields, account.FieldExtra)
+	}
+	if m.cc_template_id != nil {
+		fields = append(fields, account.FieldCcTemplateID)
 	}
 	if m.proxy != nil {
 		fields = append(fields, account.FieldProxyID)
@@ -4335,6 +4410,8 @@ func (m *AccountMutation) Field(name string) (ent.Value, bool) {
 		return m.Credentials()
 	case account.FieldExtra:
 		return m.Extra()
+	case account.FieldCcTemplateID:
+		return m.CcTemplateID()
 	case account.FieldProxyID:
 		return m.ProxyID()
 	case account.FieldProxyFallbackOriginID:
@@ -4408,6 +4485,8 @@ func (m *AccountMutation) OldField(ctx context.Context, name string) (ent.Value,
 		return m.OldCredentials(ctx)
 	case account.FieldExtra:
 		return m.OldExtra(ctx)
+	case account.FieldCcTemplateID:
+		return m.OldCcTemplateID(ctx)
 	case account.FieldProxyID:
 		return m.OldProxyID(ctx)
 	case account.FieldProxyFallbackOriginID:
@@ -4530,6 +4609,13 @@ func (m *AccountMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetExtra(v)
+		return nil
+	case account.FieldCcTemplateID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCcTemplateID(v)
 		return nil
 	case account.FieldProxyID:
 		v, ok := value.(int64)
@@ -4696,6 +4782,9 @@ func (m *AccountMutation) AddedFields() []string {
 	if m.addcreated_by != nil {
 		fields = append(fields, account.FieldCreatedBy)
 	}
+	if m.addcc_template_id != nil {
+		fields = append(fields, account.FieldCcTemplateID)
+	}
 	if m.addproxy_fallback_origin_id != nil {
 		fields = append(fields, account.FieldProxyFallbackOriginID)
 	}
@@ -4721,6 +4810,8 @@ func (m *AccountMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
 	case account.FieldCreatedBy:
 		return m.AddedCreatedBy()
+	case account.FieldCcTemplateID:
+		return m.AddedCcTemplateID()
 	case account.FieldProxyFallbackOriginID:
 		return m.AddedProxyFallbackOriginID()
 	case account.FieldConcurrency:
@@ -4746,6 +4837,13 @@ func (m *AccountMutation) AddField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.AddCreatedBy(v)
+		return nil
+	case account.FieldCcTemplateID:
+		v, ok := value.(int64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCcTemplateID(v)
 		return nil
 	case account.FieldProxyFallbackOriginID:
 		v, ok := value.(int64)
@@ -4798,6 +4896,9 @@ func (m *AccountMutation) ClearedFields() []string {
 	}
 	if m.FieldCleared(account.FieldCreatedBy) {
 		fields = append(fields, account.FieldCreatedBy)
+	}
+	if m.FieldCleared(account.FieldCcTemplateID) {
+		fields = append(fields, account.FieldCcTemplateID)
 	}
 	if m.FieldCleared(account.FieldProxyID) {
 		fields = append(fields, account.FieldProxyID)
@@ -4866,6 +4967,9 @@ func (m *AccountMutation) ClearField(name string) error {
 		return nil
 	case account.FieldCreatedBy:
 		m.ClearCreatedBy()
+		return nil
+	case account.FieldCcTemplateID:
+		m.ClearCcTemplateID()
 		return nil
 	case account.FieldProxyID:
 		m.ClearProxyID()
@@ -4949,6 +5053,9 @@ func (m *AccountMutation) ResetField(name string) error {
 		return nil
 	case account.FieldExtra:
 		m.ResetExtra()
+		return nil
+	case account.FieldCcTemplateID:
+		m.ResetCcTemplateID()
 		return nil
 	case account.FieldProxyID:
 		m.ResetProxyID()

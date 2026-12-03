@@ -22,6 +22,11 @@ import (
 )
 
 type Account struct {
+	CreatedBy    *int64
+	CCTemplateID *int64
+	// Transient outcomes returned by account write operations.
+	Overwritten             bool
+	RestoredFromArchive     bool
 	ID                      int64
 	Name                    string
 	Notes                   *string

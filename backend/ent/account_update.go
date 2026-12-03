@@ -158,6 +158,33 @@ func (_u *AccountUpdate) SetExtra(v map[string]interface{}) *AccountUpdate {
 	return _u
 }
 
+// SetCcTemplateID sets the "cc_template_id" field.
+func (_u *AccountUpdate) SetCcTemplateID(v int64) *AccountUpdate {
+	_u.mutation.ResetCcTemplateID()
+	_u.mutation.SetCcTemplateID(v)
+	return _u
+}
+
+// SetNillableCcTemplateID sets the "cc_template_id" field if the given value is not nil.
+func (_u *AccountUpdate) SetNillableCcTemplateID(v *int64) *AccountUpdate {
+	if v != nil {
+		_u.SetCcTemplateID(*v)
+	}
+	return _u
+}
+
+// AddCcTemplateID adds value to the "cc_template_id" field.
+func (_u *AccountUpdate) AddCcTemplateID(v int64) *AccountUpdate {
+	_u.mutation.AddCcTemplateID(v)
+	return _u
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (_u *AccountUpdate) ClearCcTemplateID() *AccountUpdate {
+	_u.mutation.ClearCcTemplateID()
+	return _u
+}
+
 // SetProxyID sets the "proxy_id" field.
 func (_u *AccountUpdate) SetProxyID(v int64) *AccountUpdate {
 	_u.mutation.SetProxyID(v)
@@ -868,6 +895,15 @@ func (_u *AccountUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.Extra(); ok {
 		_spec.SetField(account.FieldExtra, field.TypeJSON, value)
 	}
+	if value, ok := _u.mutation.CcTemplateID(); ok {
+		_spec.SetField(account.FieldCcTemplateID, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedCcTemplateID(); ok {
+		_spec.AddField(account.FieldCcTemplateID, field.TypeInt64, value)
+	}
+	if _u.mutation.CcTemplateIDCleared() {
+		_spec.ClearField(account.FieldCcTemplateID, field.TypeInt64)
+	}
 	if value, ok := _u.mutation.ProxyFallbackOriginID(); ok {
 		_spec.SetField(account.FieldProxyFallbackOriginID, field.TypeInt64, value)
 	}
@@ -1331,6 +1367,33 @@ func (_u *AccountUpdateOne) SetCredentials(v map[string]interface{}) *AccountUpd
 // SetExtra sets the "extra" field.
 func (_u *AccountUpdateOne) SetExtra(v map[string]interface{}) *AccountUpdateOne {
 	_u.mutation.SetExtra(v)
+	return _u
+}
+
+// SetCcTemplateID sets the "cc_template_id" field.
+func (_u *AccountUpdateOne) SetCcTemplateID(v int64) *AccountUpdateOne {
+	_u.mutation.ResetCcTemplateID()
+	_u.mutation.SetCcTemplateID(v)
+	return _u
+}
+
+// SetNillableCcTemplateID sets the "cc_template_id" field if the given value is not nil.
+func (_u *AccountUpdateOne) SetNillableCcTemplateID(v *int64) *AccountUpdateOne {
+	if v != nil {
+		_u.SetCcTemplateID(*v)
+	}
+	return _u
+}
+
+// AddCcTemplateID adds value to the "cc_template_id" field.
+func (_u *AccountUpdateOne) AddCcTemplateID(v int64) *AccountUpdateOne {
+	_u.mutation.AddCcTemplateID(v)
+	return _u
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (_u *AccountUpdateOne) ClearCcTemplateID() *AccountUpdateOne {
+	_u.mutation.ClearCcTemplateID()
 	return _u
 }
 
@@ -2073,6 +2136,15 @@ func (_u *AccountUpdateOne) sqlSave(ctx context.Context) (_node *Account, err er
 	}
 	if value, ok := _u.mutation.Extra(); ok {
 		_spec.SetField(account.FieldExtra, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.CcTemplateID(); ok {
+		_spec.SetField(account.FieldCcTemplateID, field.TypeInt64, value)
+	}
+	if value, ok := _u.mutation.AddedCcTemplateID(); ok {
+		_spec.AddField(account.FieldCcTemplateID, field.TypeInt64, value)
+	}
+	if _u.mutation.CcTemplateIDCleared() {
+		_spec.ClearField(account.FieldCcTemplateID, field.TypeInt64)
 	}
 	if value, ok := _u.mutation.ProxyFallbackOriginID(); ok {
 		_spec.SetField(account.FieldProxyFallbackOriginID, field.TypeInt64, value)

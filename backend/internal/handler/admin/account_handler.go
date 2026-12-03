@@ -201,6 +201,9 @@ type CheckMixedChannelRequest struct {
 
 // AccountWithConcurrency extends Account with real-time concurrency info
 type AccountWithConcurrency struct {
+	accountReadFields
+	Overwritten         bool `json:"overwritten"`
+	RestoredFromArchive bool `json:"restored_from_archive"`
 	*service.AccountDirectoryDetails
 	*dto.Account
 	simpleMode         bool                         `json:"-"`
@@ -217,6 +220,7 @@ type AccountWithConcurrency struct {
 // for lite=1. It embeds dto.AccountListItem instead of the full dto.Account,
 // so groups/account_groups never appear in the list payload.
 type AccountListItemWithConcurrency struct {
+	accountReadFields
 	*service.AccountDirectoryDetails
 	*dto.AccountListItem
 	CurrentConcurrency *int                         `json:"current_concurrency,omitempty"`
@@ -380,6 +384,8 @@ func (h *AccountHandler) buildAccountResponseWithRuntime(ctx context.Context, ac
 		return item
 	}
 
+	item.accountReadFields = readAccountFields(account, time.Now(), true)
+	item.Overwritten, item.RestoredFromArchive = account.Overwritten, account.RestoredFromArchive
 	if h.concurrencyService != nil {
 		if counts, err := h.concurrencyService.GetAccountConcurrencyBatch(ctx, []int64{account.ID}); err == nil {
 			count := counts[account.ID]
@@ -406,10 +412,10 @@ func (h *AccountHandler) buildAccountResponseWithRuntime(ctx context.Context, ac
 			}
 		}
 
-		if h.rpmCache != nil && account.GetBaseRPM() > 0 {
-			if rpm, err := h.rpmCache.GetRPM(ctx, account.ID); err == nil {
-				item.CurrentRPM = &rpm
-			}
+	}
+	if h.rpmCache != nil {
+		if rpm, err := h.rpmCache.GetRPM(ctx, account.ID); err == nil {
+			item.CurrentRPM = &rpm
 		}
 	}
 
@@ -787,6 +793,7 @@ func (h *AccountHandler) List(c *gin.Context) {
 	}
 
 	// Build response with concurrency info
+	observed := time.Now()
 	result := make([]AccountWithConcurrency, len(accounts))
 	for i := range accounts {
 		acc := &accounts[i]
@@ -799,6 +806,9 @@ func (h *AccountHandler) List(c *gin.Context) {
 		}
 		item := AccountWithConcurrency{
 			Account:                 accountResponse,
+			accountReadFields:       readAccountFields(acc, observed, false),
+			Overwritten:             acc.Overwritten,
+			RestoredFromArchive:     acc.RestoredFromArchive,
 			simpleMode:              h.isSimpleMode(),
 			AccountDirectoryDetails: details[acc.ID],
 			SchedulerScore:          schedulerScores[acc.ID],
@@ -845,6 +855,7 @@ func (h *AccountHandler) List(c *gin.Context) {
 			item := result[i]
 			compact[i] = AccountListItemWithConcurrency{
 				AccountListItem:         dto.AccountListItemFromAccount(item.Account),
+				accountReadFields:       item.accountReadFields,
 				AccountDirectoryDetails: item.AccountDirectoryDetails,
 				CurrentConcurrency:      item.CurrentConcurrency,
 				SchedulerScore:          item.SchedulerScore,

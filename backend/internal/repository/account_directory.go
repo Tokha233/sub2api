@@ -80,7 +80,7 @@ const directoryActivityQuery = `WITH successes AS (
         COUNT(*) FILTER (WHERE created_at >= $4) rpm
     FROM ops_error_logs WHERE account_id=ANY($1) AND created_at >= $2 AND created_at < $3 AND ` + poolFailurePredicate + ` GROUP BY account_id
 )
-SELECT a.id,a.created_by,v.id,COALESCE(v.username,''),COALESCE(u.username,''),
+SELECT a.id,v.id,COALESCE(v.username,''),COALESCE(u.username,''),
     COALESCE(s.n,0),COALESCE(f.n,0),COALESCE(f.limited,0),COALESCE(s.rpm,0)+COALESCE(f.rpm,0)
 FROM accounts a
 LEFT JOIN vendor_account_bindings b ON b.account_id=a.id
@@ -100,9 +100,8 @@ func (r *accountRepository) AccountDirectoryDetails(ctx context.Context, ids []i
 	bound := pq.Array(ids)
 	err := readDirectoryRows(ctx, r.sql, directoryActivityQuery, []any{bound, now.Add(-24 * time.Hour), now, now.Truncate(time.Minute)}, func(rows *sql.Rows) error {
 		var id, successes, failures int64
-		var createdBy *int64
 		meta := &service.AccountListMetadata{OwnerKnown: true}
-		if err := rows.Scan(&id, &createdBy, &meta.VendorID, &meta.VendorUsername, &meta.CreatedByUsername, &successes, &failures, &meta.Limited24h, &meta.PersistedRPM); err != nil {
+		if err := rows.Scan(&id, &meta.VendorID, &meta.VendorUsername, &meta.CreatedByUsername, &successes, &failures, &meta.Limited24h, &meta.PersistedRPM); err != nil {
 			return err
 		}
 		meta.Requests24h = successes + failures
@@ -110,7 +109,6 @@ func (r *accountRepository) AccountDirectoryDetails(ctx context.Context, ids []i
 			rate := float64(successes) * 100 / float64(meta.Requests24h)
 			meta.SuccessRate24h = &rate
 		}
-		details[id].CreatedBy = createdBy
 		details[id].AccountListMetadata = meta
 		return nil
 	})
@@ -119,19 +117,7 @@ func (r *accountRepository) AccountDirectoryDetails(ctx context.Context, ids []i
 		for _, d := range details {
 			d.AccountListMetadata = nil
 		}
-		// The creator remains part of the account record when optional reporting tables are unavailable.
-		err = readDirectoryRows(ctx, r.sql, "SELECT id,created_by FROM accounts WHERE id=ANY($1) AND deleted_at IS NULL", []any{bound}, func(rows *sql.Rows) error {
-			var id int64
-			var creator *int64
-			if err := rows.Scan(&id, &creator); err != nil {
-				return err
-			}
-			details[id].CreatedBy = creator
-			return nil
-		})
-		if err != nil {
-			slog.WarnContext(ctx, "account directory creators unavailable", "error", err)
-		}
+
 	}
 	zero := float64(0)
 	for _, d := range details {

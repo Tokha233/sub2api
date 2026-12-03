@@ -10,7 +10,6 @@ import (
 
 type AccountDirectoryDetails struct {
 	*AccountListMetadata
-	CreatedBy                    *int64   `json:"created_by,omitempty"`
 	TotalCost                    *float64 `json:"total_cost,omitempty"`
 	TotalCostIncludingZeroOutput *float64 `json:"total_cost_including_zero_output,omitempty"`
 }

@@ -31,6 +31,10 @@ func accountHealthStateFromValue(value any) AccountHealthState {
 	return state
 }
 
+func (a *Account) RecordedHealthState() AccountHealthState {
+	return accountHealthStateFromValue(a.Extra["account_health"])
+}
+
 // BuildAccountLifecycleSummary aggregates persisted health observations at a supplied reference time.
 func BuildAccountLifecycleSummary(accounts []Account, now time.Time) AccountLifecycleSummary {
 	summary := AccountLifecycleSummary{Total: len(accounts)}
@@ -38,10 +42,7 @@ func BuildAccountLifecycleSummary(accounts []Account, now time.Time) AccountLife
 	var countAge, countFailure int
 	for i := range accounts {
 		account := &accounts[i]
-		var health AccountHealthState
-		if account.Extra != nil {
-			health = accountHealthStateFromValue(account.Extra["account_health"])
-		}
+		health := account.RecordedHealthState()
 		state := health.State
 		if state == "" {
 			switch account.Status {

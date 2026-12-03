@@ -125,6 +125,20 @@ func (_c *AccountCreate) SetExtra(v map[string]interface{}) *AccountCreate {
 	return _c
 }
 
+// SetCcTemplateID sets the "cc_template_id" field.
+func (_c *AccountCreate) SetCcTemplateID(v int64) *AccountCreate {
+	_c.mutation.SetCcTemplateID(v)
+	return _c
+}
+
+// SetNillableCcTemplateID sets the "cc_template_id" field if the given value is not nil.
+func (_c *AccountCreate) SetNillableCcTemplateID(v *int64) *AccountCreate {
+	if v != nil {
+		_c.SetCcTemplateID(*v)
+	}
+	return _c
+}
+
 // SetProxyID sets the "proxy_id" field.
 func (_c *AccountCreate) SetProxyID(v int64) *AccountCreate {
 	_c.mutation.SetProxyID(v)
@@ -739,6 +753,10 @@ func (_c *AccountCreate) createSpec() (*Account, *sqlgraph.CreateSpec) {
 		_spec.SetField(account.FieldExtra, field.TypeJSON, value)
 		_node.Extra = value
 	}
+	if value, ok := _c.mutation.CcTemplateID(); ok {
+		_spec.SetField(account.FieldCcTemplateID, field.TypeInt64, value)
+		_node.CcTemplateID = &value
+	}
 	if value, ok := _c.mutation.ProxyFallbackOriginID(); ok {
 		_spec.SetField(account.FieldProxyFallbackOriginID, field.TypeInt64, value)
 		_node.ProxyFallbackOriginID = &value
@@ -1086,6 +1104,30 @@ func (u *AccountUpsert) SetExtra(v map[string]interface{}) *AccountUpsert {
 // UpdateExtra sets the "extra" field to the value that was provided on create.
 func (u *AccountUpsert) UpdateExtra() *AccountUpsert {
 	u.SetExcluded(account.FieldExtra)
+	return u
+}
+
+// SetCcTemplateID sets the "cc_template_id" field.
+func (u *AccountUpsert) SetCcTemplateID(v int64) *AccountUpsert {
+	u.Set(account.FieldCcTemplateID, v)
+	return u
+}
+
+// UpdateCcTemplateID sets the "cc_template_id" field to the value that was provided on create.
+func (u *AccountUpsert) UpdateCcTemplateID() *AccountUpsert {
+	u.SetExcluded(account.FieldCcTemplateID)
+	return u
+}
+
+// AddCcTemplateID adds v to the "cc_template_id" field.
+func (u *AccountUpsert) AddCcTemplateID(v int64) *AccountUpsert {
+	u.Add(account.FieldCcTemplateID, v)
+	return u
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (u *AccountUpsert) ClearCcTemplateID() *AccountUpsert {
+	u.SetNull(account.FieldCcTemplateID)
 	return u
 }
 
@@ -1669,6 +1711,34 @@ func (u *AccountUpsertOne) SetExtra(v map[string]interface{}) *AccountUpsertOne 
 func (u *AccountUpsertOne) UpdateExtra() *AccountUpsertOne {
 	return u.Update(func(s *AccountUpsert) {
 		s.UpdateExtra()
+	})
+}
+
+// SetCcTemplateID sets the "cc_template_id" field.
+func (u *AccountUpsertOne) SetCcTemplateID(v int64) *AccountUpsertOne {
+	return u.Update(func(s *AccountUpsert) {
+		s.SetCcTemplateID(v)
+	})
+}
+
+// AddCcTemplateID adds v to the "cc_template_id" field.
+func (u *AccountUpsertOne) AddCcTemplateID(v int64) *AccountUpsertOne {
+	return u.Update(func(s *AccountUpsert) {
+		s.AddCcTemplateID(v)
+	})
+}
+
+// UpdateCcTemplateID sets the "cc_template_id" field to the value that was provided on create.
+func (u *AccountUpsertOne) UpdateCcTemplateID() *AccountUpsertOne {
+	return u.Update(func(s *AccountUpsert) {
+		s.UpdateCcTemplateID()
+	})
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (u *AccountUpsertOne) ClearCcTemplateID() *AccountUpsertOne {
+	return u.Update(func(s *AccountUpsert) {
+		s.ClearCcTemplateID()
 	})
 }
 
@@ -2482,6 +2552,34 @@ func (u *AccountUpsertBulk) SetExtra(v map[string]interface{}) *AccountUpsertBul
 func (u *AccountUpsertBulk) UpdateExtra() *AccountUpsertBulk {
 	return u.Update(func(s *AccountUpsert) {
 		s.UpdateExtra()
+	})
+}
+
+// SetCcTemplateID sets the "cc_template_id" field.
+func (u *AccountUpsertBulk) SetCcTemplateID(v int64) *AccountUpsertBulk {
+	return u.Update(func(s *AccountUpsert) {
+		s.SetCcTemplateID(v)
+	})
+}
+
+// AddCcTemplateID adds v to the "cc_template_id" field.
+func (u *AccountUpsertBulk) AddCcTemplateID(v int64) *AccountUpsertBulk {
+	return u.Update(func(s *AccountUpsert) {
+		s.AddCcTemplateID(v)
+	})
+}
+
+// UpdateCcTemplateID sets the "cc_template_id" field to the value that was provided on create.
+func (u *AccountUpsertBulk) UpdateCcTemplateID() *AccountUpsertBulk {
+	return u.Update(func(s *AccountUpsert) {
+		s.UpdateCcTemplateID()
+	})
+}
+
+// ClearCcTemplateID clears the value of the "cc_template_id" field.
+func (u *AccountUpsertBulk) ClearCcTemplateID() *AccountUpsertBulk {
+	return u.Update(func(s *AccountUpsert) {
+		s.ClearCcTemplateID()
 	})
 }
 
