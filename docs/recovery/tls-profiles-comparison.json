@@ -1,0 +1,54 @@
+{
+  "adjacent_regressions": {
+    "admin": 65,
+    "directory": 142,
+    "matrix": 65,
+    "read": 271
+  },
+  "adjacent_regressions_total": 543,
+  "batch": "tls-fingerprint-profiles",
+  "boot": {
+    "admin_login": true,
+    "health": 200,
+    "migrations": {
+      "latest": "354",
+      "vreference": "354"
+    }
+  },
+  "default_linux_sha256": "b4b03f9ccbc38b7f374bbf53594c3c84ece66aed5ffea6945f73f968dfba060a",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "experiment": {
+    "identical": 46,
+    "pairs": 46,
+    "scope": "Admin TLS profile CRUD under both /tls-fingerprint-profiles and /tls-profiles prefixes, create/validate, full and partial updates, builtin edit, clone, set-default, delete protections, unknown ids, vendor portal read, member and anonymous access, persisted rows and reference counts."
+  },
+  "ja3": {
+    "defaults_on_empty": {
+      "ciphers": 17,
+      "curves": 3,
+      "extensions": 15,
+      "point_formats": 1
+    },
+    "formula": "md5( \"771,\" + join(ciphers-no-GREASE) + \",\" + join(extensions) + \",\" + join(curves) + \",\" + join(point_formats) )",
+    "grease_filter": "v & 0x0f0f == 0x0a0a && v>>8 == v&0xff",
+    "method": "objdump static disassembly of JA3Hash and joinJA3Values, pyelftools defaults, guest probes recorded in the lab",
+    "samples": {
+      "builtin_row_1": "44f88fca027f27bab4bb08d4af15f23e",
+      "empty_profile": "62fb03219958e54ecb685da97b4d935d",
+      "explicit_771_1_2_3_4": "943e9fa502141e2b47be3db4508e0d1b"
+    }
+  },
+  "outstanding": [
+    "Native and compiled rebuilds for this batch, browser flows and the archive summary are regenerated in the consolidated phase.",
+    "The standalone Vite supplier frontend and the remaining 87 deployed routes are not yet recovered."
+  ],
+  "routes": {
+    "chain_length_diffs": 0,
+    "deployed": 997,
+    "missing": 87,
+    "normalized_handler_diffs": 0,
+    "present_in_both": 910,
+    "stage": 910
+  },
+  "source_commit": "3ed561792e0d0f9e57ecdc790015a1027e8f0a1d"
+}
