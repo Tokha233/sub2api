@@ -60,6 +60,7 @@ func (Account) Fields() []ent.Field {
 			Nillable().
 			SchemaType(map[string]string{dialect.Postgres: "text"}),
 
+		field.Int64("created_by").Optional().Nillable(),
 		// platform: 所属平台，如 "claude", "gemini", "openai" 等
 		field.String("platform").
 			MaxLen(50).

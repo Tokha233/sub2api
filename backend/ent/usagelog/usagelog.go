@@ -66,8 +66,14 @@ const (
 	FieldOutputCost = "output_cost"
 	// FieldCacheCreationCost holds the string denoting the cache_creation_cost field in the database.
 	FieldCacheCreationCost = "cache_creation_cost"
+	// FieldCacheCreation5mCost holds the string denoting the cache_creation_5m_cost field in the database.
+	FieldCacheCreation5mCost = "cache_creation_5m_cost"
+	// FieldCacheCreation1hCost holds the string denoting the cache_creation_1h_cost field in the database.
+	FieldCacheCreation1hCost = "cache_creation_1h_cost"
 	// FieldCacheReadCost holds the string denoting the cache_read_cost field in the database.
 	FieldCacheReadCost = "cache_read_cost"
+	// FieldPricingSnapshot holds the string denoting the pricing_snapshot field in the database.
+	FieldPricingSnapshot = "pricing_snapshot"
 	// FieldTotalCost holds the string denoting the total_cost field in the database.
 	FieldTotalCost = "total_cost"
 	// FieldActualCost holds the string denoting the actual_cost field in the database.
@@ -112,6 +118,8 @@ const (
 	FieldCacheTTLOverridden = "cache_ttl_overridden"
 	// FieldCreatedAt holds the string denoting the created_at field in the database.
 	FieldCreatedAt = "created_at"
+	// FieldTraceID holds the string denoting the trace_id field in the database.
+	FieldTraceID = "trace_id"
 	// EdgeUser holds the string denoting the user edge name in mutations.
 	EdgeUser = "user"
 	// EdgeAPIKey holds the string denoting the api_key edge name in mutations.
@@ -190,7 +198,10 @@ var Columns = []string{
 	FieldInputCost,
 	FieldOutputCost,
 	FieldCacheCreationCost,
+	FieldCacheCreation5mCost,
+	FieldCacheCreation1hCost,
 	FieldCacheReadCost,
+	FieldPricingSnapshot,
 	FieldTotalCost,
 	FieldActualCost,
 	FieldRateMultiplier,
@@ -213,6 +224,7 @@ var Columns = []string{
 	FieldVideoDurationSeconds,
 	FieldCacheTTLOverridden,
 	FieldCreatedAt,
+	FieldTraceID,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -300,6 +312,8 @@ var (
 	DefaultCacheTTLOverridden bool
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
 	DefaultCreatedAt func() time.Time
+	// TraceIDValidator is a validator for the "trace_id" field. It is called by the builders before save.
+	TraceIDValidator func(string) error
 )
 
 // OrderOption defines the ordering options for the UsageLog queries.
@@ -440,6 +454,16 @@ func ByCacheCreationCost(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCacheCreationCost, opts...).ToFunc()
 }
 
+// ByCacheCreation5mCost orders the results by the cache_creation_5m_cost field.
+func ByCacheCreation5mCost(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCacheCreation5mCost, opts...).ToFunc()
+}
+
+// ByCacheCreation1hCost orders the results by the cache_creation_1h_cost field.
+func ByCacheCreation1hCost(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCacheCreation1hCost, opts...).ToFunc()
+}
+
 // ByCacheReadCost orders the results by the cache_read_cost field.
 func ByCacheReadCost(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCacheReadCost, opts...).ToFunc()
@@ -548,6 +572,11 @@ func ByCacheTTLOverridden(opts ...sql.OrderTermOption) OrderOption {
 // ByCreatedAt orders the results by the created_at field.
 func ByCreatedAt(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCreatedAt, opts...).ToFunc()
+}
+
+// ByTraceID orders the results by the trace_id field.
+func ByTraceID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldTraceID, opts...).ToFunc()
 }
 
 // ByUserField orders the results by user field.

@@ -1,0 +1,823 @@
+{
+  "AlertDeliveryLog": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "RuleID",
+        "Offset": 8,
+        "Tag": "json:\"rule_id\"",
+        "Type": "*int64"
+      },
+      {
+        "Name": "ChannelID",
+        "Offset": 16,
+        "Tag": "json:\"channel_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "PayloadJSON",
+        "Offset": 24,
+        "Tag": "json:\"payload\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Status",
+        "Offset": 40,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "HTTPStatus",
+        "Offset": 56,
+        "Tag": "json:\"http_status\"",
+        "Type": "*int"
+      },
+      {
+        "Name": "ResponseBody",
+        "Offset": 64,
+        "Tag": "json:\"response_body\"",
+        "Type": "*string"
+      },
+      {
+        "Name": "ElapsedMS",
+        "Offset": 72,
+        "Tag": "json:\"elapsed_ms\"",
+        "Type": "*int"
+      },
+      {
+        "Name": "ErrorMsg",
+        "Offset": 80,
+        "Tag": "json:\"error_msg\"",
+        "Type": "*string"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 88,
+        "Tag": "json:\"created_at\"",
+        "Type": "time.Time"
+      }
+    ]
+  },
+  "AlertDeliveryLogFilter": {
+    "Size": 32,
+    "Fields": [
+      {
+        "Name": "ChannelID",
+        "Offset": 0,
+        "Tag": "",
+        "Type": "*int64"
+      },
+      {
+        "Name": "RuleID",
+        "Offset": 8,
+        "Tag": "",
+        "Type": "*int64"
+      },
+      {
+        "Name": "Limit",
+        "Offset": 16,
+        "Tag": "",
+        "Type": "int"
+      },
+      {
+        "Name": "Offset",
+        "Offset": 24,
+        "Tag": "",
+        "Type": "int"
+      }
+    ]
+  },
+  "AlertRule": {
+    "Size": 144,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Name",
+        "Offset": 8,
+        "Tag": "json:\"name\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Type",
+        "Offset": 24,
+        "Tag": "json:\"type\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Threshold",
+        "Offset": 40,
+        "Tag": "json:\"threshold\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "WindowSecs",
+        "Offset": 48,
+        "Tag": "json:\"window_secs\"",
+        "Type": "int"
+      },
+      {
+        "Name": "CooldownSecs",
+        "Offset": 56,
+        "Tag": "json:\"cooldown_secs\"",
+        "Type": "int"
+      },
+      {
+        "Name": "ChannelIDs",
+        "Offset": 64,
+        "Tag": "json:\"channel_ids\"",
+        "Type": "[]int64"
+      },
+      {
+        "Name": "Enabled",
+        "Offset": 88,
+        "Tag": "json:\"enabled\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 96,
+        "Tag": "json:\"created_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "UpdatedAt",
+        "Offset": 120,
+        "Tag": "json:\"updated_at\"",
+        "Type": "time.Time"
+      }
+    ]
+  },
+  "VendorAuditLog": {
+    "Size": 88,
+    "Fields": [
+      {
+        "Name": "ID",
+        "Offset": 0,
+        "Tag": "json:\"id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "VendorID",
+        "Offset": 8,
+        "Tag": "json:\"vendor_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Action",
+        "Offset": 16,
+        "Tag": "json:\"action\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ResourceType",
+        "Offset": 32,
+        "Tag": "json:\"resource_type\"",
+        "Type": "string"
+      },
+      {
+        "Name": "ResourceID",
+        "Offset": 48,
+        "Tag": "json:\"resource_id,omitempty\"",
+        "Type": "*int64"
+      },
+      {
+        "Name": "Metadata",
+        "Offset": 56,
+        "Tag": "json:\"metadata\"",
+        "Type": "map[string]interface {}"
+      },
+      {
+        "Name": "CreatedAt",
+        "Offset": 64,
+        "Tag": "json:\"created_at\"",
+        "Type": "time.Time"
+      }
+    ]
+  },
+  "VendorOllamaCloudUsageData": {
+    "Size": 72,
+    "Fields": [
+      {
+        "Name": "Plan",
+        "Offset": 0,
+        "Tag": "json:\"plan,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "FiveHour",
+        "Offset": 16,
+        "Tag": "json:\"five_hour,omitempty\"",
+        "Type": "*model.VendorOllamaCloudUsageWindow"
+      },
+      {
+        "Name": "SevenDay",
+        "Offset": 24,
+        "Tag": "json:\"seven_day,omitempty\"",
+        "Type": "*model.VendorOllamaCloudUsageWindow"
+      },
+      {
+        "Name": "Balance",
+        "Offset": 32,
+        "Tag": "json:\"balance,omitempty\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Models",
+        "Offset": 48,
+        "Tag": "json:\"models,omitempty\"",
+        "Type": "[]model.VendorOllamaCloudUsageModel"
+      }
+    ]
+  },
+  "VendorOllamaCloudUsageModel": {
+    "Size": 40,
+    "Fields": [
+      {
+        "Name": "Model",
+        "Offset": 0,
+        "Tag": "json:\"model\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Window",
+        "Offset": 16,
+        "Tag": "json:\"window\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 32,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "VendorOllamaCloudUsageSnapshot": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "Status",
+        "Offset": 0,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Data",
+        "Offset": 16,
+        "Tag": "json:\"data,omitempty\"",
+        "Type": "*model.VendorOllamaCloudUsageData"
+      },
+      {
+        "Name": "FetchedAt",
+        "Offset": 24,
+        "Tag": "json:\"fetched_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "LastAttemptAt",
+        "Offset": 32,
+        "Tag": "json:\"last_attempt_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "NextRefreshAt",
+        "Offset": 56,
+        "Tag": "json:\"next_refresh_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "FailureCount",
+        "Offset": 80,
+        "Tag": "json:\"failure_count,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "HTTPStatus",
+        "Offset": 88,
+        "Tag": "json:\"http_status,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "LastError",
+        "Offset": 96,
+        "Tag": "json:\"last_error,omitempty\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "VendorOllamaCloudUsageState": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "AccountID",
+        "Offset": 0,
+        "Tag": "json:\"account_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Eligible",
+        "Offset": 8,
+        "Tag": "json:\"eligible\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "Configured",
+        "Offset": 9,
+        "Tag": "json:\"configured\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "AutoRefreshEnabled",
+        "Offset": 10,
+        "Tag": "json:\"auto_refresh_enabled\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "EncryptionKeyConfigured",
+        "Offset": 11,
+        "Tag": "json:\"encryption_key_configured\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "Snapshot",
+        "Offset": 16,
+        "Tag": "json:\"snapshot,omitempty\"",
+        "Type": "*model.VendorOllamaCloudUsageSnapshot"
+      }
+    ]
+  },
+  "VendorOllamaCloudUsageWindow": {
+    "Size": 32,
+    "Fields": [
+      {
+        "Name": "UsedPercent",
+        "Offset": 0,
+        "Tag": "json:\"used_percent\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ResetAt",
+        "Offset": 8,
+        "Tag": "json:\"reset_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "ResetText",
+        "Offset": 16,
+        "Tag": "json:\"reset_text,omitempty\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "VendorOpenCodeGoUsageData": {
+    "Size": 144,
+    "Fields": [
+      {
+        "Name": "Rolling",
+        "Offset": 0,
+        "Tag": "json:\"rolling\"",
+        "Type": "model.VendorOpenCodeGoUsageWindow"
+      },
+      {
+        "Name": "Weekly",
+        "Offset": 48,
+        "Tag": "json:\"weekly\"",
+        "Type": "model.VendorOpenCodeGoUsageWindow"
+      },
+      {
+        "Name": "Monthly",
+        "Offset": 96,
+        "Tag": "json:\"monthly\"",
+        "Type": "model.VendorOpenCodeGoUsageWindow"
+      }
+    ]
+  },
+  "VendorOpenCodeGoUsageSnapshot": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "Status",
+        "Offset": 0,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Data",
+        "Offset": 16,
+        "Tag": "json:\"data,omitempty\"",
+        "Type": "*model.VendorOpenCodeGoUsageData"
+      },
+      {
+        "Name": "FetchedAt",
+        "Offset": 24,
+        "Tag": "json:\"fetched_at,omitempty\"",
+        "Type": "*time.Time"
+      },
+      {
+        "Name": "LastAttemptAt",
+        "Offset": 32,
+        "Tag": "json:\"last_attempt_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "NextRefreshAt",
+        "Offset": 56,
+        "Tag": "json:\"next_refresh_at\"",
+        "Type": "time.Time"
+      },
+      {
+        "Name": "FailureCount",
+        "Offset": 80,
+        "Tag": "json:\"failure_count,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "HTTPStatus",
+        "Offset": 88,
+        "Tag": "json:\"http_status,omitempty\"",
+        "Type": "int"
+      },
+      {
+        "Name": "LastError",
+        "Offset": 96,
+        "Tag": "json:\"last_error,omitempty\"",
+        "Type": "string"
+      }
+    ]
+  },
+  "VendorOpenCodeGoUsageState": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "AccountID",
+        "Offset": 0,
+        "Tag": "json:\"account_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Eligible",
+        "Offset": 8,
+        "Tag": "json:\"eligible\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "AutoRefreshEnabled",
+        "Offset": 9,
+        "Tag": "json:\"auto_refresh_enabled\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "Snapshot",
+        "Offset": 16,
+        "Tag": "json:\"snapshot,omitempty\"",
+        "Type": "*model.VendorOpenCodeGoUsageSnapshot"
+      }
+    ]
+  },
+  "VendorOpenCodeGoUsageWindow": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Status",
+        "Offset": 0,
+        "Tag": "json:\"status\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Percent",
+        "Offset": 16,
+        "Tag": "json:\"percent\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ResetsAt",
+        "Offset": 24,
+        "Tag": "json:\"resets_at\"",
+        "Type": "time.Time"
+      }
+    ]
+  },
+  "VendorUsage": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "TodayCost",
+        "Offset": 0,
+        "Tag": "json:\"today_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Cost7d",
+        "Offset": 8,
+        "Tag": "json:\"cost_7d\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Cost30d",
+        "Offset": 16,
+        "Tag": "json:\"cost_30d\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TodayCostIncludingZeroOutput",
+        "Offset": 24,
+        "Tag": "json:\"today_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Cost7dIncludingZeroOutput",
+        "Offset": 32,
+        "Tag": "json:\"cost_7d_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "Cost30dIncludingZeroOutput",
+        "Offset": 40,
+        "Tag": "json:\"cost_30d_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "VendorUsageAccount": {
+    "Size": 88,
+    "Fields": [
+      {
+        "Name": "AccountID",
+        "Offset": 0,
+        "Tag": "json:\"account_id\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Name",
+        "Offset": 8,
+        "Tag": "json:\"name\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 24,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 32,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 40,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 48,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 56,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 64,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 72,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "VendorUsageAggregate": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "TotalCost",
+        "Offset": 0,
+        "Tag": "json:\"total_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "TotalCostIncludingZeroOutput",
+        "Offset": 8,
+        "Tag": "json:\"total_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCount",
+        "Offset": 16,
+        "Tag": "json:\"account_count\"",
+        "Type": "int64"
+      }
+    ]
+  },
+  "VendorUsageDay": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "Day",
+        "Offset": 0,
+        "Tag": "json:\"day\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 16,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "InputTokens",
+        "Offset": 24,
+        "Tag": "json:\"input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OutputTokens",
+        "Offset": 32,
+        "Tag": "json:\"output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheCreationTokens",
+        "Offset": 40,
+        "Tag": "json:\"cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheReadTokens",
+        "Offset": 48,
+        "Tag": "json:\"cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Tokens",
+        "Offset": 56,
+        "Tag": "json:\"tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 64,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 72,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 80,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 96,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 104,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  },
+  "VendorUsageDetails": {
+    "Size": 48,
+    "Fields": [
+      {
+        "Name": "Days",
+        "Offset": 0,
+        "Tag": "json:\"days\"",
+        "Type": "[]*model.VendorUsageDay"
+      },
+      {
+        "Name": "Accounts",
+        "Offset": 24,
+        "Tag": "json:\"accounts\"",
+        "Type": "[]*model.VendorUsageAccount"
+      }
+    ]
+  },
+  "VendorUsageModel": {
+    "Size": 112,
+    "Fields": [
+      {
+        "Name": "Model",
+        "Offset": 0,
+        "Tag": "json:\"model\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Requests",
+        "Offset": 16,
+        "Tag": "json:\"requests\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "InputTokens",
+        "Offset": 24,
+        "Tag": "json:\"input_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "OutputTokens",
+        "Offset": 32,
+        "Tag": "json:\"output_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheCreationTokens",
+        "Offset": 40,
+        "Tag": "json:\"cache_creation_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "CacheReadTokens",
+        "Offset": 48,
+        "Tag": "json:\"cache_read_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "TotalTokens",
+        "Offset": 56,
+        "Tag": "json:\"total_tokens\"",
+        "Type": "int64"
+      },
+      {
+        "Name": "Cost",
+        "Offset": 64,
+        "Tag": "json:\"cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCost",
+        "Offset": 72,
+        "Tag": "json:\"actual_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "CostIncludingZeroOutput",
+        "Offset": 80,
+        "Tag": "json:\"cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "ActualCostIncludingZeroOutput",
+        "Offset": 88,
+        "Tag": "json:\"actual_cost_including_zero_output\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCost",
+        "Offset": 96,
+        "Tag": "json:\"account_cost\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "AccountCostIncludingZeroOutput",
+        "Offset": 104,
+        "Tag": "json:\"account_cost_including_zero_output\"",
+        "Type": "float64"
+      }
+    ]
+  }
+}

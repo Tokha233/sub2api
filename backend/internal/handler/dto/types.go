@@ -461,21 +461,20 @@ type Proxy struct {
 
 type ProxyWithAccountCount struct {
 	Proxy
-	AccountCount   int64      `json:"account_count"`
-	LatencyMs      *int64     `json:"latency_ms,omitempty"`
-	LatencyStatus  string     `json:"latency_status,omitempty"`
-	LatencyMessage string     `json:"latency_message,omitempty"`
-	IPAddress      string     `json:"ip_address,omitempty"`
-	Country        string     `json:"country,omitempty"`
-	CountryCode    string     `json:"country_code,omitempty"`
-	Region         string     `json:"region,omitempty"`
-	City           string     `json:"city,omitempty"`
-	QualityStatus  string     `json:"quality_status,omitempty"`
-	QualityScore   *int       `json:"quality_score,omitempty"`
-	QualityGrade   string     `json:"quality_grade,omitempty"`
-	QualitySummary string     `json:"quality_summary,omitempty"`
-	QualityChecked *int64     `json:"quality_checked,omitempty"`
-	LatencyChecked *time.Time `json:"latency_checked_at,omitempty"`
+	AccountCount   int64  `json:"account_count"`
+	LatencyMs      *int64 `json:"latency_ms,omitempty"`
+	LatencyStatus  string `json:"latency_status,omitempty"`
+	LatencyMessage string `json:"latency_message,omitempty"`
+	IPAddress      string `json:"ip_address,omitempty"`
+	Country        string `json:"country,omitempty"`
+	CountryCode    string `json:"country_code,omitempty"`
+	Region         string `json:"region,omitempty"`
+	City           string `json:"city,omitempty"`
+	QualityStatus  string `json:"quality_status,omitempty"`
+	QualityScore   *int   `json:"quality_score,omitempty"`
+	QualityGrade   string `json:"quality_grade,omitempty"`
+	QualitySummary string `json:"quality_summary,omitempty"`
+	QualityChecked *int64 `json:"quality_checked,omitempty"`
 }
 
 // AdminProxy 是管理员接口使用的 proxy DTO（包含密码等敏感字段）。
@@ -488,21 +487,20 @@ type AdminProxy struct {
 // AdminProxyWithAccountCount 是管理员接口使用的带账号统计的 proxy DTO。
 type AdminProxyWithAccountCount struct {
 	AdminProxy
-	AccountCount   int64      `json:"account_count"`
-	LatencyMs      *int64     `json:"latency_ms,omitempty"`
-	LatencyStatus  string     `json:"latency_status,omitempty"`
-	LatencyMessage string     `json:"latency_message,omitempty"`
-	IPAddress      string     `json:"ip_address,omitempty"`
-	Country        string     `json:"country,omitempty"`
-	CountryCode    string     `json:"country_code,omitempty"`
-	Region         string     `json:"region,omitempty"`
-	City           string     `json:"city,omitempty"`
-	QualityStatus  string     `json:"quality_status,omitempty"`
-	QualityScore   *int       `json:"quality_score,omitempty"`
-	QualityGrade   string     `json:"quality_grade,omitempty"`
-	QualitySummary string     `json:"quality_summary,omitempty"`
-	QualityChecked *int64     `json:"quality_checked,omitempty"`
-	LatencyChecked *time.Time `json:"latency_checked_at,omitempty"`
+	AccountCount   int64  `json:"account_count"`
+	LatencyMs      *int64 `json:"latency_ms,omitempty"`
+	LatencyStatus  string `json:"latency_status,omitempty"`
+	LatencyMessage string `json:"latency_message,omitempty"`
+	IPAddress      string `json:"ip_address,omitempty"`
+	Country        string `json:"country,omitempty"`
+	CountryCode    string `json:"country_code,omitempty"`
+	Region         string `json:"region,omitempty"`
+	City           string `json:"city,omitempty"`
+	QualityStatus  string `json:"quality_status,omitempty"`
+	QualityScore   *int   `json:"quality_score,omitempty"`
+	QualityGrade   string `json:"quality_grade,omitempty"`
+	QualitySummary string `json:"quality_summary,omitempty"`
+	QualityChecked *int64 `json:"quality_checked,omitempty"`
 }
 
 type ProxyAccountSummary struct {
@@ -598,17 +596,15 @@ type BatchUpdateRedeemCodesRequest struct {
 
 // UsageLog 是普通用户接口使用的 usage log DTO（不包含管理员字段）。
 type UsageLog struct {
-	ID        int64  `json:"id"`
-	UserID    int64  `json:"user_id"`
-	APIKeyID  int64  `json:"api_key_id"`
-	AccountID int64  `json:"account_id"`
-	RequestID string `json:"request_id"`
-	Model     string `json:"model"`
-	// ResponseModel is the final model that actually answered the request. It is
-	// only populated for regular users when the record's channel enables
-	// features_config.expose_response_model and it differs from Model. The
-	// intermediate mapping chain is never exposed.
-	ResponseModel *string `json:"response_model,omitempty"`
+	ID          int64  `json:"id"`
+	UserID      int64  `json:"user_id"`
+	APIKeyID    int64  `json:"api_key_id"`
+	AccountID   int64  `json:"account_id"`
+	RequestID   string `json:"request_id"`
+	TraceID     string `json:"trace_id,omitempty"`
+	MRTraceID   string `json:"mr_trace_id,omitempty"`
+	MRRequestID string `json:"mr_request_id,omitempty"`
+	Model       string `json:"model"`
 	// ServiceTier records the OpenAI service tier used for billing, e.g. "priority" / "flex".
 	ServiceTier *string `json:"service_tier,omitempty"`
 	// ReasoningEffort is the client-requested effort (mapping-hidden, like Model).
@@ -633,14 +629,17 @@ type UsageLog struct {
 	CacheCreation30mTokens int `json:"cache_creation_30m_tokens"`
 	CacheCreation12hTokens int `json:"cache_creation_12h_tokens"`
 
-	InputCost                 float64 `json:"input_cost"`
-	OutputCost                float64 `json:"output_cost"`
-	CacheCreationCost         float64 `json:"cache_creation_cost"`
-	CacheReadCost             float64 `json:"cache_read_cost"`
-	TotalCost                 float64 `json:"total_cost"`
-	ActualCost                float64 `json:"actual_cost"`
-	RateMultiplier            float64 `json:"rate_multiplier"`
-	LongContextBillingApplied bool    `json:"long_context_billing_applied"`
+	InputCost                 float64                  `json:"input_cost"`
+	OutputCost                float64                  `json:"output_cost"`
+	CacheCreationCost         float64                  `json:"cache_creation_cost"`
+	CacheCreation5mCost       *float64                 `json:"cache_creation_5m_cost,omitempty"`
+	CacheCreation1hCost       *float64                 `json:"cache_creation_1h_cost,omitempty"`
+	CacheReadCost             float64                  `json:"cache_read_cost"`
+	TotalCost                 float64                  `json:"total_cost"`
+	ActualCost                float64                  `json:"actual_cost"`
+	RateMultiplier            float64                  `json:"rate_multiplier"`
+	LongContextBillingApplied bool                     `json:"long_context_billing_applied"`
+	PricingSnapshot           *service.PricingSnapshot `json:"pricing_snapshot,omitempty"`
 
 	BillingType  int8   `json:"billing_type"`
 	RequestType  string `json:"request_type"`

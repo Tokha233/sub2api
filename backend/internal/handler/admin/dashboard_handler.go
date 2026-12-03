@@ -79,7 +79,12 @@ func parseOptionalBoolDashboardFilter(c *gin.Context, name string) (*bool, error
 // GetStats handles getting dashboard statistics
 // GET /api/v1/admin/dashboard/stats
 func (h *DashboardHandler) GetStats(c *gin.Context) {
-	stats, err := h.dashboardService.GetDashboardStats(c.Request.Context())
+	scope, err := parseDashboardUsageScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
+	stats, err := h.dashboardService.GetDashboardStatsWithUsageFilters(c.Request.Context(), scope)
 	if err != nil {
 		response.Error(c, 500, "Failed to get dashboard statistics")
 		return
@@ -106,24 +111,32 @@ func (h *DashboardHandler) GetStats(c *gin.Context) {
 		"overload_accounts":  stats.OverloadAccounts,
 
 		// 累计 Token 使用统计
-		"total_requests":              stats.TotalRequests,
-		"total_input_tokens":          stats.TotalInputTokens,
-		"total_output_tokens":         stats.TotalOutputTokens,
-		"total_cache_creation_tokens": stats.TotalCacheCreationTokens,
-		"total_cache_read_tokens":     stats.TotalCacheReadTokens,
-		"total_tokens":                stats.TotalTokens,
-		"total_cost":                  stats.TotalCost,       // 标准计费
-		"total_actual_cost":           stats.TotalActualCost, // 实际扣除
+		"total_requests":                           stats.TotalRequests,
+		"total_input_tokens":                       stats.TotalInputTokens,
+		"total_output_tokens":                      stats.TotalOutputTokens,
+		"total_cache_creation_tokens":              stats.TotalCacheCreationTokens,
+		"total_cache_read_tokens":                  stats.TotalCacheReadTokens,
+		"total_tokens":                             stats.TotalTokens,
+		"total_cost":                               stats.TotalCost,       // 标准计费
+		"total_actual_cost":                        stats.TotalActualCost, // 实际扣除
+		"total_account_cost":                       stats.TotalAccountCost,
+		"total_cost_including_zero_output":         stats.TotalCostIncludingZeroOutput,
+		"total_actual_cost_including_zero_output":  stats.TotalActualCostIncludingZeroOutput,
+		"total_account_cost_including_zero_output": stats.TotalAccountCostIncludingZeroOutput,
 
 		// 今日 Token 使用统计
-		"today_requests":              stats.TodayRequests,
-		"today_input_tokens":          stats.TodayInputTokens,
-		"today_output_tokens":         stats.TodayOutputTokens,
-		"today_cache_creation_tokens": stats.TodayCacheCreationTokens,
-		"today_cache_read_tokens":     stats.TodayCacheReadTokens,
-		"today_tokens":                stats.TodayTokens,
-		"today_cost":                  stats.TodayCost,       // 今日标准计费
-		"today_actual_cost":           stats.TodayActualCost, // 今日实际扣除
+		"today_requests":                           stats.TodayRequests,
+		"today_input_tokens":                       stats.TodayInputTokens,
+		"today_output_tokens":                      stats.TodayOutputTokens,
+		"today_cache_creation_tokens":              stats.TodayCacheCreationTokens,
+		"today_cache_read_tokens":                  stats.TodayCacheReadTokens,
+		"today_tokens":                             stats.TodayTokens,
+		"today_cost":                               stats.TodayCost,       // 今日标准计费
+		"today_actual_cost":                        stats.TodayActualCost, // 今日实际扣除
+		"today_account_cost":                       stats.TodayAccountCost,
+		"today_cost_including_zero_output":         stats.TodayCostIncludingZeroOutput,
+		"today_actual_cost_including_zero_output":  stats.TodayActualCostIncludingZeroOutput,
+		"today_account_cost_including_zero_output": stats.TodayAccountCostIncludingZeroOutput,
 
 		// 系统运行统计
 		"average_duration_ms": stats.AverageDurationMs,
@@ -203,6 +216,11 @@ func (h *DashboardHandler) GetRealtimeMetrics(c *gin.Context) {
 // GET /api/v1/admin/dashboard/trend
 // Query params: start_date, end_date (YYYY-MM-DD), granularity (day/hour), user_id, api_key_id, model, account_id, group_id, request_type, stream, billing_type
 func (h *DashboardHandler) GetUsageTrend(c *gin.Context) {
+	scope, err := parseDashboardAccountScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 	granularity := c.DefaultQuery("granularity", "day")
 
@@ -214,19 +232,10 @@ func (h *DashboardHandler) GetUsageTrend(c *gin.Context) {
 	var billingType *int8
 	var upstreamModelMismatch *bool
 
-	if userIDStr := c.Query("user_id"); userIDStr != "" {
-		if id, err := strconv.ParseInt(userIDStr, 10, 64); err == nil {
-			userID = id
-		}
-	}
+	userID, _ = parseDashboardConsumerID(c)
 	if apiKeyIDStr := c.Query("api_key_id"); apiKeyIDStr != "" {
 		if id, err := strconv.ParseInt(apiKeyIDStr, 10, 64); err == nil {
 			apiKeyID = id
-		}
-	}
-	if accountIDStr := c.Query("account_id"); accountIDStr != "" {
-		if id, err := strconv.ParseInt(accountIDStr, 10, 64); err == nil {
-			accountID = id
 		}
 	}
 	if groupIDStr := c.Query("group_id"); groupIDStr != "" {
@@ -273,7 +282,7 @@ func (h *DashboardHandler) GetUsageTrend(c *gin.Context) {
 		return
 	}
 
-	trend, hit, err := h.getUsageTrendCached(c.Request.Context(), startTime, endTime, granularity, userID, apiKeyID, accountID, groupID, model, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch)
+	trend, hit, err := h.getUsageTrendCached(c.Request.Context(), startTime, endTime, granularity, userID, apiKeyID, accountID, groupID, model, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch, scope, strings.TrimSpace(c.Query("billing_mode")))
 	if err != nil {
 		response.Error(c, 500, "Failed to get usage trend")
 		return
@@ -292,6 +301,11 @@ func (h *DashboardHandler) GetUsageTrend(c *gin.Context) {
 // GET /api/v1/admin/dashboard/models
 // Query params: start_date, end_date (YYYY-MM-DD), user_id, api_key_id, account_id, group_id, request_type, stream, billing_type
 func (h *DashboardHandler) GetModelStats(c *gin.Context) {
+	scope, err := parseDashboardAccountScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 
 	// Parse optional filter params
@@ -302,19 +316,10 @@ func (h *DashboardHandler) GetModelStats(c *gin.Context) {
 	var billingType *int8
 	var upstreamModelMismatch *bool
 
-	if userIDStr := c.Query("user_id"); userIDStr != "" {
-		if id, err := strconv.ParseInt(userIDStr, 10, 64); err == nil {
-			userID = id
-		}
-	}
+	userID, _ = parseDashboardConsumerID(c)
 	if apiKeyIDStr := c.Query("api_key_id"); apiKeyIDStr != "" {
 		if id, err := strconv.ParseInt(apiKeyIDStr, 10, 64); err == nil {
 			apiKeyID = id
-		}
-	}
-	if accountIDStr := c.Query("account_id"); accountIDStr != "" {
-		if id, err := strconv.ParseInt(accountIDStr, 10, 64); err == nil {
-			accountID = id
 		}
 	}
 	if groupIDStr := c.Query("group_id"); groupIDStr != "" {
@@ -365,7 +370,7 @@ func (h *DashboardHandler) GetModelStats(c *gin.Context) {
 		return
 	}
 
-	stats, hit, err := h.getModelStatsCached(c.Request.Context(), startTime, endTime, userID, apiKeyID, accountID, groupID, modelSource, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch)
+	stats, hit, err := h.getModelStatsCached(c.Request.Context(), startTime, endTime, userID, apiKeyID, accountID, groupID, modelSource, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch, scope, strings.TrimSpace(c.Query("model")), strings.TrimSpace(c.Query("billing_mode")))
 	if err != nil {
 		response.Error(c, 500, "Failed to get model statistics")
 		return
@@ -383,6 +388,11 @@ func (h *DashboardHandler) GetModelStats(c *gin.Context) {
 // GET /api/v1/admin/dashboard/groups
 // Query params: start_date, end_date (YYYY-MM-DD), user_id, api_key_id, account_id, group_id, request_type, stream, billing_type
 func (h *DashboardHandler) GetGroupStats(c *gin.Context) {
+	scope, err := parseDashboardAccountScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 
 	var userID, apiKeyID, accountID, groupID int64
@@ -391,19 +401,10 @@ func (h *DashboardHandler) GetGroupStats(c *gin.Context) {
 	var billingType *int8
 	var upstreamModelMismatch *bool
 
-	if userIDStr := c.Query("user_id"); userIDStr != "" {
-		if id, err := strconv.ParseInt(userIDStr, 10, 64); err == nil {
-			userID = id
-		}
-	}
+	userID, _ = parseDashboardConsumerID(c)
 	if apiKeyIDStr := c.Query("api_key_id"); apiKeyIDStr != "" {
 		if id, err := strconv.ParseInt(apiKeyIDStr, 10, 64); err == nil {
 			apiKeyID = id
-		}
-	}
-	if accountIDStr := c.Query("account_id"); accountIDStr != "" {
-		if id, err := strconv.ParseInt(accountIDStr, 10, 64); err == nil {
-			accountID = id
 		}
 	}
 	if groupIDStr := c.Query("group_id"); groupIDStr != "" {
@@ -447,7 +448,7 @@ func (h *DashboardHandler) GetGroupStats(c *gin.Context) {
 		return
 	}
 
-	stats, hit, err := h.getGroupStatsCached(c.Request.Context(), startTime, endTime, userID, apiKeyID, accountID, groupID, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch)
+	stats, hit, err := h.getGroupStatsCached(c.Request.Context(), startTime, endTime, userID, apiKeyID, accountID, groupID, requestType, stream, nativeCompactionV2, billingType, upstreamModelMismatch, scope, strings.TrimSpace(c.Query("model")), strings.TrimSpace(c.Query("billing_mode")))
 	if err != nil {
 		response.Error(c, 500, "Failed to get group statistics")
 		return
@@ -492,6 +493,11 @@ func (h *DashboardHandler) GetAPIKeyUsageTrend(c *gin.Context) {
 // GET /api/v1/admin/dashboard/users-trend
 // Query params: start_date, end_date (YYYY-MM-DD), granularity (day/hour), limit (default 12)
 func (h *DashboardHandler) GetUserUsageTrend(c *gin.Context) {
+	filters, err := parseDashboardUsageScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 	granularity := c.DefaultQuery("granularity", "day")
 	limitStr := c.DefaultQuery("limit", "12")
@@ -500,11 +506,11 @@ func (h *DashboardHandler) GetUserUsageTrend(c *gin.Context) {
 		limit = 12
 	}
 
-	metric := c.DefaultQuery("metric", "tokens")
+	metric := strings.ToLower(strings.TrimSpace(c.DefaultQuery("metric", "tokens")))
 	if metric != "tokens" && metric != "actual_cost" {
 		metric = "tokens"
 	}
-	trend, hit, err := h.getUserUsageTrendCached(c.Request.Context(), startTime, endTime, granularity, limit, metric)
+	trend, hit, err := h.getUserUsageTrendWithUsageFiltersCached(c.Request.Context(), startTime, endTime, granularity, limit, metric, filters)
 	if err != nil {
 		response.Error(c, 500, "Failed to get user usage trend")
 		return
@@ -542,15 +548,22 @@ func parseRankingLimit(raw string) int {
 // GetUserSpendingRanking handles getting user spending ranking data.
 // GET /api/v1/admin/dashboard/users-ranking
 func (h *DashboardHandler) GetUserSpendingRanking(c *gin.Context) {
+	filters, err := parseDashboardUsageScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 	limit := parseRankingLimit(c.DefaultQuery("limit", "12"))
 
 	keyRaw, _ := json.Marshal(struct {
-		Start string `json:"start"`
-		End   string `json:"end"`
-		Limit int    `json:"limit"`
+		Scope  usagestats.AccountScope
+		UserID int64
+		Start  string `json:"start"`
+		End    string `json:"end"`
+		Limit  int    `json:"limit"`
 	}{
-		Start: startTime.UTC().Format(time.RFC3339),
+		Scope: filters.AccountScope, UserID: filters.UserID, Start: startTime.UTC().Format(time.RFC3339),
 		End:   endTime.UTC().Format(time.RFC3339),
 		Limit: limit,
 	})
@@ -561,19 +574,20 @@ func (h *DashboardHandler) GetUserSpendingRanking(c *gin.Context) {
 		return
 	}
 
-	ranking, err := h.dashboardService.GetUserSpendingRanking(c.Request.Context(), startTime, endTime, limit)
+	ranking, err := h.dashboardService.GetUserSpendingRankingWithUsageFilters(c.Request.Context(), startTime, endTime, limit, filters)
 	if err != nil {
 		response.Error(c, 500, "Failed to get user spending ranking")
 		return
 	}
 
 	payload := gin.H{
-		"ranking":           ranking.Ranking,
-		"total_actual_cost": ranking.TotalActualCost,
-		"total_requests":    ranking.TotalRequests,
-		"total_tokens":      ranking.TotalTokens,
-		"start_date":        startTime.Format("2006-01-02"),
-		"end_date":          endTime.Add(-24 * time.Hour).Format("2006-01-02"),
+		"ranking": ranking.Ranking,
+		"total_actual_cost_including_zero_output": ranking.TotalActualCostIncludingZeroOutput,
+		"total_actual_cost":                       ranking.TotalActualCost,
+		"total_requests":                          ranking.TotalRequests,
+		"total_tokens":                            ranking.TotalTokens,
+		"start_date":                              startTime.Format("2006-01-02"),
+		"end_date":                                endTime.Add(-24 * time.Hour).Format("2006-01-02"),
 	}
 	dashboardUsersRankingCache.Set(cacheKey, payload)
 	c.Header("X-Snapshot-Cache", "miss")
@@ -672,15 +686,27 @@ func (h *DashboardHandler) GetBatchAPIKeysUsage(c *gin.Context) {
 // GET /api/v1/admin/dashboard/user-breakdown
 // Query params: start_date, end_date, group_id, model, endpoint, endpoint_type, limit
 func (h *DashboardHandler) GetUserBreakdown(c *gin.Context) {
+	scope, err := parseDashboardAccountScope(c)
+	if err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
 	startTime, endTime := parseTimeRange(c)
 
-	dim := usagestats.UserBreakdownDimension{}
+	dim := usagestats.UserBreakdownDimension{AccountScope: scope}
 	if v := c.Query("group_id"); v != "" {
 		if id, err := strconv.ParseInt(v, 10, 64); err == nil {
 			dim.GroupID = id
 		}
 	}
 	dim.Model = c.Query("model")
+	dim.FilterModel = strings.TrimSpace(c.Query("filter_model"))
+	dim.BillingMode = strings.TrimSpace(c.Query("billing_mode"))
+	dim.UpstreamModelMismatch, err = parseOptionalBoolDashboardFilter(c, "upstream_model_mismatch")
+	if err != nil {
+		response.BadRequest(c, "Invalid upstream_model_mismatch value, use true or false")
+		return
+	}
 	rawModelSource := strings.TrimSpace(c.DefaultQuery("model_source", usagestats.ModelSourceRequested))
 	if !usagestats.IsValidModelSource(rawModelSource) {
 		response.BadRequest(c, "Invalid model_source, use requested/upstream/mapping")
@@ -691,11 +717,7 @@ func (h *DashboardHandler) GetUserBreakdown(c *gin.Context) {
 	dim.EndpointType = c.DefaultQuery("endpoint_type", "inbound")
 
 	// Additional filter conditions
-	if v := c.Query("user_id"); v != "" {
-		if id, err := strconv.ParseInt(v, 10, 64); err == nil {
-			dim.UserID = id
-		}
-	}
+	dim.UserID, _ = parseDashboardConsumerID(c)
 	if v := c.Query("api_key_id"); v != "" {
 		if id, err := strconv.ParseInt(v, 10, 64); err == nil {
 			dim.APIKeyID = id

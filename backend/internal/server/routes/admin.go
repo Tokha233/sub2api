@@ -35,8 +35,32 @@ func RegisterAdminRoutes(
 	{
 		// 部署与运营合规确认
 		registerAdminComplianceRoutes(admin, h)
+		admin.GET("/host-metrics", h.Admin.HostMetrics.GetMetrics)
+		admin.GET("/vendor-usage", h.Admin.Vendor.Usage)
+		admin.GET("/vendors/:id/self-service-policy", h.Admin.Vendor.GetSelfServicePolicy)
+		admin.GET("/vendors", h.Admin.Vendor.List)
+		admin.GET("/vendors/:id/accounts", h.VendorPortal.ListAdminVendorAccounts)
+		admin.GET("/vendors/:id/proxies", h.Admin.Vendor.GetProxies)
+		admin.POST("/vendors", h.Admin.Vendor.Create)
+		admin.PATCH("/vendors/:id", h.Admin.Vendor.Update)
+		admin.PUT("/vendors/:id", h.Admin.Vendor.Update)
+		admin.DELETE("/vendors/:id", h.Admin.Vendor.Delete)
+		admin.GET("/account-lifecycle/stats", h.Admin.AccountLifecycle.GetStats)
 
 		// 仪表盘
+		admin.GET("/claude-openai-model-mappings", h.Admin.ClaudeOpenAIModelMapping.List)
+		admin.POST("/claude-openai-model-mappings", h.Admin.ClaudeOpenAIModelMapping.Create)
+		admin.PUT("/claude-openai-model-mappings/:id", h.Admin.ClaudeOpenAIModelMapping.Update)
+		admin.DELETE("/claude-openai-model-mappings/:id", h.Admin.ClaudeOpenAIModelMapping.Delete)
+		admin.GET("/alerts/channels", h.Admin.AlertWebhook.ListChannels)
+		admin.POST("/alerts/channels", h.Admin.AlertWebhook.CreateChannel)
+		admin.PUT("/alerts/channels/:id", h.Admin.AlertWebhook.UpdateChannel)
+		admin.DELETE("/alerts/channels/:id", h.Admin.AlertWebhook.DeleteChannel)
+		admin.GET("/alerts/rules", h.Admin.AlertWebhook.ListRules)
+		admin.POST("/alerts/rules", h.Admin.AlertWebhook.CreateRule)
+		admin.PUT("/alerts/rules/:id", h.Admin.AlertWebhook.UpdateRule)
+		admin.DELETE("/alerts/rules/:id", h.Admin.AlertWebhook.DeleteRule)
+		admin.GET("/alerts/delivery-logs", h.Admin.AlertWebhook.ListDeliveryLogs)
 		registerDashboardRoutes(admin, h)
 
 		// 用户管理
@@ -174,7 +198,6 @@ func registerContentModerationRoutes(admin *gin.RouterGroup, h *handler.Handlers
 	{
 		risk.GET("/config", h.Admin.ContentModeration.GetConfig)
 		risk.PUT("/config", h.Admin.ContentModeration.UpdateConfig)
-		risk.GET("/accounts/search", h.Admin.ContentModeration.SearchAccounts)
 		risk.POST("/api-keys/test", h.Admin.ContentModeration.TestAPIKeys)
 		risk.GET("/status", h.Admin.ContentModeration.GetStatus)
 		risk.GET("/logs", h.Admin.ContentModeration.ListLogs)
@@ -192,11 +215,13 @@ func registerAdminAPIKeyRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
 }
 
 func registerOpsRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
+	admin.GET("/metrics", h.Admin.Ops.GetMetrics)
 	ops := admin.Group("/ops")
 	{
 		// Realtime ops signals
 		ops.GET("/concurrency", h.Admin.Ops.GetConcurrencyStats)
 		ops.GET("/user-concurrency", h.Admin.Ops.GetUserConcurrencyStats)
+		ops.GET("/model-capacity", h.Admin.Ops.GetModelCapacity)
 		ops.GET("/account-availability", h.Admin.Ops.GetAccountAvailability)
 		ops.GET("/realtime-traffic", h.Admin.Ops.GetRealtimeTrafficSummary)
 
@@ -286,6 +311,7 @@ func registerDashboardRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
 	{
 		dashboard.GET("/snapshot-v2", h.Admin.Dashboard.GetSnapshotV2)
 		dashboard.GET("/stats", h.Admin.Dashboard.GetStats)
+		dashboard.GET("/scope-options", h.Admin.Dashboard.GetScopeOptions)
 		dashboard.GET("/realtime", h.Admin.Dashboard.GetRealtimeMetrics)
 		dashboard.GET("/trend", h.Admin.Dashboard.GetUsageTrend)
 		dashboard.GET("/models", h.Admin.Dashboard.GetModelStats)
@@ -364,6 +390,7 @@ func registerAccountRoutes(admin *gin.RouterGroup, h *handler.Handlers, stepUpAu
 	accounts := admin.Group("/accounts")
 	{
 		accounts.GET("", h.Admin.Account.List)
+		accounts.GET("/lifecycle-summary", h.Admin.Account.LifecycleSummary)
 		accounts.GET("/upstream-billing-rates", h.Admin.Account.GetUpstreamBillingRates)
 		accounts.GET("/upstream-billing-probe/settings", h.Admin.Account.GetUpstreamBillingProbeSettings)
 		accounts.PUT("/upstream-billing-probe/settings", h.Admin.Account.UpdateUpstreamBillingProbeSettings)

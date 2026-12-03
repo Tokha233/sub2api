@@ -67,7 +67,7 @@ func (h *OpenAIGatewayHandler) CodexModels(c *gin.Context) {
 			if c.Request.Context().Err() != nil {
 				return
 			}
-			h.writeCodexModelsResponse(c, apiKey.Group, pinnedManifest)
+			writeOpenAIModelsResponse(c, pinnedManifest)
 			return
 		}
 	}
@@ -86,7 +86,7 @@ func (h *OpenAIGatewayHandler) CodexModels(c *gin.Context) {
 			return
 		}
 		if configured {
-			h.writeCodexModelsResponse(c, apiKey.Group, configuredManifest)
+			writeOpenAIModelsResponse(c, configuredManifest)
 			return
 		}
 	}
@@ -147,17 +147,7 @@ func (h *OpenAIGatewayHandler) CodexModels(c *gin.Context) {
 			return
 		}
 
-		h.writeCodexModelsResponse(c, apiKey.Group, manifest)
+		writeOpenAIModelsResponse(c, manifest)
 		return
 	}
-}
-
-// writeCodexModelsResponse records the ETag the group's manifest is served with,
-// so codex.response.metadata events can be translated to it, and writes the
-// manifest response.
-func (h *OpenAIGatewayHandler) writeCodexModelsResponse(c *gin.Context, group *service.Group, manifest *service.OpenAIModelsResponse) {
-	if group != nil && h.gatewayService != nil {
-		h.gatewayService.RecordCodexModelsManifestETag(group.ID, manifest)
-	}
-	writeOpenAIModelsResponse(c, manifest)
 }

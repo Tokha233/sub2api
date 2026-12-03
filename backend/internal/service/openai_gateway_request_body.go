@@ -2868,7 +2868,7 @@ func supportsOpenAIReasoningEffortMax(model string) bool {
 		return true
 	case strings.HasPrefix(normalized, "kimi-"), strings.HasPrefix(normalized, "moonshot-"):
 		return true
-	case normalized == "k3" || strings.HasPrefix(normalized, "k3-") || isKimiK31Model(normalized):
+	case normalized == "k3" || strings.HasPrefix(normalized, "k3-"):
 		return true
 	default:
 		return false

@@ -364,6 +364,21 @@ func isOpenAICompatibleModelNotFoundBody(respBody []byte) bool {
 		strings.Contains(msg, "model is not supported")
 }
 
+// IsOpenAICompatibleModelNotFound404 identifies an upstream model error for the client-facing response.
+func IsOpenAICompatibleModelNotFound404(body []byte) bool {
+	if isOpenAICompatibleModelNotFoundBody(body) {
+		return true
+	}
+	if strings.TrimSpace(extractUpstreamErrorCode(body)) != "" {
+		return false
+	}
+	message := strings.ToLower(strings.TrimSpace(extractUpstreamErrorMessage(body)))
+	if message == "" && !gjson.ValidBytes(body) {
+		message = strings.ToLower(strings.TrimSpace(string(body)))
+	}
+	return strings.Contains(message, "model does not exist") || strings.Contains(message, "does not exist or you do not have access")
+}
+
 // IsOpenAICompatibleModelNotFound400 reports whether an OpenAI-compatible 400
 // is an account-specific missing-model response eligible for failover.
 func IsOpenAICompatibleModelNotFound400(respBody []byte) bool {
@@ -757,7 +772,6 @@ func (s *OpenAIGatewayService) handleErrorResponse(
 		return nil, &UpstreamFailoverError{
 			StatusCode:             resp.StatusCode,
 			ResponseBody:           body,
-			ResponseHeaders:        resp.Header.Clone(),
 			RetryableOnSameAccount: false,
 		}
 	}
@@ -811,10 +825,6 @@ func (s *OpenAIGatewayService) handleErrorResponse(
 	if isOpenAIContextWindowError(upstreamMsg, body) && upstreamMsg != "" {
 		errMsg = upstreamMsg
 	}
-
-	// Explicit upstream rate limits are the only status where the provider's
-	// own cooldown hint is safe to forward (see UpstreamRateLimitRetryAfterSeconds).
-	SetUpstreamRateLimitRetryAfter(c, resp.StatusCode, resp.Header, body, s.cfg)
 
 	c.JSON(statusCode, gin.H{
 		"error": gin.H{
@@ -961,7 +971,6 @@ func (s *OpenAIGatewayService) handleCompatErrorResponse(
 		return nil, &UpstreamFailoverError{
 			StatusCode:             resp.StatusCode,
 			ResponseBody:           body,
-			ResponseHeaders:        resp.Header.Clone(),
 			RetryableOnSameAccount: false,
 		}
 	}
@@ -981,7 +990,6 @@ func (s *OpenAIGatewayService) handleCompatErrorResponse(
 		errType = "api_error"
 	}
 
-	SetUpstreamRateLimitRetryAfter(c, resp.StatusCode, resp.Header, body, s.cfg)
 	writeError(c, resp.StatusCode, errType, upstreamMsg)
 	return nil, fmt.Errorf("upstream error: %d %s", resp.StatusCode, upstreamMsg)
 }

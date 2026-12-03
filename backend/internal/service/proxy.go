@@ -14,20 +14,30 @@ const (
 )
 
 type Proxy struct {
-	ID             int64
-	Name           string
-	Protocol       string
-	Host           string
-	Port           int
-	Username       string
-	Password       string
-	Status         string
-	CreatedAt      time.Time
-	UpdatedAt      time.Time
-	ExpiresAt      *time.Time
-	FallbackMode   string
-	BackupProxyID  *int64
-	ExpiryWarnDays int
+	ID                   int64
+	Name                 string
+	Protocol             string
+	Host                 string
+	Port                 int
+	Username             string
+	Password             string
+	Status               string
+	CreatedAt            time.Time
+	UpdatedAt            time.Time
+	ExpiresAt            *time.Time
+	FallbackMode         string
+	BackupProxyID        *int64
+	ExpiryWarnDays       int
+	HealthStatus         string
+	HealthReason         string
+	ConsecutiveFailures  int
+	ConsecutiveSuccesses int
+	LastFailureAt        *time.Time
+	LastSuccessAt        *time.Time
+	LastProbeAt          *time.Time
+	NextProbeAt          *time.Time
+	FrozenAt             *time.Time
+	FreezeSource         string
 }
 
 func (p *Proxy) IsActive() bool {
@@ -66,7 +76,6 @@ type ProxyWithAccountCount struct {
 	QualityGrade   string
 	QualitySummary string
 	QualityChecked *int64
-	LatencyChecked *time.Time
 }
 
 type ProxyAccountSummary struct {

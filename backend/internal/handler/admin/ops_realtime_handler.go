@@ -275,3 +275,42 @@ func (h *OpsHandler) GetRealtimeTrafficSummary(c *gin.Context) {
 		"timestamp": endTime,
 	})
 }
+
+func (h *OpsHandler) GetModelCapacity(c *gin.Context) {
+	if h.opsService == nil {
+		response.Error(c, http.StatusServiceUnavailable, "Ops service not available")
+		return
+	}
+	ctx := c.Request.Context()
+	if err := h.opsService.RequireMonitoringEnabled(ctx); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	if !h.opsService.IsRealtimeMonitoringEnabled(ctx) {
+		response.Success(c, gin.H{"enabled": false, "capacity": []*service.GroupModelCapacity{}, "timestamp": time.Now().UTC()})
+		return
+	}
+	platform := strings.TrimSpace(c.Query("platform"))
+	var groupID *int64
+	if v := strings.TrimSpace(c.Query("group_id")); v != "" {
+		id, err := strconv.ParseInt(v, 10, 64)
+		if err != nil || id <= 0 {
+			response.BadRequest(c, "Invalid group_id")
+			return
+		}
+		groupID = &id
+	}
+	rows, collected, err := h.opsService.GetModelCapacityStats(ctx, platform, groupID, strings.TrimSpace(c.Query("model")))
+	if err != nil {
+		if isOpsRealtimeRequestCanceled(c, err) {
+			return
+		}
+		response.ErrorFrom(c, err)
+		return
+	}
+	payload := gin.H{"enabled": true, "capacity": rows}
+	if collected != nil {
+		payload["timestamp"] = collected.UTC()
+	}
+	response.Success(c, payload)
+}

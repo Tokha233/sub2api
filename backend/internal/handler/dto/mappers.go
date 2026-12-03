@@ -562,7 +562,6 @@ func ProxyWithAccountCountFromService(p *service.ProxyWithAccountCount) *ProxyWi
 		QualityGrade:   p.QualityGrade,
 		QualitySummary: p.QualitySummary,
 		QualityChecked: p.QualityChecked,
-		LatencyChecked: p.LatencyChecked,
 	}
 }
 
@@ -608,7 +607,6 @@ func ProxyWithAccountCountFromServiceAdmin(p *service.ProxyWithAccountCount) *Ad
 		QualityGrade:   p.QualityGrade,
 		QualitySummary: p.QualitySummary,
 		QualityChecked: p.QualityChecked,
-		LatencyChecked: p.LatencyChecked,
 	}
 }
 
@@ -700,6 +698,9 @@ func usageLogFromServiceUser(l *service.UsageLog) UsageLog {
 		APIKeyID:                  l.APIKeyID,
 		AccountID:                 l.AccountID,
 		RequestID:                 l.RequestID,
+		TraceID:                   l.TraceID,
+		MRTraceID:                 l.MRTraceID,
+		MRRequestID:               l.MRRequestID,
 		Model:                     requestedModel,
 		ServiceTier:               l.ServiceTier,
 		ReasoningEffort:           userFacingReasoningEffort(l),
@@ -717,6 +718,8 @@ func usageLogFromServiceUser(l *service.UsageLog) UsageLog {
 		InputCost:                 l.InputCost,
 		OutputCost:                l.OutputCost,
 		CacheCreationCost:         l.CacheCreationCost,
+		CacheCreation5mCost:       l.CacheCreation5mCost,
+		CacheCreation1hCost:       l.CacheCreation1hCost,
 		CacheReadCost:             l.CacheReadCost,
 		TotalCost:                 l.TotalCost,
 		ActualCost:                l.ActualCost,
@@ -745,6 +748,7 @@ func usageLogFromServiceUser(l *service.UsageLog) UsageLog {
 		SessionID:                 l.SessionID,
 		CacheTTLOverridden:        l.CacheTTLOverridden,
 		BillingMode:               l.BillingMode,
+		PricingSnapshot:           l.PricingSnapshot,
 		CreatedAt:                 l.CreatedAt,
 		User:                      UserFromServiceShallow(l.User),
 		APIKey:                    APIKeyFromService(l.APIKey),
@@ -761,28 +765,6 @@ func UsageLogFromService(l *service.UsageLog) *UsageLog {
 	}
 	u := usageLogFromServiceUser(l)
 	return &u
-}
-
-// ApplyResponseModel fills ResponseModel with the final response model of l
-// (upstream_response_model → upstream_model → model). It is left empty when the
-// final model equals the client-facing requested model, so users only ever see
-// "requested model" and "final response model", never the mapping chain.
-func (u *UsageLog) ApplyResponseModel(l *service.UsageLog) {
-	if u == nil || l == nil {
-		return
-	}
-	final := strings.TrimSpace(derefString(l.UpstreamResponseModel))
-	if final == "" {
-		final = strings.TrimSpace(derefString(l.UpstreamModel))
-	}
-	if final == "" {
-		final = strings.TrimSpace(l.Model)
-	}
-	if final == "" || final == u.Model {
-		u.ResponseModel = nil
-		return
-	}
-	u.ResponseModel = &final
 }
 
 // UsageLogFromServiceAdmin converts a service UsageLog to DTO for admin users.

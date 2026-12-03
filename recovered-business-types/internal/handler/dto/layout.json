@@ -1,0 +1,19 @@
+{
+  "RechargeBonusTier": {
+    "Size": 16,
+    "Fields": [
+      {
+        "Name": "MinAmount",
+        "Offset": 0,
+        "Tag": "json:\"min_amount\"",
+        "Type": "float64"
+      },
+      {
+        "Name": "BonusPercent",
+        "Offset": 8,
+        "Tag": "json:\"bonus_percent\"",
+        "Type": "float64"
+      }
+    ]
+  }
+}

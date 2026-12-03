@@ -101,17 +101,18 @@ type ModelPricing struct {
 	InputPricePerToken                 float64 // 每token输入价格 (USD)
 	InputPricePerTokenPriority         float64 // priority service tier 下每token输入价格 (USD)
 	ImageInputPricePerToken            float64 // 图片输入 token 价格 (USD)，用于多模态 embedding 等图文不同价场景；为 0 时回退到 InputPricePerToken
-	ImageCacheReadPricePerToken        float64 // 图片缓存输入价格；无独立价格时沿用缓存读取价
 	OutputPricePerToken                float64 // 每token输出价格 (USD)
 	OutputPricePerTokenPriority        float64 // priority service tier 下每token输出价格 (USD)
 	CacheCreationPricePerToken         float64 // 缓存创建每token价格 (USD)
 	CacheCreationPricePerTokenPriority float64 // priority service tier 下缓存创建每token价格 (USD)
 	CacheCreationPriceExplicit         bool    // 是否由渠道/区间定价显式设定（为 true 时即使 == 0 也不回退）
 	priceOverrides                     tokenPriceOverrides
-	CacheReadPricePerToken             float64            // 缓存读取每token价格 (USD)
-	CacheReadPricePerTokenPriority     float64            // priority service tier 下缓存读取每token价格 (USD)
-	FastMultiplier                     *float64           // 渠道显式 Fast/priority 倍率；nil 时沿用模型目录行为
-	FlexMultiplier                     *float64           // 渠道显式 Flex 倍率；nil 时沿用默认行为
+	CacheReadPricePerToken             float64  // 缓存读取每token价格 (USD)
+	CacheReadPricePerTokenPriority     float64  // priority service tier 下缓存读取每token价格 (USD)
+	FastMultiplier                     *float64 // 渠道显式 Fast/priority 倍率；nil 时沿用模型目录行为
+	FlexMultiplier                     *float64 // 渠道显式 Flex 倍率；nil 时沿用默认行为
+	MaxReasoningEffortMultiplier       *float64
+	ImageCacheReadPricePerToken        float64            // 图片缓存输入价格；无独立价格时沿用缓存读取价
 	UltrafastMultiplierOverride        *float64           // 渠道显式 Ultra Fast 倍率；nil 时沿用模型默认倍率
 	ReasoningEffortMultipliers         map[string]float64 // 最终转发的推理等级对应的计费倍率；未配置的等级按 1 倍计费
 	CacheCreation5mPrice               float64            // 5分钟缓存创建每token价格 (USD)
@@ -121,9 +122,10 @@ type ModelPricing struct {
 	LongContextThresholdInclusive      bool               // 达到阈值即应用（xAI）；默认保持严格大于以兼容既有模型
 	LongContextInputMultiplier         float64            // 长上下文整次会话输入倍率
 	LongContextOutputMultiplier        float64            // 长上下文整次会话输出倍率
-	ImageOutputPricePerToken           float64            // 图片输出 token 价格 (USD)
-	ImageOutputPriceExplicit           bool               // 是否由渠道定价显式设定（为 true 时即使 == 0 也不回退）
-	CacheCreation12hPricePerToken      *float64           // OpenAI 12h writes; nil preserves the generic price on existing operator cards.
+	MaxInputTokens                     int
+	ImageOutputPricePerToken           float64  // 图片输出 token 价格 (USD)
+	ImageOutputPriceExplicit           bool     // 是否由渠道定价显式设定（为 true 时即使 == 0 也不回退）
+	CacheCreation12hPricePerToken      *float64 // OpenAI 12h writes; nil preserves the generic price on existing operator cards.
 }
 
 func normalizeBillingServiceTier(serviceTier string) string {
@@ -204,6 +206,8 @@ type UsageTokens struct {
 	CacheCreation30mTokens int
 	CacheCreation12hTokens int
 	ImageOutputTokens      int
+	VideoCount             int
+	VideoDurationSeconds   int
 }
 
 // CostBreakdown 费用明细
@@ -213,11 +217,15 @@ type CostBreakdown struct {
 	OutputCost                float64
 	ImageOutputCost           float64
 	CacheCreationCost         float64
+	CacheCreation5mCost       float64
+	CacheCreation1hCost       float64
+	CacheCreationCostsKnown   bool
 	CacheReadCost             float64
 	TotalCost                 float64
 	ActualCost                float64 // 应用倍率后的实际费用
 	BillingMode               string  // 计费模式（"token"/"per_request"/"image"），由 CalculateCostUnified 填充
 	LongContextBillingApplied bool
+	PricingSnapshot           *PricingSnapshot `json:"pricing_snapshot,omitempty"`
 }
 
 func applyCostBreakdownMultiplier(cost *CostBreakdown, multiplier float64) {
@@ -229,6 +237,8 @@ func applyCostBreakdownMultiplier(cost *CostBreakdown, multiplier float64) {
 	cost.OutputCost *= multiplier
 	cost.ImageOutputCost *= multiplier
 	cost.CacheCreationCost *= multiplier
+	cost.CacheCreation5mCost *= multiplier
+	cost.CacheCreation1hCost *= multiplier
 	cost.CacheReadCost *= multiplier
 	cost.TotalCost *= multiplier
 	cost.ActualCost *= multiplier
@@ -245,6 +255,48 @@ func isClaudeFable51Model(model string) bool {
 		}
 	}
 	return false
+}
+
+func effectiveReasoningEffortBillingMultiplier(model, effort string, pricing *ModelPricing) float64 {
+	if pricing != nil {
+		normalized := normalizeReasoningEffortForBilling(effort)
+		if multiplier, ok := pricing.ReasoningEffortMultipliers[normalized]; ok && isValidReasoningEffortBillingMultiplier(multiplier) {
+			return multiplier
+		}
+		if normalized == "max" && pricing.MaxReasoningEffortMultiplier != nil && isValidReasoningEffortBillingMultiplier(*pricing.MaxReasoningEffortMultiplier) {
+			return *pricing.MaxReasoningEffortMultiplier
+		}
+		return 1
+	}
+	return maxReasoningEffortBillingMultiplier(model, effort, nil)
+}
+
+func normalizeReasoningEffortForBilling(effort string) string {
+	effort = strings.ToLower(strings.TrimSpace(effort))
+	if effort != "none" {
+		effort = NormalizeMaxReasoningEffort(effort)
+	}
+	return effort
+}
+
+func isValidReasoningEffortBillingMultiplier(multiplier float64) bool {
+	return multiplier > 0 && !math.IsNaN(multiplier) && !math.IsInf(multiplier, 0)
+}
+
+func maxReasoningEffortBillingMultiplier(model, effort string, pricing *ModelPricing) float64 {
+	normalized := normalizeReasoningEffortForBilling(effort)
+	if normalized == "" {
+		return 1
+	}
+	if pricing != nil {
+		if multiplier, ok := pricing.ReasoningEffortMultipliers[normalized]; ok && isValidReasoningEffortBillingMultiplier(multiplier) {
+			return multiplier
+		}
+		if normalized == "max" && pricing.MaxReasoningEffortMultiplier != nil && isValidReasoningEffortBillingMultiplier(*pricing.MaxReasoningEffortMultiplier) {
+			return *pricing.MaxReasoningEffortMultiplier
+		}
+	}
+	return 1
 }
 
 func reasoningEffortBillingMultiplier(effort string, multipliers map[string]float64) float64 {
@@ -529,35 +581,39 @@ func (s *BillingService) initFallbackPricing() {
 		SupportsCacheBreakdown: false,
 	}
 
-	// Gemini 4 Argon (Google AI pricing: $4 input / $20 output / $0.20 cached
-	// input per MTok; Priority is 1.8x). One rate covers every prompt length.
+	// Gemini 4 Argon (Google AI pricing: $2 input / $10 output / $0.10 cached
+	// input per MTok, promotional through 2026-11-30; official rates double to
+	// $4/$20/$0.20 from 2026-12-01). One rate covers every prompt length.
 	// Antigravity's -high/-low/-medium aliases are matched below so unavailable
 	// remote pricing never records token-bearing requests at $0.
-	s.fallbackPrices["gemini-4-argon"] = pricingWithPriorityMultiplier(&ModelPricing{
-		InputPricePerToken:     4e-6,
-		OutputPricePerToken:    20e-6,
-		CacheReadPricePerToken: 0.2e-6,
+	s.fallbackPrices["gemini-4-argon"] = &ModelPricing{
+		InputPricePerToken:     2e-6,
+		OutputPricePerToken:    10e-6,
+		CacheReadPricePerToken: 0.1e-6,
 		SupportsCacheBreakdown: false,
-	}, 1.8)
+	}
 
-	// Gemini 4 Carbon (Google AI pricing: $4 input / $20 output / $0.20 cached
-	// input per MTok; Priority is 1.8x). One rate covers every prompt length.
-	// Only implicit caching is supported (no storage fee).
-	s.fallbackPrices["gemini-4-carbon"] = pricingWithPriorityMultiplier(&ModelPricing{
-		InputPricePerToken:     4e-6,
-		OutputPricePerToken:    20e-6,
-		CacheReadPricePerToken: 0.2e-6,
-		SupportsCacheBreakdown: false,
-	}, 1.8)
+	// Gemini 4 Carbon: introductory Google AI rates through 2026-11-30.
+	// From 2026-12-01 the published $2/$10/$0.10 per MTok rates double
+	// to $4/$20/$0.20. Only implicit caching is supported (no storage fee).
+	s.fallbackPrices["gemini-4-carbon"] = &ModelPricing{
+		InputPricePerToken:             2e-6,
+		OutputPricePerToken:            10e-6,
+		CacheReadPricePerToken:         0.1e-6,
+		InputPricePerTokenPriority:     3.6e-6,
+		OutputPricePerTokenPriority:    18e-6,
+		CacheReadPricePerTokenPriority: 0.18e-6,
+		SupportsCacheBreakdown:         false,
+	}
 
 	// Gemini 4 Argon Cyber Permissive (Vertex AI pricing: $4 input / $20 output /
-	// $0.20 cached input per MTok; Priority is 1.8x).
-	s.fallbackPrices["gemini-4-argon-cyber-permissive"] = pricingWithPriorityMultiplier(&ModelPricing{
+	// $0.20 cached input per MTok). The Gemini 4 Argon promotion does not apply.
+	s.fallbackPrices["gemini-4-argon-cyber-permissive"] = &ModelPricing{
 		InputPricePerToken:     4e-6,
 		OutputPricePerToken:    20e-6,
 		CacheReadPricePerToken: 0.2e-6,
 		SupportsCacheBreakdown: false,
-	}, 1.8)
+	}
 
 	// Gemini 4 Hydrogen (Google AI pricing: $1.50 input / $7.50 output /
 	// $0.075 cached input per MTok; Priority is 1.8x). One rate covers every
@@ -1236,7 +1292,7 @@ func (s *BillingService) getFallbackPricing(model string) *ModelPricing {
 	if normalizeGeminiThinkingTierAlias(lastSegment(strings.TrimSpace(modelLower))) == "gemini-4-carbon" {
 		return s.fallbackPrices["gemini-4-carbon"]
 	}
-	// Cyber 变体按独立条目匹配，须先于 "gemini-4-argon" 判断。
+	// Cyber 变体不享受 Gemini 4 Argon 的优惠价，必须先于 "gemini-4-argon" 判。
 	if strings.Contains(modelLower, "gemini-4-argon-cyber") {
 		return s.fallbackPrices["gemini-4-argon-cyber-permissive"]
 	}
@@ -1589,10 +1645,12 @@ func (s *BillingService) getModelPricingAt(model string, pricingAt time.Time) (*
 				CacheCreation1hPrice:               price1h,
 				SupportsCacheBreakdown:             enableBreakdown,
 				LongContextInputThreshold:          litellmPricing.LongContextInputTokenThreshold,
+
 				// xAI 的长上下文阈值语义为"达到即进高档"（LiteLLM 同口径），其余提供商为严格大于。
 				LongContextThresholdInclusive: strings.EqualFold(litellmPricing.LiteLLMProvider, "xai"),
 				LongContextInputMultiplier:    litellmPricing.LongContextInputCostMultiplier,
 				LongContextOutputMultiplier:   litellmPricing.LongContextOutputCostMultiplier,
+				MaxInputTokens:                litellmPricing.MaxInputTokens,
 				ImageInputPricePerToken:       litellmPricing.InputCostPerImageToken,
 				ImageCacheReadPricePerToken:   litellmPricing.CacheReadInputImageTokenCost,
 				ImageOutputPricePerToken:      litellmPricing.OutputCostPerImageToken,
@@ -1631,6 +1689,7 @@ func (s *BillingService) GetModelPricingWithChannel(model string, channelPricing
 	pricing.FastMultiplier = channelPricing.FastMultiplier
 	pricing.FlexMultiplier = channelPricing.FlexMultiplier
 	pricing.UltrafastMultiplierOverride = channelPricing.UltrafastMultiplier
+	pricing.MaxReasoningEffortMultiplier = channelPricing.MaxReasoningEffortMultiplier
 	pricing.ReasoningEffortMultipliers = maps.Clone(channelPricing.ReasoningEffortMultipliers)
 	applyChannelImagePriceOverrides(channelPricing, pricing)
 	return pricing, nil
@@ -1726,7 +1785,9 @@ func (s *BillingService) CalculateCostUnified(input CostInput) (*CostBreakdown, 
 			return nil, err
 		}
 		breakdown := s.computeTokenBreakdown(pricing, input.Tokens, input.RateMultiplier, input.ServiceTier, applyLongContextBilling && !input.DisableModelLongContextPricing)
-		applyCostBreakdownMultiplier(breakdown, reasoningEffortBillingMultiplier(input.ReasoningEffort, pricing.ReasoningEffortMultipliers))
+		reasonMultiplier := effectiveReasoningEffortBillingMultiplier(input.Model, input.ReasoningEffort, pricing)
+		applyCostBreakdownMultiplier(breakdown, reasonMultiplier)
+		s.attachPricingSnapshot(input.Model, "", pricing, input.Tokens, input.ServiceTier, applyLongContextBilling && !input.DisableModelLongContextPricing, reasonMultiplier, breakdown)
 		return breakdown, nil
 	}
 
@@ -1750,8 +1811,12 @@ func (s *BillingService) CalculateCostUnified(input CostInput) (*CostBreakdown, 
 	switch resolved.Mode {
 	case BillingModePerRequest, BillingModeImage, BillingModeVideo:
 		breakdown, err = s.calculatePerRequestCost(resolved, input)
-		if err == nil && resolved.channelPricing != nil {
-			applyCostBreakdownMultiplier(breakdown, reasoningEffortBillingMultiplier(input.ReasoningEffort, resolved.channelPricing.ReasoningEffortMultipliers))
+		if err == nil {
+			pricing := resolved.BasePricing
+			if resolved.channelPricing != nil {
+				pricing = &ModelPricing{MaxReasoningEffortMultiplier: resolved.channelPricing.MaxReasoningEffortMultiplier, ReasoningEffortMultipliers: resolved.channelPricing.ReasoningEffortMultipliers}
+			}
+			applyCostBreakdownMultiplier(breakdown, effectiveReasoningEffortBillingMultiplier(input.Model, input.ReasoningEffort, pricing))
 		}
 	default: // BillingModeToken
 		breakdown, err = s.calculateTokenCost(resolved, input)
@@ -1820,8 +1885,11 @@ func (s *BillingService) calculateTokenCost(resolved *ResolvedPricing, input Cos
 	applyLongCtx := len(resolved.Intervals) == 0 && contextTierPricingEnabled && !input.DisableModelLongContextPricing
 
 	breakdown := s.computeTokenBreakdown(pricing, input.Tokens, input.RateMultiplier, input.ServiceTier, applyLongCtx)
-	applyCostBreakdownMultiplier(breakdown, resolvedChannelTimeMultiplier(resolved, input.PricingAt))
-	applyCostBreakdownMultiplier(breakdown, reasoningEffortBillingMultiplier(input.ReasoningEffort, pricing.ReasoningEffortMultipliers))
+	timeMultiplier := resolvedChannelTimeMultiplier(resolved, input.PricingAt)
+	applyCostBreakdownMultiplier(breakdown, timeMultiplier)
+	reasonMultiplier := maxReasoningEffortBillingMultiplier(input.Model, input.ReasoningEffort, pricing)
+	applyCostBreakdownMultiplier(breakdown, reasonMultiplier)
+	s.attachPricingSnapshot(input.Model, resolved.Source, pricing, input.Tokens, input.ServiceTier, applyLongCtx, timeMultiplier*reasonMultiplier, breakdown)
 	return breakdown, nil
 }
 
@@ -1932,7 +2000,11 @@ func (s *BillingService) computeTokenBreakdown(
 	}
 
 	// 缓存创建费用
-	bd.CacheCreationCost = s.computeCacheCreationCost(cacheCreationPricing, tokens, cacheCreationPrice, cacheCreationMultiplier)
+	shortCost, longCost, totalCacheCost, costsKnown := s.computeCacheCreationCostBreakdown(cacheCreationPricing, tokens, cacheCreationPrice, cacheCreationMultiplier)
+	bd.CacheCreation5mCost = shortCost
+	bd.CacheCreation1hCost = longCost
+	bd.CacheCreationCostsKnown = costsKnown
+	bd.CacheCreationCost = totalCacheCost
 
 	bd.CacheReadCost = float64(tokens.CacheReadTokens) * cacheReadPrice
 	if imageCached := min(max(tokens.ImageCacheReadTokens, 0), max(tokens.CacheReadTokens, 0)); imageCached > 0 && pricing.ImageCacheReadPricePerToken > 0 {
@@ -1945,6 +2017,8 @@ func (s *BillingService) computeTokenBreakdown(
 		bd.OutputCost *= tierMultiplier
 		bd.ImageOutputCost *= tierMultiplier
 		bd.CacheCreationCost *= tierMultiplier
+		bd.CacheCreation5mCost *= tierMultiplier
+		bd.CacheCreation1hCost *= tierMultiplier
 		bd.CacheReadCost *= tierMultiplier
 	}
 
@@ -1956,18 +2030,23 @@ func (s *BillingService) computeTokenBreakdown(
 	return bd
 }
 
-// computeCacheCreationCost handles OpenAI 30m/12h, Anthropic 5m/1h, or aggregate writes.
-// multiplier 用于长上下文等场景下的整体价格缩放（普通调用传 1.0 即可）。
+// computeCacheCreationCost retains the aggregate-only interface used by the upstream tests.
 func (s *BillingService) computeCacheCreationCost(pricing *ModelPricing, tokens UsageTokens, price, multiplier float64) float64 {
+	_, _, total, _ := s.computeCacheCreationCostBreakdown(pricing, tokens, price, multiplier)
+	return total
+}
+
+func (s *BillingService) computeCacheCreationCostBreakdown(pricing *ModelPricing, tokens UsageTokens, price, multiplier float64) (float64, float64, float64, bool) {
 	if cost, ok := openAICacheCreationTTLCost(tokens, price, pricing.CacheCreation12hPricePerToken); ok {
-		return cost * multiplier
+		return 0, 0, cost * multiplier, false
 	}
 	if pricing.SupportsCacheBreakdown && (pricing.CacheCreation5mPrice > 0 || pricing.CacheCreation1hPrice > 0) {
-		cacheCreation5mTokens, cacheCreation1hTokens := allocateCacheCreationBillingTokens(tokens)
-		return float64(cacheCreation5mTokens)*pricing.CacheCreation5mPrice*multiplier +
-			float64(cacheCreation1hTokens)*pricing.CacheCreation1hPrice*multiplier
+		shortTokens, longTokens := allocateCacheCreationBillingTokens(tokens)
+		shortCost := float64(shortTokens) * pricing.CacheCreation5mPrice * multiplier
+		longCost := float64(longTokens) * pricing.CacheCreation1hPrice * multiplier
+		return shortCost, longCost, shortCost + longCost, true
 	}
-	return float64(tokens.CacheCreationTokens) * price * multiplier
+	return 0, 0, float64(tokens.CacheCreationTokens) * price * multiplier, false
 }
 
 func allocateCacheCreationBillingTokens(tokens UsageTokens) (int, int) {
@@ -2087,7 +2166,9 @@ func (s *BillingService) calculateCostInternalWithPolicy(
 		return nil, err
 	}
 
-	return s.computeTokenBreakdown(pricing, tokens, rateMultiplier, serviceTier, longContextBillingEnabled), nil
+	breakdown := s.computeTokenBreakdown(pricing, tokens, rateMultiplier, serviceTier, longContextBillingEnabled)
+	s.attachPricingSnapshot(model, "", pricing, tokens, serviceTier, longContextBillingEnabled, 1, breakdown)
+	return breakdown, nil
 }
 
 // applyModelSpecificPricingPolicy 对目录数据做模型特定修正：DeepSeek 官方价

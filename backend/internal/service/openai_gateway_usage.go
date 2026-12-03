@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
+	"github.com/Wei-Shaw/sub2api/internal/pkg/ctxkey"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/logger"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/openai"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/timezone"
@@ -394,6 +395,9 @@ func (s *OpenAIGatewayService) RecordUsage(ctx context.Context, input *OpenAIRec
 		APIKeyID:                 apiKey.ID,
 		AccountID:                account.ID,
 		RequestID:                requestID,
+		TraceID:                  usageTraceIDOrContext(ctx, result.TraceID),
+		MRTraceID:                usageMRCorrelationOrContext(ctx, result.MRTraceID, ctxkey.MRTraceID),
+		MRRequestID:              usageMRCorrelationOrContext(ctx, result.MRRequestID, ctxkey.MRRequestID),
 		UpstreamRequestID:        usageUpstreamRequestIDPtr(account, result.UpstreamHeaders, result.OpenAIWSMode),
 		Model:                    result.Model,
 		RequestedModel:           requestedModel,
@@ -431,6 +435,11 @@ func (s *OpenAIGatewayService) RecordUsage(ctx context.Context, input *OpenAIRec
 		usageLog.VideoDurationSeconds = &videoDurationSeconds
 	}
 	if cost != nil {
+		usageLog.PricingSnapshot = cost.PricingSnapshot
+		if cost.CacheCreationCostsKnown {
+			shortCost, longCost := cost.CacheCreation5mCost, cost.CacheCreation1hCost
+			usageLog.CacheCreation5mCost, usageLog.CacheCreation1hCost = &shortCost, &longCost
+		}
 		usageLog.InputCost = cost.InputCost
 		usageLog.ImageInputCost = cost.ImageInputCost
 		usageLog.OutputCost = cost.OutputCost

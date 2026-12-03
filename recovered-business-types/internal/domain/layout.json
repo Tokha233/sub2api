@@ -1,0 +1,19 @@
+{
+  "MonitorBalance": {
+    "Size": 24,
+    "Fields": [
+      {
+        "Name": "Currency",
+        "Offset": 0,
+        "Tag": "json:\"currency\"",
+        "Type": "string"
+      },
+      {
+        "Name": "Balance",
+        "Offset": 16,
+        "Tag": "json:\"balance\"",
+        "Type": "float64"
+      }
+    ]
+  }
+}

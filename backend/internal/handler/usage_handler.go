@@ -24,24 +24,28 @@ type userUsageFilters struct {
 }
 
 type userModelStat struct {
-	Model               string  `json:"model"`
-	Requests            int64   `json:"requests"`
-	InputTokens         int64   `json:"input_tokens"`
-	OutputTokens        int64   `json:"output_tokens"`
-	CacheCreationTokens int64   `json:"cache_creation_tokens"`
-	CacheReadTokens     int64   `json:"cache_read_tokens"`
-	TotalTokens         int64   `json:"total_tokens"`
-	Cost                float64 `json:"cost"`
-	ActualCost          float64 `json:"actual_cost"`
+	Model                         string  `json:"model"`
+	Requests                      int64   `json:"requests"`
+	InputTokens                   int64   `json:"input_tokens"`
+	OutputTokens                  int64   `json:"output_tokens"`
+	CacheCreationTokens           int64   `json:"cache_creation_tokens"`
+	CacheReadTokens               int64   `json:"cache_read_tokens"`
+	TotalTokens                   int64   `json:"total_tokens"`
+	Cost                          float64 `json:"cost"`
+	ActualCost                    float64 `json:"actual_cost"`
+	CostIncludingZeroOutput       float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
 }
 
 type userGroupStat struct {
-	GroupID     int64   `json:"group_id"`
-	GroupName   string  `json:"group_name"`
-	Requests    int64   `json:"requests"`
-	TotalTokens int64   `json:"total_tokens"`
-	Cost        float64 `json:"cost"`
-	ActualCost  float64 `json:"actual_cost"`
+	GroupID                       int64   `json:"group_id"`
+	GroupName                     string  `json:"group_name"`
+	Requests                      int64   `json:"requests"`
+	TotalTokens                   int64   `json:"total_tokens"`
+	Cost                          float64 `json:"cost"`
+	ActualCost                    float64 `json:"actual_cost"`
+	CostIncludingZeroOutput       float64 `json:"cost_including_zero_output"`
+	ActualCostIncludingZeroOutput float64 `json:"actual_cost_including_zero_output"`
 }
 
 // UsageHandler handles usage-related requests
@@ -50,7 +54,6 @@ type UsageHandler struct {
 	apiKeyService  *service.APIKeyService
 	opsService     *service.OpsService
 	settingService *service.SettingService
-	channelService *service.ChannelService
 }
 
 // NewUsageHandler creates a new UsageHandler
@@ -59,49 +62,13 @@ func NewUsageHandler(
 	apiKeyService *service.APIKeyService,
 	opsService *service.OpsService,
 	settingService *service.SettingService,
-	channelService *service.ChannelService,
 ) *UsageHandler {
 	return &UsageHandler{
 		usageService:   usageService,
 		apiKeyService:  apiKeyService,
 		opsService:     opsService,
 		settingService: settingService,
-		channelService: channelService,
 	}
-}
-
-// userUsageLogs 将使用记录转换为普通用户 DTO。对于所属渠道开启了
-// "向用户显示实际响应模型"的记录，额外填充 response_model。
-// 渠道开关一次性从渠道内存缓存中批量读取，不产生额外数据库查询。
-func (h *UsageHandler) userUsageLogs(c *gin.Context, records []service.UsageLog) []dto.UsageLog {
-	var exposed map[int64]bool
-	if h.channelService != nil && len(records) > 0 {
-		seen := make(map[int64]struct{}, 2)
-		ids := make([]int64, 0, 2)
-		for i := range records {
-			if records[i].ChannelID == nil {
-				continue
-			}
-			id := *records[i].ChannelID
-			if _, ok := seen[id]; ok {
-				continue
-			}
-			seen[id] = struct{}{}
-			ids = append(ids, id)
-		}
-		exposed = h.channelService.ResponseModelExposedChannels(c.Request.Context(), ids)
-	}
-
-	acceptLanguage := c.GetHeader("Accept-Language")
-	out := make([]dto.UsageLog, 0, len(records))
-	for i := range records {
-		item := dto.UsageLogFromService(&records[i]).Localized(acceptLanguage)
-		if records[i].ChannelID != nil && exposed[*records[i].ChannelID] {
-			item.ApplyResponseModel(&records[i])
-		}
-		out = append(out, *item)
-	}
-	return out
 }
 
 func (h *UsageHandler) parseUserUsageFilters(c *gin.Context, requireRange bool) (*userUsageFilters, bool) {
@@ -289,7 +256,11 @@ func (h *UsageHandler) List(c *gin.Context) {
 		return
 	}
 
-	response.Paginated(c, h.userUsageLogs(c, records), result.Total, page, pageSize)
+	out := make([]dto.UsageLog, 0, len(records))
+	for i := range records {
+		out = append(out, *dto.UsageLogFromService(&records[i]).Localized(c.GetHeader("Accept-Language")))
+	}
+	response.Paginated(c, out, result.Total, page, pageSize)
 }
 
 // ListErrors handles listing the current user's failed requests (redacted).
@@ -433,7 +404,7 @@ func (h *UsageHandler) GetByID(c *gin.Context) {
 		return
 	}
 
-	response.Success(c, &h.userUsageLogs(c, []service.UsageLog{*record})[0])
+	response.Success(c, dto.UsageLogFromService(record).Localized(c.GetHeader("Accept-Language")))
 }
 
 // Stats handles getting usage statistics
@@ -614,15 +585,16 @@ func userModelStatsFromUsageStats(stats []usagestats.ModelStat) []userModelStat 
 	out := make([]userModelStat, 0, len(stats))
 	for _, stat := range stats {
 		out = append(out, userModelStat{
-			Model:               stat.Model,
-			Requests:            stat.Requests,
-			InputTokens:         stat.InputTokens,
-			OutputTokens:        stat.OutputTokens,
-			CacheCreationTokens: stat.CacheCreationTokens,
-			CacheReadTokens:     stat.CacheReadTokens,
-			TotalTokens:         stat.TotalTokens,
-			Cost:                stat.Cost,
-			ActualCost:          stat.ActualCost,
+			Model:                   stat.Model,
+			Requests:                stat.Requests,
+			InputTokens:             stat.InputTokens,
+			OutputTokens:            stat.OutputTokens,
+			CacheCreationTokens:     stat.CacheCreationTokens,
+			CacheReadTokens:         stat.CacheReadTokens,
+			TotalTokens:             stat.TotalTokens,
+			Cost:                    stat.Cost,
+			CostIncludingZeroOutput: stat.CostIncludingZeroOutput, ActualCostIncludingZeroOutput: stat.ActualCostIncludingZeroOutput,
+			ActualCost: stat.ActualCost,
 		})
 	}
 	return out
@@ -632,12 +604,13 @@ func userGroupStatsFromUsageStats(stats []usagestats.GroupStat) []userGroupStat 
 	out := make([]userGroupStat, 0, len(stats))
 	for _, stat := range stats {
 		out = append(out, userGroupStat{
-			GroupID:     stat.GroupID,
-			GroupName:   stat.GroupName,
-			Requests:    stat.Requests,
-			TotalTokens: stat.TotalTokens,
-			Cost:        stat.Cost,
-			ActualCost:  stat.ActualCost,
+			GroupID:                 stat.GroupID,
+			GroupName:               stat.GroupName,
+			Requests:                stat.Requests,
+			TotalTokens:             stat.TotalTokens,
+			Cost:                    stat.Cost,
+			CostIncludingZeroOutput: stat.CostIncludingZeroOutput, ActualCostIncludingZeroOutput: stat.ActualCostIncludingZeroOutput,
+			ActualCost: stat.ActualCost,
 		})
 	}
 	return out

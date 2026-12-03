@@ -1,0 +1,2596 @@
+{
+  "environment": "Isolated Linux guest without a network adapter, PostgreSQL and Redis; four synthetic vendors. No external provider was called.",
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "rebuild_sha256": "5e019f60985bde805db3a6c8a604aea9df722b6a3e05562f9c506c6dca7c6a15",
+  "cases": 272,
+  "response_matches": 272,
+  "checks_passed": 272,
+  "go_test_and_subtest_passes": [
+    [
+      "github.com/Wei-Shaw/sub2api/internal/repository",
+      "TestRecoveredVendorEmailConflict"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/nil_account_is_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/non_OpenAI_account_is_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/missing_extra_defaults_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/missing_key_defaults_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/explicit_true_is_enabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/explicit_false_is_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled/malformed_value_is_disabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestAccountIsOpenAILongContextBillingEnabled"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.comopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/HTTPS://OLLAMA.COManthropic"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://www.OLLAMA.com:443/v1openai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.comkimi"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://www.ollama.com/v1zhipu"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com:443deepseek"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.comgemini"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.comgrok"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.comantigravity"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com/anthropic"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com/v1/openai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/http://ollama.comopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com.evil.testopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com:444openai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://user@ollama.comopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com/v2openai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com?next=https://evil.testopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost/https://ollama.com#usageopenai"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountStrictOfficialHost"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOllamaCloudUsageAccountRejectsOAuthType"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestIsOpenCodeGoUsageAccount"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestVendorCatalogNestedCredentialProjection"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestRecoveredVendorValidation"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestRecoveredVendorGrants"
+    ],
+    [
+      "github.com/Wei-Shaw/sub2api/internal/service",
+      "TestRecoveredVendorContext"
+    ]
+  ],
+  "cases_detail": [
+    {
+      "case": "admin-id-731001-accounts",
+      "route": "admin/vendors/731001/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731002-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731003-accounts",
+      "route": "admin/vendors/731003/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731004-accounts",
+      "route": "admin/vendors/731004/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-9999999-accounts",
+      "route": "admin/vendors/9999999/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-foo-accounts",
+      "route": "admin/vendors/foo/accounts",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-0-accounts",
+      "route": "admin/vendors/0/accounts",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id--1-accounts",
+      "route": "admin/vendors/-1/accounts",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-9999999999999999999999-accounts",
+      "route": "admin/vendors/9999999999999999999999/accounts",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-None-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731001-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731002-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731003-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731004-accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731001-proxies",
+      "route": "admin/vendors/731001/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731002-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731003-proxies",
+      "route": "admin/vendors/731003/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-731004-proxies",
+      "route": "admin/vendors/731004/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-9999999-proxies",
+      "route": "admin/vendors/9999999/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-foo-proxies",
+      "route": "admin/vendors/foo/proxies",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-0-proxies",
+      "route": "admin/vendors/0/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id--1-proxies",
+      "route": "admin/vendors/-1/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-id-9999999999999999999999-proxies",
+      "route": "admin/vendors/9999999999999999999999/proxies",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-None-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731001-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731002-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731003-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-auth-731004-proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "anonymous-managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "anonymous-managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "anonymous-settings/web-search-emulation",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731001-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731001-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731001-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731001-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731001-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731001-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-False-731001",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731002-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731002-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731002-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731002-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731002-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731002-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-False-731002",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731003-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731003-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731003-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731003-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731003-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731003-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-False-731003",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731004-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731004-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731004-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731004-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-False-731004-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-False-731004-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-False-731004",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731001-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731001-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731001-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731001-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731001-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731001-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-True-731001",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731002-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731002-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731002-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731002-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731002-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731002-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-True-731002",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731003-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731003-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731003-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731003-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731003-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731003-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-True-731003",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731004-",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731004-",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731004-?vendor_id=731004",
+      "route": "vendor/managed-accounts?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731004-?vendor_id=731004",
+      "route": "vendor/managed-proxies?vendor_id=731004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "accounts-permission-True-731004-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-accounts?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "proxies-scope-True-731004-?page_size=1&vendor_id=731001",
+      "route": "vendor/managed-proxies?page_size=1&vendor_id=731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "settings-default-True-731004",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-1-731001",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-1-731002",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-1-731003",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-1-731004",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-3-731001",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-3-731002",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-3-731003",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-True-3-731004",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-False-2-731001",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-False-2-731002",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-False-2-731003",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "configured-search-False-2-731004",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "unconfigured-ollama-omits-stored-snapshot",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "persisted-snapshots-True",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-omits-portal-statistics-True",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "persisted-snapshots-False",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "admin-omits-portal-statistics-False",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731001-managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731001-managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731001-settings/web-search-emulation",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731002-managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731002-managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731002-settings/web-search-emulation",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731003-managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731003-managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731003-settings/web-search-emulation",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731004-managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731004-managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-731004-settings/web-search-emulation",
+      "route": "vendor/settings/web-search-emulation",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "soft-delete-vendor/managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "soft-delete-admin/vendors/731002/accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "soft-delete-admin-binding",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "soft-delete-portal-binding",
+      "route": "vendor/managed-proxies",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "account-detail-anonymous",
+      "route": "vendor/accounts/827001",
+      "reference_status": 401,
+      "rebuild_status": 401,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-False-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-False-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-False-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-False-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731001-True-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731002-True-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731003-True-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-0",
+      "route": "vendor/accounts/0",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True--1",
+      "route": "vendor/accounts/-1",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-abc",
+      "route": "vendor/accounts/abc",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-999999999999999999999",
+      "route": "vendor/accounts/999999999999999999999",
+      "reference_status": 400,
+      "rebuild_status": 400,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-9999999",
+      "route": "vendor/accounts/9999999",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-731001",
+      "route": "vendor/accounts/731001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-731003",
+      "route": "vendor/accounts/731003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827000",
+      "route": "vendor/accounts/827000",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827002",
+      "route": "vendor/accounts/827002",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827003",
+      "route": "vendor/accounts/827003",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827004",
+      "route": "vendor/accounts/827004",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827005",
+      "route": "vendor/accounts/827005",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827006",
+      "route": "vendor/accounts/827006",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827007",
+      "route": "vendor/accounts/827007",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827008",
+      "route": "vendor/accounts/827008",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827009",
+      "route": "vendor/accounts/827009",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "detail-731004-True-827010",
+      "route": "vendor/accounts/827010",
+      "reference_status": 404,
+      "rebuild_status": 404,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "suspended-account-detail",
+      "route": "vendor/accounts/827001",
+      "reference_status": 403,
+      "rebuild_status": 403,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_account_metadata-admin/vendors/731002/accounts",
+      "route": "admin/vendors/731002/accounts",
+      "reference_status": 500,
+      "rebuild_status": 500,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_account_metadata-vendor/managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 500,
+      "rebuild_status": 500,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_account_metadata-vendor/accounts/827001",
+      "route": "vendor/accounts/827001",
+      "reference_status": 500,
+      "rebuild_status": 500,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_proxy_bindings-admin/vendors/731002/proxies",
+      "route": "admin/vendors/731002/proxies",
+      "reference_status": 500,
+      "rebuild_status": 500,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_proxy_bindings-vendor/managed-proxies",
+      "route": "vendor/managed-proxies",
+      "reference_status": 500,
+      "rebuild_status": 500,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    },
+    {
+      "case": "maintenance-vendor_self_service_policies-vendor/managed-accounts",
+      "route": "vendor/managed-accounts",
+      "reference_status": 200,
+      "rebuild_status": 200,
+      "equal": true,
+      "expected_verified": true,
+      "passed": true
+    }
+  ]
+}

@@ -77,6 +77,9 @@ func newGroupRepositoryWithSQL(client *dbent.Client, sqlq sqlExecutor) *groupRep
 }
 
 func (r *groupRepository) Create(ctx context.Context, groupIn *service.Group) error {
+	if owner := service.VendorGroupMutationOwner(ctx); owner > 0 {
+		return r.withVendorGroupMutation(ctx, owner, "create", groupIn, func(txCtx context.Context, txRepo *groupRepository) error { return txRepo.Create(txCtx, groupIn) })
+	}
 	if err := createGroupRecord(ctx, r.client, groupIn); err != nil {
 		return err
 	}
@@ -100,7 +103,7 @@ func createGroupRecord(ctx context.Context, client *dbent.Client, groupIn *servi
 		SetPlatform(groupIn.Platform).
 		SetRateMultiplier(groupIn.RateMultiplier).
 		SetSortOrder(groupIn.SortOrder).
-		SetIsExclusive(groupIn.IsExclusive).
+		SetIsExclusive(groupIn.IsExclusive).SetVendorAssignable(groupIn.VendorAssignable).
 		SetStatus(groupIn.Status).
 		SetSubscriptionType(groupIn.SubscriptionType).
 		SetNillableDailyLimitUsd(groupIn.DailyLimitUSD).
@@ -284,6 +287,9 @@ func (r *groupRepository) GetByIDLite(ctx context.Context, id int64) (*service.G
 }
 
 func (r *groupRepository) Update(ctx context.Context, groupIn *service.Group) error {
+	if owner := service.VendorGroupMutationOwner(ctx); owner > 0 {
+		return r.withVendorGroupMutation(ctx, owner, "update", groupIn, func(txCtx context.Context, txRepo *groupRepository) error { return txRepo.Update(txCtx, groupIn) })
+	}
 	modelPricing, err := json.Marshal(groupIn.ModelPricing)
 	if err != nil {
 		return fmt.Errorf("marshal group model pricing: %w", err)
@@ -293,7 +299,7 @@ func (r *groupRepository) Update(ctx context.Context, groupIn *service.Group) er
 		SetDescription(groupIn.Description).
 		SetPlatform(groupIn.Platform).
 		SetRateMultiplier(groupIn.RateMultiplier).
-		SetIsExclusive(groupIn.IsExclusive).
+		SetIsExclusive(groupIn.IsExclusive).SetVendorAssignable(groupIn.VendorAssignable).
 		SetStatus(groupIn.Status).
 		SetSubscriptionType(groupIn.SubscriptionType).
 		SetNillableDailyLimitUsd(groupIn.DailyLimitUSD).
@@ -867,6 +873,16 @@ func (r *groupRepository) DeleteCascade(ctx context.Context, id int64) ([]int64,
 }
 
 func (r *groupRepository) DeleteCascadeIfEmpty(ctx context.Context, id int64) ([]int64, error) {
+	if owner := service.VendorGroupMutationOwner(ctx); owner > 0 {
+		var users []int64
+		err := r.withVendorGroupMutation(ctx, owner, "delete", &service.Group{ID: id}, func(txCtx context.Context, txRepo *groupRepository) error {
+			var delErr error
+			users, delErr = txRepo.deleteCascade(txCtx, id, true)
+			return delErr
+		})
+		return users, err
+	}
+
 	return r.deleteCascade(ctx, id, true)
 }
 

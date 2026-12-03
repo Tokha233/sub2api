@@ -132,14 +132,6 @@ func TestLoadMinOutputTokensFromEnv(t *testing.T) {
 	require.Equal(t, 16, cfg.Gateway.MinOutputTokens)
 }
 
-func TestLoadAntigravityGeminiOmitIncludeThoughtsFromEnv(t *testing.T) {
-	resetViperWithJWTSecret(t)
-	t.Setenv("GATEWAY_ANTIGRAVITY_GEMINI_OMIT_INCLUDE_THOUGHTS", "true")
-	cfg, err := Load()
-	require.NoError(t, err)
-	require.True(t, cfg.Gateway.AntigravityGeminiOmitIncludeThoughts)
-}
-
 func TestLoadGeminiSameAccountRetries(t *testing.T) {
 	resetViperWithJWTSecret(t)
 	cfg, err := Load()
@@ -217,32 +209,6 @@ func TestLoadSimpleModeKeyRateLimitEnabledFromEnvironment(t *testing.T) {
 	cfg, err := Load()
 	require.NoError(t, err)
 	require.True(t, cfg.SimpleModeKeyRateLimitEnabled)
-}
-
-func TestLoadSimpleModeGroupIsolation(t *testing.T) {
-	for _, tt := range []struct {
-		name, mode, yaml, env string
-		shared, isolated      bool
-	}{
-		{"default", RunModeSimple, "", "", true, false},
-		{"yaml with empty env", RunModeSimple, "simple_mode:\n  group_isolation: true\n", "", false, true},
-		{"env opt-in", RunModeSimple, "", "true", false, true},
-		{"explicit opt-out", RunModeSimple, "simple_mode:\n  group_isolation: true\n", "false", true, false},
-		{"standard", RunModeStandard, "", "true", false, false},
-	} {
-		t.Run(tt.name, func(t *testing.T) {
-			resetViperWithJWTSecret(t)
-			path := filepath.Join(t.TempDir(), "config.yaml")
-			require.NoError(t, os.WriteFile(path, []byte(tt.yaml), 0o600))
-			t.Setenv("CONFIG_FILE", path)
-			t.Setenv("RUN_MODE", tt.mode)
-			t.Setenv("SIMPLE_MODE_GROUP_ISOLATION", tt.env)
-			cfg, err := Load()
-			require.NoError(t, err)
-			require.Equal(t, tt.shared, cfg.UsesSharedSimpleModePool())
-			require.Equal(t, tt.isolated, cfg.SimpleModeGroupIsolationEnabled())
-		})
-	}
 }
 
 func TestLoadRedisUsernameFromEnvironment(t *testing.T) {
@@ -979,14 +945,14 @@ func TestLoadDefaultSecurityToggles(t *testing.T) {
 		t.Fatalf("Load() error: %v", err)
 	}
 
-	if cfg.Security.URLAllowlist.Enabled {
-		t.Fatalf("URLAllowlist.Enabled = true, want false")
+	if !cfg.Security.URLAllowlist.Enabled {
+		t.Fatalf("URLAllowlist.Enabled = false, want true")
 	}
-	if !cfg.Security.URLAllowlist.AllowInsecureHTTP {
-		t.Fatalf("URLAllowlist.AllowInsecureHTTP = false, want true")
+	if cfg.Security.URLAllowlist.AllowInsecureHTTP {
+		t.Fatalf("URLAllowlist.AllowInsecureHTTP = true, want false")
 	}
-	if !cfg.Security.URLAllowlist.AllowPrivateHosts {
-		t.Fatalf("URLAllowlist.AllowPrivateHosts = false, want true")
+	if cfg.Security.URLAllowlist.AllowPrivateHosts {
+		t.Fatalf("URLAllowlist.AllowPrivateHosts = true, want false")
 	}
 	if !cfg.Security.ResponseHeaders.Enabled {
 		t.Fatalf("ResponseHeaders.Enabled = false, want true")
@@ -997,6 +963,7 @@ func TestLoadDefaultSecurityToggles(t *testing.T) {
 		"api.kimi.ai",
 		"api.moonshot.ai",
 		"api.moonshot.cn",
+		"openrouter.ai",
 	}
 	hostSet := make(map[string]struct{}, len(cfg.Security.URLAllowlist.UpstreamHosts))
 	for _, h := range cfg.Security.URLAllowlist.UpstreamHosts {

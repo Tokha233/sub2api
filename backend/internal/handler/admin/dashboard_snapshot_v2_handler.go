@@ -37,6 +37,7 @@ type dashboardSnapshotV2Response struct {
 }
 
 type dashboardSnapshotV2Filters struct {
+	BillingMode           string
 	UserID                int64
 	APIKeyID              int64
 	AccountID             int64
@@ -47,28 +48,31 @@ type dashboardSnapshotV2Filters struct {
 	NativeCompactionV2    *bool
 	BillingType           *int8
 	UpstreamModelMismatch *bool
+	AccountScope          usagestats.AccountScope
 }
 
 type dashboardSnapshotV2CacheKey struct {
-	StartTime             string `json:"start_time"`
-	EndTime               string `json:"end_time"`
-	Granularity           string `json:"granularity"`
-	UserID                int64  `json:"user_id"`
-	APIKeyID              int64  `json:"api_key_id"`
-	AccountID             int64  `json:"account_id"`
-	GroupID               int64  `json:"group_id"`
-	Model                 string `json:"model"`
-	RequestType           *int16 `json:"request_type"`
-	Stream                *bool  `json:"stream"`
-	NativeCompactionV2    *bool  `json:"native_compaction_v2"`
-	BillingType           *int8  `json:"billing_type"`
-	UpstreamModelMismatch *bool  `json:"upstream_model_mismatch"`
-	IncludeStats          bool   `json:"include_stats"`
-	IncludeTrend          bool   `json:"include_trend"`
-	IncludeModels         bool   `json:"include_models"`
-	IncludeGroups         bool   `json:"include_groups"`
-	IncludeUsersTrend     bool   `json:"include_users_trend"`
-	UsersTrendLimit       int    `json:"users_trend_limit"`
+	BillingMode           string                  `json:"billing_mode"`
+	StartTime             string                  `json:"start_time"`
+	EndTime               string                  `json:"end_time"`
+	Granularity           string                  `json:"granularity"`
+	UserID                int64                   `json:"user_id"`
+	APIKeyID              int64                   `json:"api_key_id"`
+	AccountID             int64                   `json:"account_id"`
+	GroupID               int64                   `json:"group_id"`
+	Model                 string                  `json:"model"`
+	RequestType           *int16                  `json:"request_type"`
+	Stream                *bool                   `json:"stream"`
+	NativeCompactionV2    *bool                   `json:"native_compaction_v2"`
+	BillingType           *int8                   `json:"billing_type"`
+	UpstreamModelMismatch *bool                   `json:"upstream_model_mismatch"`
+	AccountScope          usagestats.AccountScope `json:"account_scope"`
+	IncludeStats          bool                    `json:"include_stats"`
+	IncludeTrend          bool                    `json:"include_trend"`
+	IncludeModels         bool                    `json:"include_models"`
+	IncludeGroups         bool                    `json:"include_groups"`
+	IncludeUsersTrend     bool                    `json:"include_users_trend"`
+	UsersTrendLimit       int                     `json:"users_trend_limit"`
 }
 
 func (h *DashboardHandler) GetSnapshotV2(c *gin.Context) {
@@ -96,7 +100,7 @@ func (h *DashboardHandler) GetSnapshotV2(c *gin.Context) {
 		return
 	}
 
-	keyRaw, _ := json.Marshal(dashboardSnapshotV2CacheKey{
+	keyRaw, _ := json.Marshal(dashboardSnapshotV2CacheKey{AccountScope: filters.AccountScope, BillingMode: filters.BillingMode,
 		StartTime:             startTime.UTC().Format(time.RFC3339),
 		EndTime:               endTime.UTC().Format(time.RFC3339),
 		Granularity:           granularity,
@@ -166,7 +170,7 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 	}
 
 	if includeStats {
-		stats, err := h.dashboardService.GetDashboardStats(ctx)
+		stats, err := h.dashboardService.GetDashboardStatsWithUsageFilters(ctx, usagestats.UsageLogFilters{UserID: filters.UserID, AccountScope: filters.AccountScope})
 		if err != nil {
 			return nil, errors.New("failed to get dashboard statistics")
 		}
@@ -192,6 +196,7 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 			filters.NativeCompactionV2,
 			filters.BillingType,
 			filters.UpstreamModelMismatch,
+			filters.AccountScope, filters.BillingMode,
 		)
 		if err != nil {
 			return nil, errors.New("failed to get usage trend")
@@ -214,6 +219,7 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 			filters.NativeCompactionV2,
 			filters.BillingType,
 			filters.UpstreamModelMismatch,
+			filters.AccountScope, filters.Model, filters.BillingMode,
 		)
 		if err != nil {
 			return nil, errors.New("failed to get model statistics")
@@ -235,6 +241,7 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 			filters.NativeCompactionV2,
 			filters.BillingType,
 			filters.UpstreamModelMismatch,
+			filters.AccountScope, filters.Model, filters.BillingMode,
 		)
 		if err != nil {
 			return nil, errors.New("failed to get group statistics")
@@ -243,7 +250,7 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 	}
 
 	if includeUsersTrend {
-		usersTrend, _, err := h.getUserUsageTrendCached(ctx, startTime, endTime, granularity, usersTrendLimit, "tokens")
+		usersTrend, _, err := h.getUserUsageTrendWithUsageFiltersCached(ctx, startTime, endTime, granularity, usersTrendLimit, "tokens", usagestats.UsageLogFilters{AccountScope: filters.AccountScope, UserID: filters.UserID})
 		if err != nil {
 			return nil, errors.New("failed to get user usage trend")
 		}
@@ -254,7 +261,11 @@ func (h *DashboardHandler) buildSnapshotV2Response(
 }
 
 func parseDashboardSnapshotV2Filters(c *gin.Context) (*dashboardSnapshotV2Filters, error) {
-	filters := &dashboardSnapshotV2Filters{
+	scope, err := parseDashboardAccountScope(c)
+	if err != nil {
+		return nil, err
+	}
+	filters := &dashboardSnapshotV2Filters{AccountScope: scope, BillingMode: strings.TrimSpace(c.Query("billing_mode")),
 		Model: strings.TrimSpace(c.Query("model")),
 	}
 

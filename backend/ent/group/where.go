@@ -80,6 +80,11 @@ func Description(v string) predicate.Group {
 	return predicate.Group(sql.FieldEQ(FieldDescription, v))
 }
 
+// VendorAssignable applies equality check predicate on the "vendor_assignable" field. It's identical to VendorAssignableEQ.
+func VendorAssignable(v bool) predicate.Group {
+	return predicate.Group(sql.FieldEQ(FieldVendorAssignable, v))
+}
+
 // RateMultiplier applies equality check predicate on the "rate_multiplier" field. It's identical to RateMultiplierEQ.
 func RateMultiplier(v float64) predicate.Group {
 	return predicate.Group(sql.FieldEQ(FieldRateMultiplier, v))
@@ -623,6 +628,16 @@ func DescriptionEqualFold(v string) predicate.Group {
 // DescriptionContainsFold applies the ContainsFold predicate on the "description" field.
 func DescriptionContainsFold(v string) predicate.Group {
 	return predicate.Group(sql.FieldContainsFold(FieldDescription, v))
+}
+
+// VendorAssignableEQ applies the EQ predicate on the "vendor_assignable" field.
+func VendorAssignableEQ(v bool) predicate.Group {
+	return predicate.Group(sql.FieldEQ(FieldVendorAssignable, v))
+}
+
+// VendorAssignableNEQ applies the NEQ predicate on the "vendor_assignable" field.
+func VendorAssignableNEQ(v bool) predicate.Group {
+	return predicate.Group(sql.FieldNEQ(FieldVendorAssignable, v))
 }
 
 // RateMultiplierEQ applies the EQ predicate on the "rate_multiplier" field.

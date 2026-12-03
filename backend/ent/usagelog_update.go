@@ -4,11 +4,13 @@ package ent
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"errors"
 	"fmt"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
+	"entgo.io/ent/dialect/sql/sqljson"
 	"entgo.io/ent/schema/field"
 	"github.com/Wei-Shaw/sub2api/ent/account"
 	"github.com/Wei-Shaw/sub2api/ent/apikey"
@@ -540,6 +542,60 @@ func (_u *UsageLogUpdate) AddCacheCreationCost(v float64) *UsageLogUpdate {
 	return _u
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdate) SetCacheCreation5mCost(v float64) *UsageLogUpdate {
+	_u.mutation.ResetCacheCreation5mCost()
+	_u.mutation.SetCacheCreation5mCost(v)
+	return _u
+}
+
+// SetNillableCacheCreation5mCost sets the "cache_creation_5m_cost" field if the given value is not nil.
+func (_u *UsageLogUpdate) SetNillableCacheCreation5mCost(v *float64) *UsageLogUpdate {
+	if v != nil {
+		_u.SetCacheCreation5mCost(*v)
+	}
+	return _u
+}
+
+// AddCacheCreation5mCost adds value to the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdate) AddCacheCreation5mCost(v float64) *UsageLogUpdate {
+	_u.mutation.AddCacheCreation5mCost(v)
+	return _u
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdate) ClearCacheCreation5mCost() *UsageLogUpdate {
+	_u.mutation.ClearCacheCreation5mCost()
+	return _u
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdate) SetCacheCreation1hCost(v float64) *UsageLogUpdate {
+	_u.mutation.ResetCacheCreation1hCost()
+	_u.mutation.SetCacheCreation1hCost(v)
+	return _u
+}
+
+// SetNillableCacheCreation1hCost sets the "cache_creation_1h_cost" field if the given value is not nil.
+func (_u *UsageLogUpdate) SetNillableCacheCreation1hCost(v *float64) *UsageLogUpdate {
+	if v != nil {
+		_u.SetCacheCreation1hCost(*v)
+	}
+	return _u
+}
+
+// AddCacheCreation1hCost adds value to the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdate) AddCacheCreation1hCost(v float64) *UsageLogUpdate {
+	_u.mutation.AddCacheCreation1hCost(v)
+	return _u
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdate) ClearCacheCreation1hCost() *UsageLogUpdate {
+	_u.mutation.ClearCacheCreation1hCost()
+	return _u
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (_u *UsageLogUpdate) SetCacheReadCost(v float64) *UsageLogUpdate {
 	_u.mutation.ResetCacheReadCost()
@@ -558,6 +614,24 @@ func (_u *UsageLogUpdate) SetNillableCacheReadCost(v *float64) *UsageLogUpdate {
 // AddCacheReadCost adds value to the "cache_read_cost" field.
 func (_u *UsageLogUpdate) AddCacheReadCost(v float64) *UsageLogUpdate {
 	_u.mutation.AddCacheReadCost(v)
+	return _u
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (_u *UsageLogUpdate) SetPricingSnapshot(v jsontext.Value) *UsageLogUpdate {
+	_u.mutation.SetPricingSnapshot(v)
+	return _u
+}
+
+// AppendPricingSnapshot appends value to the "pricing_snapshot" field.
+func (_u *UsageLogUpdate) AppendPricingSnapshot(v jsontext.Value) *UsageLogUpdate {
+	_u.mutation.AppendPricingSnapshot(v)
+	return _u
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (_u *UsageLogUpdate) ClearPricingSnapshot() *UsageLogUpdate {
+	_u.mutation.ClearPricingSnapshot()
 	return _u
 }
 
@@ -989,6 +1063,26 @@ func (_u *UsageLogUpdate) SetNillableCacheTTLOverridden(v *bool) *UsageLogUpdate
 	return _u
 }
 
+// SetTraceID sets the "trace_id" field.
+func (_u *UsageLogUpdate) SetTraceID(v string) *UsageLogUpdate {
+	_u.mutation.SetTraceID(v)
+	return _u
+}
+
+// SetNillableTraceID sets the "trace_id" field if the given value is not nil.
+func (_u *UsageLogUpdate) SetNillableTraceID(v *string) *UsageLogUpdate {
+	if v != nil {
+		_u.SetTraceID(*v)
+	}
+	return _u
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (_u *UsageLogUpdate) ClearTraceID() *UsageLogUpdate {
+	_u.mutation.ClearTraceID()
+	return _u
+}
+
 // SetUser sets the "user" edge to the User entity.
 func (_u *UsageLogUpdate) SetUser(v *User) *UsageLogUpdate {
 	return _u.SetUserID(v.ID)
@@ -1153,6 +1247,11 @@ func (_u *UsageLogUpdate) check() error {
 			return &ValidationError{Name: "video_resolution", err: fmt.Errorf(`ent: validator failed for field "UsageLog.video_resolution": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.TraceID(); ok {
+		if err := usagelog.TraceIDValidator(v); err != nil {
+			return &ValidationError{Name: "trace_id", err: fmt.Errorf(`ent: validator failed for field "UsageLog.trace_id": %w`, err)}
+		}
+	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "UsageLog.user"`)
 	}
@@ -1300,11 +1399,40 @@ func (_u *UsageLogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.AddedCacheCreationCost(); ok {
 		_spec.AddField(usagelog.FieldCacheCreationCost, field.TypeFloat64, value)
 	}
+	if value, ok := _u.mutation.CacheCreation5mCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCacheCreation5mCost(); ok {
+		_spec.AddField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64, value)
+	}
+	if _u.mutation.CacheCreation5mCostCleared() {
+		_spec.ClearField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64)
+	}
+	if value, ok := _u.mutation.CacheCreation1hCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCacheCreation1hCost(); ok {
+		_spec.AddField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64, value)
+	}
+	if _u.mutation.CacheCreation1hCostCleared() {
+		_spec.ClearField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64)
+	}
 	if value, ok := _u.mutation.CacheReadCost(); ok {
 		_spec.SetField(usagelog.FieldCacheReadCost, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedCacheReadCost(); ok {
 		_spec.AddField(usagelog.FieldCacheReadCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.PricingSnapshot(); ok {
+		_spec.SetField(usagelog.FieldPricingSnapshot, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedPricingSnapshot(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, usagelog.FieldPricingSnapshot, value)
+		})
+	}
+	if _u.mutation.PricingSnapshotCleared() {
+		_spec.ClearField(usagelog.FieldPricingSnapshot, field.TypeJSON)
 	}
 	if value, ok := _u.mutation.TotalCost(); ok {
 		_spec.SetField(usagelog.FieldTotalCost, field.TypeFloat64, value)
@@ -1434,6 +1562,12 @@ func (_u *UsageLogUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.CacheTTLOverridden(); ok {
 		_spec.SetField(usagelog.FieldCacheTTLOverridden, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.TraceID(); ok {
+		_spec.SetField(usagelog.FieldTraceID, field.TypeString, value)
+	}
+	if _u.mutation.TraceIDCleared() {
+		_spec.ClearField(usagelog.FieldTraceID, field.TypeString)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -2108,6 +2242,60 @@ func (_u *UsageLogUpdateOne) AddCacheCreationCost(v float64) *UsageLogUpdateOne 
 	return _u
 }
 
+// SetCacheCreation5mCost sets the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdateOne) SetCacheCreation5mCost(v float64) *UsageLogUpdateOne {
+	_u.mutation.ResetCacheCreation5mCost()
+	_u.mutation.SetCacheCreation5mCost(v)
+	return _u
+}
+
+// SetNillableCacheCreation5mCost sets the "cache_creation_5m_cost" field if the given value is not nil.
+func (_u *UsageLogUpdateOne) SetNillableCacheCreation5mCost(v *float64) *UsageLogUpdateOne {
+	if v != nil {
+		_u.SetCacheCreation5mCost(*v)
+	}
+	return _u
+}
+
+// AddCacheCreation5mCost adds value to the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdateOne) AddCacheCreation5mCost(v float64) *UsageLogUpdateOne {
+	_u.mutation.AddCacheCreation5mCost(v)
+	return _u
+}
+
+// ClearCacheCreation5mCost clears the value of the "cache_creation_5m_cost" field.
+func (_u *UsageLogUpdateOne) ClearCacheCreation5mCost() *UsageLogUpdateOne {
+	_u.mutation.ClearCacheCreation5mCost()
+	return _u
+}
+
+// SetCacheCreation1hCost sets the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdateOne) SetCacheCreation1hCost(v float64) *UsageLogUpdateOne {
+	_u.mutation.ResetCacheCreation1hCost()
+	_u.mutation.SetCacheCreation1hCost(v)
+	return _u
+}
+
+// SetNillableCacheCreation1hCost sets the "cache_creation_1h_cost" field if the given value is not nil.
+func (_u *UsageLogUpdateOne) SetNillableCacheCreation1hCost(v *float64) *UsageLogUpdateOne {
+	if v != nil {
+		_u.SetCacheCreation1hCost(*v)
+	}
+	return _u
+}
+
+// AddCacheCreation1hCost adds value to the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdateOne) AddCacheCreation1hCost(v float64) *UsageLogUpdateOne {
+	_u.mutation.AddCacheCreation1hCost(v)
+	return _u
+}
+
+// ClearCacheCreation1hCost clears the value of the "cache_creation_1h_cost" field.
+func (_u *UsageLogUpdateOne) ClearCacheCreation1hCost() *UsageLogUpdateOne {
+	_u.mutation.ClearCacheCreation1hCost()
+	return _u
+}
+
 // SetCacheReadCost sets the "cache_read_cost" field.
 func (_u *UsageLogUpdateOne) SetCacheReadCost(v float64) *UsageLogUpdateOne {
 	_u.mutation.ResetCacheReadCost()
@@ -2126,6 +2314,24 @@ func (_u *UsageLogUpdateOne) SetNillableCacheReadCost(v *float64) *UsageLogUpdat
 // AddCacheReadCost adds value to the "cache_read_cost" field.
 func (_u *UsageLogUpdateOne) AddCacheReadCost(v float64) *UsageLogUpdateOne {
 	_u.mutation.AddCacheReadCost(v)
+	return _u
+}
+
+// SetPricingSnapshot sets the "pricing_snapshot" field.
+func (_u *UsageLogUpdateOne) SetPricingSnapshot(v jsontext.Value) *UsageLogUpdateOne {
+	_u.mutation.SetPricingSnapshot(v)
+	return _u
+}
+
+// AppendPricingSnapshot appends value to the "pricing_snapshot" field.
+func (_u *UsageLogUpdateOne) AppendPricingSnapshot(v jsontext.Value) *UsageLogUpdateOne {
+	_u.mutation.AppendPricingSnapshot(v)
+	return _u
+}
+
+// ClearPricingSnapshot clears the value of the "pricing_snapshot" field.
+func (_u *UsageLogUpdateOne) ClearPricingSnapshot() *UsageLogUpdateOne {
+	_u.mutation.ClearPricingSnapshot()
 	return _u
 }
 
@@ -2557,6 +2763,26 @@ func (_u *UsageLogUpdateOne) SetNillableCacheTTLOverridden(v *bool) *UsageLogUpd
 	return _u
 }
 
+// SetTraceID sets the "trace_id" field.
+func (_u *UsageLogUpdateOne) SetTraceID(v string) *UsageLogUpdateOne {
+	_u.mutation.SetTraceID(v)
+	return _u
+}
+
+// SetNillableTraceID sets the "trace_id" field if the given value is not nil.
+func (_u *UsageLogUpdateOne) SetNillableTraceID(v *string) *UsageLogUpdateOne {
+	if v != nil {
+		_u.SetTraceID(*v)
+	}
+	return _u
+}
+
+// ClearTraceID clears the value of the "trace_id" field.
+func (_u *UsageLogUpdateOne) ClearTraceID() *UsageLogUpdateOne {
+	_u.mutation.ClearTraceID()
+	return _u
+}
+
 // SetUser sets the "user" edge to the User entity.
 func (_u *UsageLogUpdateOne) SetUser(v *User) *UsageLogUpdateOne {
 	return _u.SetUserID(v.ID)
@@ -2734,6 +2960,11 @@ func (_u *UsageLogUpdateOne) check() error {
 			return &ValidationError{Name: "video_resolution", err: fmt.Errorf(`ent: validator failed for field "UsageLog.video_resolution": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.TraceID(); ok {
+		if err := usagelog.TraceIDValidator(v); err != nil {
+			return &ValidationError{Name: "trace_id", err: fmt.Errorf(`ent: validator failed for field "UsageLog.trace_id": %w`, err)}
+		}
+	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "UsageLog.user"`)
 	}
@@ -2898,11 +3129,40 @@ func (_u *UsageLogUpdateOne) sqlSave(ctx context.Context) (_node *UsageLog, err 
 	if value, ok := _u.mutation.AddedCacheCreationCost(); ok {
 		_spec.AddField(usagelog.FieldCacheCreationCost, field.TypeFloat64, value)
 	}
+	if value, ok := _u.mutation.CacheCreation5mCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCacheCreation5mCost(); ok {
+		_spec.AddField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64, value)
+	}
+	if _u.mutation.CacheCreation5mCostCleared() {
+		_spec.ClearField(usagelog.FieldCacheCreation5mCost, field.TypeFloat64)
+	}
+	if value, ok := _u.mutation.CacheCreation1hCost(); ok {
+		_spec.SetField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCacheCreation1hCost(); ok {
+		_spec.AddField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64, value)
+	}
+	if _u.mutation.CacheCreation1hCostCleared() {
+		_spec.ClearField(usagelog.FieldCacheCreation1hCost, field.TypeFloat64)
+	}
 	if value, ok := _u.mutation.CacheReadCost(); ok {
 		_spec.SetField(usagelog.FieldCacheReadCost, field.TypeFloat64, value)
 	}
 	if value, ok := _u.mutation.AddedCacheReadCost(); ok {
 		_spec.AddField(usagelog.FieldCacheReadCost, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.PricingSnapshot(); ok {
+		_spec.SetField(usagelog.FieldPricingSnapshot, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AppendedPricingSnapshot(); ok {
+		_spec.AddModifier(func(u *sql.UpdateBuilder) {
+			sqljson.Append(u, usagelog.FieldPricingSnapshot, value)
+		})
+	}
+	if _u.mutation.PricingSnapshotCleared() {
+		_spec.ClearField(usagelog.FieldPricingSnapshot, field.TypeJSON)
 	}
 	if value, ok := _u.mutation.TotalCost(); ok {
 		_spec.SetField(usagelog.FieldTotalCost, field.TypeFloat64, value)
@@ -3032,6 +3292,12 @@ func (_u *UsageLogUpdateOne) sqlSave(ctx context.Context) (_node *UsageLog, err 
 	}
 	if value, ok := _u.mutation.CacheTTLOverridden(); ok {
 		_spec.SetField(usagelog.FieldCacheTTLOverridden, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.TraceID(); ok {
+		_spec.SetField(usagelog.FieldTraceID, field.TypeString, value)
+	}
+	if _u.mutation.TraceIDCleared() {
+		_spec.ClearField(usagelog.FieldTraceID, field.TypeString)
 	}
 	if _u.mutation.UserCleared() {
 		edge := &sqlgraph.EdgeSpec{

@@ -238,7 +238,6 @@ func ProvideAccountUsageService(
 	identityCache IdentityCache,
 	tlsFPProfileService *TLSFingerprintProfileService,
 	openAIGatewayService *OpenAIGatewayService,
-	opsService *OpsService,
 ) *AccountUsageService {
 	service := NewAccountUsageService(
 		accountRepo,
@@ -254,9 +253,6 @@ func ProvideAccountUsageService(
 		tlsFPProfileService,
 	)
 	service.agentIdentityWS = openAIGatewayService
-	if opsService != nil {
-		service.opsMonitoring = opsService
-	}
 	return service
 }
 
@@ -865,6 +861,7 @@ func ProvideAPIKeyService(
 
 // ProviderSet is the Wire provider set for all services
 var ProviderSet = wire.NewSet(
+	NewHostMetricsService,
 	// Core services
 	ProvideAuthService,
 	NewPasskeyService,
@@ -877,6 +874,10 @@ var ProviderSet = wire.NewSet(
 	NewCompositeRouteResolver,
 	NewAccountService,
 	NewProxyService,
+	NewClaudeOpenAIModelMappingService,
+	NewAlertWebhookService,
+	NewVendorService,
+	NewAccountLifecycleService,
 	NewRedeemService,
 	NewPromoService,
 	NewUsageService,

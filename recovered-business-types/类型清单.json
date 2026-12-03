@@ -1,0 +1,63 @@
+{
+  "source_elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "packages": {
+    "internal/config": {
+      "type_count": 3,
+      "field_count": 18,
+      "new_to_first_export": 3
+    },
+    "internal/domain": {
+      "type_count": 1,
+      "field_count": 2,
+      "new_to_first_export": 1
+    },
+    "internal/handler": {
+      "type_count": 10,
+      "field_count": 94,
+      "new_to_first_export": 6
+    },
+    "internal/handler/admin": {
+      "type_count": 16,
+      "field_count": 156,
+      "new_to_first_export": 15
+    },
+    "internal/handler/dto": {
+      "type_count": 1,
+      "field_count": 2,
+      "new_to_first_export": 1
+    },
+    "internal/model": {
+      "type_count": 19,
+      "field_count": 121,
+      "new_to_first_export": 7
+    },
+    "internal/payment": {
+      "type_count": 11,
+      "field_count": 51,
+      "new_to_first_export": 11
+    },
+    "internal/pkg/usagestats": {
+      "type_count": 23,
+      "field_count": 253,
+      "new_to_first_export": 7
+    },
+    "internal/pkg/xai": {
+      "type_count": 4,
+      "field_count": 36,
+      "new_to_first_export": 4
+    },
+    "internal/repository": {
+      "type_count": 2,
+      "field_count": 8,
+      "new_to_first_export": 2
+    },
+    "internal/service": {
+      "type_count": 50,
+      "field_count": 366,
+      "new_to_first_export": 42
+    }
+  },
+  "types": 140,
+  "fields": 1107,
+  "absent_from_first_type_declarations": 99
+}

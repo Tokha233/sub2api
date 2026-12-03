@@ -980,13 +980,13 @@ func groupEntityToService(g *dbent.Group) *service.Group {
 		}
 	}
 	return &service.Group{
-		ID:                              g.ID,
-		Name:                            g.Name,
-		Description:                     derefString(g.Description),
-		I18n:                            g.I18n,
-		Platform:                        g.Platform,
-		RateMultiplier:                  g.RateMultiplier,
-		IsExclusive:                     g.IsExclusive,
+		ID:             g.ID,
+		Name:           g.Name,
+		Description:    derefString(g.Description),
+		I18n:           g.I18n,
+		Platform:       g.Platform,
+		RateMultiplier: g.RateMultiplier,
+		IsExclusive:    g.IsExclusive, VendorAssignable: g.VendorAssignable,
 		Status:                          g.Status,
 		Hydrated:                        true,
 		DuplicateOperationID:            derefString(g.DuplicateOperationID),

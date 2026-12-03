@@ -1,0 +1,125 @@
+{
+  "DashboardAggregationConfig": {
+    "Size": 80,
+    "Fields": [
+      {
+        "Name": "Enabled",
+        "Offset": 0,
+        "Tag": "mapstructure:\"enabled\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "IntervalSeconds",
+        "Offset": 8,
+        "Tag": "mapstructure:\"interval_seconds\"",
+        "Type": "int"
+      },
+      {
+        "Name": "LookbackSeconds",
+        "Offset": 16,
+        "Tag": "mapstructure:\"lookback_seconds\"",
+        "Type": "int"
+      },
+      {
+        "Name": "BackfillEnabled",
+        "Offset": 24,
+        "Tag": "mapstructure:\"backfill_enabled\"",
+        "Type": "bool"
+      },
+      {
+        "Name": "BackfillMaxDays",
+        "Offset": 32,
+        "Tag": "mapstructure:\"backfill_max_days\"",
+        "Type": "int"
+      },
+      {
+        "Name": "Retention",
+        "Offset": 40,
+        "Tag": "mapstructure:\"retention\"",
+        "Type": "config.DashboardAggregationRetentionConfig"
+      },
+      {
+        "Name": "RecomputeDays",
+        "Offset": 72,
+        "Tag": "mapstructure:\"recompute_days\"",
+        "Type": "int"
+      }
+    ]
+  },
+  "DashboardAggregationRetentionConfig": {
+    "Size": 32,
+    "Fields": [
+      {
+        "Name": "UsageLogsDays",
+        "Offset": 0,
+        "Tag": "mapstructure:\"usage_logs_days\"",
+        "Type": "int"
+      },
+      {
+        "Name": "UsageBillingDedupDays",
+        "Offset": 8,
+        "Tag": "mapstructure:\"usage_billing_dedup_days\"",
+        "Type": "int"
+      },
+      {
+        "Name": "HourlyDays",
+        "Offset": 16,
+        "Tag": "mapstructure:\"hourly_days\"",
+        "Type": "int"
+      },
+      {
+        "Name": "DailyDays",
+        "Offset": 24,
+        "Tag": "mapstructure:\"daily_days\"",
+        "Type": "int"
+      }
+    ]
+  },
+  "PricingConfig": {
+    "Size": 96,
+    "Fields": [
+      {
+        "Name": "RemoteURL",
+        "Offset": 0,
+        "Tag": "mapstructure:\"remote_url\"",
+        "Type": "string"
+      },
+      {
+        "Name": "HashURL",
+        "Offset": 16,
+        "Tag": "mapstructure:\"hash_url\"",
+        "Type": "string"
+      },
+      {
+        "Name": "DataDir",
+        "Offset": 32,
+        "Tag": "mapstructure:\"data_dir\"",
+        "Type": "string"
+      },
+      {
+        "Name": "FallbackFile",
+        "Offset": 48,
+        "Tag": "mapstructure:\"fallback_file\"",
+        "Type": "string"
+      },
+      {
+        "Name": "OverrideFile",
+        "Offset": 64,
+        "Tag": "mapstructure:\"override_file\"",
+        "Type": "string"
+      },
+      {
+        "Name": "UpdateIntervalHours",
+        "Offset": 80,
+        "Tag": "mapstructure:\"update_interval_hours\"",
+        "Type": "int"
+      },
+      {
+        "Name": "HashCheckIntervalMinutes",
+        "Offset": 88,
+        "Tag": "mapstructure:\"hash_check_interval_minutes\"",
+        "Type": "int"
+      }
+    ]
+  }
+}

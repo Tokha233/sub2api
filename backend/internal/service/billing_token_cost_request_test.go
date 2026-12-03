@@ -5,6 +5,7 @@ package service
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/stretchr/testify/require"
@@ -191,6 +192,7 @@ func TestCalculateTokenCostForRequest_BuiltInPricingUsesUnifiedPath(t *testing.T
 	tokens := UsageTokens{InputTokens: 300000, OutputTokens: 1000}
 	resolved := resolver.Resolve(context.Background(), PricingInput{Model: "gpt-5.4", GroupID: &gid, Group: group})
 
+	started := time.Now()
 	got, err := bs.CalculateTokenCostForRequest(TokenCostRequest{
 		Ctx: context.Background(), Model: "gpt-5.4", Group: group, Tokens: tokens, RateMultiplier: 1,
 		Resolver: resolver, Resolved: resolved,
@@ -201,7 +203,7 @@ func TestCalculateTokenCostForRequest_BuiltInPricingUsesUnifiedPath(t *testing.T
 		RequestCount: 1, RateMultiplier: 1, Resolver: resolver,
 	})
 	require.NoError(t, err)
-	require.Equal(t, want, got)
+	requireEquivalentCapturedCosts(t, want, got, started)
 	// 目录阶梯：超 272K 整单输入 ×2
 	require.InDelta(t, 300000*2.5e-6*2, got.InputCost, 1e-9)
 	require.True(t, got.LongContextBillingApplied)

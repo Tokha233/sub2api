@@ -97,6 +97,20 @@ func (_u *GroupUpdate) ClearDescription() *GroupUpdate {
 	return _u
 }
 
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (_u *GroupUpdate) SetVendorAssignable(v bool) *GroupUpdate {
+	_u.mutation.SetVendorAssignable(v)
+	return _u
+}
+
+// SetNillableVendorAssignable sets the "vendor_assignable" field if the given value is not nil.
+func (_u *GroupUpdate) SetNillableVendorAssignable(v *bool) *GroupUpdate {
+	if v != nil {
+		_u.SetVendorAssignable(*v)
+	}
+	return _u
+}
+
 // SetI18n sets the "i18n" field.
 func (_u *GroupUpdate) SetI18n(v domain.GroupI18n) *GroupUpdate {
 	_u.mutation.SetI18n(v)
@@ -1615,6 +1629,9 @@ func (_u *GroupUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(group.FieldDescription, field.TypeString)
 	}
+	if value, ok := _u.mutation.VendorAssignable(); ok {
+		_spec.SetField(group.FieldVendorAssignable, field.TypeBool, value)
+	}
 	if value, ok := _u.mutation.I18n(); ok {
 		_spec.SetField(group.FieldI18n, field.TypeJSON, value)
 	}
@@ -2331,6 +2348,20 @@ func (_u *GroupUpdateOne) SetNillableDescription(v *string) *GroupUpdateOne {
 // ClearDescription clears the value of the "description" field.
 func (_u *GroupUpdateOne) ClearDescription() *GroupUpdateOne {
 	_u.mutation.ClearDescription()
+	return _u
+}
+
+// SetVendorAssignable sets the "vendor_assignable" field.
+func (_u *GroupUpdateOne) SetVendorAssignable(v bool) *GroupUpdateOne {
+	_u.mutation.SetVendorAssignable(v)
+	return _u
+}
+
+// SetNillableVendorAssignable sets the "vendor_assignable" field if the given value is not nil.
+func (_u *GroupUpdateOne) SetNillableVendorAssignable(v *bool) *GroupUpdateOne {
+	if v != nil {
+		_u.SetVendorAssignable(*v)
+	}
 	return _u
 }
 
@@ -3881,6 +3912,9 @@ func (_u *GroupUpdateOne) sqlSave(ctx context.Context) (_node *Group, err error)
 	}
 	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(group.FieldDescription, field.TypeString)
+	}
+	if value, ok := _u.mutation.VendorAssignable(); ok {
+		_spec.SetField(group.FieldVendorAssignable, field.TypeBool, value)
 	}
 	if value, ok := _u.mutation.I18n(); ok {
 		_spec.SetField(group.FieldI18n, field.TypeJSON, value)
