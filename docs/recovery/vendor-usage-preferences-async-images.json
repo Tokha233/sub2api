@@ -1,0 +1,4523 @@
+{
+  "source_commit": "c7bda49a36da70d87c23eb439a8c9ce53e38da1f",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r874",
+  "recovered_sha256": "398df2df36e7d6901c1faba6d8709cc4eb098f72215c37ca9c0a7563fc7c53e3",
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "network_adapters": 0,
+  "migrations": {
+    "vreference": "354",
+    "latest": "352"
+  },
+  "route_inventory": {
+    "utc": "2026-12-03T09:11:45.553295+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "398df2df36e7d6901c1faba6d8709cc4eb098f72215c37ca9c0a7563fc7c53e3",
+        "total": 874,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 874,
+        "shared_same_handler_name": 797,
+        "only_deployed": 123,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/alerts": 1,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 8,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 45,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 8,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "new_routes": [
+    [
+      "PUT /api/v1/vendor/accounts/:id/ollama-cloud-usage/auto-refresh",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).SetVendorOllamaCloudUsageAutoRefresh-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).SetVendorOllamaCloudUsageAutoRefresh-fm",
+      "11",
+      "10"
+    ],
+    [
+      "PUT /api/v1/vendor/accounts/:id/opencode-go-usage/auto-refresh",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).SetVendorOpenCodeGoUsageAutoRefresh-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).SetVendorOpenCodeGoUsageAutoRefresh-fm",
+      "11",
+      "10"
+    ]
+  ],
+  "provider_preferences": [
+    {
+      "case": "initial",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "access none",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization header is required"
+      }
+    },
+    {
+      "case": "access admin",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 403,
+      "result": {
+        "code": "FORBIDDEN",
+        "message": "Vendor access required"
+      }
+    },
+    {
+      "case": "input 0",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {},
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOpenCodeGoUsageAutoRefreshRequest.Enabled' Error:Field validation for 'Enabled' failed on the 'required' tag"
+      }
+    },
+    {
+      "case": "stored state 0",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "input 1",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": null,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      }
+    },
+    {
+      "case": "stored state 1",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "input 2",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": null
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOpenCodeGoUsageAutoRefreshRequest.Enabled' Error:Field validation for 'Enabled' failed on the 'required' tag"
+      }
+    },
+    {
+      "case": "stored state 2",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "input 3",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": "yes"
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal string into Go struct field vendorOpenCodeGoUsageAutoRefreshRequest.enabled of type bool"
+      }
+    },
+    {
+      "case": "stored state 3",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "input 4",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "stored state 4",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "input 5",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "stored state 5",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "input 6",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "stored state 6",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "input 7",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": true,
+        "unused": "x"
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "stored state 7",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "sibling states for opencode-go",
+      "state": [
+        {
+          "id": 796100,
+          "opencode_flag": true,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796101,
+          "opencode_flag": true,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796102,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796103,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796104,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796105,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796106,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        }
+      ]
+    },
+    {
+      "case": "sibling read",
+      "provider": "opencode-go",
+      "id": 796101,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796101,
+          "eligible": true,
+          "auto_refresh_enabled": true
+        }
+      }
+    },
+    {
+      "case": "sibling disable",
+      "provider": "opencode-go",
+      "id": 796101,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796101,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "original after sibling update",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "path no-id",
+      "provider": "opencode-go",
+      "id": "no-id",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path 0",
+      "provider": "opencode-go",
+      "id": "0",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path -1",
+      "provider": "opencode-go",
+      "id": "-1",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path 796199",
+      "provider": "opencode-go",
+      "id": "796199",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 404,
+      "result": {
+        "code": 404,
+        "message": "Account not found"
+      }
+    },
+    {
+      "case": "policy can_bulk_import",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_bulk_import",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_create_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_create_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_create_spark_shadows",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_create_spark_shadows",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_duplicate_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_duplicate_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_cc_templates",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_manage_cc_templates",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_groups",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_manage_groups",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_policy_templates",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_manage_policy_templates",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_proxies",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_manage_proxies",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_pause_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_pause_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_reauthorize_oauth",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_reauthorize_oauth",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_recover_account_state",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_recover_account_state",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_refresh_oauth_tokens",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_refresh_oauth_tokens",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_request_retire",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_request_retire",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_reset_account_quota",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_reset_account_quota",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_schedule_account_tests",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_schedule_account_tests",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_set_account_privacy",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_set_account_privacy",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_test_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_test_accounts",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_update_credentials",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read can_update_credentials",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy can_view_account_stats",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "case": "read can_view_account_stats",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "case": "policy allowed_platforms",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read allowed_platforms",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "policy allowed_account_types",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "read allowed_account_types",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "review draft",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "review pending_review",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "review rejected",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "review retired",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 409,
+      "result": {
+        "code": 409,
+        "message": "Account state does not allow this operation"
+      }
+    },
+    {
+      "case": "review approved",
+      "provider": "opencode-go",
+      "id": 796100,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796100,
+          "eligible": true,
+          "auto_refresh_enabled": false
+        }
+      }
+    },
+    {
+      "case": "other account kind",
+      "provider": "opencode-go",
+      "id": 796105,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "account must be an OpenCode Go platform subscription (go mode) account, or an API key account under openai/anthropic/kimi/zhipu/deepseek/minimax with base_url pointing at the official OpenCode Go base URLs",
+        "reason": "OPENCODE_GO_USAGE_ACCOUNT_INVALID"
+      }
+    },
+    {
+      "case": "initial",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "access none",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization header is required"
+      }
+    },
+    {
+      "case": "access admin",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 403,
+      "result": {
+        "code": "FORBIDDEN",
+        "message": "Vendor access required"
+      }
+    },
+    {
+      "case": "input 0",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {},
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOllamaCloudUsageAutoRefreshRequest.Enabled' Error:Field validation for 'Enabled' failed on the 'required' tag"
+      }
+    },
+    {
+      "case": "stored state 0",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 1",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": null,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      }
+    },
+    {
+      "case": "stored state 1",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 2",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": null
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOllamaCloudUsageAutoRefreshRequest.Enabled' Error:Field validation for 'Enabled' failed on the 'required' tag"
+      }
+    },
+    {
+      "case": "stored state 2",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 3",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": "yes"
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal string into Go struct field vendorOllamaCloudUsageAutoRefreshRequest.enabled of type bool"
+      }
+    },
+    {
+      "case": "stored state 3",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 4",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "stored state 4",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 5",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "stored state 5",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 6",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "stored state 6",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "input 7",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": true,
+        "unused": "x"
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "stored state 7",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "sibling states for ollama-cloud",
+      "state": [
+        {
+          "id": 796100,
+          "opencode_flag": false,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796101,
+          "opencode_flag": false,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796102,
+          "opencode_flag": null,
+          "ollama_flag": true,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796103,
+          "opencode_flag": null,
+          "ollama_flag": true,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796104,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796105,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796106,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        }
+      ]
+    },
+    {
+      "case": "sibling read",
+      "provider": "ollama-cloud",
+      "id": 796103,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796103,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": true,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "sibling disable",
+      "provider": "ollama-cloud",
+      "id": 796103,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796103,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "original after sibling update",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "path no-id",
+      "provider": "ollama-cloud",
+      "id": "no-id",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path 0",
+      "provider": "ollama-cloud",
+      "id": "0",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path -1",
+      "provider": "ollama-cloud",
+      "id": "-1",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid account ID"
+      }
+    },
+    {
+      "case": "path 796199",
+      "provider": "ollama-cloud",
+      "id": "796199",
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 404,
+      "result": {
+        "code": 404,
+        "message": "Account not found"
+      }
+    },
+    {
+      "case": "policy can_bulk_import",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_bulk_import",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_create_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_create_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_create_spark_shadows",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_create_spark_shadows",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_duplicate_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_duplicate_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_cc_templates",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_manage_cc_templates",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_groups",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_manage_groups",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_policy_templates",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_manage_policy_templates",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_manage_proxies",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_manage_proxies",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_pause_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_pause_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_reauthorize_oauth",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_reauthorize_oauth",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_recover_account_state",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_recover_account_state",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_refresh_oauth_tokens",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_refresh_oauth_tokens",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_request_retire",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_request_retire",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_reset_account_quota",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_reset_account_quota",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_schedule_account_tests",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_schedule_account_tests",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_set_account_privacy",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_set_account_privacy",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_test_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_test_accounts",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_update_credentials",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read can_update_credentials",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy can_view_account_stats",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "case": "read can_view_account_stats",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "case": "policy allowed_platforms",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read allowed_platforms",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "policy allowed_account_types",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "read allowed_account_types",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "GET",
+      "request": null,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "review draft",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "review pending_review",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "review rejected",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "review retired",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 409,
+      "result": {
+        "code": 409,
+        "message": "Account state does not allow this operation"
+      }
+    },
+    {
+      "case": "review approved",
+      "provider": "ollama-cloud",
+      "id": 796102,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "account_id": 796102,
+          "eligible": true,
+          "configured": true,
+          "auto_refresh_enabled": false,
+          "encryption_key_configured": true
+        }
+      }
+    },
+    {
+      "case": "other account kind",
+      "provider": "ollama-cloud",
+      "id": 796105,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "account must be an OpenAI or Anthropic API key account using https://ollama.com",
+        "reason": "OLLAMA_CLOUD_USAGE_ACCOUNT_INVALID"
+      }
+    },
+    {
+      "case": "missing service configuration",
+      "provider": "ollama-cloud",
+      "id": 796104,
+      "method": "PUT",
+      "request": {
+        "enabled": false
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "an Ollama web session must be configured first",
+        "reason": "OLLAMA_CLOUD_USAGE_SESSION_REQUIRED"
+      }
+    },
+    {
+      "case": "missing service configuration",
+      "provider": "ollama-cloud",
+      "id": 796104,
+      "method": "PUT",
+      "request": {
+        "enabled": true
+      },
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "an Ollama web session must be configured first",
+        "reason": "OLLAMA_CLOUD_USAGE_SESSION_REQUIRED"
+      }
+    },
+    {
+      "case": "final",
+      "state": [
+        {
+          "id": 796100,
+          "opencode_flag": false,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796101,
+          "opencode_flag": false,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796102,
+          "opencode_flag": null,
+          "ollama_flag": false,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796103,
+          "opencode_flag": null,
+          "ollama_flag": false,
+          "note": "preference control",
+          "marker_intact": true
+        },
+        {
+          "id": 796104,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796105,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        },
+        {
+          "id": 796106,
+          "opencode_flag": null,
+          "ollama_flag": null,
+          "note": "preference control",
+          "marker_intact": null
+        }
+      ]
+    },
+    {
+      "case": "successful writes",
+      "audits": [
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796101,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.opencode_go_usage.auto_refresh",
+          "account",
+          796100,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": true
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796103,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ],
+        [
+          "account.ollama_cloud_usage.auto_refresh",
+          "account",
+          796102,
+          {
+            "enabled": false
+          }
+        ]
+      ]
+    }
+  ],
+  "recovery_only_checks": [
+    {
+      "provider": "opencode-go",
+      "case": "member has no owner",
+      "status": 403,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "opencode-go",
+      "case": "retired sibling",
+      "status": 403,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "opencode-go",
+      "case": "audit insertion rejected",
+      "status": 500,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "opencode-go",
+      "case": "retry after restoration",
+      "status": 200,
+      "committed": true
+    },
+    {
+      "provider": "ollama-cloud",
+      "case": "member has no owner",
+      "status": 403,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "ollama-cloud",
+      "case": "retired sibling",
+      "status": 403,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "ollama-cloud",
+      "case": "audit insertion rejected",
+      "status": 500,
+      "both_accounts_and_audit_intact": true
+    },
+    {
+      "provider": "ollama-cloud",
+      "case": "retry after restoration",
+      "status": 200,
+      "committed": true
+    }
+  ],
+  "async_image_tasks": {
+    "accepted": [
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.50250000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "completed",
+          "http_status": 200,
+          "image_url": "<store>/published/media-fixture/<task>-0.png",
+          "result": {
+            "created": 123456,
+            "data": [
+              {
+                "revised_prompt": "offline square 0",
+                "url": "<store>/published/media-fixture/<task>-0.png"
+              },
+              {
+                "revised_prompt": "offline square 1",
+                "url": "<store>/published/media-fixture/<task>-1.png"
+              },
+              {
+                "revised_prompt": "offline square 2",
+                "url": "<store>/published/media-fixture/<task>-2.png"
+              }
+            ],
+            "usage": {
+              "input_tokens": 10,
+              "output_tokens": 20,
+              "total_tokens": 30
+            }
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          },
+          {
+            "status": 200,
+            "content_type": "image/png",
+            "sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+            "bytes": 68
+          }
+        ],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.75375000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/generations/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "failed",
+          "http_status": 502,
+          "error": {
+            "message": "failed to store generated image to object storage",
+            "type": "api_error"
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [],
+        "upstream": "/v1/images/generations",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.16750000",
+        "repeat_polls": 2
+      },
+      {
+        "route": "/v1/images/edits/async",
+        "post_status": 202,
+        "submit": {
+          "created_at": "unix_seconds",
+          "expires_at": 86400,
+          "id": "<task>",
+          "object": "image.generation.task",
+          "poll_url": "/v1/images/tasks/<task>",
+          "status": "processing",
+          "task_id": "<task>"
+        },
+        "location_equals_poll_url": true,
+        "retry_after": 3,
+        "terminal": {
+          "id": "<task>",
+          "task_id": "<task>",
+          "object": "image.generation.task",
+          "status": "failed",
+          "http_status": 502,
+          "error": {
+            "message": "failed to store generated image to object storage",
+            "type": "api_error"
+          },
+          "created_at": "unix_seconds",
+          "completed_at": "within_60_seconds",
+          "expires_at": 86400
+        },
+        "object_gets": [],
+        "upstream": "/v1/images/edits",
+        "additional_rows": 1,
+        "additional_dedup": 1,
+        "debit": "0.25125000",
+        "repeat_polls": 2
+      }
+    ],
+    "refusals": [
+      {
+        "case": "stream requested",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "streaming image requests cannot be submitted as asynchronous tasks",
+            "type": "invalid_request_error"
+          }
+        }
+      },
+      {
+        "case": "empty edit",
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "Request body is empty",
+            "type": "invalid_request_error"
+          }
+        }
+      },
+      {
+        "case": "unknown task",
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "IMAGE_TASK_NOT_FOUND",
+            "message": "image task not found",
+            "type": "IMAGE_TASK_NOT_FOUND"
+          }
+        }
+      },
+      {
+        "case": "anonymous submit",
+        "status": 401,
+        "body": {
+          "code": "API_KEY_REQUIRED",
+          "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header"
+        }
+      },
+      {
+        "case": "anonymous poll",
+        "status": 401,
+        "body": {
+          "code": "API_KEY_REQUIRED",
+          "message": "API key is required in Authorization header (Bearer scheme), x-api-key header, or x-goog-api-key header"
+        }
+      }
+    ],
+    "administration": [
+      {
+        "update": 200,
+        "read": 200,
+        "enabled": false,
+        "secret_omitted": true
+      },
+      {
+        "update": 200,
+        "read": 200,
+        "enabled": true,
+        "secret_omitted": true
+      }
+    ],
+    "closing": {
+      "hot_disable_submit": 404,
+      "poll_while_disabled": 200,
+      "restart_poll": 200,
+      "restart_poll_unchanged": true,
+      "objects": 24,
+      "writes": 24,
+      "rows": 14,
+      "dedup": 14,
+      "debit": "6.11375000"
+    }
+  },
+  "billing_regression": {
+    "paired_calls_with_ledger": 289,
+    "previous_protocols": 275,
+    "async_tasks": 14,
+    "openai": {
+      "http_equal_after_checking_response_clock": 96,
+      "request_pairs": 96,
+      "header_relation_equal": 96,
+      "header_to_stored_trace_original": 96,
+      "http_both_200": 96,
+      "complete_http_equal": 95,
+      "ledger_rows_both": 96,
+      "ledger_full_business_equal": 96,
+      "upstream_path_equal": 96
+    },
+    "anthropic_and_gemini": {
+      "anthropic": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      },
+      "gemini": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      }
+    },
+    "other_generation_and_embeddings": {
+      "vreference": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "latest": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "fields_differing": {
+        "created_at": 47,
+        "duration_ms": 15,
+        "request_id": 47,
+        "trace_id": 47
+      },
+      "differing_business_fields": {}
+    },
+    "priced_embeddings": 16,
+    "image_generation_sse": 18,
+    "image_edits_json_and_sse": 18
+  },
+  "unit_tests": [
+    "TestAsyncImageHandlerSubmitAndPoll",
+    "TestAsyncImageHandlerTaskUsesOwnBodyReservation",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/budget_held_by_other_requests",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/body_already_charged_to_the_request",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained",
+    "TestAsyncImageHandlerDisabledReturns404",
+    "TestAsyncImagePromptGuardRunsBeforeTaskCreation",
+    "TestAsyncImageSuccessfulPrecheckIsNotRepeatedByDetachedExecution",
+    "TestOllamaCloudUsageManagedWriteRejectsChangedProxyIdentity",
+    "TestOllamaCloudUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsageEligibleSQLDefaultsMissingAccountModeToGo",
+    "TestImageTaskServiceCompleteOffloadsToStorage",
+    "TestImageTaskServiceCompleteOffloadFailureMarksFailed",
+    "TestImageTaskServiceCompletePrivateURLMarksFailed",
+    "TestImageTaskServiceLifecycleAndOwnership",
+    "TestImageTaskServiceInvalidResultBecomesFailed",
+    "TestImageTaskServiceMapsStoreFailures",
+    "TestImageTaskStoreRoundTripAndTTL",
+    "TestImageTaskStoreMissing",
+    "TestOllamaCloudUsageScheduleRateLimitProbeReturnsWhileProbeRuns",
+    "TestOllamaCloudUsageRateLimitProbeExhaustedReportsReset",
+    "TestOllamaCloudUsageRateLimitProbeNotExhaustedNoCallback",
+    "TestOllamaCloudUsageRateLimitProbeSameGroupCoalescesIntoOneFetchPerAccount",
+    "TestOllamaCloudUsageRateLimitProbeSkipsMissingCookieAndNonOllamaAccount",
+    "TestOllamaCloudUsageRateLimitProbeRespectsFailureBackoff",
+    "TestOllamaCloudUsageRateLimitProbeStopCancelsInFlightAndRejectsNew",
+    "TestOllamaCloudUsageRateLimitProbeSlowFetchDoesNotReportExpiredReset",
+    "TestOllamaCloudUsageRateLimitProbeQueueFullStillMergesExistingAccount",
+    "TestOllamaCloudUsageProbeNewestSuccess/no_snapshots",
+    "TestOllamaCloudUsageProbeNewestSuccess/cached_newer_success_wins_over_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/account_newer_success_wins_over_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_account_failure_suppresses_older_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_cached_failure_suppresses_older_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/stale_success_alone_is_not_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess/only_a_fresh_account_success_is_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_snapshot",
+    "TestOllamaCloudUsageExhaustionResetAt/failed_status_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_data_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/stale_snapshot_rejected",
+    "TestOllamaCloudUsageExhaustionResetAt/no_window_exhausted_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_below_boundary_not_counted",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exactly_100_future_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_past_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_missing_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_alone",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_missing_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_past_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_even_when_seven_day_is_sooner",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_with_missing_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/absent_seven_day_does_not_block",
+    "TestOllamaCloudUsageExhaustionResetAt/future_reset_at_now_boundary_treated_as_not_future",
+    "TestOllamaCloudUsageExhaustionResetAt",
+    "TestOllamaCloudUsageExhaustionResetAtMissingFetchedAt",
+    "TestOllamaCloudUsageExhaustionResetAtFetchedBoundary",
+    "TestOllamaCloudUsageSettingsDefaultOffAndValidation",
+    "TestOllamaCloudUsageIsAutoRefreshDue",
+    "TestOllamaCloudUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOllamaCloudUsageManagedExtraCannotBeImported",
+    "TestOllamaCloudUsageSessionEncryptionFailClosedAndWriteOnlyState",
+    "TestOllamaCloudUsageGroupSharesAcrossPlatformsURLVariantsAndDynamicSiblings",
+    "TestOllamaCloudUsageSaveAutoRefreshAndDeleteAreGroupScoped",
+    "TestOllamaCloudUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOllamaCloudUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOllamaCloudUsageRefreshUsesFixedURLCookieAndNoRedirects",
+    "TestOllamaCloudUsageManualRefreshUsesShortIndependentInterval",
+    "TestOllamaCloudUsageRefreshUsesHydratedProxyIdentity",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/redirect",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/body_limit",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely",
+    "TestOllamaCloudUsageRefreshRejectsIdentityChange",
+    "TestOllamaCloudUsageRunnerHonorsLeaderLockAndBackoff",
+    "TestOllamaCloudUsageRunnerDisablesAutoRefreshAfterUnpersistableIdentityError",
+    "TestOllamaCloudUsageRunnerIdentityChangePreservesOldGroupAndDoesNotLoop",
+    "TestOllamaCloudUsageSingleflightConcurrencyAndRunnerSwitches",
+    "TestOpenCodeGoUsageParseJSON200",
+    "TestOpenCodeGoUsageParseJSONLenient",
+    "TestOpenCodeGoUsageRefresh200Success",
+    "TestOpenCodeGoUsageRefresh401Unauthorized",
+    "TestOpenCodeGoUsageRefresh403Forbidden",
+    "TestOpenCodeGoUsageRefreshMalformedJSON",
+    "TestOpenCodeGoUsageRefreshFailureKeepsPreviousData",
+    "TestOpenCodeGoUsageRefreshClampsHugeRetryAfter",
+    "TestOpenCodeGoUsageManualRefreshThrottle",
+    "TestOpenCodeGoUsageManualRefreshNotThrottledAfterWindow",
+    "TestOpenCodeGoUsageIsAutoRefreshDue",
+    "TestOpenCodeGoUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOpenCodeGoUsageGroupSharesStateAcrossSiblings",
+    "TestOpenCodeGoUsageSetAutoRefreshAndSnapshotAreGroupScoped",
+    "TestOpenCodeGoUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOpenCodeGoUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOpenCodeGoUsageRunnerDisablesAutoRefreshAfterIdentityError",
+    "TestOpenCodeGoUsageRunDueRefreshesDueAccounts",
+    "TestOpenCodeGoUsageRunDueSkipsWhenDisabled",
+    "TestOpenCodeGoUsageGroupFingerprint",
+    "TestOpenCodeGoUsageSettingsDefaultOffAndValidation",
+    "TestOpenCodeGoUsageStateFromAccount",
+    "TestOpenCodeGoUsageRefreshRejectsIneligibleAccount"
+  ],
+  "limits": [
+    "Actual object PUT and GET on a local S3-compatible test double with TLS. Real storage provider signing enforcement and external model services were not tested.",
+    "A vendor write requires all members to belong to the active vendor and excludes retired members. Preference and audit are committed atomically. The eight rollback/ownership checks cover only the reconstruction.",
+    "The two vendor handlers have 11 middleware/handler entries on the reference and 10 on the reconstruction. Route counts alone do not prove behavioral equivalence."
+  ]
+}
