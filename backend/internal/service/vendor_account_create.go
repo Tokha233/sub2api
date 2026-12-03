@@ -56,48 +56,19 @@ func (in *VendorAccountCreateInput) PrepareAccount(policy *model.VendorSelfServi
 	if in.Concurrency < 0 || in.Priority < 0 {
 		return nil, infraerrors.BadRequest("", "Vendor policy limit exceeded")
 	}
-	if v := in.RateMultiplier; v != nil && (math.IsNaN(*v) || math.IsInf(*v, 0) || *v < 0 || *v > 1000000) {
-		return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_RATE_MULTIPLIER_INVALID", "rate_multiplier must be finite and between 0 and 1000000")
-	}
-	if v := in.LoadFactor; v != nil && (*v < 0 || *v > 10000) {
-		return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_LOAD_FACTOR_INVALID", "load_factor must be between 0 and 10000")
-	}
-	if in.ExpiresAt != nil && *in.ExpiresAt < 0 {
-		return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXPIRES_AT_INVALID", "expires_at must be zero or a positive Unix timestamp")
+	if err := validateVendorAccountNumbers(in.RateMultiplier, in.LoadFactor, in.ExpiresAt); err != nil {
+		return nil, err
 	}
 	for key := range in.Credentials {
-		switch key {
-		case "api_key", "base_url", "api_base_urls", "api_protocol", "model_mapping", "compact_model_mapping",
-			"project_id", "location", "aws_region", "vertex_model_locations", "zhipu_organization",
-			"zhipu_project", "tier_id", "plan_type", "auth_mode", "openai_auth_mode", "openai_capabilities":
-		default:
+		if key != "api_key" && !publicVendorCredentialField(key) {
 			return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_CREDENTIALS_INVALID", fmt.Sprintf("credential field %q is not supported for supplier accounts", key))
 		}
 	}
+	if err := validateVendorAccountExtra(in.Extra); err != nil {
+		return nil, err
+	}
 	extra := make(map[string]any, len(in.Extra))
 	for key, v := range in.Extra {
-		switch key {
-		case "base_rpm", "base_tpm", "max_sessions", "window_cost_limit", "window_cost_sticky_reserve", "rpm_sticky_buffer", "session_idle_timeout_minutes":
-			if number, ok := v.(float64); v != nil && (!ok || math.IsNaN(number) || math.IsInf(number, 0) || number < 0) {
-				return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a finite non-negative number", key))
-			}
-		case "user_msg_queue_enabled", "openai_long_context_billing_enabled":
-			if _, ok := v.(bool); v != nil && !ok {
-				return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a boolean", key))
-			}
-		case "user_msg_queue_mode", "anthropic_apikey_auth_scheme", "rpm_strategy":
-			text, ok := v.(string)
-			if v != nil && !ok {
-				return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a scalar value", key))
-			}
-			if key == "rpm_strategy" && v != nil && text != "tiered" && text != "sticky_exempt" {
-				return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q has an unsupported value", key))
-			}
-		case "upstream_billing_probe_enabled", "upstream_billing_rate_sync_enabled":
-			return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_FORBIDDEN", fmt.Sprintf("extra field %q is managed by the platform", key))
-		default:
-			return nil, infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q is not supported for supplier accounts", key))
-		}
 		extra[key] = v
 	}
 	if _, set := extra["openai_long_context_billing_enabled"]; platform == PlatformOpenAI && !set {
@@ -121,4 +92,55 @@ func (in *VendorAccountCreateInput) PrepareAccount(policy *model.VendorSelfServi
 		a.ExpiresAt = &t
 	}
 	return a, nil
+}
+
+func validateVendorAccountNumbers(rate *float64, load *int, expires *int64) error {
+	if v := rate; v != nil && (math.IsNaN(*v) || math.IsInf(*v, 0) || *v < 0 || *v > 1000000) {
+		return infraerrors.BadRequest("VENDOR_ACCOUNT_RATE_MULTIPLIER_INVALID", "rate_multiplier must be finite and between 0 and 1000000")
+	}
+	if v := load; v != nil && (*v < 0 || *v > 10000) {
+		return infraerrors.BadRequest("VENDOR_ACCOUNT_LOAD_FACTOR_INVALID", "load_factor must be between 0 and 10000")
+	}
+	if expires != nil && *expires < 0 {
+		return infraerrors.BadRequest("VENDOR_ACCOUNT_EXPIRES_AT_INVALID", "expires_at must be zero or a positive Unix timestamp")
+	}
+	return nil
+}
+
+func publicVendorCredentialField(key string) bool {
+	switch key {
+	case "base_url", "api_base_urls", "api_protocol", "model_mapping", "compact_model_mapping",
+		"project_id", "location", "aws_region", "vertex_model_locations", "zhipu_organization",
+		"zhipu_project", "tier_id", "plan_type", "auth_mode", "openai_auth_mode", "openai_capabilities":
+		return true
+	}
+	return false
+}
+
+func validateVendorAccountExtra(extra map[string]any) error {
+	for key, v := range extra {
+		switch key {
+		case "base_rpm", "base_tpm", "max_sessions", "window_cost_limit", "window_cost_sticky_reserve", "rpm_sticky_buffer", "session_idle_timeout_minutes":
+			if number, ok := v.(float64); v != nil && (!ok || math.IsNaN(number) || math.IsInf(number, 0) || number < 0) {
+				return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a finite non-negative number", key))
+			}
+		case "user_msg_queue_enabled", "openai_long_context_billing_enabled":
+			if _, ok := v.(bool); v != nil && !ok {
+				return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a boolean", key))
+			}
+		case "user_msg_queue_mode", "anthropic_apikey_auth_scheme", "rpm_strategy":
+			text, ok := v.(string)
+			if v != nil && !ok {
+				return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q must be a scalar value", key))
+			}
+			if key == "rpm_strategy" && v != nil && text != "tiered" && text != "sticky_exempt" {
+				return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q has an unsupported value", key))
+			}
+		case "upstream_billing_probe_enabled", "upstream_billing_rate_sync_enabled":
+			return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_FORBIDDEN", fmt.Sprintf("extra field %q is managed by the platform", key))
+		default:
+			return infraerrors.BadRequest("VENDOR_ACCOUNT_EXTRA_INVALID", fmt.Sprintf("extra field %q is not supported for supplier accounts", key))
+		}
+	}
+	return nil
 }

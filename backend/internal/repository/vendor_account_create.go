@@ -25,18 +25,7 @@ func (r *vendorRepository) CreateVendorInventoryAccount(ctx context.Context, ven
 	defer tx.Rollback()
 	ctx = dbent.NewTxContext(ctx, tx)
 	db := tx.Client()
-	if _, err = db.ExecContext(ctx, `INSERT INTO vendor_self_service_policies(vendor_id) VALUES($1) ON CONFLICT DO NOTHING`, vendorID); err != nil {
-		return nil, err
-	}
-	row, err := vendorCreateRow(ctx, db, "SELECT "+vendorPolicyColumns+" FROM vendor_self_service_policies WHERE vendor_id=$1 AND EXISTS (SELECT 1 FROM vendors WHERE id=$1 AND lower(trim(status))='active' FOR SHARE) FOR NO KEY UPDATE", vendorID)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, infraerrors.Forbidden("", "Vendor account is not active")
-	}
-	if err != nil {
-		return nil, err
-	}
-	policy, err := scanVendorPolicy(row)
-	row.Close()
+	policy, err := lockVendorInventoryPolicy(ctx, db, vendorID)
 	if err != nil {
 		return nil, err
 	}
@@ -80,7 +69,7 @@ func (r *vendorRepository) CreateVendorInventoryAccount(ctx context.Context, ven
 		vendorID, account.ID, account.Platform, account.Type, review); err != nil {
 		return nil, err
 	}
-	row, err = vendorCreateRow(ctx, db, vendorManagedAccountQuery, vendorID, account.ID)
+	row, err := vendorCreateRow(ctx, db, vendorManagedAccountQuery, vendorID, account.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -117,47 +106,21 @@ func vendorCreateRow(ctx context.Context, db sqlExecutor, query string, args ...
 }
 
 func vendorInventoryCounts(ctx context.Context, db sqlExecutor, vendorID int64, a *service.Account, in *service.VendorAccountCreateInput) (total, pending int, err error) {
-	// An empty group-grant catalog makes all assignable groups visible. Lock it
-	// even in that case so a concurrent grant change cannot alter authorization
-	// between validating the request and saving its account-group bindings.
-	if len(a.GroupIDs) > 0 {
-		if _, err := db.ExecContext(ctx, "LOCK TABLE vendor_group_bindings IN SHARE MODE"); err != nil {
-			return 0, 0, err
-		}
-	}
-	if in.ProxyID != nil && *in.ProxyID > 0 {
-		row, err := vendorCreateRow(ctx, db, "SELECT proxy_id FROM vendor_proxy_bindings WHERE vendor_id=$1 AND proxy_id=$2 FOR SHARE", vendorID, *in.ProxyID)
-		if errors.Is(err, sql.ErrNoRows) {
-			return 0, 0, infraerrors.Forbidden("", "The selected resource is not assigned to the vendor")
-		}
-		if err != nil {
-			return 0, 0, err
-		}
-		row.Close()
-	}
-	row, err := vendorCreateRow(ctx, db, `SELECT NOT EXISTS(SELECT 1 FROM unnest($2::bigint[]) requested(id)
-		 WHERE NOT EXISTS(SELECT 1 FROM groups g WHERE g.id=requested.id AND `+vendorAssignableGroupPredicate+` FOR SHARE OF g)),
-		COALESCE($3::bigint,0)<=0 OR EXISTS(SELECT 1 FROM vendor_policy_template_bindings WHERE vendor_id=$1 AND policy_template_id=$3),
-		COALESCE($4::bigint,0)<=0 OR EXISTS(SELECT 1 FROM vendor_cc_template_bindings WHERE vendor_id=$1 AND cc_template_id=$4),
-		count(*),count(*) FILTER (WHERE m.review_status='pending_review')
-		FROM vendor_account_bindings b JOIN accounts a ON a.id=b.account_id AND a.deleted_at IS NULL
-		LEFT JOIN vendor_account_metadata m ON m.account_id=a.id AND m.vendor_id=b.vendor_id WHERE b.vendor_id=$1`,
-		vendorID, pq.Array(a.GroupIDs), in.PolicyTemplateID, in.CCTemplateID)
-	if err != nil {
+	if err := checkVendorInventoryGrants(ctx, db, vendorID, a.GroupIDs, in.ProxyID, in.PolicyTemplateID, in.CCTemplateID); err != nil {
 		return 0, 0, err
-	}
-	defer row.Close()
-	var groups, policyTemplate, ccTemplate bool
-	if err = row.Scan(&groups, &policyTemplate, &ccTemplate, &total, &pending); err != nil {
-		return 0, 0, err
-	}
-	if !groups || !policyTemplate || !ccTemplate {
-		return 0, 0, infraerrors.Forbidden("", "The selected resource is not assigned to the vendor")
 	}
 	if (in.CCTemplateID != nil && *in.CCTemplateID > 0) || (in.PolicyTemplateID != nil && *in.PolicyTemplateID > 0) {
 		return 0, 0, infraerrors.New(501, "", "Vendor creation with this template is unavailable")
 	}
-	return total, pending, nil
+	row, err := vendorCreateRow(ctx, db, `SELECT count(*),count(*) FILTER (WHERE m.review_status='pending_review')
+		FROM vendor_account_bindings b JOIN accounts a ON a.id=b.account_id AND a.deleted_at IS NULL
+		LEFT JOIN vendor_account_metadata m ON m.account_id=a.id AND m.vendor_id=b.vendor_id WHERE b.vendor_id=$1`, vendorID)
+	if err != nil {
+		return 0, 0, err
+	}
+	defer row.Close()
+	err = row.Scan(&total, &pending)
+	return total, pending, err
 }
 
 // Updating a live supplier-owned row does not consume an additional slot.
@@ -190,4 +153,61 @@ func applyVendorReviewState(current *dbent.Account, next *service.Account, revie
 		return infraerrors.Conflict("", "Account state does not allow this operation")
 	}
 	return nil
+}
+
+func checkVendorInventoryGrants(ctx context.Context, db sqlExecutor, vendorID int64, groupIDs []int64, proxyID, templateID, ccID *int64) error {
+	// An empty group-grant catalog makes all assignable groups visible. Lock it
+	// even in that case so a concurrent grant change cannot alter authorization
+	// between validating the request and saving its account-group bindings.
+	if len(groupIDs) > 0 {
+		if _, err := db.ExecContext(ctx, "LOCK TABLE vendor_group_bindings IN SHARE MODE"); err != nil {
+			return err
+		}
+	}
+	if proxyID != nil && *proxyID > 0 {
+		row, err := vendorCreateRow(ctx, db, "SELECT proxy_id FROM vendor_proxy_bindings WHERE vendor_id=$1 AND proxy_id=$2 FOR SHARE", vendorID, *proxyID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return infraerrors.Forbidden("", "The selected resource is not assigned to the vendor")
+		}
+		if err != nil {
+			return err
+		}
+		row.Close()
+	}
+	row, err := vendorCreateRow(ctx, db, `SELECT NOT EXISTS(SELECT 1 FROM unnest($2::bigint[]) requested(id)
+		 WHERE requested.id>0 AND NOT EXISTS(SELECT 1 FROM groups g WHERE g.id=requested.id AND `+vendorAssignableGroupPredicate+` FOR SHARE OF g)),
+		COALESCE($3::bigint,0)<=0 OR EXISTS(SELECT 1 FROM vendor_policy_template_bindings WHERE vendor_id=$1 AND policy_template_id=$3),
+		COALESCE($4::bigint,0)<=0 OR EXISTS(SELECT 1 FROM vendor_cc_template_bindings WHERE vendor_id=$1 AND cc_template_id=$4)`,
+		vendorID, pq.Array(groupIDs), templateID, ccID)
+	if err != nil {
+		return err
+	}
+	defer row.Close()
+	var groups, policyTemplate, ccTemplate bool
+	if err = row.Scan(&groups, &policyTemplate, &ccTemplate); err != nil {
+		return err
+	}
+	if !groups || !policyTemplate || !ccTemplate {
+		return infraerrors.Forbidden("", "The selected resource is not assigned to the vendor")
+	}
+	return nil
+}
+
+func lockVendorInventoryPolicy(ctx context.Context, db sqlExecutor, vendorID int64) (*model.VendorSelfServicePolicy, error) {
+	if _, err := db.ExecContext(ctx, `INSERT INTO vendor_self_service_policies(vendor_id) VALUES($1) ON CONFLICT DO NOTHING`, vendorID); err != nil {
+		return nil, err
+	}
+	row, err := vendorCreateRow(ctx, db, "SELECT "+vendorPolicyColumns+" FROM vendor_self_service_policies WHERE vendor_id=$1 AND EXISTS (SELECT 1 FROM vendors WHERE id=$1 AND lower(trim(status))='active' FOR SHARE) FOR NO KEY UPDATE", vendorID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, infraerrors.Forbidden("", "Vendor account is not active")
+	}
+	if err != nil {
+		return nil, err
+	}
+	policy, err := scanVendorPolicy(row)
+	row.Close()
+	if err != nil {
+		return nil, err
+	}
+	return policy, nil
 }

@@ -634,7 +634,7 @@ func (r *accountRepository) updateLockedAccount(
 
 func lockAndMergeAccountProbeExtra(
 	ctx context.Context,
-	client *dbent.Client,
+	client sqlExecutor,
 	account *service.Account,
 	settings service.AccountBillingSettingsUpdate,
 ) (map[string]any, error) {
