@@ -1,5 +1,25 @@
 export default {
+  sharedUi: {
+    resourcePageToolbar: {
+      count: '{visible} / {total} 条',
+      searchPlaceholder: '搜索名称、描述或参数',
+    },
+    modelMappingsTable: {
+      enabled: '启用',
+      disabled: '停用',
+      empty: '暂无模型映射',
+      columns: {
+        downstreamModelPrefix: '下游模型前缀',
+        upstreamModel: '上游模型',
+        accountType: '账号类型',
+        effort: '推理强度',
+        updatedAt: '更新时间',
+      },
+    },
+  },
   common: {
+    savedSuccessfully: '保存成功',
+    deletedSuccessfully: '删除成功',
     loading: '加载中...',
     submitting: '提交中...',
     justNow: '刚刚',
@@ -163,6 +183,7 @@ export default {
 
   // Navigation
   nav: {
+    modelMappings: 'GPT模型映射',
     dashboard: '仪表盘',
     announcements: '公告',
     apiKeys: 'API 密钥',

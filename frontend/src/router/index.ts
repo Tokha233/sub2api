@@ -486,6 +486,18 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/admin/claude-openai-model-mappings',
+    name: 'AdminModelMappings',
+    component: () => import('@/views/admin/ModelMappingsView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+      title: 'Claude-OpenAI Model Mappings',
+      titleKey: 'admin.modelMappings.title',
+      descriptionKey: 'admin.adminPages.modelMappings.pageDescription'
+    }
+  },
+  {
     path: '/admin/channels',
     redirect: '/admin/channels/pricing'
   },

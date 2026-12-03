@@ -125,6 +125,9 @@ def verify(repo, original_elf, compiled_elf, stage):
     # Editing a shared helper must recompile every owning chunk. Styles are
     # committed with the page script and restored from the same release.
     edits = {
+        "frontend/src/api/admin/modelMappings.ts": ("'/admin/claude-openai-model-mappings'", "'/admin/catalog-test-only'"),
+        "frontend/src/components/common/ResourcePageToolbar.vue": ("resource-search", "resource-query"),
+        "frontend/src/components/modelMappings/ModelMappingsTable.vue": ("badge-orange", "badge-yellow"),
         "frontend/src/components/charts/ModelDistributionChart.vue": ("#94a3b8", "#94a3b9"),
         "frontend/src/components/charts/UserBreakdownSubTable.vue": ("max-w-[120px]", "max-w-[122px]"),
         "frontend/src/components/charts/TokenUsageTrend.vue": ("borderDash: [5, 5]", "borderDash: [4, 4]"),

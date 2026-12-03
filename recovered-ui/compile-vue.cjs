@@ -47,6 +47,8 @@ const imports = {
   "@/components/common/LoadingSpinner.vue": ["LoadingSpinner-QBNI-TwV.js", { default: "L" }],
   "marked": ["vendor-misc-CMkc2-zc.js", { marked: "d" }],
   "dompurify": ["vendor-misc-CMkc2-zc.js", { default: "p" }],
+  "@/components/modelMappings/ModelMappingsTable.vue": ["ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js", { default: "_" }],
+  "@/components/common/ResourcePageToolbar.vue": ["ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js", { default: "a" }],
   "@/api/admin": ["index-BTWvRt85.js", { adminAPI: "s", default: "s" }],
   "@/composables/useTableSelection": ["useTableSelection-Da3o4Gym.js", { useTableSelection: "u" }],
   "@/components/common/ConfirmDialog.vue": ["ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js", { default: "_" }],

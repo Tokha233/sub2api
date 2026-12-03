@@ -13,7 +13,23 @@ export default {
   ...channels,
   ...accounts,
   ...resources,
+  modelMappings: {
+    title: 'GPT Model Mappings',
+    create: 'Create Mapping',
+    edit: 'Edit Mapping',
+    downstreamPrefix: 'Downstream Prefix',
+    upstreamModel: 'Upstream Model',
+    accountType: 'Account Type',
+    effort: 'Effort',
+    deleteTitle: 'Delete Mapping',
+    deleteConfirm: 'Delete mapping for prefix {prefix}?',
+  },
   adminPages: {
+    modelMappings: {
+      title: 'GPT model mappings',
+      searchPlaceholder: 'Search downstream model, upstream model, or account type',
+      pageDescription: 'Platform-wide routing catalog. Administrators can maintain mapping rules.',
+    },
     redeem: {
       currentResults: 'Current results',
       selected: 'Selected',

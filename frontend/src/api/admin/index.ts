@@ -3,6 +3,7 @@
  * Centralized exports for all admin API modules
  */
 
+import { modelMappingsAPI } from './modelMappings'
 import dashboardAPI from './dashboard'
 import usersAPI from './users'
 import groupsAPI from './groups'
@@ -42,6 +43,7 @@ import pluginsAPI from './plugins'
  */
 export const adminAPI = {
   dashboard: dashboardAPI,
+  claudeOpenAIModelMappings: modelMappingsAPI,
   users: usersAPI,
   groups: groupsAPI,
   accounts: accountsAPI,
@@ -77,6 +79,7 @@ export const adminAPI = {
 }
 
 export {
+  modelMappingsAPI,
   dashboardAPI,
   usersAPI,
   groupsAPI,

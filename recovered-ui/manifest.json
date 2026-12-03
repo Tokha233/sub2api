@@ -234,6 +234,17 @@
     "javascript_sha256": "7a725087216ffd7286a6ac307c7b8022953cbb6cd36f1b5907f8fb2a79b0d5dc",
     "typescript_source": "recovered-ui/entries/modelDistribution.ts"
   },
+  "ModelMappingsView-Dx5roSaL.js": {
+    "dependencies": {
+      "@/api/admin/modelMappings": {
+        "sha256": "d314170bb2fc8c260fc9b0d5f3cd93a2b589391a2f95efd6915d9219a7d5e0fe",
+        "source": "frontend/src/api/admin/modelMappings.ts"
+      }
+    },
+    "deployed_sha256": "b3ada82616065cc932d32e3b832e37e44a45ca162f2e6acaeb04decf015e1f57",
+    "editable_sha256": "18976ef03bc8c51d3970b17672855ba75f93f7b391834079a1aa32f33b6f83fa",
+    "vue_source": "frontend/src/views/admin/ModelMappingsView.vue"
+  },
   "ModelPlazaView-COw0Z_oT.js": {
     "build_inputs": {
       "frontend/tailwind.config.js": "7655b4c02f2bedc7cbd653ecf6a237196c745cb85f2ca8a4d58dcf3a3aa4b534"
@@ -420,8 +431,20 @@
     "vue_source": "frontend/src/views/admin/RedeemView.vue"
   },
   "ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js": {
+    "dependencies": {
+      "@/components/common/ResourcePageToolbar.vue": {
+        "sha256": "ab05081c383535a611d71239c3093f9c9f51596bdc83ca6a3a7efbba3f4e5554",
+        "source": "frontend/src/components/common/ResourcePageToolbar.vue"
+      },
+      "@/components/modelMappings/ModelMappingsTable.vue": {
+        "sha256": "b1b87b38709b4c39c9d8c3827f33c17e465a3b45900d55bf8888fb1c97550ff4",
+        "source": "frontend/src/components/modelMappings/ModelMappingsTable.vue"
+      }
+    },
     "deployed_sha256": "68002b199ca7c3ee18a00a95126d2e24ebd8ab9eebdfc25dcd91f961d114a746",
-    "editable_sha256": "cb4cfedc31aae22aab7240db811d80a3a86589f5eacf54088e39002963f03658"
+    "editable_sha256": "93f4e9fa4a5672b7068c946f9414844c71298eca5e5cea2f79bd75f5835e4fea",
+    "javascript_sha256": "cb4cfedc31aae22aab7240db811d80a3a86589f5eacf54088e39002963f03658",
+    "typescript_source": "recovered-ui/entries/modelMappings.ts"
   },
   "SearchInput.vue_vue_type_script_setup_true_lang-BQJp3w9a.js": {
     "deployed_sha256": "dda5cdcb5dc613f8811b19cdc01cb5adaa196f3b16c465fa0194e08d6ff5541a",

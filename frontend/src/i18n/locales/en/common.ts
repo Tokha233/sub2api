@@ -1,5 +1,25 @@
 export default {
+  sharedUi: {
+    resourcePageToolbar: {
+      count: '{visible} / {total} items',
+      searchPlaceholder: 'Search name, description, or parameters',
+    },
+    modelMappingsTable: {
+      enabled: 'Enabled',
+      disabled: 'Disabled',
+      empty: 'No model mappings',
+      columns: {
+        downstreamModelPrefix: 'Downstream model prefix',
+        upstreamModel: 'Upstream model',
+        accountType: 'Account type',
+        effort: 'Reasoning effort',
+        updatedAt: 'Updated',
+      },
+    },
+  },
   common: {
+    savedSuccessfully: 'Saved successfully',
+    deletedSuccessfully: 'Deleted successfully',
     loading: 'Loading...',
     submitting: 'Submitting...',
     justNow: 'just now',
@@ -163,6 +183,7 @@ export default {
 
   // Navigation
   nav: {
+    modelMappings: 'GPT Model Mappings',
     dashboard: 'Dashboard',
     announcements: 'Announcements',
     apiKeys: 'API Keys',
