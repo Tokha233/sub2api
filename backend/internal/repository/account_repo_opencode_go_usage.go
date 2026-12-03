@@ -124,7 +124,7 @@ func (r *accountRepository) SetOpenCodeGoUsageAutoRefresh(ctx context.Context, a
 	}
 	return r.updateOpenCodeGoUsageGroup(ctx, account, map[string]any{
 		service.OpenCodeGoUsageAutoRefreshExtraKey: enabled,
-	}, nil, true)
+	}, nil, true, "")
 }
 
 // UpdateOpenCodeGoUsageSnapshot persists the group-scoped usage snapshot.
@@ -137,7 +137,7 @@ func (r *accountRepository) UpdateOpenCodeGoUsageSnapshot(ctx context.Context, a
 	}
 	return r.updateOpenCodeGoUsageGroup(ctx, account, map[string]any{
 		service.OpenCodeGoUsageSnapshotExtraKey: snapshot,
-	}, nil, true)
+	}, nil, true, "account.opencode_go_usage.refresh")
 }
 
 // DisableOpenCodeGoUsageAutoRefresh is group-scoped and retains the loaded
@@ -153,7 +153,7 @@ func (r *accountRepository) DisableOpenCodeGoUsageAutoRefresh(ctx context.Contex
 	payload[service.OpenCodeGoUsageAutoRefreshExtraKey] = false
 	delete(payload, service.OpenCodeGoUsageSnapshotExtraKey)
 	return r.updateOpenCodeGoUsageGroup(ctx, account, payload,
-		[]string{service.OpenCodeGoUsageSnapshotExtraKey}, true)
+		[]string{service.OpenCodeGoUsageSnapshotExtraKey}, true, "")
 }
 
 func openCodeGoUsageManagedPayload(account *service.Account) map[string]any {
@@ -191,6 +191,7 @@ func (r *accountRepository) updateOpenCodeGoUsageGroup(
 	payload map[string]any,
 	deleteKeys []string,
 	requireExpectedState bool,
+	auditAction string,
 ) error {
 	if account == nil {
 		return service.ErrAccountNilInput
@@ -274,7 +275,7 @@ func (r *accountRepository) updateOpenCodeGoUsageGroup(
 		if affected != int64(len(members)) {
 			return service.ErrOpenCodeGoUsageIdentityChanged
 		}
-		return nil
+		return insertGroupVendorAudit(txCtx, client, auditAction, account.ID)
 	}
 	if dbent.TxFromContext(ctx) != nil {
 		return apply(ctx, clientFromContext(ctx, r.client))

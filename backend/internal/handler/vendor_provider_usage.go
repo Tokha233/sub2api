@@ -78,6 +78,10 @@ type vendorOllamaCloudUsageAutoRefreshRequest struct {
 	Enabled *bool `json:"enabled" binding:"required"`
 }
 
+type vendorOllamaCloudUsageSessionRequest struct {
+	Session string `json:"session" binding:"required"`
+}
+
 func (h *VendorPortalHandler) GetVendorOllamaCloudUsageState(c *gin.Context) {
 	ctx, id, ok := h.vendorUsageAccount(c, false)
 	if !ok {
@@ -93,6 +97,79 @@ func (h *VendorPortalHandler) GetVendorOllamaCloudUsageState(c *gin.Context) {
 		return
 	}
 	response.Success(c, vendorOllamaCloudUsageState(state))
+}
+
+func (h *VendorPortalHandler) SaveVendorOllamaCloudUsageSession(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.ollamaUsage == nil {
+		response.Error(c, 503, "Ollama Cloud usage is unavailable")
+		return
+	}
+	var req vendorOllamaCloudUsageSessionRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+	state, err := h.ollamaUsage.SaveSession(ctx, id, req.Session)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, vendorOllamaCloudUsageState(state))
+}
+
+func (h *VendorPortalHandler) DeleteVendorOllamaCloudUsageSession(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.ollamaUsage == nil {
+		response.Error(c, 503, "Ollama Cloud usage is unavailable")
+		return
+	}
+	state, err := h.ollamaUsage.DeleteSession(ctx, id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, vendorOllamaCloudUsageState(state))
+}
+
+func (h *VendorPortalHandler) RefreshVendorOllamaCloudUsage(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.ollamaUsage == nil {
+		response.Error(c, 503, "Ollama Cloud usage is unavailable")
+		return
+	}
+	state, err := h.ollamaUsage.Refresh(ctx, id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, vendorOllamaCloudUsageState(state))
+}
+
+func (h *VendorPortalHandler) RefreshVendorOpenCodeGoUsage(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.openCodeUsage == nil {
+		response.Error(c, 503, "OpenCode Go usage is unavailable")
+		return
+	}
+	state, err := h.openCodeUsage.Refresh(ctx, id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, state)
 }
 
 func (h *VendorPortalHandler) SetVendorOllamaCloudUsageAutoRefresh(c *gin.Context) {

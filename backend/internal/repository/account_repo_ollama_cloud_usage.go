@@ -97,11 +97,11 @@ func (r *accountRepository) SaveOllamaCloudUsageSession(ctx context.Context, acc
 	return r.updateOllamaCloudUsageGroup(ctx, account, map[string]any{
 		service.OllamaCloudUsageSessionExtraKey:     ciphertext,
 		service.OllamaCloudUsageAutoRefreshExtraKey: autoRefresh,
-	}, false)
+	}, false, "account.ollama_cloud_usage.session_save")
 }
 
 func (r *accountRepository) DeleteOllamaCloudUsageSession(ctx context.Context, account *service.Account) error {
-	return r.updateOllamaCloudUsageGroup(ctx, account, map[string]any{}, false)
+	return r.updateOllamaCloudUsageGroup(ctx, account, map[string]any{}, false, "account.ollama_cloud_usage.session_delete")
 }
 
 func (r *accountRepository) SetOllamaCloudUsageAutoRefresh(ctx context.Context, account *service.Account, enabled bool) error {
@@ -113,7 +113,7 @@ func (r *accountRepository) SetOllamaCloudUsageAutoRefresh(ctx context.Context, 
 	}
 	payload := ollamaCloudUsageManagedPayload(account)
 	payload[service.OllamaCloudUsageAutoRefreshExtraKey] = enabled
-	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true)
+	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true, "")
 }
 
 func (r *accountRepository) UpdateOllamaCloudUsageSnapshot(ctx context.Context, account *service.Account, snapshot *service.OllamaCloudUsageSnapshot) error {
@@ -125,7 +125,7 @@ func (r *accountRepository) UpdateOllamaCloudUsageSnapshot(ctx context.Context, 
 	}
 	payload := ollamaCloudUsageManagedPayload(account)
 	payload[service.OllamaCloudUsageSnapshotExtraKey] = snapshot
-	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true)
+	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true, "account.ollama_cloud_usage.refresh")
 }
 
 // DisableOllamaCloudUsageAutoRefresh is group-scoped and retains the loaded
@@ -137,7 +137,7 @@ func (r *accountRepository) DisableOllamaCloudUsageAutoRefresh(ctx context.Conte
 	payload := ollamaCloudUsageManagedPayload(account)
 	payload[service.OllamaCloudUsageAutoRefreshExtraKey] = false
 	delete(payload, service.OllamaCloudUsageSnapshotExtraKey)
-	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true)
+	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true, "")
 }
 
 func ollamaCloudUsageManagedPayload(account *service.Account) map[string]any {
@@ -178,6 +178,7 @@ func (r *accountRepository) updateOllamaCloudUsageGroup(
 	account *service.Account,
 	payload map[string]any,
 	requireExpectedState bool,
+	auditAction string,
 ) error {
 	if account == nil {
 		return service.ErrAccountNilInput
@@ -264,7 +265,7 @@ func (r *accountRepository) updateOllamaCloudUsageGroup(
 		if affected != int64(len(members)) {
 			return service.ErrOllamaCloudUsageIdentityChanged
 		}
-		return nil
+		return insertGroupVendorAudit(txCtx, client, auditAction, account.ID)
 	}
 	if dbent.TxFromContext(ctx) != nil {
 		return apply(ctx, clientFromContext(ctx, r.client))
