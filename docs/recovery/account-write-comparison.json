@@ -1,0 +1,251 @@
+{
+  "baseline_different_case_snapshots": 65,
+  "baseline_linux_sha256": "72fb3bfe3f7a525fbe3cabbe38d933ff501093dc560b444334b2aa5976c5a403",
+  "builds": {
+    "compiled": {
+      "browser_account_posts": [
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          200,
+          true,
+          false
+        ]
+      ],
+      "browser_verified_asset_count": 74,
+      "directory": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "46df3d494b5217ef8f8952d7a0fe850bfe1374a9ca48a8b4694a34c278e629f3",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "46df3d494b5217ef8f8952d7a0fe850bfe1374a9ca48a8b4694a34c278e629f3",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "previous_write_observations": 4,
+      "reads": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "writes": 65
+    },
+    "default": {
+      "browser_account_posts": [
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          200,
+          true,
+          false
+        ]
+      ],
+      "browser_verified_asset_count": 74,
+      "directory": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "d1bb2c580372752854ef3a3b6059312d695881fe41d05335542ce7d1cd2d4336",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "d1bb2c580372752854ef3a3b6059312d695881fe41d05335542ce7d1cd2d4336",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "previous_write_observations": 4,
+      "reads": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "writes": 65
+    },
+    "native": {
+      "browser_account_posts": [
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          409,
+          false,
+          false
+        ],
+        [
+          200,
+          true,
+          false
+        ]
+      ],
+      "browser_verified_asset_count": 61,
+      "directory": 142,
+      "guest_elf_sha256": {
+        "cases/latest.elf": "829daa0667b155af3a383c243ebabe7c69aabf79dee3e4ade834817c5b684309",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "829daa0667b155af3a383c243ebabe7c69aabf79dee3e4ade834817c5b684309",
+      "migrations": {
+        "latest": "352",
+        "vreference": "354"
+      },
+      "previous_write_observations": 4,
+      "reads": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "writes": 65
+    }
+  },
+  "compiled_linux_sha256": "46df3d494b5217ef8f8952d7a0fe850bfe1374a9ca48a8b4694a34c278e629f3",
+  "concurrency": {
+    "baseline_rows": 8,
+    "deployed_rows": 1,
+    "requests": 8,
+    "restored_rows": 1,
+    "status_codes": [
+      200,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409
+    ]
+  },
+  "default_linux_sha256": "d1bb2c580372752854ef3a3b6059312d695881fe41d05335542ce7d1cd2d4336",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "evidence": "account-write-results.json.gz",
+  "evidence_sha256": "206e72eb7b5c5ed1fe723e27f59f00aa75ab3818523a53d7b446b422b4bc3236",
+  "go_tests": [
+    "TestAccountHandlerSimpleModeUsesMinimalGroupReferences",
+    "TestAccountHandlerSimpleModeLitePreservesCompactShapeAndETag",
+    "TestAccountHandlerSimpleModeRejectsCompositeGroupBindingsBeforeWrites",
+    "TestAccountHandlerSimpleModePreservesBasicGroupBinding",
+    "TestAccountHandlerSimpleModeBatchPrevalidatesAllGroupsAtomically",
+    "TestAccountHandlerAdvancedModeKeepsFullGroupReferences",
+    "TestAccountHealthCountdownAtExpiry",
+    "TestAccountWriteOutcomeInFullResponse",
+    "TestDuplicateAccountDoesNotCopyCodexFingerprintSeed",
+    "TestScopedAdminAccountDTORedactsSecretsAndForeignGroups",
+    "TestScopedAdminAccountErrorsAreClassifiedAndRedacted",
+    "TestScopedAdminAccountMiddlewareKeepsJWTAndDeniesUnavailableService",
+    "TestScopedAdminAccountScopeAndShadowSource",
+    "TestScopedAdminAccountFieldsRejectUnknown",
+    "TestScopedAdminAccountModelMappingFieldPermissions",
+    "TestScopedAdminWriteEnforcesScopeAndAtomicCreate",
+    "TestScopedAdminWriteHidesAccountsOutsideGrantedScope",
+    "TestScopedAdminGroupReplacementPreservesForeignBindings",
+    "TestScopedAdminAccountCredentialsNeedIndependentPermissions",
+    "TestScopedAdminCreateWithCredentialWriteDoesNotRequireRead"
+  ],
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "method": "Full HTTP trees plus database rows, ownership, groups and historic usage counts at each step. Prior state can cause a later snapshot difference even if its HTTP response already matches. Generated creation/update timestamps are checked against guest clock bounds. Browser comparisons verify cancel and explicit confirm against local rows and POST flags. The original response is retained once for each comparison that agreed across builds.",
+  "native_linux_sha256": "829daa0667b155af3a383c243ebabe7c69aabf79dee3e4ade834817c5b684309",
+  "outstanding": [
+    "Provider-specific credential identity and OAuth import flows have not been matched in this experiment.",
+    "108 deployed route registrations and two migrations remain outstanding."
+  ],
+  "release_tag": "recovery-omnixai-0.2.25-20261204-r889-account-write",
+  "scope": "Administrator ordinary API key account writes. Prior account and directory regression reads also rerun. The native Vite form has its own layout.",
+  "source_commit": "3c1992cc88a685219852904eeb465bc6bb1568d6",
+  "vitest_passed": 56
+}
