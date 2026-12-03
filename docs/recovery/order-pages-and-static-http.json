@@ -1,0 +1,531 @@
+{
+  "source_commit": "aa59f3eb1446c1d5ec822d3a9f50d3dd010ec406",
+  "reference_linux_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_vue_linux_sha256": "b91fd6f70448f874f20c711b527313708974ae1a3e8ea167169b77debe9d325e",
+  "detailed_evidence": "order-pages-http-results.json.gz",
+  "detailed_evidence_sha256": "8158b34d61a3dc55d02a78d9aae409fa61618ddb5d160074bd0d9c7a59bd7f0c",
+  "build": {
+    "file_count": 230,
+    "linked": 177,
+    "editable_modules": 77,
+    "vue_sources": {
+      "AdminAffiliateInvitesView-D9FaNwO4.js": "frontend/src/views/admin/affiliates/AdminAffiliateInvitesView.vue",
+      "AdminAffiliateRebatesView-8tEYp66t.js": "frontend/src/views/admin/affiliates/AdminAffiliateRebatesView.vue",
+      "AdminAffiliateTransfersView-DdCRvmod.js": "frontend/src/views/admin/affiliates/AdminAffiliateTransfersView.vue",
+      "AdminOrdersView-xMCDEqt7.js": "frontend/src/views/admin/orders/AdminOrdersView.vue",
+      "LogExportView-Dg6dDitP.js": "recovered-ui/views/LogExportView.vue",
+      "OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js": "frontend/src/components/payment/OrderStatusBadge.vue",
+      "OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js": "frontend/src/components/payment/OrderTable.vue",
+      "UserOrdersView-DyzCyIvy.js": "frontend/src/views/user/UserOrdersView.vue"
+    },
+    "javascript_sources": 69,
+    "forced_changed": [
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js",
+      "assets/AdminOrdersView-xMCDEqt7.js",
+      "assets/LogExportView-Dg6dDitP.js",
+      "assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js",
+      "assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js",
+      "assets/UserOrdersView-DyzCyIvy.js"
+    ],
+    "source_edit_automatically_compiled": "LogExportView-Dg6dDitP.js",
+    "bundled_edits": {
+      "frontend/src/components/admin/payment/AdminRefundDialog.vue": "AdminOrdersView-xMCDEqt7.js",
+      "frontend/src/components/payment/orderUtils.ts": "AdminOrdersView-xMCDEqt7.js"
+    },
+    "javascript_override_and_conflict_verified": true,
+    "editable_javascript_files": 73,
+    "invalid_edit_preserved_last_embedded_bytes": true,
+    "restore_identical_across_all_files": true,
+    "both_embedded_distributions_verified": true,
+    "forced_vue_sha256": {
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js": "89e243a7580ad184ab3e5a50622166387894e45fc024b09860f48c2d9404ec28",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js": "3e17051656f1101dfa1543f2f56efcdee6d79cfdd4290f36139f607420f144a4",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js": "a12e35332bb653d707bc0ecc870506c7f8df225e05729bbd1057d0c52ee96511",
+      "assets/AdminOrdersView-xMCDEqt7.js": "102ecd876a835996c08413fae5b6e61ecdcec8b3b368a1d4a587eedd83db152b",
+      "assets/LogExportView-Dg6dDitP.js": "934e56ebfe2386c404b8478e7f35b621edf10787d7e809663ef6480312f89f9f",
+      "assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js": "b1f9bc2f8a0f6814f75043a89537f6b91fd15da051644b322731607d09260584",
+      "assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js": "6505dc5232f2c86167d9994a3c229a840bcea264dc588d2e560d59a4005e8088",
+      "assets/UserOrdersView-DyzCyIvy.js": "c80b269d477729d1619f81aa9b7f996a0a7f497e5cf076b73ff68545259cc6ab"
+    }
+  },
+  "startup": {
+    "utc": "2026-12-03T10:27:31.924248+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "b91fd6f70448f874f20c711b527313708974ae1a3e8ea167169b77debe9d325e",
+        "total": 882,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 882,
+        "shared_same_handler_name": 805,
+        "only_deployed": 115,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 44,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "page_negotiation": {
+    "previous_paired_cases": 602,
+    "previous_mismatches": 186,
+    "final_paired_cases": 708,
+    "final_mismatches": 0,
+    "tested_response_fields": [
+      "status",
+      "body kind",
+      "Cache-Control",
+      "Content-Type",
+      "ETag presence",
+      "Vary"
+    ],
+    "prefixes_in_original": [
+      "admin",
+      "admin/",
+      "user",
+      "user/",
+      "vendor",
+      "vendor/",
+      "home",
+      "home/",
+      "login",
+      "login/",
+      "register",
+      "register/",
+      "setup",
+      "setup/",
+      "key-usage",
+      "key-usage/",
+      "model-plaza",
+      "model-plaza/"
+    ]
+  },
+  "cache": {
+    "cases": 48,
+    "matches": 48,
+    "payment_enabled_api_and_cached_html_after_disable_and_reenable": [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ]
+  },
+  "asset_delivery": {
+    "paired_cases": 496,
+    "previous_mismatches": 242,
+    "final_mismatches": 0,
+    "requested_files_excluding_injected_html": 229,
+    "same_source": 221,
+    "intentionally_recompiled_sources": 8,
+    "compression": "gzip, identity, Range, HEAD, POST; transmitted and uncompressed digests in detailed evidence"
+  },
+  "orders_browser": {
+    "states": [
+      "admin-all-18",
+      "search-UI-ORDER-12",
+      "search-no-ordinary-order",
+      "search-cleared",
+      "detail-with-audit",
+      "refund-default-12",
+      "partial-edit",
+      "refund-default-8",
+      "refund-default-4",
+      "real-insufficient-balance",
+      "admin-cancel",
+      "own-orders-only",
+      "user-cancel-dialog",
+      "user-cancel",
+      "blank-refund-reason",
+      "user-refund-request"
+    ],
+    "fixture_orders": 18,
+    "owned_orders": 17,
+    "known_statuses": 13,
+    "unrecognized_status": "FUTURE_STATUS",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/config",
+        "query": [
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "keyword",
+            "UI-ORDER-12"
+          ],
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "keyword",
+            "no-ordinary-order"
+          ],
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/payment/orders/788008",
+        "query": [
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment/orders/my",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment/orders/my",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment/orders/my",
+        "query": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "page_size",
+            "20"
+          ],
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment/orders/refund-eligible-providers",
+        "query": [
+          [
+            "timezone",
+            "Asia/Shanghai"
+          ]
+        ],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/payment/orders/788004/refund",
+        "query": [],
+        "payload": {
+          "amount": 6.75,
+          "reason": "Isolated refund preview",
+          "deduct_balance": true,
+          "force": false
+        },
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/payment/orders/788018/cancel",
+        "query": [],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/payment/orders/788001/cancel",
+        "query": [],
+        "payload": null,
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/payment/orders/788004/refund-request",
+        "query": [],
+        "payload": {
+          "reason": "Example request"
+        },
+        "http": 200,
+        "fixture": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/payment/orders/788004/refund",
+        "query": [],
+        "payload": {
+          "amount": 6.75,
+          "reason": "Isolated refund preview",
+          "deduct_balance": true,
+          "force": true
+        },
+        "http": 200,
+        "fixture": true
+      }
+    ],
+    "permission_cases": {
+      "anonymous /api/v1/admin/payment/orders": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/payment/orders/788015": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/payment/orders/788004": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "user /api/v1/admin/payment/orders": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "user /api/v1/payment/orders/788015": {
+        "http": 403,
+        "code": 403
+      },
+      "user /api/v1/payment/orders/788004": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/admin/payment/orders": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/payment/orders/788015": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/payment/orders/788004": {
+        "http": 403,
+        "code": 403
+      }
+    },
+    "audit": "788001:ORDER_CANCELLED,788004:REFUND_REQUESTED,788008:UI_ORDER_REVIEW,788018:ORDER_CANCELLED",
+    "database_statuses": {
+      "1": "CANCELLED",
+      "4": "REFUND_REQUESTED",
+      "8": "REFUND_REQUESTED",
+      "12": "PARTIALLY_REFUNDED",
+      "15": "COMPLETED",
+      "18": "CANCELLED"
+    },
+    "admin_refund_forced_success_response": "browser fixture only; no payment processor contacted"
+  },
+  "ordinary_gateway": {
+    "real_requests_per_backend": 30,
+    "admin_operations_per_backend": 16,
+    "warm_observations_with_previous_rate": 8,
+    "sum_actual_cost": "2.15508",
+    "observed_input_token_counts": [
+      41,
+      42,
+      43,
+      47,
+      48,
+      49
+    ],
+    "total_input_tokens_per_backend": 1350
+  },
+  "go_web_tests_including_subtests": 157
+}
