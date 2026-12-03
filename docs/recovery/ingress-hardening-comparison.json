@@ -1,0 +1,239 @@
+{
+  "source_commit": "ec8c9411132f22faa0c48e63b07614227600f5f6",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r884-ingress",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "4dabf149b156b831719e9997dfd12b1376f4e44d9afce1efed716e9b20baae45",
+  "compiled_linux_sha256": "ec769a4204a251fb851d86332b54fc2adea416611c219300b737066b1f042949",
+  "evidence": "ingress-hardening-results.json.gz",
+  "evidence_sha256": "95e6aea2299da4d86e85be09e65c5e8fc448ed75ddba27212304554a963f4c51",
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "vue_entries": 28,
+  "typescript_entries": 13,
+  "unchanged_source_recompiled_modules": 41,
+  "runtime_routes": {
+    "present_in_both": 884,
+    "shared_same_handler_name": 807,
+    "only_deployed": 113,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "registered_global_layers": [
+    "RequestLogger",
+    "IngressHardening",
+    "SessionBindingContext",
+    "Logger"
+  ],
+  "new_recovered_functions": {
+    "IngressHardening.func1": {
+      "code_bytes": 352,
+      "instructions": 105,
+      "relocations": 11,
+      "normalized_sha256": "811f32b9a956311658f7fa0f8cc9efaa91126149ac1734b56977a0b8822133a9",
+      "raw_sha256": "39c033e84f70bf2222f3417f19ba7e5d6b9a6adf973edc4a0520ea0130b00aab"
+    },
+    "IsSensitiveProbePath": {
+      "code_bytes": 768,
+      "instructions": 196,
+      "relocations": 21,
+      "normalized_sha256": "4b04ca04142024864c561c5e9196f25a75873c2ffc7e23c6824896468ea69489",
+      "raw_sha256": "5287533f8950aa887484b7e802ed494da3c3269d700db850ff21d481aa3295d9"
+    }
+  },
+  "public_auth_max_body_bytes": 65536,
+  "login_body_status": {
+    "login-body-65535": 200,
+    "login-body-65536": 200,
+    "login-body-65537": 400
+  },
+  "route_lengths": {
+    "before": {
+      "named": {
+        "matched": 569,
+        "shared": 876,
+        "difference_histogram": {
+          "0": 569,
+          "1": 144,
+          "2": 162,
+          "3": 1
+        }
+      },
+      "vendor": {
+        "matched": 0,
+        "shared": 71,
+        "difference_histogram": {
+          "1": 71
+        }
+      },
+      "admin": {
+        "matched": 502,
+        "shared": 519,
+        "difference_histogram": {
+          "0": 502,
+          "1": 17
+        }
+      },
+      "payments": {
+        "matched": 0,
+        "shared": 19,
+        "difference_histogram": {
+          "1": 19
+        }
+      },
+      "auth": {
+        "matched": 0,
+        "shared": 57,
+        "difference_histogram": {
+          "1": 3,
+          "2": 53,
+          "3": 1
+        }
+      },
+      "gateway_v1": {
+        "matched": 0,
+        "shared": 56,
+        "difference_histogram": {
+          "2": 56
+        }
+      }
+    },
+    "default": {
+      "named": {
+        "matched": 766,
+        "shared": 876,
+        "difference_histogram": {
+          "0": 766,
+          "1": 110
+        }
+      },
+      "vendor": {
+        "matched": 71,
+        "shared": 71,
+        "difference_histogram": {
+          "0": 71
+        }
+      },
+      "admin": {
+        "matched": 519,
+        "shared": 519,
+        "difference_histogram": {
+          "0": 519
+        }
+      },
+      "payments": {
+        "matched": 19,
+        "shared": 19,
+        "difference_histogram": {
+          "0": 19
+        }
+      },
+      "auth": {
+        "matched": 56,
+        "shared": 57,
+        "difference_histogram": {
+          "0": 56,
+          "1": 1
+        }
+      },
+      "gateway_v1": {
+        "matched": 0,
+        "shared": 56,
+        "difference_histogram": {
+          "1": 56
+        }
+      }
+    },
+    "compiled": {
+      "named": {
+        "matched": 766,
+        "shared": 876,
+        "difference_histogram": {
+          "0": 766,
+          "1": 110
+        }
+      },
+      "vendor": {
+        "matched": 71,
+        "shared": 71,
+        "difference_histogram": {
+          "0": 71
+        }
+      },
+      "admin": {
+        "matched": 519,
+        "shared": 519,
+        "difference_histogram": {
+          "0": 519
+        }
+      },
+      "payments": {
+        "matched": 19,
+        "shared": 19,
+        "difference_histogram": {
+          "0": 19
+        }
+      },
+      "auth": {
+        "matched": 56,
+        "shared": 57,
+        "difference_histogram": {
+          "0": 56,
+          "1": 1
+        }
+      },
+      "gateway_v1": {
+        "matched": 0,
+        "shared": 56,
+        "difference_histogram": {
+          "1": 56
+        }
+      }
+    }
+  },
+  "distinct_ingress_cases": 40,
+  "distinct_vendor_cases": 48,
+  "measured_requests_across_four_process_runs": 352,
+  "go_tests_including_subtests": 149,
+  "scope": "Global middleware, the path predicate and public authentication body-size limit. Full machine code of both named functions compared after resolving 32 position-dependent references. Chain lengths use Gin startup inventory, not identity or behavior of every handler. The login group still differs by a JSON-field rate-limiting layer."
+}
