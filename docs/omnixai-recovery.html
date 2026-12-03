@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sub2api 部署源码恢复报告</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f5f0;color:#1f302d;font:16px/1.7 Inter,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#173e37;color:#fbf9ec}header>div,main{max-width:1060px;margin:auto;padding:38px clamp(16px,5vw,66px)}header h1{margin:0;font-size:clamp(26px,4vw,43px);letter-spacing:-.035em}header p{margin:6px 0 0;color:#d9e6dc}nav{display:flex;gap:7px 18px;flex-wrap:wrap;margin:0 0 23px}a{color:#146346;text-underline-offset:3px;overflow-wrap:anywhere}section{background:#fffefb;border:1px solid #d2dbd3;border-radius:9px;padding:clamp(15px,3vw,31px);margin:0 0 21px}h2{font-size:23px;line-height:1.35;margin:0 0 14px}p{margin:12px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #dfe5de}th{background:#e9f0e8;color:#234738}code{font: .9em/1.5 "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}details{border-top:1px solid #dbe1da;padding:7px 0}summary{cursor:pointer;font-weight:600}summary span{font-weight:400;color:#50665c}@media print{body{background:white}header{color:#172922;background:white}header p{color:#22382c}main,header>div{padding:10px}section{border:0;padding:5px}nav{display:none}}</style>
+</head>
+<body>
+<header><div>
+<h1>sub2api 部署源码恢复报告</h1>
+<p>香港旧中转站 · omnixai 0.2.25 · 2026 年 12 月 3 日</p></div>
+</header>
+<main>
+<nav aria-label="报告目录"><a href="#base">版本</a><a href="#changes">业务改动</a><a href="#providers">供应商</a><a href="#checks">实验</a><a href="#limits">缺口</a><a href="#files">文件清单</a>
+</nav>
+<section id="base">
+<h2>版本和运行架构</h2>
+<p>部署程序自报 <strong>omnixai 0.2.25</strong>，私有提交 <code>d4a484d</code>。本次恢复以公开 <strong>sub2api v0.2.25</strong> 为底稿。上游带注释标签指向提交 <code>348997267d756eab5729bb6b78a275a15d18796a</code>。两份构建使用 Go 1.27.4、Linux/amd64 和嵌入式前端，Go 构建元数据中的 148 个第三方依赖条目吻合。缺少私有 Git 历史，无法证明当时从该标签的哪一次祖先提交分叉。</p>
+<p><a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.25">上游版本</a> · <a href="https://github.com/Wei-Shaw/sub2api/tree/348997267d756eab5729bb6b78a275a15d18796a">公开底稿</a> · <a href="https://github.com/Tokha233/sub2api/tree/3cdd6ba51837cf1a2780df978bc68a70dc06c77d">实测源码提交 3cdd6ba51</a>
+</p>
+<p>线上由 systemd 启动单个 Go 程序。它提供浏览器前端、管理员 API、供应商门户和文本模型网关。一次正常文本请求先校验用户和分组，按模型选取可用上游账号，转发普通或流式请求，再将用量和计费记录写入 PostgreSQL 16。Redis 7 保存运行时状态。供应商的账号、资源授权和用量通过绑定表关联。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">检查项</th><th scope="col">已核对结果</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>生产 ELF SHA-256</td><td><code>c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573</code></td>
+</tr>
+<tr><td>恢复源码编译 SHA-256</td><td><code>5e019f60985bde805db3a6c8a604aea9df722b6a3e05562f9c506c6dca7c6a15</code></td>
+</tr>
+<tr><td>二进制静态证据</td><td>在原件上对照 123,693 个 Go 函数入口，获得 3,304 个不同业务函数的伪代码。Go 元数据提供部分类型、函数名及行号。原作者注释、被优化掉的变量、完整 Vue 单文件和私有 Git 历史尚未取得。</td>
+</tr>
+<tr><td>工具与实现</td><td>Disrobe 与 unstrip 交叉检查符号。Ghidra 与 rz-ghidra 提供伪代码，恢复出的函数再与原件作运行对照。<a href="https://github.com/NationalSecurityAgency/ghidra">Ghidra</a> · <a href="https://github.com/rizinorg/rz-ghidra">rz-ghidra</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="changes">
+<h2>相对开源版本的业务改动</h2><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">模块</th><th scope="col">恢复与验证内容</th><th scope="col">源码</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>供应商与授权</td><td>增加供应商身份、管理员管理、账号和分组绑定、资源权限、独立门户。已恢复登录、资料、授权读取和按供应商限定的查询。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_portal_recovered.go">查看</a></td>
+</tr>
+<tr><td>管理目录与账号详情</td><td>按绑定查询账号与代理，区分拥有和只读资源。账号详情同时匹配供应商 ID 和账号 ID，排除软删除项。按统计权限附加已有的服务用量快照。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_managed_catalog.go">查看</a></td>
+</tr>
+<tr><td>费用与用量</td><td>按绑定账号汇总应计、实扣及账号成本。特定 token 计费请求在零输出时排除，同时保留包含零输出的汇总值。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_billing_predicates.go">查看</a></td>
+</tr>
+<tr><td>价格与账单写入</td><td>保存标准及生效价卡快照，核对模型和缓存计价。原件账单写入使用 68 个参数，公开版为 64 个。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/pricing_snapshot_db_recovery_test.go">查看</a></td>
+</tr>
+<tr><td>供应商看板与生命周期</td><td>按账号归属汇总用量、成功与失败数、延迟分位数、账号生命周期，以及按时间窗和分组过滤的统计。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_metrics_recovered.go">查看</a></td>
+</tr>
+<tr><td>请求历史、错误与审计</td><td>门户按供应商筛选请求历史、错误详情、审计和告警。管理看板可按管理归属过滤。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_error_detail_recovered.go">查看</a></td>
+</tr>
+<tr><td>模型别名与渠道目录</td><td>重建模型映射、别名目录及供应商可读的渠道与模型信息。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/model_alias_catalog_recovered.go">查看</a></td>
+</tr>
+<tr><td>迁移与数据库结构</td><td>原件含 354 份迁移，其中 304 份与公开底稿逐字节相同，1 份仅换行不同，49 份为私有新增。源码包含 352 份。供应商迁移引入资源授权、单一账号归属、自助策略及消费账号绑定等。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/257_vendor_self_service.sql">查看</a></td>
+</tr>
+<tr><td>前端</td><td>保留运行版本的 230 个前端发布文件，逐字节核对。其中 56 个模块有可编辑版本和映射。公开 Vue 底稿、自定义发布产物均在仓库。</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/README.md">查看</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>完整文件清单位于本页末尾。带有恢复标记的 Go 文件根据部署元数据、SQL、反编译和运行实验编写。</p>
+</section>
+<section id="providers">
+<h2>供应商名册与平台支持</h2>
+<p>本次对旧 ECS 的运行库执行了只读查询。16 张供应商业务表均为 0 行，账号、代理、渠道和历史用量也均为 0 行，另有 1 个分组。现有记录无法给出实际供应商名称、联系人或历史结算额。名册查询结果、分组资料、物理表大小与备份排查保存在所有者的本机私有交付目录。</p>
+<p>下表列出供应商自助策略默认允许的 9 个平台。平台标识直接来自数据库默认值，网关归属来自源码登记表。已用每个平台的合成账号验证列表和字段投影；本次实验没有向外部模型供应商发起调用。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">平台</th><th scope="col">数据库标识</th><th scope="col">处理请求的网关</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Anthropic</td><td><code>anthropic</code></td><td>Anthropic</td>
+</tr>
+<tr><td>OpenAI</td><td><code>openai</code></td><td>OpenAI</td>
+</tr>
+<tr><td>Gemini</td><td><code>gemini</code></td><td>Gemini</td>
+</tr>
+<tr><td>Antigravity</td><td><code>antigravity</code></td><td>Antigravity</td>
+</tr>
+<tr><td>Grok / xAI</td><td><code>grok</code></td><td>OpenAI 兼容</td>
+</tr>
+<tr><td>Kimi / Moonshot</td><td><code>kimi</code></td><td>OpenAI 兼容</td>
+</tr>
+<tr><td>智谱 GLM</td><td><code>zhipu</code></td><td>OpenAI 兼容</td>
+</tr>
+<tr><td>DeepSeek</td><td><code>deepseek</code></td><td>OpenAI 兼容</td>
+</tr>
+<tr><td>MiniMax</td><td><code>minimax</code></td><td>OpenAI 兼容</td>
+</tr>
+</tbody>
+</table></div>
+<p>默认账号类型为 oauth、setup-token、apikey、upstream、bedrock、service_account。平台登记表另外包含 OpenCode、TypeSafe / Jev、Command Code 和 Cline。OpenCode Go 和挂在兼容账号下的 Ollama Cloud 支持读取已保存的配额窗口，已对照账号归属、查看权限及本地配置状态。</p>
+<p>网页搜索支持 Brave、Tavily 和 Exa。已对照启停、多个服务、配额和密钥配置状态，供应商端响应省略密钥值。生产库中没有显式网页搜索配置记录。</p>
+<p><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/domain/platforms.go">平台登记</a> · <a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/257_vendor_self_service.sql">自助默认策略</a> · <a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/websearch_config.go">搜索配置</a>
+</p>
+</section>
+<section id="checks">
+<h2>本轮恢复的六个读取接口</h2><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">方法与路径</th><th scope="col">实测行为</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>GET /api/v1/admin/vendors/:id/accounts</code></td><td>管理员按供应商读取账号列表。包含审查状态、公开设置、凭证存在标记及分组。</td>
+</tr>
+<tr><td><code>GET /api/v1/admin/vendors/:id/proxies</code></td><td>管理员读取已绑定的代理 ID，保留仍绑定的软删除 ID。</td>
+</tr>
+<tr><td><code>GET /api/v1/vendor/managed-accounts</code></td><td>当前供应商的账号列表，按权限读取符合条件的本地用量。</td>
+</tr>
+<tr><td><code>GET /api/v1/vendor/accounts/:id</code></td><td>只返回当前供应商的可见账号。不存在、已删除或归属他人的账号返回 404。</td>
+</tr>
+<tr><td><code>GET /api/v1/vendor/managed-proxies</code></td><td>返回当前供应商的可见代理和拥有、只读标记。</td>
+</tr>
+<tr><td><code>GET /api/v1/vendor/settings/web-search-emulation</code></td><td>查看搜索服务、配额和凭证是否配置。</td>
+</tr>
+</tbody>
+</table></div>
+<p>将归档原件与源码重建程序装入同一台无网卡 Linux 客体，分别连接独立数据库。使用 4 个合成供应商、3,400 条账本记录，完成 <strong>272 组成对 HTTP 实验</strong>。逐项比较 HTTP 状态和完整 JSON，272 组通过；新增功能另查校验账号归属、字段、所有权、凭证隐藏和已保存的配额数值。覆盖非法 ID、暂停、匿名、软删除和临时存储故障。Go 定向回归记录 34 项通过（含子测试）。</p>
+<p>前轮对供应商看板、运营指标、生命周期与请求明细另有独立账本实验，本轮 272 组仅计入六项读取功能。已验证的是列出的数据形态和路径。</p>
+<p><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/docs/recovery/vendor-catalog-checks.json">逐项实验记录</a> · <a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_managed_catalog.go">账号和代理处理器</a> · <a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_managed_catalog_test.go">嵌套字段脱敏测试</a>
+</p>
+</section>
+<section id="limits">
+<h2>启动覆盖与待恢复范围</h2><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">构建</th><th scope="col">启动时注册路由</th><th scope="col">与部署原件共有</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>线上原件</td><td>997</td><td>997</td>
+</tr>
+<tr><td>公开 v0.2.25</td><td>739</td><td>739</td>
+</tr>
+<tr><td>上轮恢复源码</td><td>786</td><td>786</td>
+</tr>
+<tr><td>本次恢复源码</td><td>792</td><td>792</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>仍有 205 条部署路由尚未恢复。</strong> 其中供应商账号类 60 条，供应商接入队列与规则类 12 条。共有路由也有未验证分支，现阶段无法保证编译后的整站与线上功能一致。已另行归档线上原件，可用于原版本灾备；还原原站数据需要相应数据库和加密配置。</p>
+<details>
+<summary>查看全部缺口的分类和数量</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">路由分组</th><th scope="col">仅在部署原件注册</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>/api/v1/vendor/accounts</td><td>60</td>
+</tr>
+<tr><td>匿名计数</td><td>33</td>
+</tr>
+<tr><td>/api/v1/admin/ops</td><td>15</td>
+</tr>
+<tr><td>/api/v1/admin/onboarding</td><td>12</td>
+</tr>
+<tr><td>/api/v1/vendor/onboarding</td><td>12</td>
+</tr>
+<tr><td>/api/v1/admin/accounts</td><td>9</td>
+</tr>
+<tr><td>/api/v1/admin/policy-templates</td><td>7</td>
+</tr>
+<tr><td>/api/v1/vendor/consumer</td><td>7</td>
+</tr>
+<tr><td>/api/v1/admin/account-policy-templates</td><td>6</td>
+</tr>
+<tr><td>/api/v1/admin/vendors</td><td>6</td>
+</tr>
+<tr><td>/api/v1/vendor/proxies</td><td>5</td>
+</tr>
+<tr><td>/api/v1/admin/log-export</td><td>4</td>
+</tr>
+<tr><td>/api/v1/vendor/cc-templates</td><td>4</td>
+</tr>
+<tr><td>/api/v1/vendor/policy-templates</td><td>4</td>
+</tr>
+<tr><td>/api/v1/vendor/scheduled-test-plans</td><td>4</td>
+</tr>
+<tr><td>/api/v1/vendor/openai</td><td>3</td>
+</tr>
+<tr><td>/api/v1/vendor/cn-providers</td><td>2</td>
+</tr>
+<tr><td>/api/v1/vendor/grok</td><td>2</td>
+</tr>
+<tr><td>/api</td><td>1</td>
+</tr>
+<tr><td>/api/v1/admin/alerts</td><td>1</td>
+</tr>
+<tr><td>/api/v1/admin/gemini</td><td>1</td>
+</tr>
+<tr><td>/api/v1/admin/moderation-logs</td><td>1</td>
+</tr>
+<tr><td>/api/v1/admin/outbound-proxies</td><td>1</td>
+</tr>
+<tr><td>/api/v1/admin/proxies</td><td>1</td>
+</tr>
+<tr><td>/api/v1/vendor/me</td><td>1</td>
+</tr>
+<tr><td>/api/v1/vendor/proxy-catalog</td><td>1</td>
+</tr>
+<tr><td>/api/v1/vendor/resources</td><td>1</td>
+</tr>
+<tr><td>/api/v1/vendor/tls-profiles</td><td>1</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+</section>
+<section id="files">
+<h2>逐文件变更</h2>
+<p>从公开基线到已编译并实测的源码提交，有 80 个文件修改、477 个文件新增，共 557 个。下表包含发布资产与验证数据。归档分支另外增加本 HTML，并保留目标仓库 main 当时使用的 .github/workflows/release.yml。这样归档后的发布流程与该仓库已有配置一致。本页所列业务源码使用前述实测提交。</p>
+<p><a href="https://github.com/Tokha233/sub2api/compare/348997267d756eab5729bb6b78a275a15d18796a...3cdd6ba51837cf1a2780df978bc68a70dc06c77d">GitHub 完整代码差异</a>
+</p>
+<details>
+<summary>backend <span>70 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/cmd/server/wire_gen.go">backend/cmd/server/wire_gen.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/account.go">backend/ent/account.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/account/account.go">backend/ent/account/account.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/account/where.go">backend/ent/account/where.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/account_create.go">backend/ent/account_create.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/account_update.go">backend/ent/account_update.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/group.go">backend/ent/group.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/group/group.go">backend/ent/group/group.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/group/where.go">backend/ent/group/where.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/group_create.go">backend/ent/group_create.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/group_update.go">backend/ent/group_update.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/migrate/schema.go">backend/ent/migrate/schema.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/mutation.go">backend/ent/mutation.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/runtime/runtime.go">backend/ent/runtime/runtime.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/schema/account.go">backend/ent/schema/account.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/schema/group.go">backend/ent/schema/group.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/schema/usage_log.go">backend/ent/schema/usage_log.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/usagelog.go">backend/ent/usagelog.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/usagelog/usagelog.go">backend/ent/usagelog/usagelog.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/usagelog/where.go">backend/ent/usagelog/where.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/usagelog_create.go">backend/ent/usagelog_create.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/ent/usagelog_update.go">backend/ent/usagelog_update.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/238_create_cc_disguise_templates.sql">backend/migrations/238_create_cc_disguise_templates.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/239_create_onboarding_tables.sql">backend/migrations/239_create_onboarding_tables.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/239_create_webhook_tables.sql">backend/migrations/239_create_webhook_tables.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/240_create_claude_openai_model_mappings.sql">backend/migrations/240_create_claude_openai_model_mappings.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/241_create_vendors.sql">backend/migrations/241_create_vendors.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/242_add_group_vendor_assignable.sql">backend/migrations/242_add_group_vendor_assignable.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/243_repair_group_vendor_assignable.sql">backend/migrations/243_repair_group_vendor_assignable.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/244_create_policy_templates.sql">backend/migrations/244_create_policy_templates.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/245_vendor_grants.sql">backend/migrations/245_vendor_grants.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/246_tls_fingerprint_profile_metadata.sql">backend/migrations/246_tls_fingerprint_profile_metadata.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/247_account_created_by.sql">backend/migrations/247_account_created_by.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/248_policy_template_contract_columns.sql">backend/migrations/248_policy_template_contract_columns.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/249_backfill_account_created_by_from_audit.sql">backend/migrations/249_backfill_account_created_by_from_audit.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/250_disable_claude_prompt_injection.sql">backend/migrations/250_disable_claude_prompt_injection.sql</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/251_group_force_openai_ultrafast.sql">backend/migrations/251_group_force_openai_ultrafast.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/251_seed_builtin_tls_fingerprint_profile.sql">backend/migrations/251_seed_builtin_tls_fingerprint_profile.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/252_cc_disguise_template_contract.sql">backend/migrations/252_cc_disguise_template_contract.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/253_account_cc_template_binding.sql">backend/migrations/253_account_cc_template_binding.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/254_ops_request_payloads.sql">backend/migrations/254_ops_request_payloads.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/255_vendor_canonical_email_identity.sql">backend/migrations/255_vendor_canonical_email_identity.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/256_enforce_single_vendor_account_owner.sql">backend/migrations/256_enforce_single_vendor_account_owner.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/257_vendor_self_service.sql">backend/migrations/257_vendor_self_service.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/258_add_zero_output_cost_rollups.sql">backend/migrations/258_add_zero_output_cost_rollups.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/259_add_zero_output_group_rollup_cost.sql">backend/migrations/259_add_zero_output_group_rollup_cost.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/260_backfill_zero_output_dashboard_rollups.sql">backend/migrations/260_backfill_zero_output_dashboard_rollups.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/261_reconcile_group_zero_output_population.sql">backend/migrations/261_reconcile_group_zero_output_population.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/263_seed_latest_cc_template.sql">backend/migrations/263_seed_latest_cc_template.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/264_align_reference_tls_profile.sql">backend/migrations/264_align_reference_tls_profile.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/265_add_usage_log_cache_creation_cost_breakdown.sql">backend/migrations/265_add_usage_log_cache_creation_cost_breakdown.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/266_add_usage_log_pricing_snapshot.sql">backend/migrations/266_add_usage_log_pricing_snapshot.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/267_proxy_health_ledger.sql">backend/migrations/267_proxy_health_ledger.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/268_proxy_health_recovery_successes.sql">backend/migrations/268_proxy_health_recovery_successes.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/269_account_stats_pricing_fields.sql">backend/migrations/269_account_stats_pricing_fields.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/270_onboarding_vendor_scope.sql">backend/migrations/270_onboarding_vendor_scope.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/271_vendor_account_pool_capabilities.sql">backend/migrations/271_vendor_account_pool_capabilities.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/272_vendor_consumer_bindings.sql">backend/migrations/272_vendor_consumer_bindings.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/273_add_usage_log_trace_id.sql">backend/migrations/273_add_usage_log_trace_id.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/274_add_batch_image_trace_id.sql">backend/migrations/274_add_batch_image_trace_id.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/275_add_usage_log_mr_correlation.sql">backend/migrations/275_add_usage_log_mr_correlation.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/276_add_batch_image_mr_correlation.sql">backend/migrations/276_add_batch_image_mr_correlation.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/277_add_usage_log_mr_indexes_notx.sql">backend/migrations/277_add_usage_log_mr_indexes_notx.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/278_create_persona_tables.sql">backend/migrations/278_create_persona_tables.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/279_persona_install_id_ledger.sql">backend/migrations/279_persona_install_id_ledger.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/280_persona_install_id_ledger_hardening.sql">backend/migrations/280_persona_install_id_ledger_hardening.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/281_persona_machines_add_ws_v2_enabled.sql">backend/migrations/281_persona_machines_add_ws_v2_enabled.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/284_create_codex_wire_events.sql">backend/migrations/284_create_codex_wire_events.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/285_create_codex_class_bundles.sql">backend/migrations/285_create_codex_class_bundles.sql</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/migrations/286_codex_class_bundles_content_digest.sql">backend/migrations/286_codex_class_bundles_content_digest.sql</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/config <span>2 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/config/config.go">backend/internal/config/config.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/config/config_test.go">backend/internal/config/config_test.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/handler <span>37 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/account_lifecycle_handler_recovered.go">backend/internal/handler/admin/account_lifecycle_handler_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/account_list_filters_recovered.go">backend/internal/handler/admin/account_list_filters_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/admin_metrics_recovered.go">backend/internal/handler/admin/admin_metrics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/alert_management_recovered.go">backend/internal/handler/admin/alert_management_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/business_models_recovered.go">backend/internal/handler/admin/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/business_types_recovered.go">backend/internal/handler/admin/business_types_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/dashboard_handler.go">backend/internal/handler/admin/dashboard_handler.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/dashboard_query_cache.go">backend/internal/handler/admin/dashboard_query_cache.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/dashboard_scope_recovered.go">backend/internal/handler/admin/dashboard_scope_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/dashboard_snapshot_v2_handler.go">backend/internal/handler/admin/dashboard_snapshot_v2_handler.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/host_metrics_handler.go">backend/internal/handler/admin/host_metrics_handler.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/model_alias_catalog_recovered.go">backend/internal/handler/admin/model_alias_catalog_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/ops_realtime_handler.go">backend/internal/handler/admin/ops_realtime_handler.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/vendor_handler_recovered.go">backend/internal/handler/admin/vendor_handler_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/admin/vendor_policy_read_recovered.go">backend/internal/handler/admin/vendor_policy_read_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/business_models_recovered.go">backend/internal/handler/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/business_reader_interfaces_recovered.go">backend/internal/handler/business_reader_interfaces_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/business_types_recovered.go">backend/internal/handler/business_types_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/dto/business_models_recovered.go">backend/internal/handler/dto/business_models_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/dto/mappers.go">backend/internal/handler/dto/mappers.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/dto/types.go">backend/internal/handler/dto/types.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/handler.go">backend/internal/handler/handler.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/openai_gateway_handler.go">backend/internal/handler/openai_gateway_handler.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/usage_handler.go">backend/internal/handler/usage_handler.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_alerts_recovered.go">backend/internal/handler/vendor_alerts_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_channel_catalog_recovered.go">backend/internal/handler/vendor_channel_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_consumer_handler.go">backend/internal/handler/vendor_consumer_handler.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_dashboard_recovered.go">backend/internal/handler/vendor_dashboard_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_error_detail_recovered.go">backend/internal/handler/vendor_error_detail_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_group_catalog_recovered.go">backend/internal/handler/vendor_group_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_lifecycle_recovered.go">backend/internal/handler/vendor_lifecycle_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_managed_catalog.go">backend/internal/handler/vendor_managed_catalog.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_metrics_recovered.go">backend/internal/handler/vendor_metrics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_portal_recovered.go">backend/internal/handler/vendor_portal_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_request_history_recovered.go">backend/internal/handler/vendor_request_history_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/vendor_search_recovered.go">backend/internal/handler/vendor_search_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/handler/wire.go">backend/internal/handler/wire.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/model <span>6 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/business_models_recovered.go">backend/internal/model/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/business_types_recovered.go">backend/internal/model/business_types_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/model_alias_catalog_recovered.go">backend/internal/model/model_alias_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/vendor_dashboard_recovered.go">backend/internal/model/vendor_dashboard_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/vendor_group_catalog_recovered.go">backend/internal/model/vendor_group_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/model/vendor_recovered.go">backend/internal/model/vendor_recovered.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/pkg <span>6 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/ctxkey/ctxkey.go">backend/internal/pkg/ctxkey/ctxkey.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/ctxkey/usage_trace.go">backend/internal/pkg/ctxkey/usage_trace.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/timezone/time_bounds_recovered.go">backend/internal/pkg/timezone/time_bounds_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/usagestats/business_models_recovered.go">backend/internal/pkg/usagestats/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/usagestats/dashboard_scope_recovered.go">backend/internal/pkg/usagestats/dashboard_scope_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/pkg/usagestats/usage_log_types.go">backend/internal/pkg/usagestats/usage_log_types.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/repository <span>39 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/account_lifecycle_analytics_recovered.go">backend/internal/repository/account_lifecycle_analytics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/account_list_filter_recovered.go">backend/internal/repository/account_list_filter_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/account_repo.go">backend/internal/repository/account_repo.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/admin_metrics_recovered.go">backend/internal/repository/admin_metrics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/alert_management_recovered.go">backend/internal/repository/alert_management_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/api_key_repo.go">backend/internal/repository/api_key_repo.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/business_models_recovered.go">backend/internal/repository/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/business_types_recovered.go">backend/internal/repository/business_types_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/dashboard_aggregation_repo.go">backend/internal/repository/dashboard_aggregation_repo.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/dashboard_scope_recovered.go">backend/internal/repository/dashboard_scope_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/dashboard_stats_scoped_recovered.go">backend/internal/repository/dashboard_stats_scoped_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/group_repo.go">backend/internal/repository/group_repo.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/migration_sql_lex.go">backend/internal/repository/migration_sql_lex.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/migrations_runner.go">backend/internal/repository/migrations_runner.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/model_alias_catalog_recovered.go">backend/internal/repository/model_alias_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/ops_capacity_health_recovered.go">backend/internal/repository/ops_capacity_health_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/ops_repo.go">backend/internal/repository/ops_repo.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/ops_repo_request_details.go">backend/internal/repository/ops_repo_request_details.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/pricing_snapshot_db_recovery_test.go">backend/internal/repository/pricing_snapshot_db_recovery_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_billing_predicates.go">backend/internal/repository/usage_log_billing_predicates.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_repo_dashboard.go">backend/internal/repository/usage_log_repo_dashboard.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_repo_insert.go">backend/internal/repository/usage_log_repo_insert.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_repo_query.go">backend/internal/repository/usage_log_repo_query.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_repo_stats.go">backend/internal/repository/usage_log_repo_stats.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/usage_log_repo_trend.go">backend/internal/repository/usage_log_repo_trend.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_audit_recovered.go">backend/internal/repository/vendor_audit_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_billing_reports_recovered.go">backend/internal/repository/vendor_billing_reports_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_consumer_binding_repo.go">backend/internal/repository/vendor_consumer_binding_repo.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_dashboard_recovered.go">backend/internal/repository/vendor_dashboard_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_group_catalog_recovered.go">backend/internal/repository/vendor_group_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_lifecycle_recovered.go">backend/internal/repository/vendor_lifecycle_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_managed_catalog.go">backend/internal/repository/vendor_managed_catalog.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_metrics_recovered.go">backend/internal/repository/vendor_metrics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_policy_read_recovered.go">backend/internal/repository/vendor_policy_read_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_request_list_recovered.go">backend/internal/repository/vendor_request_list_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_store_recovered.go">backend/internal/repository/vendor_store_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_store_recovery_test.go">backend/internal/repository/vendor_store_recovery_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/vendor_usage_recovered.go">backend/internal/repository/vendor_usage_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/repository/wire.go">backend/internal/repository/wire.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/securityaudit <span>1 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/securityaudit/business_types_recovered.go">backend/internal/securityaudit/business_types_recovered.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/server <span>5 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/server/middleware/client_request_id.go">backend/internal/server/middleware/client_request_id.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/server/middleware/vendor_auth_recovered.go">backend/internal/server/middleware/vendor_auth_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/server/router.go">backend/internal/server/router.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/server/routes/admin.go">backend/internal/server/routes/admin.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/server/routes/vendor_portal_recovered.go">backend/internal/server/routes/vendor_portal_recovered.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/service <span>62 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/account_lifecycle_service_recovered.go">backend/internal/service/account_lifecycle_service_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/account_lifecycle_summary_recovered.go">backend/internal/service/account_lifecycle_summary_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/admin_account_filters_recovered.go">backend/internal/service/admin_account_filters_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/admin_compliance.go">backend/internal/service/admin_compliance.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/admin_group.go">backend/internal/service/admin_group.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/admin_metrics_recovered.go">backend/internal/service/admin_metrics_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/admin_service.go">backend/internal/service/admin_service.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/alert_management_recovered.go">backend/internal/service/alert_management_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/billing_service.go">backend/internal/service/billing_service.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/billing_token_cost_request_test.go">backend/internal/service/billing_token_cost_request_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/business_models_recovered.go">backend/internal/service/business_models_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/business_reader_interfaces_recovered.go">backend/internal/service/business_reader_interfaces_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/business_types_recovered.go">backend/internal/service/business_types_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/channel.go">backend/internal/service/channel.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/claude52_pricing_test.go">backend/internal/service/claude52_pricing_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/dashboard_scope_recovered.go">backend/internal/service/dashboard_scope_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/gateway_service.go">backend/internal/service/gateway_service.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/gateway_usage_billing.go">backend/internal/service/gateway_usage_billing.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/gemini_messages_compat_service.go">backend/internal/service/gemini_messages_compat_service.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/group.go">backend/internal/service/group.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/host_metrics_service.go">backend/internal/service/host_metrics_service.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/model_alias_catalog_recovered.go">backend/internal/service/model_alias_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/model_context_limit_recovered.go">backend/internal/service/model_context_limit_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/model_pricing_resolver.go">backend/internal/service/model_pricing_resolver.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_gateway_chat_completions.go">backend/internal/service/openai_gateway_chat_completions.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_gateway_response_handling.go">backend/internal/service/openai_gateway_response_handling.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_gateway_service.go">backend/internal/service/openai_gateway_service.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_gateway_upstream_errors.go">backend/internal/service/openai_gateway_upstream_errors.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_gateway_usage.go">backend/internal/service/openai_gateway_usage.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/openai_responses_endpoint_support.go">backend/internal/service/openai_responses_endpoint_support.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_model_capacity_recovered.go">backend/internal/service/ops_model_capacity_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_models.go">backend/internal/service/ops_models.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_port.go">backend/internal/service/ops_port.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_repo_mock_test.go">backend/internal/service/ops_repo_mock_test.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_request_details.go">backend/internal/service/ops_request_details.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_request_payload.go">backend/internal/service/ops_request_payload.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/ops_service.go">backend/internal/service/ops_service.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/partial_usage.go">backend/internal/service/partial_usage.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/payment_order.go">backend/internal/service/payment_order.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/pricing_service.go">backend/internal/service/pricing_service.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/pricing_snapshot_recovered.go">backend/internal/service/pricing_snapshot_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/proxy.go">backend/internal/service/proxy.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/usage_correlation.go">backend/internal/service/usage_correlation.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/usage_log.go">backend/internal/service/usage_log.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_audit_recovered.go">backend/internal/service/vendor_audit_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_consumer_binding.go">backend/internal/service/vendor_consumer_binding.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_errors_recovered.go">backend/internal/service/vendor_errors_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_grants_recovered.go">backend/internal/service/vendor_grants_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_group_catalog_recovered.go">backend/internal/service/vendor_group_catalog_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_lifecycle_recovered.go">backend/internal/service/vendor_lifecycle_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_login_recovered.go">backend/internal/service/vendor_login_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_managed_catalog.go">backend/internal/service/vendor_managed_catalog.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_managed_catalog_test.go">backend/internal/service/vendor_managed_catalog_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_metrics_recovered.go">backend/internal/service/vendor_metrics_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_mutations_recovered.go">backend/internal/service/vendor_mutations_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_policy_read_recovered.go">backend/internal/service/vendor_policy_read_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_recovery_test.go">backend/internal/service/vendor_recovery_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_repository_recovered.go">backend/internal/service/vendor_repository_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_resource_mutation_context.go">backend/internal/service/vendor_resource_mutation_context.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_validation_recovered.go">backend/internal/service/vendor_validation_recovered.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/vendor_views_recovered.go">backend/internal/service/vendor_views_recovered.go</a></td>
+</tr>
+<tr><td>修改</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/service/wire.go">backend/internal/service/wire.go</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>backend/internal/web <span>230 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AccountLifecycleView-BGxF6Tzi.js">backend/internal/web/dist/assets/AccountLifecycleView-BGxF6Tzi.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AccountTestModal-oFT-ulRD.css">backend/internal/web/dist/assets/AccountTestModal-oFT-ulRD.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AccountsView-BtDu314U.js">backend/internal/web/dist/assets/AccountsView-BtDu314U.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AccountsView-Too3ck8h.css">backend/internal/web/dist/assets/AccountsView-Too3ck8h.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminAffiliateInvitesView-D9FaNwO4.js">backend/internal/web/dist/assets/AdminAffiliateInvitesView-D9FaNwO4.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminAffiliateRebatesView-8tEYp66t.js">backend/internal/web/dist/assets/AdminAffiliateRebatesView-8tEYp66t.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js">backend/internal/web/dist/assets/AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminAffiliateTransfersView-DdCRvmod.js">backend/internal/web/dist/assets/AdminAffiliateTransfersView-DdCRvmod.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminOrdersView-xMCDEqt7.js">backend/internal/web/dist/assets/AdminOrdersView-xMCDEqt7.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminPaymentDashboardView-dcOhRyGW.js">backend/internal/web/dist/assets/AdminPaymentDashboardView-dcOhRyGW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AdminPaymentPlansView-B4i-R3So.js">backend/internal/web/dist/assets/AdminPaymentPlansView-B4i-R3So.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AffiliateView-LwS98z8o.js">backend/internal/web/dist/assets/AffiliateView-LwS98z8o.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AirwallexPaymentView-CO2I9srv.js">backend/internal/web/dist/assets/AirwallexPaymentView-CO2I9srv.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AlertsView-C_CBPFi-.js">backend/internal/web/dist/assets/AlertsView-C_CBPFi-.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AnnouncementsView-CTsWEIai.js">backend/internal/web/dist/assets/AnnouncementsView-CTsWEIai.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AppHeader-DHV4A01J.css">backend/internal/web/dist/assets/AppHeader-DHV4A01J.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js">backend/internal/web/dist/assets/AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AuditLogView-CxiYsuE5.js">backend/internal/web/dist/assets/AuditLogView-CxiYsuE5.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AuthLayout-CSJjC--a.js">backend/internal/web/dist/assets/AuthLayout-CSJjC--a.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AuthLayout-Clh4yPGU.css">backend/internal/web/dist/assets/AuthLayout-Clh4yPGU.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/AvailableChannelsView-BV8UBo4C.js">backend/internal/web/dist/assets/AvailableChannelsView-BV8UBo4C.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/BatchImageGuideView-BCkAmjsw.js">backend/internal/web/dist/assets/BatchImageGuideView-BCkAmjsw.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/BatchImageGuideView-BcMrnBBF.css">backend/internal/web/dist/assets/BatchImageGuideView-BcMrnBBF.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js">backend/internal/web/dist/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/CCDisguiseView-inleOxCc.js">backend/internal/web/dist/assets/CCDisguiseView-inleOxCc.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/CaptchaChallenge-BmkiKxf7.css">backend/internal/web/dist/assets/CaptchaChallenge-BmkiKxf7.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/CaptchaChallenge.vue_vue_type_script_setup_true_lang-DcS2G7mJ.js">backend/internal/web/dist/assets/CaptchaChallenge.vue_vue_type_script_setup_true_lang-DcS2G7mJ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ChannelMonitorView-B1yn1wab.js">backend/internal/web/dist/assets/ChannelMonitorView-B1yn1wab.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ChannelStatusView-Bt_H-zH9.css">backend/internal/web/dist/assets/ChannelStatusView-Bt_H-zH9.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ChannelStatusView-joSpB-Rf.js">backend/internal/web/dist/assets/ChannelStatusView-joSpB-Rf.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ChannelsView-m8j6MDH_.css">backend/internal/web/dist/assets/ChannelsView-m8j6MDH_.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ChannelsView-shIqkZyb.js">backend/internal/web/dist/assets/ChannelsView-shIqkZyb.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js">backend/internal/web/dist/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/CustomPageView-DGgzjgJr.js">backend/internal/web/dist/assets/CustomPageView-DGgzjgJr.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/CustomPageView-DQr0o7Kj.css">backend/internal/web/dist/assets/CustomPageView-DQr0o7Kj.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DashboardView-Ck-b4V4U.js">backend/internal/web/dist/assets/DashboardView-Ck-b4V4U.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DashboardView-R5r2IGry.js">backend/internal/web/dist/assets/DashboardView-R5r2IGry.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DataTable-CubB2AM0.js">backend/internal/web/dist/assets/DataTable-CubB2AM0.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DataTable-lMaILmAq.css">backend/internal/web/dist/assets/DataTable-lMaILmAq.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DateRangePicker-BjHyxIR4.js">backend/internal/web/dist/assets/DateRangePicker-BjHyxIR4.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DateRangePicker-Dgrxy6md.css">backend/internal/web/dist/assets/DateRangePicker-Dgrxy6md.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DingTalkCallbackView-2-yiQGEP.css">backend/internal/web/dist/assets/DingTalkCallbackView-2-yiQGEP.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DingTalkCallbackView-DDLR4jEN.js">backend/internal/web/dist/assets/DingTalkCallbackView-DDLR4jEN.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/DingTalkEmailCompletionView-BarElzU5.js">backend/internal/web/dist/assets/DingTalkEmailCompletionView-BarElzU5.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/EditAccountModal.vue_vue_type_script_setup_true_lang-Bkw1Qu7o.js">backend/internal/web/dist/assets/EditAccountModal.vue_vue_type_script_setup_true_lang-Bkw1Qu7o.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/EmailVerifyView-BSb4ugax.css">backend/internal/web/dist/assets/EmailVerifyView-BSb4ugax.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/EmailVerifyView-BdjtjNvD.js">backend/internal/web/dist/assets/EmailVerifyView-BdjtjNvD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js">backend/internal/web/dist/assets/EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js">backend/internal/web/dist/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ForgotPasswordView-D5q6IfTR.css">backend/internal/web/dist/assets/ForgotPasswordView-D5q6IfTR.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ForgotPasswordView-QNr-Owef.js">backend/internal/web/dist/assets/ForgotPasswordView-QNr-Owef.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js">backend/internal/web/dist/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js">backend/internal/web/dist/assets/GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupOptionItem-DjYE2got.js">backend/internal/web/dist/assets/GroupOptionItem-DjYE2got.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupOptionItem-EDVK0Prz.css">backend/internal/web/dist/assets/GroupOptionItem-EDVK0Prz.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupSelector.vue_vue_type_script_setup_true_lang-CF1Kl0vI.js">backend/internal/web/dist/assets/GroupSelector.vue_vue_type_script_setup_true_lang-CF1Kl0vI.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupsView-Dhl7y8_s.js">backend/internal/web/dist/assets/GroupsView-Dhl7y8_s.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/GroupsView-Iph2G4D1.css">backend/internal/web/dist/assets/GroupsView-Iph2G4D1.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/HelpTooltip.vue_vue_type_script_setup_true_lang-CVzVpTJB.js">backend/internal/web/dist/assets/HelpTooltip.vue_vue_type_script_setup_true_lang-CVzVpTJB.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/HomeView-CqFeF4RF.js">backend/internal/web/dist/assets/HomeView-CqFeF4RF.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/HomeView-DVNEC1zP.css">backend/internal/web/dist/assets/HomeView-DVNEC1zP.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/HostMonitorView-CvlFBMfl.js">backend/internal/web/dist/assets/HostMonitorView-CvlFBMfl.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/KeyUsageView-DAEpzJ5A.js">backend/internal/web/dist/assets/KeyUsageView-DAEpzJ5A.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/KeyUsageView-Dv34r8yE.css">backend/internal/web/dist/assets/KeyUsageView-Dv34r8yE.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/KeysView-BGjW6JCR.js">backend/internal/web/dist/assets/KeysView-BGjW6JCR.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/KeysView.vue_vue_type_script_setup_true_lang-D7jnSOve.js">backend/internal/web/dist/assets/KeysView.vue_vue_type_script_setup_true_lang-D7jnSOve.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/KibanaView-B2TrZI77.js">backend/internal/web/dist/assets/KibanaView-B2TrZI77.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LegalDocumentView-5PiSa4b3.js">backend/internal/web/dist/assets/LegalDocumentView-5PiSa4b3.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LegalDocumentView-BL58_oK3.css">backend/internal/web/dist/assets/LegalDocumentView-BL58_oK3.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LifecycleDistributionChart.vue_vue_type_script_setup_true_lang-BWVxtNt2.js">backend/internal/web/dist/assets/LifecycleDistributionChart.vue_vue_type_script_setup_true_lang-BWVxtNt2.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LinuxDoCallbackView-CDkwAfMi.js">backend/internal/web/dist/assets/LinuxDoCallbackView-CDkwAfMi.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LinuxDoCallbackView-DQ7xRnW6.css">backend/internal/web/dist/assets/LinuxDoCallbackView-DQ7xRnW6.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoadingSpinner-DT-rtrW_.css">backend/internal/web/dist/assets/LoadingSpinner-DT-rtrW_.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoadingSpinner-QBNI-TwV.js">backend/internal/web/dist/assets/LoadingSpinner-QBNI-TwV.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LocaleSwitcher-D_RVO6EU.css">backend/internal/web/dist/assets/LocaleSwitcher-D_RVO6EU.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LogExportView-Dg6dDitP.js">backend/internal/web/dist/assets/LogExportView-Dg6dDitP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoginAgreementPrompt-DhEkaHwn.css">backend/internal/web/dist/assets/LoginAgreementPrompt-DhEkaHwn.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoginAgreementPrompt-DhZlSfwl.js">backend/internal/web/dist/assets/LoginAgreementPrompt-DhZlSfwl.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoginView-CjrVGeX8.js">backend/internal/web/dist/assets/LoginView-CjrVGeX8.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/LoginView-kZagw_j9.css">backend/internal/web/dist/assets/LoginView-kZagw_j9.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/MCPOAuthAuthorizeView-DHUDZWxq.js">backend/internal/web/dist/assets/MCPOAuthAuthorizeView-DHUDZWxq.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/MCPView-KeFpU2ig.js">backend/internal/web/dist/assets/MCPView-KeFpU2ig.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/MetricsView-Cn3V-WFi.css">backend/internal/web/dist/assets/MetricsView-Cn3V-WFi.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/MetricsView-ft9q_ONu.js">backend/internal/web/dist/assets/MetricsView-ft9q_ONu.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js">backend/internal/web/dist/assets/ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelMappingsView-Dx5roSaL.js">backend/internal/web/dist/assets/ModelMappingsView-Dx5roSaL.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelPlazaView-BdN34fya.css">backend/internal/web/dist/assets/ModelPlazaView-BdN34fya.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelPlazaView-COw0Z_oT.js">backend/internal/web/dist/assets/ModelPlazaView-COw0Z_oT.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelTagInput.vue_vue_type_script_setup_true_lang-DGc6XDgE.js">backend/internal/web/dist/assets/ModelTagInput.vue_vue_type_script_setup_true_lang-DGc6XDgE.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelWhitelistSelector-BR3Adxor.css">backend/internal/web/dist/assets/ModelWhitelistSelector-BR3Adxor.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModelWhitelistSelector.vue_vue_type_script_setup_true_lang-B6xo98H1.js">backend/internal/web/dist/assets/ModelWhitelistSelector.vue_vue_type_script_setup_true_lang-B6xo98H1.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModerationLogsView-CLuyyfvR.css">backend/internal/web/dist/assets/ModerationLogsView-CLuyyfvR.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ModerationLogsView-nbGpNEOe.js">backend/internal/web/dist/assets/ModerationLogsView-nbGpNEOe.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/NotFoundView-DZegVYEz.js">backend/internal/web/dist/assets/NotFoundView-DZegVYEz.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OAuthCallbackView-x4ExJYMe.js">backend/internal/web/dist/assets/OAuthCallbackView-x4ExJYMe.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OidcCallbackView-BItovivY.js">backend/internal/web/dist/assets/OidcCallbackView-BItovivY.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OidcCallbackView-Buxp4n1p.css">backend/internal/web/dist/assets/OidcCallbackView-Buxp4n1p.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OnboardingView-B3z4P4a-.css">backend/internal/web/dist/assets/OnboardingView-B3z4P4a-.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OnboardingView-DaoPb24K.js">backend/internal/web/dist/assets/OnboardingView-DaoPb24K.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsDashboard-ClTaEOfJ.js">backend/internal/web/dist/assets/OpsDashboard-ClTaEOfJ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsDashboard-SHdtFy3w.css">backend/internal/web/dist/assets/OpsDashboard-SHdtFy3w.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsErrorDetailModal.vue_vue_type_script_setup_true_lang-DaDPiBiC.js">backend/internal/web/dist/assets/OpsErrorDetailModal.vue_vue_type_script_setup_true_lang-DaDPiBiC.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsErrorLogTable.vue_vue_type_script_setup_true_lang-CgxPVfXw.js">backend/internal/web/dist/assets/OpsErrorLogTable.vue_vue_type_script_setup_true_lang-CgxPVfXw.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsRequestDetailModal.vue_vue_type_script_setup_true_lang-D8yZ6WJT.js">backend/internal/web/dist/assets/OpsRequestDetailModal.vue_vue_type_script_setup_true_lang-D8yZ6WJT.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsRequestLogsView-DOLkl5rP.js">backend/internal/web/dist/assets/OpsRequestLogsView-DOLkl5rP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OpsSystemLogTable.vue_vue_type_script_setup_true_lang-DLg-LDkY.js">backend/internal/web/dist/assets/OpsSystemLogTable.vue_vue_type_script_setup_true_lang-DLg-LDkY.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js">backend/internal/web/dist/assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js">backend/internal/web/dist/assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/Pagination-BEamfueH.css">backend/internal/web/dist/assets/Pagination-BEamfueH.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/Pagination-DZro0usr.js">backend/internal/web/dist/assets/Pagination-DZro0usr.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PaymentQRCodeView-B5tcWNNF.js">backend/internal/web/dist/assets/PaymentQRCodeView-B5tcWNNF.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PaymentResultView-DTKT3unD.js">backend/internal/web/dist/assets/PaymentResultView-DTKT3unD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PaymentView-_Ks36i-y.js">backend/internal/web/dist/assets/PaymentView-_Ks36i-y.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PendingOAuthCreateAccountForm-BCeYCja5.css">backend/internal/web/dist/assets/PendingOAuthCreateAccountForm-BCeYCja5.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PendingOAuthCreateAccountForm-DTvuKycm.js">backend/internal/web/dist/assets/PendingOAuthCreateAccountForm-DTvuKycm.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PersonaCatalogView-DrOqNQLs.js">backend/internal/web/dist/assets/PersonaCatalogView-DrOqNQLs.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PersonaMachinesView-VFCRlCLM.js">backend/internal/web/dist/assets/PersonaMachinesView-VFCRlCLM.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PlatformIcon.vue_vue_type_script_setup_true_lang-Drwz3clY.js">backend/internal/web/dist/assets/PlatformIcon.vue_vue_type_script_setup_true_lang-Drwz3clY.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PlatformTypeBadge.vue_vue_type_script_setup_true_lang-DEDjo3l4.js">backend/internal/web/dist/assets/PlatformTypeBadge.vue_vue_type_script_setup_true_lang-DEDjo3l4.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PluginsView-CoSf98iV.js">backend/internal/web/dist/assets/PluginsView-CoSf98iV.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PolicyTemplatesView-D-MxXeaR.js">backend/internal/web/dist/assets/PolicyTemplatesView-D-MxXeaR.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PricingEntryCard-B98KInrv.css">backend/internal/web/dist/assets/PricingEntryCard-B98KInrv.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PricingEntryCard-DvquOen9.js">backend/internal/web/dist/assets/PricingEntryCard-DvquOen9.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ProfileView-Cz_YbZFD.js">backend/internal/web/dist/assets/ProfileView-Cz_YbZFD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PromoCodesView-DDGm0m2Z.js">backend/internal/web/dist/assets/PromoCodesView-DDGm0m2Z.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/PromptAuditView-DTpWPQsB.js">backend/internal/web/dist/assets/PromptAuditView-DTpWPQsB.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ProxiesView-BeGMRWi6.js">backend/internal/web/dist/assets/ProxiesView-BeGMRWi6.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ProxySelector-B8C_W8xL.css">backend/internal/web/dist/assets/ProxySelector-B8C_W8xL.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ProxySelector-DAhM4F9S.js">backend/internal/web/dist/assets/ProxySelector-DAhM4F9S.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/QuickActions.vue_vue_type_script_setup_true_lang-D2pj9ltK.js">backend/internal/web/dist/assets/QuickActions.vue_vue_type_script_setup_true_lang-D2pj9ltK.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RedeemView-BbGVZMkV.js">backend/internal/web/dist/assets/RedeemView-BbGVZMkV.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RedeemView-BmaGg9Iu.js">backend/internal/web/dist/assets/RedeemView-BmaGg9Iu.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RedeemView-CtSNyhUK.css">backend/internal/web/dist/assets/RedeemView-CtSNyhUK.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ReferenceAccountCreationWizard-B8dpTgn1.css">backend/internal/web/dist/assets/ReferenceAccountCreationWizard-B8dpTgn1.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ReferenceAccountCreationWizard.vue_vue_type_script_setup_true_lang-D5_dwCA2.js">backend/internal/web/dist/assets/ReferenceAccountCreationWizard.vue_vue_type_script_setup_true_lang-D5_dwCA2.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RegisterView-0g6EU1Mb.js">backend/internal/web/dist/assets/RegisterView-0g6EU1Mb.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RegisterView-CdDwx5tt.css">backend/internal/web/dist/assets/RegisterView-CdDwx5tt.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ResetPasswordView-Bthzu-nm.css">backend/internal/web/dist/assets/ResetPasswordView-Bthzu-nm.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ResetPasswordView-C2XB62kQ.js">backend/internal/web/dist/assets/ResetPasswordView-C2XB62kQ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js">backend/internal/web/dist/assets/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/RiskControlView-DNUvj8U_.js">backend/internal/web/dist/assets/RiskControlView-DNUvj8U_.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SearchInput.vue_vue_type_script_setup_true_lang-BQJp3w9a.js">backend/internal/web/dist/assets/SearchInput.vue_vue_type_script_setup_true_lang-BQJp3w9a.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/Select-Cc9QzODT.js">backend/internal/web/dist/assets/Select-Cc9QzODT.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/Select-DADHAcg0.css">backend/internal/web/dist/assets/Select-DADHAcg0.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SettingsView-DbeNvPup.js">backend/internal/web/dist/assets/SettingsView-DbeNvPup.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SettingsView-DpA5zEXG.css">backend/internal/web/dist/assets/SettingsView-DpA5zEXG.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SetupWizardView-DnE1cpxP.js">backend/internal/web/dist/assets/SetupWizardView-DnE1cpxP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/StripePaymentView-CoYPeszi.js">backend/internal/web/dist/assets/StripePaymentView-CoYPeszi.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/StripePopupView-SizBXqIh.js">backend/internal/web/dist/assets/StripePopupView-SizBXqIh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SubscriptionsView-Bcwp8LbK.css">backend/internal/web/dist/assets/SubscriptionsView-Bcwp8LbK.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SubscriptionsView-CRCMND9d.js">backend/internal/web/dist/assets/SubscriptionsView-CRCMND9d.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/SubscriptionsView-DHFo5pTb.js">backend/internal/web/dist/assets/SubscriptionsView-DHFo5pTb.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/TLSProfilesTable.vue_vue_type_script_setup_true_lang-C-f2xGjq.js">backend/internal/web/dist/assets/TLSProfilesTable.vue_vue_type_script_setup_true_lang-C-f2xGjq.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/TLSProfilesView-_1Zb8LZl.js">backend/internal/web/dist/assets/TLSProfilesView-_1Zb8LZl.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/TablePageLayout-BSQRSMPC.css">backend/internal/web/dist/assets/TablePageLayout-BSQRSMPC.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/TablePageLayout-DlWhis0a.js">backend/internal/web/dist/assets/TablePageLayout-DlWhis0a.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/Toggle.vue_vue_type_script_setup_true_lang-DRFjkvw7.js">backend/internal/web/dist/assets/Toggle.vue_vue_type_script_setup_true_lang-DRFjkvw7.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js">backend/internal/web/dist/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsageFilterBar.vue_vue_type_script_setup_true_lang-b1rWxaIm.js">backend/internal/web/dist/assets/UsageFilterBar.vue_vue_type_script_setup_true_lang-b1rWxaIm.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsageProgressBar.vue_vue_type_script_setup_true_lang-BZUmWF5q.js">backend/internal/web/dist/assets/UsageProgressBar.vue_vue_type_script_setup_true_lang-BZUmWF5q.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsageView-DCux75ya.js">backend/internal/web/dist/assets/UsageView-DCux75ya.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsageView-v67NCpsP.js">backend/internal/web/dist/assets/UsageView-v67NCpsP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UserBalanceHistoryModal.vue_vue_type_script_setup_true_lang-B5vOoRjh.js">backend/internal/web/dist/assets/UserBalanceHistoryModal.vue_vue_type_script_setup_true_lang-B5vOoRjh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UserOrdersView-DyzCyIvy.js">backend/internal/web/dist/assets/UserOrdersView-DyzCyIvy.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsersView-C4nJBN8M.js">backend/internal/web/dist/assets/UsersView-C4nJBN8M.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/UsersView-MqRRHQdy.css">backend/internal/web/dist/assets/UsersView-MqRRHQdy.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/VendorDashboardView-BBnSydGa.js">backend/internal/web/dist/assets/VendorDashboardView-BBnSydGa.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/VendorDashboardView-DjIqfQcQ.css">backend/internal/web/dist/assets/VendorDashboardView-DjIqfQcQ.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/VendorLoginView-CS6Bq4zI.js">backend/internal/web/dist/assets/VendorLoginView-CS6Bq4zI.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/VendorLoginView-TkjYVf4a.css">backend/internal/web/dist/assets/VendorLoginView-TkjYVf4a.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/VendorsView-BhySo50N.js">backend/internal/web/dist/assets/VendorsView-BhySo50N.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/WechatCallbackView-BRJlNRB0.css">backend/internal/web/dist/assets/WechatCallbackView-BRJlNRB0.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/WechatCallbackView-CPXh7t_c.js">backend/internal/web/dist/assets/WechatCallbackView-CPXh7t_c.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/WechatPaymentCallbackView-DCK37Z4P.js">backend/internal/web/dist/assets/WechatPaymentCallbackView-DCK37Z4P.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/authError-Ch9RozGZ.js">backend/internal/web/dist/assets/authError-Ch9RozGZ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/ccDisguiseTemplate-DhnJRt0x.js">backend/internal/web/dist/assets/ccDisguiseTemplate-DhnJRt0x.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/channel-SyyoV7lJ.js">backend/internal/web/dist/assets/channel-SyyoV7lJ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/channelMonitorV2-D3K18h0F.js">backend/internal/web/dist/assets/channelMonitorV2-D3K18h0F.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/codexWire-CV26xcN0.js">backend/internal/web/dist/assets/codexWire-CV26xcN0.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/currency-DpW1WrYL.js">backend/internal/web/dist/assets/currency-DpW1WrYL.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/errorBadges-D1JwYEWI.js">backend/internal/web/dist/assets/errorBadges-D1JwYEWI.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/groups-BD01-wNu.js">backend/internal/web/dist/assets/groups-BD01-wNu.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/index-4WD4y6Ma.js">backend/internal/web/dist/assets/index-4WD4y6Ma.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/index-B7Jy69ZO.js">backend/internal/web/dist/assets/index-B7Jy69ZO.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/index-BBicuqUw.js">backend/internal/web/dist/assets/index-BBicuqUw.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/index-BTWvRt85.js">backend/internal/web/dist/assets/index-BTWvRt85.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/index-Rx2PaMz9.css">backend/internal/web/dist/assets/index-Rx2PaMz9.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/maskApiKey-ClKV8GuA.js">backend/internal/web/dist/assets/maskApiKey-ClKV8GuA.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/mcp-Wuzp_GoS.js">backend/internal/web/dist/assets/mcp-Wuzp_GoS.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/oauthAffiliate-CrlUwkd1.js">backend/internal/web/dist/assets/oauthAffiliate-CrlUwkd1.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/payment-8kxkFfNf.js">backend/internal/web/dist/assets/payment-8kxkFfNf.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/payment-Cn_Btamo.js">backend/internal/web/dist/assets/payment-Cn_Btamo.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/paymentFlow-cys_N5rS.js">backend/internal/web/dist/assets/paymentFlow-cys_N5rS.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/paymentUx-BjBNTsPX.js">backend/internal/web/dist/assets/paymentUx-BjBNTsPX.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/peak-rate-qZGUWdry.js">backend/internal/web/dist/assets/peak-rate-qZGUWdry.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/personaMachines-B3aegZxx.js">backend/internal/web/dist/assets/personaMachines-B3aegZxx.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/planType-B0bTruEO.js">backend/internal/web/dist/assets/planType-B0bTruEO.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/platformColors-Br0PjGGz.js">backend/internal/web/dist/assets/platformColors-Br0PjGGz.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/platforms-CfSp0oX1.js">backend/internal/web/dist/assets/platforms-CfSp0oX1.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/pricing-BBOTC-sZ.js">backend/internal/web/dist/assets/pricing-BBOTC-sZ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/providerConfig-BWfFz-Jk.js">backend/internal/web/dist/assets/providerConfig-BWfFz-Jk.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/proxyExpiry-sKasql0W.js">backend/internal/web/dist/assets/proxyExpiry-sKasql0W.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/proxyName-Dyhozo0O.js">backend/internal/web/dist/assets/proxyName-Dyhozo0O.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/rechargeBonus-BAzxu9fW.js">backend/internal/web/dist/assets/rechargeBonus-BAzxu9fW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/registrationEmailPolicy-BIuq-4e8.js">backend/internal/web/dist/assets/registrationEmailPolicy-BIuq-4e8.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/stableObjectKey-DullU5Fx.js">backend/internal/web/dist/assets/stableObjectKey-DullU5Fx.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/totp-DiAkU1v-.js">backend/internal/web/dist/assets/totp-DiAkU1v-.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/usage-BN25DJCt.js">backend/internal/web/dist/assets/usage-BN25DJCt.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/usageCosts-BmMZdH4W.js">backend/internal/web/dist/assets/usageCosts-BmMZdH4W.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/usagePricing-EFfMOfrW.js">backend/internal/web/dist/assets/usagePricing-EFfMOfrW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/useClipboard-BaJQEai9.js">backend/internal/web/dist/assets/useClipboard-BaJQEai9.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/usePersistedFilters-XSOzPsgw.js">backend/internal/web/dist/assets/usePersistedFilters-XSOzPsgw.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/usePersistedPageSize-x0WpaIWh.js">backend/internal/web/dist/assets/usePersistedPageSize-x0WpaIWh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/useStepUp-CqOyRyHO.js">backend/internal/web/dist/assets/useStepUp-CqOyRyHO.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/useTableSelection-Da3o4Gym.js">backend/internal/web/dist/assets/useTableSelection-Da3o4Gym.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/useTheme-1yewvvvG.js">backend/internal/web/dist/assets/useTheme-1yewvvvG.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/user-7rlhP_GR.js">backend/internal/web/dist/assets/user-7rlhP_GR.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-Cw294vuP.js">backend/internal/web/dist/assets/vendor-Cw294vuP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-chart-Epv1-fSD.js">backend/internal/web/dist/assets/vendor-chart-Epv1-fSD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-i18n-1r-cM2kS.js">backend/internal/web/dist/assets/vendor-i18n-1r-cM2kS.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-misc-CMkc2-zc.js">backend/internal/web/dist/assets/vendor-misc-CMkc2-zc.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-misc-DB0Q8XAf.css">backend/internal/web/dist/assets/vendor-misc-DB0Q8XAf.css</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-stripe-DSy-tJeT.js">backend/internal/web/dist/assets/vendor-stripe-DSy-tJeT.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-ui-lAs1tJ1P.js">backend/internal/web/dist/assets/vendor-ui-lAs1tJ1P.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/vendor-vue-mZacBF33.js">backend/internal/web/dist/assets/vendor-vue-mZacBF33.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/assets/wxpay-UHDvuORB.js">backend/internal/web/dist/assets/wxpay-UHDvuORB.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/index.html">backend/internal/web/dist/index.html</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/logo-mark.png">backend/internal/web/dist/logo-mark.png</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/logo.png">backend/internal/web/dist/logo.png</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/backend/internal/web/dist/logo.svg">backend/internal/web/dist/logo.svg</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>docs <span>1 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/docs/recovery/vendor-catalog-checks.json">docs/recovery/vendor-catalog-checks.json</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>recovered-business-types <span>36 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/README.md">recovered-business-types/README.md</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/go.mod">recovered-business-types/go.mod</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/config/layout.json">recovered-business-types/internal/config/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/config/layout_test.go">recovered-business-types/internal/config/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/config/types.go">recovered-business-types/internal/config/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/domain/layout.json">recovered-business-types/internal/domain/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/domain/layout_test.go">recovered-business-types/internal/domain/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/domain/types.go">recovered-business-types/internal/domain/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/admin/layout.json">recovered-business-types/internal/handler/admin/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/admin/layout_test.go">recovered-business-types/internal/handler/admin/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/admin/types.go">recovered-business-types/internal/handler/admin/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/dto/layout.json">recovered-business-types/internal/handler/dto/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/dto/layout_test.go">recovered-business-types/internal/handler/dto/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/dto/types.go">recovered-business-types/internal/handler/dto/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/layout.json">recovered-business-types/internal/handler/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/layout_test.go">recovered-business-types/internal/handler/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/handler/types.go">recovered-business-types/internal/handler/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/model/layout.json">recovered-business-types/internal/model/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/model/layout_test.go">recovered-business-types/internal/model/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/model/types.go">recovered-business-types/internal/model/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/payment/layout.json">recovered-business-types/internal/payment/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/payment/layout_test.go">recovered-business-types/internal/payment/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/payment/types.go">recovered-business-types/internal/payment/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/usagestats/layout.json">recovered-business-types/internal/pkg/usagestats/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/usagestats/layout_test.go">recovered-business-types/internal/pkg/usagestats/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/usagestats/types.go">recovered-business-types/internal/pkg/usagestats/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/xai/layout.json">recovered-business-types/internal/pkg/xai/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/xai/layout_test.go">recovered-business-types/internal/pkg/xai/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/pkg/xai/types.go">recovered-business-types/internal/pkg/xai/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/repository/layout.json">recovered-business-types/internal/repository/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/repository/layout_test.go">recovered-business-types/internal/repository/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/repository/types.go">recovered-business-types/internal/repository/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/service/layout.json">recovered-business-types/internal/service/layout.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/service/layout_test.go">recovered-business-types/internal/service/layout_test.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/internal/service/types.go">recovered-business-types/internal/service/types.go</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-business-types/%E7%B1%BB%E5%9E%8B%E6%B8%85%E5%8D%95.json">recovered-business-types/类型清单.json</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>recovered-ui <span>61 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/README.md">recovered-ui/README.md</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/build.py">recovered-ui/build.py</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/check-es-modules.cjs">recovered-ui/check-es-modules.cjs</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/manifest.json">recovered-ui/manifest.json</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/AccountLifecycleView-BGxF6Tzi.js">recovered-ui/modules/AccountLifecycleView-BGxF6Tzi.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/AdminPaymentDashboardView-dcOhRyGW.js">recovered-ui/modules/AdminPaymentDashboardView-dcOhRyGW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/AdminPaymentPlansView-B4i-R3So.js">recovered-ui/modules/AdminPaymentPlansView-B4i-R3So.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/AffiliateView-LwS98z8o.js">recovered-ui/modules/AffiliateView-LwS98z8o.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/AnnouncementsView-CTsWEIai.js">recovered-ui/modules/AnnouncementsView-CTsWEIai.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/CustomPageView-DGgzjgJr.js">recovered-ui/modules/CustomPageView-DGgzjgJr.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/DashboardView-Ck-b4V4U.js">recovered-ui/modules/DashboardView-Ck-b4V4U.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/DashboardView-R5r2IGry.js">recovered-ui/modules/DashboardView-R5r2IGry.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/GroupsView-Dhl7y8_s.js">recovered-ui/modules/GroupsView-Dhl7y8_s.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/KeyUsageView-DAEpzJ5A.js">recovered-ui/modules/KeyUsageView-DAEpzJ5A.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js">recovered-ui/modules/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js">recovered-ui/modules/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/PaymentQRCodeView-B5tcWNNF.js">recovered-ui/modules/PaymentQRCodeView-B5tcWNNF.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/PaymentResultView-DTKT3unD.js">recovered-ui/modules/PaymentResultView-DTKT3unD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/PaymentView-_Ks36i-y.js">recovered-ui/modules/PaymentView-_Ks36i-y.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/PricingEntryCard-DvquOen9.js">recovered-ui/modules/PricingEntryCard-DvquOen9.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/ProfileView-Cz_YbZFD.js">recovered-ui/modules/ProfileView-Cz_YbZFD.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/PromoCodesView-DDGm0m2Z.js">recovered-ui/modules/PromoCodesView-DDGm0m2Z.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/RedeemView-BbGVZMkV.js">recovered-ui/modules/RedeemView-BbGVZMkV.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/RedeemView-BmaGg9Iu.js">recovered-ui/modules/RedeemView-BmaGg9Iu.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js">recovered-ui/modules/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/SearchInput.vue_vue_type_script_setup_true_lang-BQJp3w9a.js">recovered-ui/modules/SearchInput.vue_vue_type_script_setup_true_lang-BQJp3w9a.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/Select-Cc9QzODT.js">recovered-ui/modules/Select-Cc9QzODT.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/StripePaymentView-CoYPeszi.js">recovered-ui/modules/StripePaymentView-CoYPeszi.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/StripePopupView-SizBXqIh.js">recovered-ui/modules/StripePopupView-SizBXqIh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/SubscriptionsView-CRCMND9d.js">recovered-ui/modules/SubscriptionsView-CRCMND9d.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/SubscriptionsView-DHFo5pTb.js">recovered-ui/modules/SubscriptionsView-DHFo5pTb.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/TablePageLayout-DlWhis0a.js">recovered-ui/modules/TablePageLayout-DlWhis0a.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js">recovered-ui/modules/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UsageFilterBar.vue_vue_type_script_setup_true_lang-b1rWxaIm.js">recovered-ui/modules/UsageFilterBar.vue_vue_type_script_setup_true_lang-b1rWxaIm.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UsageProgressBar.vue_vue_type_script_setup_true_lang-BZUmWF5q.js">recovered-ui/modules/UsageProgressBar.vue_vue_type_script_setup_true_lang-BZUmWF5q.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UsageView-DCux75ya.js">recovered-ui/modules/UsageView-DCux75ya.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UsageView-v67NCpsP.js">recovered-ui/modules/UsageView-v67NCpsP.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UserBalanceHistoryModal.vue_vue_type_script_setup_true_lang-B5vOoRjh.js">recovered-ui/modules/UserBalanceHistoryModal.vue_vue_type_script_setup_true_lang-B5vOoRjh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UserOrdersView-DyzCyIvy.js">recovered-ui/modules/UserOrdersView-DyzCyIvy.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/UsersView-C4nJBN8M.js">recovered-ui/modules/UsersView-C4nJBN8M.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/VendorDashboardView-BBnSydGa.js">recovered-ui/modules/VendorDashboardView-BBnSydGa.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/VendorsView-BhySo50N.js">recovered-ui/modules/VendorsView-BhySo50N.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/WechatPaymentCallbackView-DCK37Z4P.js">recovered-ui/modules/WechatPaymentCallbackView-DCK37Z4P.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/currency-DpW1WrYL.js">recovered-ui/modules/currency-DpW1WrYL.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/payment-8kxkFfNf.js">recovered-ui/modules/payment-8kxkFfNf.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/payment-Cn_Btamo.js">recovered-ui/modules/payment-Cn_Btamo.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/paymentFlow-cys_N5rS.js">recovered-ui/modules/paymentFlow-cys_N5rS.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/paymentUx-BjBNTsPX.js">recovered-ui/modules/paymentUx-BjBNTsPX.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/peak-rate-qZGUWdry.js">recovered-ui/modules/peak-rate-qZGUWdry.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/planType-B0bTruEO.js">recovered-ui/modules/planType-B0bTruEO.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/pricing-BBOTC-sZ.js">recovered-ui/modules/pricing-BBOTC-sZ.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/rechargeBonus-BAzxu9fW.js">recovered-ui/modules/rechargeBonus-BAzxu9fW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/stableObjectKey-DullU5Fx.js">recovered-ui/modules/stableObjectKey-DullU5Fx.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/usage-BN25DJCt.js">recovered-ui/modules/usage-BN25DJCt.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/usageCosts-BmMZdH4W.js">recovered-ui/modules/usageCosts-BmMZdH4W.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/usagePricing-EFfMOfrW.js">recovered-ui/modules/usagePricing-EFfMOfrW.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/usePersistedFilters-XSOzPsgw.js">recovered-ui/modules/usePersistedFilters-XSOzPsgw.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/usePersistedPageSize-x0WpaIWh.js">recovered-ui/modules/usePersistedPageSize-x0WpaIWh.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/useTableSelection-Da3o4Gym.js">recovered-ui/modules/useTableSelection-Da3o4Gym.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/modules/useTheme-1yewvvvG.js">recovered-ui/modules/useTheme-1yewvvvG.js</a></td>
+</tr>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/recovered-ui/original-modules.tar.gz">recovered-ui/original-modules.tar.gz</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>恢复说明.md <span>1 个文件</span>
+</summary><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">状态</th><th scope="col">文件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>新增</td><td><a href="https://github.com/Tokha233/sub2api/blob/3cdd6ba51837cf1a2780df978bc68a70dc06c77d/%E6%81%A2%E5%A4%8D%E8%AF%B4%E6%98%8E.md">恢复说明.md</a></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+</section>
+</main>
+</body>
+</html>
