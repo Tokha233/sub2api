@@ -1,0 +1,240 @@
+{
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r887-model-distribution",
+  "source_commit": "d4cceb50b4a599b379c7feb541a0b052bebb6500",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "7bf34246b4b6181c0e7c9082f9d9190c597a8b1da78199f12e0e6101c889f5b6",
+  "compiled_linux_sha256": "d3b1d39b1b71d6f9509d8a8453fa6841f29507ee78f3ec16e57fce92d541b0eb",
+  "evidence": "model-distribution-results.json.gz",
+  "evidence_sha256": "0eb0d660a5a6971f8c18b9dbd01e47e2021cc57987c4212f3dd36f6d72b99fdb",
+  "runtime_routes": {
+    "present_in_both": 887,
+    "shared_same_handler_name": 810,
+    "only_deployed": 110,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "editable_modules": 84,
+  "linked_modules": 177,
+  "vue_entries": 29,
+  "typescript_entries": 17,
+  "embedded_assets": 230,
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0",
+      "bytes": 70
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce",
+      "bytes": 267
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+      "bytes": 4981
+    },
+    "Pagination-BEamfueH.css": {
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+      "bytes": 662
+    },
+    "index-Rx2PaMz9.css": {
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e",
+      "bytes": 294582
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc",
+      "bytes": 200
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c",
+      "bytes": 228
+    }
+  },
+  "paired_runs": 2,
+  "ledger_requests_per_process": 74,
+  "requests_across_paired_runs": 296,
+  "http_statuses_per_process": {
+    "200": 59,
+    "400": 6,
+    "403": 9
+  },
+  "browser_states_per_process": 28,
+  "browser_compared_states": [
+    "member-tokens",
+    "member-cost",
+    "requested-models",
+    "requested-details",
+    "upstream-models",
+    "upstream-details",
+    "mapping-models",
+    "mapping-details",
+    "ranking-top-one",
+    "rank-click",
+    "missing-inclusive-total",
+    "inclusive-only-other",
+    "threshold-1e-06",
+    "threshold-1.1e-06",
+    "username-label",
+    "rank-loading",
+    "rank-error",
+    "rank-empty",
+    "model-partial",
+    "detail-True-True",
+    "detail-False-True",
+    "detail-True-False",
+    "detail-False-False",
+    "detail-fallback",
+    "detail-empty",
+    "detail-loading",
+    "dashboard",
+    "dashboard-detail"
+  ],
+  "assets_verified_per_process": 89,
+  "changed_requested_assets": [
+    "/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+    "/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js",
+    "/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js",
+    "/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js",
+    "/assets/GroupOptionItem-DjYE2got.js",
+    "/assets/LoadingSpinner-QBNI-TwV.js",
+    "/assets/ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js",
+    "/assets/Pagination-DZro0usr.js",
+    "/assets/RedeemView-BbGVZMkV.js",
+    "/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js",
+    "/assets/UsageView-v67NCpsP.js",
+    "/assets/groups-BD01-wNu.js",
+    "/assets/platformColors-Br0PjGGz.js",
+    "/assets/usage-BN25DJCt.js",
+    "/assets/usageCosts-BmMZdH4W.js",
+    "/assets/usePersistedPageSize-x0WpaIWh.js",
+    "/assets/useTableSelection-Da3o4Gym.js",
+    "/assets/useTheme-1yewvvvG.js"
+  ],
+  "synthetic_ledger_rows": 8,
+  "vitest_tests": 36,
+  "ranking_top_one": {
+    "end_date": "2026-12-03",
+    "ranking": [
+      {
+        "user_id": 3,
+        "email": "chart-peer@example.test",
+        "username": "",
+        "actual_cost": 7,
+        "actual_cost_including_zero_output": 9,
+        "requests": 3,
+        "tokens": 77
+      }
+    ],
+    "start_date": "2026-12-03",
+    "total_actual_cost": 13,
+    "total_actual_cost_including_zero_output": 24,
+    "total_requests": 8,
+    "total_tokens": 158
+  },
+  "requested_alpha_details": {
+    "span": "6",
+    "params": {
+      "start_date": [
+        "2026-12-02T12:00:00"
+      ],
+      "end_date": [
+        "2026-12-03T12:00:00"
+      ],
+      "timezone": [
+        "UTC"
+      ],
+      "model": [
+        "alpha"
+      ],
+      "model_source": [
+        "requested"
+      ]
+    },
+    "rows": [
+      [
+        "chart-peer@example.test",
+        "1",
+        "33",
+        "$6.00\nIncluding zero-output requests $6.00",
+        "$4.00\nIncluding zero-output requests $4.00",
+        "$12.00\nIncluding zero-output requests $12.00"
+      ],
+      [
+        "chart-member@example.test",
+        "2",
+        "23",
+        "$3.00\nIncluding zero-output requests $8.00",
+        "$3.00\nIncluding zero-output requests $11.00",
+        "$6.00\nIncluding zero-output requests $16.00"
+      ]
+    ]
+  },
+  "dashboard_details": {
+    "span": "5",
+    "params": {
+      "start_date": [
+        "2026-12-02T12:00:00"
+      ],
+      "end_date": [
+        "2026-12-03T12:00:00"
+      ],
+      "model": [
+        "alpha"
+      ],
+      "model_source": [
+        "requested"
+      ],
+      "timezone": [
+        "UTC"
+      ]
+    },
+    "rows": [
+      [
+        "chart-peer@example.test",
+        "1",
+        "33",
+        "$4.00\nIncluding zero-output requests $4.00",
+        "$12.00\nIncluding zero-output requests $12.00"
+      ],
+      [
+        "chart-member@example.test",
+        "2",
+        "23",
+        "$3.00\nIncluding zero-output requests $11.00",
+        "$6.00\nIncluding zero-output requests $16.00"
+      ]
+    ]
+  },
+  "top_one_tooltips": [
+    [
+      [
+        "#1 chart-peer@example.test - Excluding zero-output requests: $7.00 (53.8%)",
+        "Including zero-output requests: $9.00 (37.5%)"
+      ],
+      [
+        "Others - Excluding zero-output requests: $6.00 (46.2%)",
+        "Including zero-output requests: $15.00 (62.5%)"
+      ]
+    ]
+  ],
+  "native_frontend_build": {
+    "pnpm": "9.15.9",
+    "command": "pnpm run build",
+    "offline": true,
+    "i18n_tests": 3,
+    "vue_typecheck": true,
+    "vite_transformed_modules": 1101
+  }
+}
