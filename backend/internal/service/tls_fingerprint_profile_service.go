@@ -3,10 +3,12 @@ package service
 import (
 	"context"
 	"math/rand/v2"
+	"strconv"
 	"sync"
 	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/model"
+	infraerrors "github.com/Wei-Shaw/sub2api/internal/pkg/errors"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/logger"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/tlsfingerprint"
 )
@@ -18,6 +20,11 @@ type TLSFingerprintProfileRepository interface {
 	Create(ctx context.Context, profile *model.TLSFingerprintProfile) (*model.TLSFingerprintProfile, error)
 	Update(ctx context.Context, profile *model.TLSFingerprintProfile) (*model.TLSFingerprintProfile, error)
 	Delete(ctx context.Context, id int64) error
+	Clone(ctx context.Context, id int64, name string) (*model.TLSFingerprintProfile, error)
+	SetDefault(ctx context.Context, id int64) (*model.TLSFingerprintProfile, error)
+	ClearDefault(ctx context.Context) error
+	CountReferences(ctx context.Context, id int64) (int, error)
+	ReferenceCounts(ctx context.Context) (map[int64]int, error)
 }
 
 // TLSFingerprintProfileCache 定义 TLS 指纹模板的缓存接口
@@ -71,14 +78,34 @@ func NewTLSFingerprintProfileService(
 
 // --- CRUD ---
 
-// List 获取所有模板
+// List 获取所有模板（附带账号引用计数）
 func (s *TLSFingerprintProfileService) List(ctx context.Context) ([]*model.TLSFingerprintProfile, error) {
-	return s.repo.List(ctx)
+	profiles, err := s.repo.List(ctx)
+	if err != nil {
+		return nil, err
+	}
+	counts, err := s.repo.ReferenceCounts(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for _, p := range profiles {
+		p.RefCount = counts[p.ID]
+	}
+	return profiles, nil
 }
 
-// GetByID 根据 ID 获取模板
+// GetByID 根据 ID 获取模板（附带账号引用计数）
 func (s *TLSFingerprintProfileService) GetByID(ctx context.Context, id int64) (*model.TLSFingerprintProfile, error) {
-	return s.repo.GetByID(ctx, id)
+	profile, err := s.repo.GetByID(ctx, id)
+	if err != nil || profile == nil {
+		return profile, err
+	}
+	count, err := s.repo.CountReferences(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	profile.RefCount = count
+	return profile, nil
 }
 
 // Create 创建模板
@@ -86,6 +113,10 @@ func (s *TLSFingerprintProfileService) Create(ctx context.Context, profile *mode
 	if err := profile.Validate(); err != nil {
 		return nil, err
 	}
+
+	profile.IsBuiltin = false
+	profile.IsDefault = false
+	profile.JA3 = tlsfingerprint.JA3Hash(profile.ToTLSProfile())
 
 	created, err := s.repo.Create(ctx, profile)
 	if err != nil {
@@ -105,6 +136,8 @@ func (s *TLSFingerprintProfileService) Update(ctx context.Context, profile *mode
 		return nil, err
 	}
 
+	profile.JA3 = tlsfingerprint.JA3Hash(profile.ToTLSProfile())
+
 	updated, err := s.repo.Update(ctx, profile)
 	if err != nil {
 		return nil, err
@@ -117,8 +150,74 @@ func (s *TLSFingerprintProfileService) Update(ctx context.Context, profile *mode
 	return updated, nil
 }
 
-// Delete 删除模板
+// Clone 复制模板，名称追加 " Copy" 后缀
+func (s *TLSFingerprintProfileService) Clone(ctx context.Context, id int64) (*model.TLSFingerprintProfile, error) {
+	src, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if src == nil {
+		return nil, tlsProfileNotFoundError()
+	}
+
+	clone := *src
+	clone.ID = 0
+	clone.Name = src.Name + " Copy"
+	clone.IsBuiltin = false
+	clone.IsDefault = false
+	clone.JA3 = tlsfingerprint.JA3Hash(clone.ToTLSProfile())
+
+	created, err := s.repo.Create(ctx, &clone)
+	if err != nil {
+		return nil, err
+	}
+
+	refreshCtx, cancel := s.newCacheRefreshContext()
+	defer cancel()
+	s.invalidateAndNotify(refreshCtx)
+
+	return created, nil
+}
+
+// SetDefault 将模板设为全局默认模板
+func (s *TLSFingerprintProfileService) SetDefault(ctx context.Context, id int64) (*model.TLSFingerprintProfile, error) {
+	updated, err := s.repo.SetDefault(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if updated == nil {
+		return nil, tlsProfileNotFoundError()
+	}
+
+	refreshCtx, cancel := s.newCacheRefreshContext()
+	defer cancel()
+	s.invalidateAndNotify(refreshCtx)
+
+	return updated, nil
+}
+
+// Delete 删除模板。内置模板或仍被账号引用的模板不可删除。
 func (s *TLSFingerprintProfileService) Delete(ctx context.Context, id int64) error {
+	profile, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		return err
+	}
+	if profile == nil {
+		return tlsProfileNotFoundError()
+	}
+	if profile.IsBuiltin {
+		return infraerrors.Conflict("cannot_delete_builtin", "Built-in TLS profiles cannot be deleted")
+	}
+
+	count, err := s.repo.CountReferences(ctx, id)
+	if err != nil {
+		return err
+	}
+	if count > 0 {
+		return infraerrors.Conflict("profile_in_use", "TLS profile is in use").
+			WithMetadata(map[string]string{"count": strconv.Itoa(count)})
+	}
+
 	if err := s.repo.Delete(ctx, id); err != nil {
 		return err
 	}
@@ -128,6 +227,11 @@ func (s *TLSFingerprintProfileService) Delete(ctx context.Context, id int64) err
 	s.invalidateAndNotify(refreshCtx)
 
 	return nil
+}
+
+// tlsProfileNotFoundError 构造 TLS 模板不存在错误
+func tlsProfileNotFoundError() error {
+	return infraerrors.NotFound("tls_profile_not_found", "TLS profile not found")
 }
 
 // --- 热路径：运行时 Profile 查找 ---

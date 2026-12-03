@@ -61,6 +61,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/grok/accounts/:id/quota", h.QueryVendorGrokQuota)
 	private.GET("/cn-providers/accounts/:id/quota", h.QueryVendorCNQuota)
 	private.GET("/cn-providers/accounts/:id/balance", h.QueryVendorCNBalance)
+	private.GET("/tls-profiles", h.GetTLSProfiles)
 	private.GET("/managed-accounts", h.ListManagedAccounts)
 	private.GET("/managed-proxies", h.ListManagedProxies)
 	private.GET("/proxies", h.GetProxies)

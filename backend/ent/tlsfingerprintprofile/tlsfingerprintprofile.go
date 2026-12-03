@@ -21,6 +21,12 @@ const (
 	FieldName = "name"
 	// FieldDescription holds the string denoting the description field in the database.
 	FieldDescription = "description"
+	// FieldIsBuiltin holds the string denoting the is_builtin field in the database.
+	FieldIsBuiltin = "is_builtin"
+	// FieldIsDefault holds the string denoting the is_default field in the database.
+	FieldIsDefault = "is_default"
+	// FieldJa3 holds the string denoting the ja3 field in the database.
+	FieldJa3 = "ja3"
 	// FieldEnableGrease holds the string denoting the enable_grease field in the database.
 	FieldEnableGrease = "enable_grease"
 	// FieldCipherSuites holds the string denoting the cipher_suites field in the database.
@@ -52,6 +58,9 @@ var Columns = []string{
 	FieldUpdatedAt,
 	FieldName,
 	FieldDescription,
+	FieldIsBuiltin,
+	FieldIsDefault,
+	FieldJa3,
 	FieldEnableGrease,
 	FieldCipherSuites,
 	FieldCurves,
@@ -83,6 +92,14 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// NameValidator is a validator for the "name" field. It is called by the builders before save.
 	NameValidator func(string) error
+	// DefaultIsBuiltin holds the default value on creation for the "is_builtin" field.
+	DefaultIsBuiltin bool
+	// DefaultIsDefault holds the default value on creation for the "is_default" field.
+	DefaultIsDefault bool
+	// DefaultJa3 holds the default value on creation for the "ja3" field.
+	DefaultJa3 string
+	// Ja3Validator is a validator for the "ja3" field. It is called by the builders before save.
+	Ja3Validator func(string) error
 	// DefaultEnableGrease holds the default value on creation for the "enable_grease" field.
 	DefaultEnableGrease bool
 )
@@ -113,6 +130,21 @@ func ByName(opts ...sql.OrderTermOption) OrderOption {
 // ByDescription orders the results by the description field.
 func ByDescription(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldDescription, opts...).ToFunc()
+}
+
+// ByIsBuiltin orders the results by the is_builtin field.
+func ByIsBuiltin(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldIsBuiltin, opts...).ToFunc()
+}
+
+// ByIsDefault orders the results by the is_default field.
+func ByIsDefault(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldIsDefault, opts...).ToFunc()
+}
+
+// ByJa3 orders the results by the ja3 field.
+func ByJa3(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldJa3, opts...).ToFunc()
 }
 
 // ByEnableGrease orders the results by the enable_grease field.

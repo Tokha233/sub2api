@@ -1959,8 +1959,22 @@ func init() {
 			return nil
 		}
 	}()
+	// tlsfingerprintprofileDescIsBuiltin is the schema descriptor for is_builtin field.
+	tlsfingerprintprofileDescIsBuiltin := tlsfingerprintprofileFields[2].Descriptor()
+	// tlsfingerprintprofile.DefaultIsBuiltin holds the default value on creation for the is_builtin field.
+	tlsfingerprintprofile.DefaultIsBuiltin = tlsfingerprintprofileDescIsBuiltin.Default.(bool)
+	// tlsfingerprintprofileDescIsDefault is the schema descriptor for is_default field.
+	tlsfingerprintprofileDescIsDefault := tlsfingerprintprofileFields[3].Descriptor()
+	// tlsfingerprintprofile.DefaultIsDefault holds the default value on creation for the is_default field.
+	tlsfingerprintprofile.DefaultIsDefault = tlsfingerprintprofileDescIsDefault.Default.(bool)
+	// tlsfingerprintprofileDescJa3 is the schema descriptor for ja3 field.
+	tlsfingerprintprofileDescJa3 := tlsfingerprintprofileFields[4].Descriptor()
+	// tlsfingerprintprofile.DefaultJa3 holds the default value on creation for the ja3 field.
+	tlsfingerprintprofile.DefaultJa3 = tlsfingerprintprofileDescJa3.Default.(string)
+	// tlsfingerprintprofile.Ja3Validator is a validator for the "ja3" field. It is called by the builders before save.
+	tlsfingerprintprofile.Ja3Validator = tlsfingerprintprofileDescJa3.Validators[0].(func(string) error)
 	// tlsfingerprintprofileDescEnableGrease is the schema descriptor for enable_grease field.
-	tlsfingerprintprofileDescEnableGrease := tlsfingerprintprofileFields[2].Descriptor()
+	tlsfingerprintprofileDescEnableGrease := tlsfingerprintprofileFields[5].Descriptor()
 	// tlsfingerprintprofile.DefaultEnableGrease holds the default value on creation for the enable_grease field.
 	tlsfingerprintprofile.DefaultEnableGrease = tlsfingerprintprofileDescEnableGrease.Default.(bool)
 	usagecleanuptaskMixin := schema.UsageCleanupTask{}.Mixin()

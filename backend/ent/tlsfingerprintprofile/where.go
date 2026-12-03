@@ -74,6 +74,21 @@ func Description(v string) predicate.TLSFingerprintProfile {
 	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldDescription, v))
 }
 
+// IsBuiltin applies equality check predicate on the "is_builtin" field. It's identical to IsBuiltinEQ.
+func IsBuiltin(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldIsBuiltin, v))
+}
+
+// IsDefault applies equality check predicate on the "is_default" field. It's identical to IsDefaultEQ.
+func IsDefault(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldIsDefault, v))
+}
+
+// Ja3 applies equality check predicate on the "ja3" field. It's identical to Ja3EQ.
+func Ja3(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldJa3, v))
+}
+
 // EnableGrease applies equality check predicate on the "enable_grease" field. It's identical to EnableGreaseEQ.
 func EnableGrease(v bool) predicate.TLSFingerprintProfile {
 	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldEnableGrease, v))
@@ -297,6 +312,91 @@ func DescriptionEqualFold(v string) predicate.TLSFingerprintProfile {
 // DescriptionContainsFold applies the ContainsFold predicate on the "description" field.
 func DescriptionContainsFold(v string) predicate.TLSFingerprintProfile {
 	return predicate.TLSFingerprintProfile(sql.FieldContainsFold(FieldDescription, v))
+}
+
+// IsBuiltinEQ applies the EQ predicate on the "is_builtin" field.
+func IsBuiltinEQ(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldIsBuiltin, v))
+}
+
+// IsBuiltinNEQ applies the NEQ predicate on the "is_builtin" field.
+func IsBuiltinNEQ(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldNEQ(FieldIsBuiltin, v))
+}
+
+// IsDefaultEQ applies the EQ predicate on the "is_default" field.
+func IsDefaultEQ(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldIsDefault, v))
+}
+
+// IsDefaultNEQ applies the NEQ predicate on the "is_default" field.
+func IsDefaultNEQ(v bool) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldNEQ(FieldIsDefault, v))
+}
+
+// Ja3EQ applies the EQ predicate on the "ja3" field.
+func Ja3EQ(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEQ(FieldJa3, v))
+}
+
+// Ja3NEQ applies the NEQ predicate on the "ja3" field.
+func Ja3NEQ(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldNEQ(FieldJa3, v))
+}
+
+// Ja3In applies the In predicate on the "ja3" field.
+func Ja3In(vs ...string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldIn(FieldJa3, vs...))
+}
+
+// Ja3NotIn applies the NotIn predicate on the "ja3" field.
+func Ja3NotIn(vs ...string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldNotIn(FieldJa3, vs...))
+}
+
+// Ja3GT applies the GT predicate on the "ja3" field.
+func Ja3GT(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldGT(FieldJa3, v))
+}
+
+// Ja3GTE applies the GTE predicate on the "ja3" field.
+func Ja3GTE(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldGTE(FieldJa3, v))
+}
+
+// Ja3LT applies the LT predicate on the "ja3" field.
+func Ja3LT(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldLT(FieldJa3, v))
+}
+
+// Ja3LTE applies the LTE predicate on the "ja3" field.
+func Ja3LTE(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldLTE(FieldJa3, v))
+}
+
+// Ja3Contains applies the Contains predicate on the "ja3" field.
+func Ja3Contains(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldContains(FieldJa3, v))
+}
+
+// Ja3HasPrefix applies the HasPrefix predicate on the "ja3" field.
+func Ja3HasPrefix(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldHasPrefix(FieldJa3, v))
+}
+
+// Ja3HasSuffix applies the HasSuffix predicate on the "ja3" field.
+func Ja3HasSuffix(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldHasSuffix(FieldJa3, v))
+}
+
+// Ja3EqualFold applies the EqualFold predicate on the "ja3" field.
+func Ja3EqualFold(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldEqualFold(FieldJa3, v))
+}
+
+// Ja3ContainsFold applies the ContainsFold predicate on the "ja3" field.
+func Ja3ContainsFold(v string) predicate.TLSFingerprintProfile {
+	return predicate.TLSFingerprintProfile(sql.FieldContainsFold(FieldJa3, v))
 }
 
 // EnableGreaseEQ applies the EQ predicate on the "enable_grease" field.

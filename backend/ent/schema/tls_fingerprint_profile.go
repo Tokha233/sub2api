@@ -48,6 +48,19 @@ func (TLSFingerprintProfile) Fields() []ent.Field {
 			Optional().
 			Nillable(),
 
+		// is_builtin: 是否为系统内置模板（内置模板不可删除）
+		field.Bool("is_builtin").
+			Default(false),
+
+		// is_default: 是否为当前默认模板（全局最多一个）
+		field.Bool("is_default").
+			Default(false),
+
+		// ja3: 根据 ClientHello 参数计算的 JA3 指纹哈希
+		field.String("ja3").
+			MaxLen(32).
+			Default(""),
+
 		// enable_grease: 是否启用 GREASE 扩展（Chrome 使用，Node.js 不使用）
 		field.Bool("enable_grease").
 			Default(false),

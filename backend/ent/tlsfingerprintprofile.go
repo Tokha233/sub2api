@@ -26,6 +26,12 @@ type TLSFingerprintProfile struct {
 	Name string `json:"name,omitempty"`
 	// Description holds the value of the "description" field.
 	Description *string `json:"description,omitempty"`
+	// IsBuiltin holds the value of the "is_builtin" field.
+	IsBuiltin bool `json:"is_builtin,omitempty"`
+	// IsDefault holds the value of the "is_default" field.
+	IsDefault bool `json:"is_default,omitempty"`
+	// Ja3 holds the value of the "ja3" field.
+	Ja3 string `json:"ja3,omitempty"`
 	// EnableGrease holds the value of the "enable_grease" field.
 	EnableGrease bool `json:"enable_grease,omitempty"`
 	// CipherSuites holds the value of the "cipher_suites" field.
@@ -56,11 +62,11 @@ func (*TLSFingerprintProfile) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case tlsfingerprintprofile.FieldCipherSuites, tlsfingerprintprofile.FieldCurves, tlsfingerprintprofile.FieldPointFormats, tlsfingerprintprofile.FieldSignatureAlgorithms, tlsfingerprintprofile.FieldAlpnProtocols, tlsfingerprintprofile.FieldSupportedVersions, tlsfingerprintprofile.FieldKeyShareGroups, tlsfingerprintprofile.FieldPskModes, tlsfingerprintprofile.FieldExtensions:
 			values[i] = new([]byte)
-		case tlsfingerprintprofile.FieldEnableGrease:
+		case tlsfingerprintprofile.FieldIsBuiltin, tlsfingerprintprofile.FieldIsDefault, tlsfingerprintprofile.FieldEnableGrease:
 			values[i] = new(sql.NullBool)
 		case tlsfingerprintprofile.FieldID:
 			values[i] = new(sql.NullInt64)
-		case tlsfingerprintprofile.FieldName, tlsfingerprintprofile.FieldDescription:
+		case tlsfingerprintprofile.FieldName, tlsfingerprintprofile.FieldDescription, tlsfingerprintprofile.FieldJa3:
 			values[i] = new(sql.NullString)
 		case tlsfingerprintprofile.FieldCreatedAt, tlsfingerprintprofile.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -109,6 +115,24 @@ func (_m *TLSFingerprintProfile) assignValues(columns []string, values []any) er
 			} else if value.Valid {
 				_m.Description = new(string)
 				*_m.Description = value.String
+			}
+		case tlsfingerprintprofile.FieldIsBuiltin:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field is_builtin", values[i])
+			} else if value.Valid {
+				_m.IsBuiltin = value.Bool
+			}
+		case tlsfingerprintprofile.FieldIsDefault:
+			if value, ok := values[i].(*sql.NullBool); !ok {
+				return fmt.Errorf("unexpected type %T for field is_default", values[i])
+			} else if value.Valid {
+				_m.IsDefault = value.Bool
+			}
+		case tlsfingerprintprofile.FieldJa3:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field ja3", values[i])
+			} else if value.Valid {
+				_m.Ja3 = value.String
 			}
 		case tlsfingerprintprofile.FieldEnableGrease:
 			if value, ok := values[i].(*sql.NullBool); !ok {
@@ -237,6 +261,15 @@ func (_m *TLSFingerprintProfile) String() string {
 		builder.WriteString("description=")
 		builder.WriteString(*v)
 	}
+	builder.WriteString(", ")
+	builder.WriteString("is_builtin=")
+	builder.WriteString(fmt.Sprintf("%v", _m.IsBuiltin))
+	builder.WriteString(", ")
+	builder.WriteString("is_default=")
+	builder.WriteString(fmt.Sprintf("%v", _m.IsDefault))
+	builder.WriteString(", ")
+	builder.WriteString("ja3=")
+	builder.WriteString(_m.Ja3)
 	builder.WriteString(", ")
 	builder.WriteString("enable_grease=")
 	builder.WriteString(fmt.Sprintf("%v", _m.EnableGrease))

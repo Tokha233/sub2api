@@ -42594,6 +42594,9 @@ type TLSFingerprintProfileMutation struct {
 	updated_at                 *time.Time
 	name                       *string
 	description                *string
+	is_builtin                 *bool
+	is_default                 *bool
+	ja3                        *string
 	enable_grease              *bool
 	cipher_suites              *[]uint16
 	appendcipher_suites        []uint16
@@ -42872,6 +42875,114 @@ func (m *TLSFingerprintProfileMutation) DescriptionCleared() bool {
 func (m *TLSFingerprintProfileMutation) ResetDescription() {
 	m.description = nil
 	delete(m.clearedFields, tlsfingerprintprofile.FieldDescription)
+}
+
+// SetIsBuiltin sets the "is_builtin" field.
+func (m *TLSFingerprintProfileMutation) SetIsBuiltin(b bool) {
+	m.is_builtin = &b
+}
+
+// IsBuiltin returns the value of the "is_builtin" field in the mutation.
+func (m *TLSFingerprintProfileMutation) IsBuiltin() (r bool, exists bool) {
+	v := m.is_builtin
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldIsBuiltin returns the old "is_builtin" field's value of the TLSFingerprintProfile entity.
+// If the TLSFingerprintProfile object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TLSFingerprintProfileMutation) OldIsBuiltin(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldIsBuiltin is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldIsBuiltin requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldIsBuiltin: %w", err)
+	}
+	return oldValue.IsBuiltin, nil
+}
+
+// ResetIsBuiltin resets all changes to the "is_builtin" field.
+func (m *TLSFingerprintProfileMutation) ResetIsBuiltin() {
+	m.is_builtin = nil
+}
+
+// SetIsDefault sets the "is_default" field.
+func (m *TLSFingerprintProfileMutation) SetIsDefault(b bool) {
+	m.is_default = &b
+}
+
+// IsDefault returns the value of the "is_default" field in the mutation.
+func (m *TLSFingerprintProfileMutation) IsDefault() (r bool, exists bool) {
+	v := m.is_default
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldIsDefault returns the old "is_default" field's value of the TLSFingerprintProfile entity.
+// If the TLSFingerprintProfile object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TLSFingerprintProfileMutation) OldIsDefault(ctx context.Context) (v bool, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldIsDefault is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldIsDefault requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldIsDefault: %w", err)
+	}
+	return oldValue.IsDefault, nil
+}
+
+// ResetIsDefault resets all changes to the "is_default" field.
+func (m *TLSFingerprintProfileMutation) ResetIsDefault() {
+	m.is_default = nil
+}
+
+// SetJa3 sets the "ja3" field.
+func (m *TLSFingerprintProfileMutation) SetJa3(s string) {
+	m.ja3 = &s
+}
+
+// Ja3 returns the value of the "ja3" field in the mutation.
+func (m *TLSFingerprintProfileMutation) Ja3() (r string, exists bool) {
+	v := m.ja3
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldJa3 returns the old "ja3" field's value of the TLSFingerprintProfile entity.
+// If the TLSFingerprintProfile object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *TLSFingerprintProfileMutation) OldJa3(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldJa3 is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldJa3 requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldJa3: %w", err)
+	}
+	return oldValue.Ja3, nil
+}
+
+// ResetJa3 resets all changes to the "ja3" field.
+func (m *TLSFingerprintProfileMutation) ResetJa3() {
+	m.ja3 = nil
 }
 
 // SetEnableGrease sets the "enable_grease" field.
@@ -43529,7 +43640,7 @@ func (m *TLSFingerprintProfileMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *TLSFingerprintProfileMutation) Fields() []string {
-	fields := make([]string, 0, 14)
+	fields := make([]string, 0, 17)
 	if m.created_at != nil {
 		fields = append(fields, tlsfingerprintprofile.FieldCreatedAt)
 	}
@@ -43541,6 +43652,15 @@ func (m *TLSFingerprintProfileMutation) Fields() []string {
 	}
 	if m.description != nil {
 		fields = append(fields, tlsfingerprintprofile.FieldDescription)
+	}
+	if m.is_builtin != nil {
+		fields = append(fields, tlsfingerprintprofile.FieldIsBuiltin)
+	}
+	if m.is_default != nil {
+		fields = append(fields, tlsfingerprintprofile.FieldIsDefault)
+	}
+	if m.ja3 != nil {
+		fields = append(fields, tlsfingerprintprofile.FieldJa3)
 	}
 	if m.enable_grease != nil {
 		fields = append(fields, tlsfingerprintprofile.FieldEnableGrease)
@@ -43588,6 +43708,12 @@ func (m *TLSFingerprintProfileMutation) Field(name string) (ent.Value, bool) {
 		return m.Name()
 	case tlsfingerprintprofile.FieldDescription:
 		return m.Description()
+	case tlsfingerprintprofile.FieldIsBuiltin:
+		return m.IsBuiltin()
+	case tlsfingerprintprofile.FieldIsDefault:
+		return m.IsDefault()
+	case tlsfingerprintprofile.FieldJa3:
+		return m.Ja3()
 	case tlsfingerprintprofile.FieldEnableGrease:
 		return m.EnableGrease()
 	case tlsfingerprintprofile.FieldCipherSuites:
@@ -43625,6 +43751,12 @@ func (m *TLSFingerprintProfileMutation) OldField(ctx context.Context, name strin
 		return m.OldName(ctx)
 	case tlsfingerprintprofile.FieldDescription:
 		return m.OldDescription(ctx)
+	case tlsfingerprintprofile.FieldIsBuiltin:
+		return m.OldIsBuiltin(ctx)
+	case tlsfingerprintprofile.FieldIsDefault:
+		return m.OldIsDefault(ctx)
+	case tlsfingerprintprofile.FieldJa3:
+		return m.OldJa3(ctx)
 	case tlsfingerprintprofile.FieldEnableGrease:
 		return m.OldEnableGrease(ctx)
 	case tlsfingerprintprofile.FieldCipherSuites:
@@ -43681,6 +43813,27 @@ func (m *TLSFingerprintProfileMutation) SetField(name string, value ent.Value) e
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetDescription(v)
+		return nil
+	case tlsfingerprintprofile.FieldIsBuiltin:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetIsBuiltin(v)
+		return nil
+	case tlsfingerprintprofile.FieldIsDefault:
+		v, ok := value.(bool)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetIsDefault(v)
+		return nil
+	case tlsfingerprintprofile.FieldJa3:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetJa3(v)
 		return nil
 	case tlsfingerprintprofile.FieldEnableGrease:
 		v, ok := value.(bool)
@@ -43875,6 +44028,15 @@ func (m *TLSFingerprintProfileMutation) ResetField(name string) error {
 		return nil
 	case tlsfingerprintprofile.FieldDescription:
 		m.ResetDescription()
+		return nil
+	case tlsfingerprintprofile.FieldIsBuiltin:
+		m.ResetIsBuiltin()
+		return nil
+	case tlsfingerprintprofile.FieldIsDefault:
+		m.ResetIsDefault()
+		return nil
+	case tlsfingerprintprofile.FieldJa3:
+		m.ResetJa3()
 		return nil
 	case tlsfingerprintprofile.FieldEnableGrease:
 		m.ResetEnableGrease()

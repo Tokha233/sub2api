@@ -41,13 +41,25 @@ type VendorPortalHandler struct {
 	rpmCache        service.RPMCache
 	vendorService   *service.VendorService
 	opsService      *service.OpsService
+	tlsProfiles     *service.TLSFingerprintProfileService
 	repo            service.VendorRepository
 	jwtSecret       string
 	jwtExpireHour   int
 }
 
-func NewVendorPortalHandler(templates *service.PolicyTemplateService, onboarding service.OnboardingRepository, users *service.UserService, channels service.ChannelRepository, adminGroups service.AdminService, modelMappings *service.ClaudeOpenAIModelMappingService, vendors *service.VendorService, repo service.VendorRepository, ops *service.OpsService, concurrency *service.ConcurrencyService, rpmCache service.RPMCache, sessions service.SessionLimitCache, settings *service.SettingService, openCode *service.OpenCodeGoUsageService, ollama *service.OllamaCloudUsageService, models *admin.AccountHandler, usage *service.AccountUsageService, cnQuota *service.CNProviderQuotaService, cnBalance *service.CNProviderBalanceService, scheduledTests *service.ScheduledTestService, geminiOAuth *service.GeminiOAuthService, grokOAuth *service.GrokOAuthService, openAIQuota *service.OpenAIQuotaService, grokQuota *service.GrokQuotaService, cfg *config.Config) *VendorPortalHandler {
-	return &VendorPortalHandler{openAIQuota: openAIQuota, grokQuota: grokQuota, geminiOAuth: geminiOAuth, grokOAuth: grokOAuth, policyTemplates: templates, onboarding: onboarding, scheduledTests: scheduledTests, accountStats: usage, cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, concurrency: concurrency, rpmCache: rpmCache, sessions: sessions, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
+func NewVendorPortalHandler(templates *service.PolicyTemplateService, onboarding service.OnboardingRepository, users *service.UserService, channels service.ChannelRepository, adminGroups service.AdminService, modelMappings *service.ClaudeOpenAIModelMappingService, vendors *service.VendorService, repo service.VendorRepository, ops *service.OpsService, concurrency *service.ConcurrencyService, rpmCache service.RPMCache, sessions service.SessionLimitCache, settings *service.SettingService, openCode *service.OpenCodeGoUsageService, ollama *service.OllamaCloudUsageService, models *admin.AccountHandler, usage *service.AccountUsageService, cnQuota *service.CNProviderQuotaService, cnBalance *service.CNProviderBalanceService, scheduledTests *service.ScheduledTestService, geminiOAuth *service.GeminiOAuthService, grokOAuth *service.GrokOAuthService, openAIQuota *service.OpenAIQuotaService, grokQuota *service.GrokQuotaService, tlsProfiles *service.TLSFingerprintProfileService, cfg *config.Config) *VendorPortalHandler {
+	return &VendorPortalHandler{openAIQuota: openAIQuota, grokQuota: grokQuota, geminiOAuth: geminiOAuth, grokOAuth: grokOAuth, policyTemplates: templates, onboarding: onboarding, scheduledTests: scheduledTests, accountStats: usage, cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, tlsProfiles: tlsProfiles, concurrency: concurrency, rpmCache: rpmCache, sessions: sessions, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
+}
+
+// GetTLSProfiles 获取 TLS 指纹模板列表（供应商只读）
+// GET /api/v1/vendor/tls-profiles
+func (h *VendorPortalHandler) GetTLSProfiles(c *gin.Context) {
+	profiles, err := h.tlsProfiles.List(c.Request.Context())
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"profiles": profiles})
 }
 
 type vendorLoginRequest struct {

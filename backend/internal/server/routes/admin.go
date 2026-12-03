@@ -832,13 +832,18 @@ func registerErrorPassthroughRoutes(admin *gin.RouterGroup, h *handler.Handlers)
 }
 
 func registerTLSFingerprintProfileRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
-	profiles := admin.Group("/tls-fingerprint-profiles")
-	{
-		profiles.GET("", h.Admin.TLSFingerprintProfile.List)
-		profiles.GET("/:id", h.Admin.TLSFingerprintProfile.GetByID)
-		profiles.POST("", h.Admin.TLSFingerprintProfile.Create)
-		profiles.PUT("/:id", h.Admin.TLSFingerprintProfile.Update)
-		profiles.DELETE("/:id", h.Admin.TLSFingerprintProfile.Delete)
+	for _, base := range []string{"/tls-fingerprint-profiles", "/tls-profiles"} {
+		profiles := admin.Group(base)
+		{
+			profiles.GET("", h.Admin.TLSFingerprintProfile.List)
+			profiles.GET("/:id", h.Admin.TLSFingerprintProfile.GetByID)
+			profiles.POST("", h.Admin.TLSFingerprintProfile.Create)
+			profiles.PUT("/:id", h.Admin.TLSFingerprintProfile.Update)
+			profiles.PATCH("/:id", h.Admin.TLSFingerprintProfile.Update)
+			profiles.DELETE("/:id", h.Admin.TLSFingerprintProfile.Delete)
+			profiles.POST("/:id/clone", h.Admin.TLSFingerprintProfile.Clone)
+			profiles.POST("/:id/set-default", h.Admin.TLSFingerprintProfile.SetDefault)
+		}
 	}
 }
 

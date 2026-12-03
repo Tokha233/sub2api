@@ -69,6 +69,48 @@ func (_u *TLSFingerprintProfileUpdate) ClearDescription() *TLSFingerprintProfile
 	return _u
 }
 
+// SetIsBuiltin sets the "is_builtin" field.
+func (_u *TLSFingerprintProfileUpdate) SetIsBuiltin(v bool) *TLSFingerprintProfileUpdate {
+	_u.mutation.SetIsBuiltin(v)
+	return _u
+}
+
+// SetNillableIsBuiltin sets the "is_builtin" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdate) SetNillableIsBuiltin(v *bool) *TLSFingerprintProfileUpdate {
+	if v != nil {
+		_u.SetIsBuiltin(*v)
+	}
+	return _u
+}
+
+// SetIsDefault sets the "is_default" field.
+func (_u *TLSFingerprintProfileUpdate) SetIsDefault(v bool) *TLSFingerprintProfileUpdate {
+	_u.mutation.SetIsDefault(v)
+	return _u
+}
+
+// SetNillableIsDefault sets the "is_default" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdate) SetNillableIsDefault(v *bool) *TLSFingerprintProfileUpdate {
+	if v != nil {
+		_u.SetIsDefault(*v)
+	}
+	return _u
+}
+
+// SetJa3 sets the "ja3" field.
+func (_u *TLSFingerprintProfileUpdate) SetJa3(v string) *TLSFingerprintProfileUpdate {
+	_u.mutation.SetJa3(v)
+	return _u
+}
+
+// SetNillableJa3 sets the "ja3" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdate) SetNillableJa3(v *string) *TLSFingerprintProfileUpdate {
+	if v != nil {
+		_u.SetJa3(*v)
+	}
+	return _u
+}
+
 // SetEnableGrease sets the "enable_grease" field.
 func (_u *TLSFingerprintProfileUpdate) SetEnableGrease(v bool) *TLSFingerprintProfileUpdate {
 	_u.mutation.SetEnableGrease(v)
@@ -293,6 +335,11 @@ func (_u *TLSFingerprintProfileUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "TLSFingerprintProfile.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Ja3(); ok {
+		if err := tlsfingerprintprofile.Ja3Validator(v); err != nil {
+			return &ValidationError{Name: "ja3", err: fmt.Errorf(`ent: validator failed for field "TLSFingerprintProfile.ja3": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -319,6 +366,15 @@ func (_u *TLSFingerprintProfileUpdate) sqlSave(ctx context.Context) (_node int, 
 	}
 	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(tlsfingerprintprofile.FieldDescription, field.TypeString)
+	}
+	if value, ok := _u.mutation.IsBuiltin(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldIsBuiltin, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.IsDefault(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldIsDefault, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.Ja3(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldJa3, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.EnableGrease(); ok {
 		_spec.SetField(tlsfingerprintprofile.FieldEnableGrease, field.TypeBool, value)
@@ -479,6 +535,48 @@ func (_u *TLSFingerprintProfileUpdateOne) SetNillableDescription(v *string) *TLS
 // ClearDescription clears the value of the "description" field.
 func (_u *TLSFingerprintProfileUpdateOne) ClearDescription() *TLSFingerprintProfileUpdateOne {
 	_u.mutation.ClearDescription()
+	return _u
+}
+
+// SetIsBuiltin sets the "is_builtin" field.
+func (_u *TLSFingerprintProfileUpdateOne) SetIsBuiltin(v bool) *TLSFingerprintProfileUpdateOne {
+	_u.mutation.SetIsBuiltin(v)
+	return _u
+}
+
+// SetNillableIsBuiltin sets the "is_builtin" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdateOne) SetNillableIsBuiltin(v *bool) *TLSFingerprintProfileUpdateOne {
+	if v != nil {
+		_u.SetIsBuiltin(*v)
+	}
+	return _u
+}
+
+// SetIsDefault sets the "is_default" field.
+func (_u *TLSFingerprintProfileUpdateOne) SetIsDefault(v bool) *TLSFingerprintProfileUpdateOne {
+	_u.mutation.SetIsDefault(v)
+	return _u
+}
+
+// SetNillableIsDefault sets the "is_default" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdateOne) SetNillableIsDefault(v *bool) *TLSFingerprintProfileUpdateOne {
+	if v != nil {
+		_u.SetIsDefault(*v)
+	}
+	return _u
+}
+
+// SetJa3 sets the "ja3" field.
+func (_u *TLSFingerprintProfileUpdateOne) SetJa3(v string) *TLSFingerprintProfileUpdateOne {
+	_u.mutation.SetJa3(v)
+	return _u
+}
+
+// SetNillableJa3 sets the "ja3" field if the given value is not nil.
+func (_u *TLSFingerprintProfileUpdateOne) SetNillableJa3(v *string) *TLSFingerprintProfileUpdateOne {
+	if v != nil {
+		_u.SetJa3(*v)
+	}
 	return _u
 }
 
@@ -719,6 +817,11 @@ func (_u *TLSFingerprintProfileUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "TLSFingerprintProfile.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Ja3(); ok {
+		if err := tlsfingerprintprofile.Ja3Validator(v); err != nil {
+			return &ValidationError{Name: "ja3", err: fmt.Errorf(`ent: validator failed for field "TLSFingerprintProfile.ja3": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -762,6 +865,15 @@ func (_u *TLSFingerprintProfileUpdateOne) sqlSave(ctx context.Context) (_node *T
 	}
 	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(tlsfingerprintprofile.FieldDescription, field.TypeString)
+	}
+	if value, ok := _u.mutation.IsBuiltin(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldIsBuiltin, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.IsDefault(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldIsDefault, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.Ja3(); ok {
+		_spec.SetField(tlsfingerprintprofile.FieldJa3, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.EnableGrease(); ok {
 		_spec.SetField(tlsfingerprintprofile.FieldEnableGrease, field.TypeBool, value)

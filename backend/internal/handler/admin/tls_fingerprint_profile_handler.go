@@ -59,7 +59,7 @@ func (h *TLSFingerprintProfileHandler) List(c *gin.Context) {
 		response.ErrorFrom(c, err)
 		return
 	}
-	response.Success(c, profiles)
+	response.Success(c, gin.H{"profiles": profiles})
 }
 
 // GetByID 根据 ID 获取模板
@@ -231,4 +231,38 @@ func (h *TLSFingerprintProfileHandler) Delete(c *gin.Context) {
 	}
 
 	response.Success(c, gin.H{"message": "Profile deleted successfully"})
+}
+
+// Clone 复制模板
+// POST /api/v1/admin/tls-fingerprint-profiles/:id/clone
+func (h *TLSFingerprintProfileHandler) Clone(c *gin.Context) {
+	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+	if err != nil {
+		response.BadRequest(c, "Invalid profile ID")
+		return
+	}
+
+	created, err := h.service.Clone(c.Request.Context(), id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, created)
+}
+
+// SetDefault 设置默认模板
+// POST /api/v1/admin/tls-fingerprint-profiles/:id/set-default
+func (h *TLSFingerprintProfileHandler) SetDefault(c *gin.Context) {
+	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+	if err != nil {
+		response.BadRequest(c, "Invalid profile ID")
+		return
+	}
+
+	updated, err := h.service.SetDefault(c.Request.Context(), id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, updated)
 }

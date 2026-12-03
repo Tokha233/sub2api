@@ -23,6 +23,10 @@ type TLSFingerprintProfile struct {
 	KeyShareGroups      []uint16  `json:"key_share_groups"`
 	PSKModes            []uint16  `json:"psk_modes"`
 	Extensions          []uint16  `json:"extensions"`
+	IsBuiltin           bool      `json:"is_builtin"`
+	IsDefault           bool      `json:"is_default"`
+	JA3                 string    `json:"ja3"`
+	RefCount            int       `json:"ref_count"`
 	CreatedAt           time.Time `json:"created_at"`
 	UpdatedAt           time.Time `json:"updated_at"`
 }

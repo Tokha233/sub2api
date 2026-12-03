@@ -303,7 +303,7 @@ func initializeApplication(buildInfo handler.BuildInfo) (*Application, error) {
 	policyTemplateHandler := admin.NewPolicyTemplateHandler(policyTemplates)
 	modelMappings := service.NewClaudeOpenAIModelMappingService(repository.NewClaudeOpenAIModelMappingRepository(db))
 	onboardingReports := repository.NewOnboardingReportRepository(db)
-	vendorPortalHandler := handler.NewVendorPortalHandler(policyTemplates, onboardingReports, userService, channelRepository, adminService, modelMappings, vendorService, vendorRepository, opsService, concurrencyService, rpmCache, sessionLimitCache, settingService, openCodeGoUsageService, ollamaCloudUsageService, accountHandler, accountUsageService, cnProviderQuotaService, cnProviderBalanceService, scheduledTestService, geminiOAuthService, grokOAuthService, openAIQuotaService, grokQuotaService, configConfig)
+	vendorPortalHandler := handler.NewVendorPortalHandler(policyTemplates, onboardingReports, userService, channelRepository, adminService, modelMappings, vendorService, vendorRepository, opsService, concurrencyService, rpmCache, sessionLimitCache, settingService, openCodeGoUsageService, ollamaCloudUsageService, accountHandler, accountUsageService, cnProviderQuotaService, cnProviderBalanceService, scheduledTestService, geminiOAuthService, grokOAuthService, openAIQuotaService, grokQuotaService, tlsFingerprintProfileService, configConfig)
 	lifecycleRepository := repository.NewAccountLifecycleRepository(db)
 	lifecycleService := service.NewAccountLifecycleService(lifecycleRepository)
 	lifecycleHandler := admin.NewAccountLifecycleHandler(lifecycleService)
