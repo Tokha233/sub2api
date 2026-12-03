@@ -509,6 +509,7 @@ import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores/app'
 import { useAuthStore } from '@/stores/auth'
 import { adminAPI } from '@/api/admin'
+import type { BatchRefreshRun } from '@/api/admin/accounts'
 import { CONCRETE_PLATFORM_OPTIONS } from '@/constants/platforms'
 import { useTableLoader } from '@/composables/useTableLoader'
 import { useSwipeSelect, type SwipeSelectVirtualContext } from '@/composables/useSwipeSelect'
@@ -1946,23 +1947,52 @@ const handleBulkResetStatus = async () => {
     appStore.showError(String(error))
   }
 }
+let batchRefreshPending = false
+let accountsViewUnmounted = false
 const handleBulkRefreshToken = async () => {
-  if (!confirm(t('common.confirm'))) return
+  if (batchRefreshPending || !confirm(t('common.confirm'))) return
   const accountIds = [...selIds.value]
+  batchRefreshPending = true
   try {
-    const result = await adminAPI.accounts.batchRefresh(accountIds)
+    let result
+    if (typeof adminAPI.accounts.startBatchRefresh === 'function' && typeof adminAPI.accounts.getBatchRefreshRun === 'function') {
+      const ticket = await adminAPI.accounts.startBatchRefresh(accountIds)
+      let finished: BatchRefreshRun | undefined
+      let completed = 0
+      for (let attempt = 0; attempt < 300; attempt++) {
+        await new Promise(resolve => window.setTimeout(resolve, 1000))
+        if (accountsViewUnmounted) return
+        const run = await adminAPI.accounts.getBatchRefreshRun(ticket.run_id)
+        if (accountsViewUnmounted) return
+        completed = run.completed
+        if (run.status === 'completed' || run.status === 'completed_with_errors' || run.status === 'failed') {
+          finished = run
+          break
+        }
+      }
+      if (!finished) {
+        appStore.showError(t('admin.accounts.bulkActions.refreshTokenTimeout', { completed, total: ticket.total }))
+        await reload()
+        return
+      }
+      result = finished
+    } else {
+      result = await adminAPI.accounts.batchRefresh(accountIds)
+    }
     if (result.failed > 0) {
       appStore.showError(t('admin.accounts.bulkActions.partialSuccess', { success: result.success, failed: result.failed }))
-      const failedIds = result.errors?.map(error => error.account_id) ?? []
+      const failedIds = result.errors?.map(error => error.account_id).filter((id): id is number => typeof id === 'number') ?? []
       setSelectedIds(failedIds.length > 0 ? failedIds : accountIds)
     } else {
       appStore.showSuccess(t('admin.accounts.bulkActions.refreshTokenSuccess', { count: result.success }))
       clearSelection()
     }
-    reload()
+    await reload()
   } catch (error) {
     console.error('Failed to bulk refresh token:', error)
-    appStore.showError(String(error))
+    appStore.showError(extractApiErrorMessage(error, t('common.unknownError')))
+  } finally {
+    batchRefreshPending = false
   }
 }
 const handleBulkProbeUpstreamBilling = async () => {
@@ -2648,6 +2678,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  accountsViewUnmounted = true
   upstreamBillingRateAbortController?.abort()
   if (usageBatchFlushTimer !== null) {
     clearTimeout(usageBatchFlushTimer)

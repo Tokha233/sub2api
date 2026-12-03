@@ -49,6 +49,7 @@ func NewOAuthHandler(oauthService *service.OAuthService) *OAuthHandler {
 
 // AccountHandler handles admin account management
 type AccountHandler struct {
+	batchRefreshRuns        batchRefreshRuns
 	claudeResetCredits      claudeResetReader
 	adminService            service.AdminService
 	oauthService            *service.OAuthService
@@ -646,8 +647,16 @@ func (h *AccountHandler) List(c *gin.Context) {
 	page, pageSize := response.ParsePagination(c)
 	platform := c.Query("platform")
 	accountType := c.Query("type")
-	status := c.Query("status")
-	search := c.Query("search")
+	status, err := normalizeAccountListStatus(c.Query("status"))
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	query := c.Request.URL.Query()
+	search := query.Get("search")
+	if query.Has("query") {
+		search = query.Get("query")
+	}
 	privacyMode := strings.TrimSpace(c.Query("privacy_mode"))
 	sortBy := c.DefaultQuery("sort_by", "name")
 	sortOrder := c.DefaultQuery("sort_order", "asc")
@@ -1986,100 +1995,6 @@ func (h *AccountHandler) BatchClearError(c *gin.Context) {
 		"success": successCount,
 		"failed":  failedCount,
 		"errors":  errors,
-	})
-}
-
-// BatchRefresh handles batch refreshing account credentials
-// POST /api/v1/admin/accounts/batch-refresh
-func (h *AccountHandler) BatchRefresh(c *gin.Context) {
-	var req struct {
-		AccountIDs []int64 `json:"account_ids"`
-	}
-	if err := c.ShouldBindJSON(&req); err != nil {
-		response.BadRequest(c, "Invalid request: "+err.Error())
-		return
-	}
-	if len(req.AccountIDs) == 0 {
-		response.BadRequest(c, "account_ids is required")
-		return
-	}
-
-	ctx := c.Request.Context()
-
-	accounts, err := h.adminService.GetAccountsByIDs(ctx, req.AccountIDs)
-	if err != nil {
-		response.ErrorFrom(c, err)
-		return
-	}
-
-	// 建立已获取账号的 ID 集合，检测缺失的 ID
-	foundIDs := make(map[int64]bool, len(accounts))
-	for _, acc := range accounts {
-		if acc != nil {
-			foundIDs[acc.ID] = true
-		}
-	}
-
-	const maxConcurrency = 10
-	g, gctx := errgroup.WithContext(ctx)
-	g.SetLimit(maxConcurrency)
-
-	var mu sync.Mutex
-	var successCount, failedCount int
-	var errors []gin.H
-	var warnings []gin.H
-
-	// 将不存在的账号 ID 标记为失败
-	for _, id := range req.AccountIDs {
-		if !foundIDs[id] {
-			failedCount++
-			errors = append(errors, gin.H{
-				"account_id": id,
-				"error":      "account not found",
-			})
-		}
-	}
-
-	// 注意：所有 goroutine 必须 return nil，避免 errgroup cancel 其他并发任务
-	for _, account := range accounts {
-		acc := account // 闭包捕获
-		if acc == nil {
-			continue
-		}
-		g.Go(func() error {
-			_, warning, err := h.refreshSingleAccount(gctx, acc)
-			mu.Lock()
-			if err != nil {
-				failedCount++
-				errors = append(errors, gin.H{
-					"account_id": acc.ID,
-					"error":      err.Error(),
-				})
-			} else {
-				successCount++
-				if warning != "" {
-					warnings = append(warnings, gin.H{
-						"account_id": acc.ID,
-						"warning":    warning,
-					})
-				}
-			}
-			mu.Unlock()
-			return nil
-		})
-	}
-
-	if err := g.Wait(); err != nil {
-		response.ErrorFrom(c, err)
-		return
-	}
-
-	response.Success(c, gin.H{
-		"total":    len(req.AccountIDs),
-		"success":  successCount,
-		"failed":   failedCount,
-		"errors":   errors,
-		"warnings": warnings,
 	})
 }
 

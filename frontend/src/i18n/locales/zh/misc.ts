@@ -1,4 +1,31 @@
 export default {
+  vendorPortal: {
+    auditPanel: {
+      search: '搜索',
+      searchPlaceholder: '操作、资源或编号',
+      action: '操作',
+      allActions: '全部操作',
+      resource: '资源',
+      allResources: '全部资源',
+      count: '{filtered} / {total} 条',
+      reset: '重置',
+      loading: '加载审计记录中...',
+      columns: {
+        time: '时间',
+        action: '操作',
+        resource: '资源',
+        info: '信息',
+        actions: '操作',
+      },
+      viewDetail: '查看详情',
+      noMatches: '没有匹配的操作记录',
+      empty: '暂无操作记录',
+      detailTitle: '审计详情',
+      time: '时间',
+      recordId: '记录 ID',
+      metadata: '非敏感元数据',
+    },
+  },
 
   // Subscription Progress (Header component)
   subscriptionProgress: {

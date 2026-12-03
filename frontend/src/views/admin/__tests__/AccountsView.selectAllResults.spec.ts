@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 
+import { adminAPI } from '@/api/admin'
 import AccountsView from '../AccountsView.vue'
 
 const {
@@ -193,6 +194,52 @@ describe('admin AccountsView select all filtered results', () => {
       expect(batchRefresh).toHaveBeenLastCalledWith(expectedIds)
     }
     wrapper.unmount()
+  })
+
+  it.each(['completed_with_errors', 'completed', 'unmounted', 'timeout'])('polls the accepted run through %s', async outcome => {
+    listAccounts.mockResolvedValue({ items: makeAccounts(3), total: 3, page: 1, page_size: 20, pages: 1 })
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const start = vi.fn().mockResolvedValue({ run_id: 'fixture', status: 'queued', total: 3 })
+    const lookup = vi.fn().mockResolvedValue({ status: 'running', completed: 1 })
+    const accounts = adminAPI.accounts
+    Object.assign(accounts, { startBatchRefresh: start, getBatchRefreshRun: lookup })
+    const wrapper = mountView()
+    try {
+      await flushPromises()
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      await wrapper.get('[data-test="select-page"]').trigger('click')
+      await wrapper.get('[data-test="refresh-token"]').trigger('click')
+      await wrapper.get('[data-test="refresh-token"]').trigger('click')
+      expect(start).toHaveBeenCalledTimes(1)
+      expect(start).toHaveBeenCalledWith([1, 2, 3])
+      expect(batchRefresh).not.toHaveBeenCalled()
+      await vi.advanceTimersByTimeAsync(1000)
+      expect(lookup).toHaveBeenCalledWith('fixture')
+      expect(listAccounts).toHaveBeenCalledTimes(1)
+      if (outcome === 'unmounted') {
+        wrapper.unmount()
+        await vi.advanceTimersByTimeAsync(1000)
+        expect(lookup).toHaveBeenCalledTimes(1)
+      } else if (outcome === 'timeout') {
+        await vi.advanceTimersByTimeAsync(299000)
+        expect(lookup).toHaveBeenCalledTimes(300)
+        expect(showError).toHaveBeenCalledWith('admin.accounts.bulkActions.refreshTokenTimeout')
+        expect(listAccounts).toHaveBeenCalledTimes(2)
+      } else {
+        const failed = outcome === 'completed_with_errors'
+        lookup.mockResolvedValue({ status: outcome, completed: 3, success: failed ? 2 : 3,
+          failed: failed ? 1 : 0, errors: failed ? [{ account_id: 2, error: 'fixture' }] : [] })
+        await vi.advanceTimersByTimeAsync(1000)
+        expect(lookup).toHaveBeenCalledTimes(2)
+        expect(listAccounts).toHaveBeenCalledTimes(2)
+        expect(wrapper.getComponent(AccountBulkActionsBarStub).props('selectedIds')).toEqual(failed ? [2] : [])
+      }
+    } finally {
+      if (wrapper.exists()) wrapper.unmount()
+      Reflect.deleteProperty(accounts, 'startBatchRefresh')
+      Reflect.deleteProperty(accounts, 'getBatchRefreshRun')
+      vi.useRealTimers()
+    }
   })
 
   it('selects all matching IDs in one commit and clears the selection when filters change', async () => {

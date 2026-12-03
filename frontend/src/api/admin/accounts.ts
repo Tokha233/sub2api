@@ -874,6 +874,36 @@ export async function batchRefresh(accountIds: number[]): Promise<BatchOperation
   return data
 }
 
+export interface BatchRefreshTicket {
+  run_id: string
+  status: 'queued'
+  total: number
+}
+
+export interface BatchRefreshRun {
+  run_id: string
+  status: 'queued' | 'running' | 'completed' | 'completed_with_errors' | 'failed'
+  total: number
+  completed: number
+  success: number
+  failed: number
+  errors?: Array<{ account_id?: number; error: string }>
+  warnings?: Array<{ account_id: number; warning: string }>
+  updated_at: string
+}
+
+export async function startBatchRefresh(accountIds: number[]): Promise<BatchRefreshTicket> {
+  const { data } = await apiClient.post<BatchRefreshTicket>('/admin/accounts/batch-refresh?async=true', {
+    account_ids: accountIds,
+  })
+  return data
+}
+
+export async function getBatchRefreshRun(runId: string): Promise<BatchRefreshRun> {
+  const { data } = await apiClient.get<BatchRefreshRun>(`/admin/accounts/batch-refresh/${encodeURIComponent(runId)}`)
+  return data
+}
+
 /**
  * Set privacy for an Antigravity OAuth account
  * @param id - Account ID
@@ -1198,6 +1228,8 @@ export const accountsAPI = {
   batchDelete,
   batchClearError,
   batchRefresh,
+  startBatchRefresh,
+  getBatchRefreshRun,
   setPrivacy,
   revertProxyFallback,
   refreshOpenAIQuota,

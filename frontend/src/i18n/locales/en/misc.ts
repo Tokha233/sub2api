@@ -1,4 +1,31 @@
 export default {
+  vendorPortal: {
+    auditPanel: {
+      search: 'Search',
+      searchPlaceholder: 'Action, resource or ID',
+      action: 'Action',
+      allActions: 'All actions',
+      resource: 'Resource',
+      allResources: 'All resources',
+      count: '{filtered} / {total}',
+      reset: 'Reset',
+      loading: 'Loading audit records...',
+      columns: {
+        time: 'Time',
+        action: 'Action',
+        resource: 'Resource',
+        info: 'Details',
+        actions: 'Actions',
+      },
+      viewDetail: 'View details',
+      noMatches: 'No matching records',
+      empty: 'No activity yet',
+      detailTitle: 'Audit details',
+      time: 'Time',
+      recordId: 'Record ID',
+      metadata: 'Non-sensitive metadata',
+    },
+  },
 
   // Subscription Progress (Header component)
   subscriptionProgress: {
