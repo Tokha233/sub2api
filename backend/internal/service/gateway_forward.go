@@ -121,6 +121,9 @@ func sleepWithContext(ctx context.Context, d time.Duration) error {
 // Forward 转发请求到Claude API
 func (s *GatewayService) Forward(ctx context.Context, c *gin.Context, account *Account, parsed *ParsedRequest) (result *ForwardResult, err error) {
 	startTime := time.Now()
+	if err := EnforceSetupTokenRequestBudget(c, account, parsed); err != nil {
+		return nil, err
+	}
 	if parsed == nil {
 		return nil, fmt.Errorf("parse request: empty request")
 	}
@@ -416,6 +419,13 @@ func (s *GatewayService) Forward(ctx context.Context, c *gin.Context, account *A
 
 	// 重试循环
 	var resp *http.Response
+	if account.Platform == PlatformAnthropic && account.Type == AccountTypeAPIKey {
+		if next, changed := s.claudeParams.apply(reqModel, body, time.Now()); changed {
+			if err := replaceBody(next); err != nil {
+				return nil, err
+			}
+		}
+	}
 	lastWireBody := body
 	retryStart := time.Now()
 	retriedRotatedToken := false
@@ -449,6 +459,11 @@ func (s *GatewayService) Forward(ctx context.Context, c *gin.Context, account *A
 				retriedRotatedToken = true
 				continue
 			}
+		}
+
+		if next, wire, ok := s.retryClaudeAPIKeyParams(ctx, c, account, resp, body, token, tokenType, reqModel, proxyURL, reqStream); ok {
+			resp, lastWireBody = next, wire
+			break
 		}
 
 		// 优先检测thinking block签名错误（400）并重试一次

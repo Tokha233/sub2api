@@ -6,6 +6,8 @@ import (
 	"database/sql/driver"
 	"fmt"
 	"reflect"
+	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -282,8 +284,15 @@ func TestPrepareUsageLogInsert_PersistsNativeCompactionV2WithoutChangingRequestT
 	prepared := prepareUsageLogInsert(log)
 
 	require.Len(t, prepared.args, len(usageLogInsertArgTypes))
-	require.Equal(t, "boolean", usageLogInsertArgTypes[len(usageLogInsertArgTypes)-4])
-	require.Equal(t, true, prepared.args[len(prepared.args)-4])
+	query, _ := buildUsageLogBestEffortInsertQuery([]usageLogInsertPrepared{prepared})
+	_, columns, found := strings.Cut(query, "WITH input (")
+	require.True(t, found)
+	columns, _, found = strings.Cut(columns, ")")
+	require.True(t, found)
+	index := slices.IndexFunc(strings.Split(columns, ","), func(s string) bool { return strings.TrimSpace(s) == "native_compaction_v2" })
+	require.NotEqual(t, -1, index)
+	require.Equal(t, "boolean", usageLogInsertArgTypes[index])
+	require.Equal(t, true, prepared.args[index])
 	require.Equal(t, int16(service.RequestTypeStream), prepared.args[30])
 	require.Equal(t, service.RequestTypeStream, log.RequestType)
 	require.True(t, log.Stream)

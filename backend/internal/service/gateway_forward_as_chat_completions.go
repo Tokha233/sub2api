@@ -34,6 +34,9 @@ func (s *GatewayService) ForwardAsChatCompletions(
 	parsed *ParsedRequest,
 ) (*ForwardResult, error) {
 	startTime := time.Now()
+	if err := EnforceSetupTokenRequestBudget(c, account, parsed); err != nil {
+		return nil, err
+	}
 
 	// 1. Parse Chat Completions request
 	var ccReq apicompat.ChatCompletionsRequest
@@ -153,6 +156,9 @@ func (s *GatewayService) ForwardAsChatCompletions(
 				retriedRotatedToken = true
 				continue
 			}
+		}
+		if next, wire, ok := s.retryClaudeAPIKeyParams(ctx, c, account, resp, anthropicBody, token, tokenType, mappedModel, proxyURL, reqStream); ok {
+			resp, forwardedBody = next, wire
 		}
 		break
 	}
