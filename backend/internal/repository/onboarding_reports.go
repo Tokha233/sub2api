@@ -109,3 +109,45 @@ func (r *onboardingReportRepository) WorkerEnabled(ctx context.Context) bool {
 	err := r.db.QueryRowContext(ctx, `SELECT value FROM settings WHERE key='onboarding_worker_enabled'`).Scan(&value)
 	return err == nil && value == "true"
 }
+
+// ListQueue uses one read snapshot for the count and page. Only operational
+// fields leave the database. The UI receives a fixed placeholder for the session.
+func (r *onboardingReportRepository) ListQueue(ctx context.Context, vendorID *int64, q service.QueueItemFilter) ([]service.OnboardingQueueItem, int64, error) {
+	const filter = ` FROM onboarding_queue_items WHERE ($1::bigint IS NULL OR vendor_id=$1)
+		AND ($2::text='' OR status=$2) AND ($3::bigint IS NULL OR rule_id=$3)`
+	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if err != nil {
+		return nil, 0, err
+	}
+	defer tx.Rollback()
+	var total int64
+	if err := tx.QueryRowContext(ctx, "SELECT count(*)"+filter, vendorID, q.Status, q.RuleID).Scan(&total); err != nil {
+		return nil, 0, err
+	}
+	if q.Limit <= 0 {
+		q.Limit = 20
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT id,status,rule_id,proxy_id,account_id,
+		CASE WHEN session_key<>'' THEN replace(fail_reason,session_key,'[redacted]') ELSE fail_reason END,
+		attempts,last_attempt_at,created_at,updated_at,CASE WHEN $1::bigint IS NOT NULL THEN vendor_id END`+filter+
+		` ORDER BY created_at DESC,id DESC LIMIT $4 OFFSET $5`, vendorID, q.Status, q.RuleID, q.Limit, q.Offset)
+	if err != nil {
+		return nil, 0, err
+	}
+	defer rows.Close()
+	items := make([]service.OnboardingQueueItem, 0)
+	for rows.Next() {
+		item := service.OnboardingQueueItem{SessionKey: "[redacted]"}
+		if err := rows.Scan(&item.ID, &item.Status, &item.RuleID, &item.ProxyID, &item.AccountID, &item.FailReason, &item.Attempts, &item.LastAttemptAt, &item.CreatedAt, &item.UpdatedAt, &item.VendorID); err != nil {
+			return nil, 0, err
+		}
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, 0, err
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, 0, err
+	}
+	return items, total, nil
+}

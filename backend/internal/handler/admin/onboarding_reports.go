@@ -49,3 +49,18 @@ func (h *OnboardingHandler) ListLogs(c *gin.Context) {
 func (h *OnboardingHandler) GetWorkerStatus(c *gin.Context) {
 	response.Success(c, gin.H{"enabled": h.reports.WorkerEnabled(c.Request.Context())})
 }
+
+func (h *OnboardingHandler) ListQueue(c *gin.Context) {
+
+	var q service.QueueItemFilter
+	if err := c.ShouldBindQuery(&q); err != nil {
+		response.BadRequest(c, "Invalid query parameters: "+err.Error())
+		return
+	}
+	rows, total, err := h.reports.ListQueue(c.Request.Context(), nil, q)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"items": rows, "total": total})
+}

@@ -53,10 +53,10 @@ type OnboardingRule struct {
 }
 
 type QueueItemFilter struct {
-	Status string
-	RuleID *int64
-	Limit  int
-	Offset int
+	Status string `form:"status"`
+	RuleID *int64 `form:"rule_id"`
+	Limit  int    `form:"limit"`
+	Offset int    `form:"offset"`
 }
 
 type RPMBatchObservation struct {

@@ -3,6 +3,7 @@ package handler
 import (
 	"github.com/Wei-Shaw/sub2api/internal/model"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
+	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/gin-gonic/gin"
 )
 
@@ -63,4 +64,22 @@ func (h *VendorPortalHandler) GetVendorOnboardingWorker(c *gin.Context) {
 		return
 	}
 	response.Success(c, gin.H{"enabled": h.onboarding.WorkerEnabled(c.Request.Context()), "read_only": true})
+}
+
+func (h *VendorPortalHandler) ListVendorOnboardingQueue(c *gin.Context) {
+	v, ok := h.onboardingVendor(c)
+	if !ok {
+		return
+	}
+	var q service.QueueItemFilter
+	if err := c.ShouldBindQuery(&q); err != nil {
+		response.BadRequest(c, "Invalid query parameters: "+err.Error())
+		return
+	}
+	rows, total, err := h.onboarding.ListQueue(c.Request.Context(), &v.ID, q)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"items": rows, "total": total})
 }
