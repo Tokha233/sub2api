@@ -299,8 +299,16 @@
     "editable_sha256": "603bee15df2aebb703f8543a0d058d1f9d7a2996064117b249f27d880b437cd7"
   },
   "SubscriptionsView-DHFo5pTb.js": {
+    "dependencies": {
+      "@/utils/subscriptionQuota": {
+        "sha256": "99bb120ef65e1494cf6db4c6c4013b88e70239adeb683a863e6f44caf2368ff6",
+        "source": "frontend/src/utils/subscriptionQuota.ts"
+      }
+    },
     "deployed_sha256": "d4d2616d6af7075c291adfe3423b87b4d36ee79a07306939a1362fba242d25a1",
-    "editable_sha256": "fd91a32743591727490bd649e7ed5980f8973c4debd0c0a4872ea7c42691c7b3"
+    "editable_sha256": "f9f16261d39cc4d2f5a6a452206b3717f97dac712389b286c88ffbc1bdb1f048",
+    "javascript_sha256": "fd91a32743591727490bd649e7ed5980f8973c4debd0c0a4872ea7c42691c7b3",
+    "vue_source": "frontend/src/views/user/SubscriptionsView.vue"
   },
   "TablePageLayout-DlWhis0a.js": {
     "deployed_sha256": "7ddacc9a3a9d884e512f9ad6b8baba62439fdfa68e9d63554be2a4cfd0236f82",
@@ -367,8 +375,16 @@
     "vue_source": "frontend/src/views/auth/WechatPaymentCallbackView.vue"
   },
   "currency-DpW1WrYL.js": {
+    "dependencies": {
+      "@/components/payment/currency": {
+        "sha256": "c63b12e020643144adfc97b89b793c7c3588bce4f16c9547a2e813349c4bea5b",
+        "source": "frontend/src/components/payment/currency.ts"
+      }
+    },
     "deployed_sha256": "16fe3e8cd402e6fb8a22118154a484564e5c0b3778bd2daa058be227f5b887e5",
-    "editable_sha256": "d065a086f6989231e5e2042570ca3cdd4523cfe2e3a0225e31f3c608e4f22cab"
+    "editable_sha256": "632cced100038ead05da56a670d2aa29a82ea1774d0a4fa08de3f06e95153924",
+    "javascript_sha256": "d065a086f6989231e5e2042570ca3cdd4523cfe2e3a0225e31f3c608e4f22cab",
+    "typescript_source": "recovered-ui/entries/currency.ts"
   },
   "groups-BD01-wNu.js": {
     "dependencies": {
@@ -382,12 +398,28 @@
     "typescript_source": "recovered-ui/entries/groups.ts"
   },
   "payment-8kxkFfNf.js": {
+    "dependencies": {
+      "@/api/payment": {
+        "sha256": "01229c6b62a3becec718d63e1cbc6cee1eb05bad469593ef3d1429088dba5b59",
+        "source": "frontend/src/api/payment.ts"
+      }
+    },
     "deployed_sha256": "aa8439040d3d2e7aec1eec5da18a6d2008ec7b3e144622652dcd0cdc167db7a3",
-    "editable_sha256": "d331e4a125e80c43531fffbdc0c1452c2f9bed413dc2b61b5df47a04bad4b8bb"
+    "editable_sha256": "94a6a143077dbdbeb82791b38c111aaf4eb4a980df9bb9935bea5cd69a218222",
+    "javascript_sha256": "d331e4a125e80c43531fffbdc0c1452c2f9bed413dc2b61b5df47a04bad4b8bb",
+    "typescript_source": "recovered-ui/entries/paymentApi.ts"
   },
   "payment-Cn_Btamo.js": {
+    "dependencies": {
+      "@/stores/payment": {
+        "sha256": "aaf8c318e4cfb38a91f35e7c3787bcc9ba75f01d2adbebf2a1c4938d2b24d7e7",
+        "source": "frontend/src/stores/payment.ts"
+      }
+    },
     "deployed_sha256": "238ea6fd29a5f016c6e5a76bd4f211adceef5884549250c57244929401127af5",
-    "editable_sha256": "b981c79d475e03917cc40995139127b26a6c4b45aa0863a31bb952bb98b449fa"
+    "editable_sha256": "ab0a8203c81c54de070e9db71d6c14d4eb12e67979353e2d7b3e8a14ed5f58fd",
+    "javascript_sha256": "b981c79d475e03917cc40995139127b26a6c4b45aa0863a31bb952bb98b449fa",
+    "typescript_source": "recovered-ui/entries/paymentStore.ts"
   },
   "paymentFlow-cys_N5rS.js": {
     "dependencies": {
@@ -437,8 +469,16 @@
     "typescript_source": "recovered-ui/entries/providerConfig.ts"
   },
   "rechargeBonus-BAzxu9fW.js": {
+    "dependencies": {
+      "@/utils/rechargeBonus": {
+        "sha256": "3885460c3bccf2893ce95a53d2ed7d9a58c0b9fcb83badbcd2446cde83bc4d6a",
+        "source": "frontend/src/utils/rechargeBonus.ts"
+      }
+    },
     "deployed_sha256": "ea80bd6e606f13bc48bc60c36768b341b31e1448a7545688f48b395e85699e26",
-    "editable_sha256": "a3ff9bcdce42071be2c2fb14396705dbf11cdfc5ec5c9b7b66e2e78ec35b23a2"
+    "editable_sha256": "03825368e906edc71d35fca31eee0603ded90ffaf3b0fe313daa4caf4e95596c",
+    "javascript_sha256": "a3ff9bcdce42071be2c2fb14396705dbf11cdfc5ec5c9b7b66e2e78ec35b23a2",
+    "typescript_source": "recovered-ui/entries/rechargeBonus.ts"
   },
   "stableObjectKey-DullU5Fx.js": {
     "deployed_sha256": "1466ef87fb7e8f19eea1484feb54f4a739d93eabed4c91c904dc6bc39a3a0ae7",
