@@ -14,7 +14,7 @@ const imports = {
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
     renderList: "P", computed: "c", Fragment: "F", vModelSelect: "a0",
     normalizeClass: "z", openBlock: "B", createSlots: "O", renderSlot: "I",
-    watch: "w", reactive: "p", withModifiers: "W", normalizeStyle: "V", resolveComponent: "$",
+    watch: "w", reactive: "p", withModifiers: "W", withKeys: "Z", h: "h", onBeforeUnmount: "Q", normalizeStyle: "V", resolveComponent: "$",
   }],
   "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_", useRoute: "Y" }],
   "@/stores": ["index-BTWvRt85.js", { useAppStore: "a" }],
@@ -41,7 +41,7 @@ const imports = {
     usageAPI: ["usage-BN25DJCt.js", "u"], userGroupsAPI: ["groups-BD01-wNu.js", "u"],
   }],
   "@/api/usage": ["usage-BN25DJCt.js", { getMyErrorDetail: "g" }],
-  "@/composables/usePersistedPageSize": ["usePersistedPageSize-x0WpaIWh.js", { getPersistedPageSize: "g" }],
+  "@/composables/usePersistedPageSize": ["usePersistedPageSize-x0WpaIWh.js", { getPersistedPageSize: "g", setPersistedPageSize: "s" }],
   "@/components/common/DateRangePicker.vue": ["DateRangePicker-BjHyxIR4.js", { default: "D" }],
   "@/components/common/EmptyState.vue": ["EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js", { default: "_" }],
   "@/components/common/IpGeoCell.vue": ["errorBadges-D1JwYEWI.js", { default: "a" }],
@@ -61,10 +61,14 @@ const imports = {
     requestTypeBadgeClass: "r", requestTypeLabelKey: "b",
   }],
   "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
+  "@/api/admin/affiliates": ["index-BTWvRt85.js", { affiliatesAPI: "ap" }],
+  "@/components/layout/TablePageLayout.vue": ["TablePageLayout-DlWhis0a.js", { default: "T" }],
   "@/api/admin/payment": ["index-BTWvRt85.js", { adminPaymentAPI: "aq" }],
   "@/components/common/BaseDialog.vue": ["index-BTWvRt85.js", { default: "m" }],
   "@/components/icons/Icon.vue": ["index-BTWvRt85.js", { default: "_" }],
   "@/components/common/Pagination.vue": ["Pagination-DZro0usr.js", { default: "P" }],
+  "@/utils/tablePreferences": ["usePersistedPageSize-x0WpaIWh.js", { getConfiguredTablePageSizeOptions: "a", normalizeTablePageSize: "n" }],
+  "./Select.vue": ["Select-Cc9QzODT.js", { default: "S" }],
   "@/components/common/Select.vue": ["Select-Cc9QzODT.js", { default: "S" }],
   "@/components/common/DataTable.vue": ["DataTable-CubB2AM0.js", { default: "D" }],
   "@/components/payment/OrderTable.vue": ["OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js", { default: "_" }],
@@ -72,7 +76,7 @@ const imports = {
   "@/components/payment/currency": ["currency-DpW1WrYL.js", { currencySymbol: "c" }],
   "vue-i18n": ["vendor-i18n-1r-cM2kS.js", { useI18n: "u" }],
   "@/api/client": ["index-BTWvRt85.js", { apiClient: "f", default: "f" }],
-  "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j", extractI18nErrorMessage: "H" }],
+  "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j", extractApiErrorCode: "n", extractI18nErrorMessage: "H" }],
   "@/components/layout/AppLayout.vue": ["AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js", { default: "_" }],
   "@/views/admin/ops/components/OpsSystemLogTable.vue": ["OpsSystemLogTable.vue_vue_type_script_setup_true_lang-DLg-LDkY.js", { default: "_" }],
   "./AdminAffiliateRecordsTable.vue": ["AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js", { default: "_" }],
@@ -152,7 +156,7 @@ async function compile(filename, localFiles, exportName = "default", styles, dep
 async function build(source, output, entry) {
   const localFiles = entry.dependencies || entry.vue_dependencies || {};
   if (source.endsWith(".vue") && !Object.keys(localFiles).length && !entry.stylesheet) {
-    fs.writeFileSync(output, await compile(source, localFiles, entry.vue_export));
+    fs.writeFileSync(output, await compile(source, localFiles, entry.vue_export, undefined, entry.scope_id));
     return;
   }
   // Use the Rollup installed for Vite under pnpm's isolated dependency layout.
@@ -180,7 +184,11 @@ async function build(source, output, entry) {
         throw new Error("Unknown local dependency: " + id);
       },
       load(id) {
-        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default", styles, scopeIDs.get(id));
+        if (id.endsWith(".vue")) {
+          const isEntry = id === source;
+          const scope = isEntry ? entry.scope_id : scopeIDs.get(id);
+          return compile(id, localFiles, isEntry ? entry.vue_export : "default", styles, scope);
+        }
         if (id.endsWith(".ts")) return linkRuntimeImports(stripTypeScriptTypes(fs.readFileSync(id, "utf8"), { mode: "transform" }), localFiles);
         throw new Error("Unsupported file in component bundle: " + id);
       },

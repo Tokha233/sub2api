@@ -129,6 +129,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         "frontend/src/components/payment/orderUtils.ts": ("toLocaleString()", "toISOString()"),
         "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
         "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
+        "frontend/src/components/common/Pagination.vue": ("min-width: 4.5rem", "min-width: 4.75rem"),
+        "frontend/src/views/admin/affiliates/affiliateWithdrawOperation.ts": ("affiliate-withdraw-", "edited-withdraw-"),
         "frontend/src/api/usage.ts": ("'/usage/errors'", "'/usage/errors-edit-proof'"),
         "frontend/src/utils/tablePreferences.ts": ("DEFAULT_TABLE_PAGE_SIZE = 20", "DEFAULT_TABLE_PAGE_SIZE = 25"),
         "frontend/src/components/user/UserErrorDetailModal.vue": ('class="space-y-4 text-sm"', 'class="space-y-4 text-sm" data-edit-proof="1"'),
@@ -141,12 +143,14 @@ def verify(repo, original_elf, compiled_elf, stage):
         assert before in original_text
         owners = []
         outputs = set()
+        css_files = []
         for name, entry in manifest.items():
             dependencies = {item["source"] for item in entry.get("dependencies", entry.get("vue_dependencies", {})).values()}
-            if filename in dependencies or filename in entry.get("build_inputs", {}):
+            if filename in dependencies or filename == entry.get("vue_source") or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry and ("PlazaFilterBar.vue" in filename or filename in entry.get("build_inputs", {})):
+                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue")) or filename in entry.get("build_inputs", {})):
+                    css_files.append(embedded / "assets" / entry["stylesheet"]["name"])
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename
         path.write_text(original_text.replace(before, after))
@@ -154,10 +158,12 @@ def verify(repo, original_elf, compiled_elf, stage):
         assert sorted(result["compiled_vue"] + result["compiled_typescript"]) == sorted(owners)
         assert set(changed(baseline, hashes(embedded))) == outputs
         if filename.endswith("tailwind.config.js"):
-            css = (embedded / "assets" / stylesheets[0]).read_text()
+            css = css_files[0].read_text()
             assert "17 34 68" in css and "@apply" not in css
         if filename.endswith("PlazaFilterBar.vue"):
-            assert "--fixture-accent" in (embedded / "assets" / stylesheets[0]).read_text()
+            assert "--fixture-accent" in css_files[0].read_text()
+        if filename.endswith("/Pagination.vue"):
+            assert len(css_files) == 1 and "4.75rem" in css_files[0].read_text()
         bundled_edits[filename] = owners
         path.write_text(original_text)
     # Existing callers can still edit the readable JavaScript directly.

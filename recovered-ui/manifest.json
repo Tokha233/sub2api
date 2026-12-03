@@ -14,8 +14,21 @@
     "vue_source": "frontend/src/views/admin/affiliates/AdminAffiliateRebatesView.vue"
   },
   "AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js": {
+    "dependencies": {
+      "./AffiliateOfflineWithdrawDialog.vue": {
+        "sha256": "1bd770cfb1274c4ee4f100d455d83eb9aebd58e340c5037dd0b9cd22d214402d",
+        "source": "frontend/src/views/admin/affiliates/AffiliateOfflineWithdrawDialog.vue"
+      },
+      "./affiliateWithdrawOperation": {
+        "sha256": "c1febb550d7279545b64d9942e060997af6fc5a8523475f85aac2b8b301b7211",
+        "source": "frontend/src/views/admin/affiliates/affiliateWithdrawOperation.ts"
+      }
+    },
     "deployed_sha256": "7cc24490c6885052bed82bf07726a1d0792b95a79eaeff28068ee6afc9f5b693",
-    "editable_sha256": "4978cf814119d6c8bca1e09ab6d43410fa8a5489c4dd9947b2837f14027617a7"
+    "editable_sha256": "4fcac480629057e98c2e35152951b5afac13d7a763996a7b50bb2ccd349190f7",
+    "javascript_sha256": "4978cf814119d6c8bca1e09ab6d43410fa8a5489c4dd9947b2837f14027617a7",
+    "vue_export": "_",
+    "vue_source": "frontend/src/views/admin/affiliates/AdminAffiliateRecordsTable.vue"
   },
   "AdminAffiliateTransfersView-DdCRvmod.js": {
     "deployed_sha256": "388eeab5c8ccf7f3dca082f6a72a93dc21285d4c7c9940c905e625f8be8f645e",
@@ -208,7 +221,15 @@
   },
   "Pagination-DZro0usr.js": {
     "deployed_sha256": "9ba196bcf9fb13c291b4e8eb64d176fb5a8427fabc11ce31556d4fa139c86563",
-    "editable_sha256": "7ea614adaaa723db8033433585616e3327267d6dde347090a637965b0276b8db"
+    "editable_sha256": "bc7a9f41cd4471ec77cfe319aef946a8214a5e264491b744f809e234d9e08e23",
+    "javascript_sha256": "7ea614adaaa723db8033433585616e3327267d6dde347090a637965b0276b8db",
+    "scope_id": "a1718a21",
+    "stylesheet": {
+      "deployed_sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+      "name": "Pagination-BEamfueH.css"
+    },
+    "vue_export": "P",
+    "vue_source": "frontend/src/components/common/Pagination.vue"
   },
   "PaymentQRCodeView-B5tcWNNF.js": {
     "deployed_sha256": "9dd1d7730e33d7d6e6ddd37fc4374ceaaa716b7385ef6178dad89f6b88e77b46",
