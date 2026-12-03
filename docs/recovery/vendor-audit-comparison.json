@@ -1,0 +1,116 @@
+{
+  "api_limit_max": 500,
+  "builds": {
+    "compiled": {
+      "changed_browser_assets": [
+        "/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+        "/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js",
+        "/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js",
+        "/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js",
+        "/assets/GroupOptionItem-DjYE2got.js",
+        "/assets/LoadingSpinner-QBNI-TwV.js",
+        "/assets/ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js",
+        "/assets/Pagination-DZro0usr.js",
+        "/assets/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js",
+        "/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js",
+        "/assets/VendorDashboardView-BBnSydGa.js",
+        "/assets/groups-BD01-wNu.js",
+        "/assets/platformColors-Br0PjGGz.js",
+        "/assets/usage-BN25DJCt.js",
+        "/assets/usageCosts-BmMZdH4W.js",
+        "/assets/usePersistedPageSize-x0WpaIWh.js",
+        "/assets/useTheme-1yewvvvG.js"
+      ],
+      "dashboard_module_sha256": "1c6a4c97a57ee49bd139a884916ef89248c60c186cb824f9cd59cecea0e990df",
+      "verified_browser_assets": 82
+    },
+    "default": {
+      "changed_browser_assets": [],
+      "dashboard_module_sha256": "f941643c97f7493d39cea60d1ccbef591c126db0aeff3f66271e2338ca821fa8",
+      "verified_browser_assets": 82
+    }
+  },
+  "checks_per_process": {
+    "browser_states": 18,
+    "ledger": 18,
+    "neighbor_tab_navigation": 1
+  },
+  "client_feed_size": 100,
+  "compiled_linux_sha256": "15e8775c2fc13c080cfc6a3dcd7afa8279b5a8364444b8640f621e63f488cde1",
+  "default_linux_sha256": "ebc9a6f99060c099f2d1f882c0975e25a7335feb14db9f4c9ee455ea34762711",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "editable_modules": 85,
+  "embedded_assets": 230,
+  "evidence": "vendor-audit-results.json.gz",
+  "evidence_sha256": "b893ca05f1e72226ec78bca8aadce6dd9ca678401246784ea16933f444b1e95b",
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "linked_modules": 177,
+  "outstanding": [
+    "Vendor recover-state HTTP producer is still missing in the restored service. Only its audit read and presentation were matched here.",
+    "The remaining vendor dashboard sections are still supplied by the editable release JavaScript."
+  ],
+  "recovery_event": {
+    "metadata": {
+      "cleared_error": false,
+      "cleared_rate_limit": false
+    },
+    "persisted_account_unchanged": true,
+    "producer": "deployment only",
+    "restore_page_input": "one synthetic event replayed from original"
+  },
+  "release_tag": "recovery-omnixai-0.2.25-20261204-r888-vendor-audit",
+  "runtime_routes": {
+    "only_comparison": 0,
+    "only_deployed": 109,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 41,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    },
+    "present_in_both": 888,
+    "shared_same_handler_name": 811
+  },
+  "sample_history_rows_before_operations": 526,
+  "source_commit": "08cc13ecafe63979e2ca2415a0c15d63aadf5f7d",
+  "typescript_entries": 18,
+  "vue_entries": 31
+}
