@@ -1,0 +1,191 @@
+{
+  "source_commit": "f7225ac2dcbc1aeb6fd8289bb47de7d768c397ba",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-redemption",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "4a2c2052e9ed6a524891ac1c719d03a452fa340bd3bdf443f38aaaabb3d0a1a9",
+  "evidence": "redemption-results.json.gz",
+  "evidence_sha256": "5a5249777d637885e262193bb684c63609bb82d9570331fd2a52b4e7798ce6a3",
+  "new_source_entries": {
+    "RedeemView-BbGVZMkV.js": {
+      "vreference": "8c83ce88fdc870bbfcbf7e129a2a194855f04ae2831695341de71ca48228d143",
+      "latest": "ee87501ab3e0c804259f018e4aa1db876e00d67a23a46a02839910fe00e2fca8"
+    },
+    "RedeemView-BmaGg9Iu.js": {
+      "vreference": "c60669c9bb7f02476edb151fc291496f167928909f56bc8b632725cc8735d8a8",
+      "latest": "29b7a7a1ddc80e829bff7761bc325497978dd7e3ed10ba0626f8d209121f299b"
+    },
+    "GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js": {
+      "vreference": "59ceee90b93da382e75a40f01aaa29fe5f4d20c4dbcc5ed4ef4d5181d72eff94",
+      "latest": "c166c9abc81110b61ed92027d1ec76faee12a36f0528bca8c6368953609e39c2"
+    },
+    "GroupOptionItem-DjYE2got.js": {
+      "vreference": "03a9dd0ced13a4cc43d438be415c503fe86d3e9777ceccf1f07b807a5eb2b1fe",
+      "latest": "bb4ee589dea8977c5e3ac4396aaacbb4d8dc0bf618b9699709a73445c395a8a1"
+    },
+    "ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js": {
+      "vreference": "c3fc64017ebab4bfc6a0d64bde610da055b67a8d0a7062863a2df1b55c1d9ac3",
+      "latest": "9b25c98dd3fb30c2bde07141493551c969b72347ca911246649b3e92c687d9e2"
+    },
+    "useTableSelection-Da3o4Gym.js": {
+      "vreference": "472cd4eb4033c9aa79dcd6d0a937c943df54e52afcf0671c9e71c3e3386fc22d",
+      "latest": "258a34af812dd81264e4bf353edd6e5bce48bea09e6264ae8ddc2fdc59cdaad8"
+    }
+  },
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "editable_javascript_files": 73,
+  "vue_entries": 25,
+  "typescript_entries": 13,
+  "previous_recompiled_entries_identical": 32,
+  "runtime_routes": {
+    "present_in_both": 882,
+    "shared_same_handler_name": 805,
+    "only_deployed": 115,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 44,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "user_redemptions": {
+    "balance": {
+      "balance": 17.25,
+      "concurrency": 3
+    },
+    "concurrency": {
+      "balance": 17.25,
+      "concurrency": 5
+    },
+    "first": {
+      "balance": 17.25,
+      "concurrency": 5
+    },
+    "extend": {
+      "balance": 17.25,
+      "concurrency": 5
+    }
+  },
+  "subscription_days": [
+    7,
+    3,
+    -3
+  ],
+  "history_pagination": {
+    "legacy": {
+      "list_rows": 25
+    },
+    "page_1": {
+      "total": 28,
+      "page": 1,
+      "page_size": 20,
+      "pages": 2,
+      "rows": 20
+    },
+    "page_2": {
+      "total": 28,
+      "page": 2,
+      "page_size": 20,
+      "pages": 2,
+      "rows": 8
+    },
+    "size_50": {
+      "total": 28,
+      "page": 1,
+      "page_size": 50,
+      "pages": 1,
+      "rows": 28
+    },
+    "capped": {
+      "total": 28,
+      "page": 1,
+      "page_size": 100,
+      "pages": 1,
+      "rows": 28
+    },
+    "beyond": {
+      "total": 28,
+      "page": 6,
+      "page_size": 20,
+      "pages": 2,
+      "rows": 0
+    },
+    "peer_history_disjoint": true,
+    "invalid_page": {
+      "http": 400,
+      "message": "Invalid page"
+    },
+    "invalid_size": {
+      "http": 400,
+      "message": "Invalid page_size"
+    }
+  },
+  "permissions": {
+    "guest_history": 401,
+    "member_admin_list": 403,
+    "member_admin_generate": 403
+  },
+  "expired_and_disabled": {
+    "disabled": {
+      "http": 409,
+      "message": "redeem code already used"
+    },
+    "expired": {
+      "http": 409,
+      "message": "redeem code expired"
+    },
+    "updated_each": 2,
+    "wallet_unchanged": true,
+    "expiry_days": 3
+  },
+  "admin_csv_rows": 23,
+  "batch_notes": 2,
+  "admin_generated_subscription": {
+    "count": 2,
+    "validity_days": 5,
+    "download_matches": true,
+    "cancel_preserves_row": true,
+    "confirmed_deletes": 1,
+    "other_code_status": "unused"
+  },
+  "badge_combinations": 128,
+  "selection_states": 12,
+  "unicode_names": 6,
+  "frontend_tests": 23,
+  "go_tests": 42,
+  "scope": "Local no-NIC application instances with independent ledgers. Browser mutations use ordinary administrator and self-service endpoints. The 128 badge combinations and 12 selection-state cases also exercise components with controlled inputs."
+}
