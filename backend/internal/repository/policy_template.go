@@ -20,10 +20,11 @@ const selectQuotaTemplate = `SELECT id,name,description,group_ids,policy,
  CASE WHEN account_options ? 'billing' THEN jsonb_build_object('billing',account_options->'billing') ELSE '{}'::jsonb END,
  is_default,type,base_rpm,base_tpm,concurrency,max_sessions,created_at,updated_at FROM policy_templates`
 
-func scanQuotaTemplate(row interface{ Scan(...any) error }) (*model.PolicyTemplate, error) {
+func scanQuotaTemplate(row interface{ Scan(...any) error }, extra ...any) (*model.PolicyTemplate, error) {
 	var t model.PolicyTemplate
 	var policy, options []byte
-	err := row.Scan(&t.ID, &t.Name, &t.Description, pq.Array(&t.GroupIDs), &policy, &options, &t.IsDefault, &t.Type, &t.BaseRPM, &t.BaseTPM, &t.Concurrency, &t.MaxSessions, &t.CreatedAt, &t.UpdatedAt)
+	fields := []any{&t.ID, &t.Name, &t.Description, pq.Array(&t.GroupIDs), &policy, &options, &t.IsDefault, &t.Type, &t.BaseRPM, &t.BaseTPM, &t.Concurrency, &t.MaxSessions, &t.CreatedAt, &t.UpdatedAt}
+	err := row.Scan(append(fields, extra...)...)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, service.ErrPolicyTemplateNotFound
 	}
@@ -89,17 +90,21 @@ func (r *policyTemplateRepository) Create(ctx context.Context, t *model.PolicyTe
 				return err
 			}
 		}
-		policy, err := json.Marshal(t.Policy)
-		if err != nil {
-			return err
-		}
-		opts, err := json.Marshal(t.AccountOptions)
-		if err != nil {
-			return err
-		}
-		return tx.QueryRowContext(ctx, `INSERT INTO policy_templates(name,description,group_ids,policy,is_default,type,base_rpm,base_tpm,concurrency,max_sessions,account_options)
- VALUES($1,$2,$3,$4::jsonb,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING id,created_at,updated_at`, t.Name, t.Description, pq.Array(t.GroupIDs), string(policy), t.IsDefault, t.Type, t.BaseRPM, t.BaseTPM, t.Concurrency, t.MaxSessions, string(opts)).Scan(&t.ID, &t.CreatedAt, &t.UpdatedAt)
+		return insertPolicyTemplate(ctx, tx, t)
 	})
+}
+
+func insertPolicyTemplate(ctx context.Context, tx *sql.Tx, t *model.PolicyTemplate) error {
+	policy, err := json.Marshal(t.Policy)
+	if err != nil {
+		return err
+	}
+	opts, err := json.Marshal(t.AccountOptions)
+	if err != nil {
+		return err
+	}
+	return tx.QueryRowContext(ctx, `INSERT INTO policy_templates(name,description,group_ids,policy,is_default,type,base_rpm,base_tpm,concurrency,max_sessions,account_options)
+ VALUES($1,$2,$3,$4::jsonb,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING id,created_at,updated_at`, t.Name, t.Description, pq.Array(t.GroupIDs), string(policy), t.IsDefault, t.Type, t.BaseRPM, t.BaseTPM, t.Concurrency, t.MaxSessions, string(opts)).Scan(&t.ID, &t.CreatedAt, &t.UpdatedAt)
 }
 
 func (r *policyTemplateRepository) Edit(ctx context.Context, id int64, edit func(*model.PolicyTemplate) error) (*model.PolicyTemplate, error) {
@@ -117,20 +122,25 @@ func (r *policyTemplateRepository) Edit(ctx context.Context, id int64, edit func
 				return err
 			}
 		}
-		p, err := json.Marshal(t.Policy)
-		if err != nil {
-			return err
-		}
-		opts, err := json.Marshal(t.AccountOptions)
-		if err != nil {
-			return err
-		}
-		t.UpdatedAt = time.Now().UTC()
-		_, err = tx.ExecContext(ctx, `UPDATE policy_templates SET name=$1,description=$2,group_ids=$3,policy=$4::jsonb,is_default=$5,type=$6,base_rpm=$7,base_tpm=$8,concurrency=$9,max_sessions=$10,updated_at=$12,account_options=account_options || $13::jsonb WHERE id=$11`, t.Name, t.Description, pq.Array(t.GroupIDs), string(p), t.IsDefault, t.Type, t.BaseRPM, t.BaseTPM, t.Concurrency, t.MaxSessions, id, t.UpdatedAt, string(opts))
+		err = savePolicyTemplate(ctx, tx, t)
 		result = t
 		return err
 	})
 	return result, err
+}
+
+func savePolicyTemplate(ctx context.Context, tx *sql.Tx, t *model.PolicyTemplate) error {
+	p, err := json.Marshal(t.Policy)
+	if err != nil {
+		return err
+	}
+	opts, err := json.Marshal(t.AccountOptions)
+	if err != nil {
+		return err
+	}
+	t.UpdatedAt = time.Now().UTC()
+	_, err = tx.ExecContext(ctx, `UPDATE policy_templates SET name=$1,description=$2,group_ids=$3,policy=$4::jsonb,is_default=$5,type=$6,base_rpm=$7,base_tpm=$8,concurrency=$9,max_sessions=$10,updated_at=$12,account_options=account_options || $13::jsonb WHERE id=$11`, t.Name, t.Description, pq.Array(t.GroupIDs), string(p), t.IsDefault, t.Type, t.BaseRPM, t.BaseTPM, t.Concurrency, t.MaxSessions, t.ID, t.UpdatedAt, string(opts))
+	return err
 }
 
 func (r *policyTemplateRepository) SetDefault(ctx context.Context, id int64) (*model.PolicyTemplate, error) {

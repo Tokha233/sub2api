@@ -12,6 +12,7 @@ import (
 var ErrPolicyTemplateNotFound = errors.New("policy template not found")
 
 type PolicyTemplateRepository interface {
+	VendorTemplateRepository
 	List(context.Context) ([]*model.PolicyTemplate, error)
 	GetByID(context.Context, int64) (*model.PolicyTemplate, error)
 	Create(context.Context, *model.PolicyTemplate) error
@@ -105,6 +106,17 @@ func (s *PolicyTemplateService) GetByID(ctx context.Context, id int64) (*model.P
 }
 
 func (s *PolicyTemplateService) Create(ctx context.Context, in CreatePolicyTemplateRequest) (*model.PolicyTemplate, error) {
+	t, err := newPolicyTemplate(in)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.repo.Create(ctx, t); err != nil {
+		return nil, err
+	}
+	return t, nil
+}
+
+func newPolicyTemplate(in CreatePolicyTemplateRequest) (*model.PolicyTemplate, error) {
 	t := &model.PolicyTemplate{Name: strings.TrimSpace(in.Name), Type: in.Type, Description: in.Description, GroupIDs: in.GroupIDs, IsDefault: in.IsDefault, Policy: in.Policy}
 	if t.Name == "" {
 		return nil, errors.New("name is required")
@@ -121,56 +133,55 @@ func (s *PolicyTemplateService) Create(ctx context.Context, in CreatePolicyTempl
 		return nil, err
 	}
 	exposeTemplate(t)
-	if err := s.repo.Create(ctx, t); err != nil {
-		return nil, err
-	}
 	return t, nil
 }
 
 func (s *PolicyTemplateService) Update(ctx context.Context, id int64, in UpdatePolicyTemplateRequest) (*model.PolicyTemplate, error) {
-	return s.repo.Edit(ctx, id, func(t *model.PolicyTemplate) error {
-		exposeTemplate(t)
-		if in.Name != nil {
-			t.Name = strings.TrimSpace(*in.Name)
-			if t.Name == "" {
-				return errors.New("name is required")
+	return s.repo.Edit(ctx, id, func(t *model.PolicyTemplate) error { return updatePolicyTemplate(t, in) })
+}
+
+func updatePolicyTemplate(t *model.PolicyTemplate, in UpdatePolicyTemplateRequest) error {
+	exposeTemplate(t)
+	if in.Name != nil {
+		t.Name = strings.TrimSpace(*in.Name)
+		if t.Name == "" {
+			return errors.New("name is required")
+		}
+	}
+	if in.AccountOptions != nil {
+		if value, ok := (*in.AccountOptions)["billing"]; ok {
+			old, oldMap := t.AccountOptions["billing"].(map[string]any)
+			patch, newMap := value.(map[string]any)
+			if oldMap && newMap {
+				value = mergeMap(old, patch)
 			}
+			t.AccountOptions["billing"] = value
 		}
-		if in.AccountOptions != nil {
-			if value, ok := (*in.AccountOptions)["billing"]; ok {
-				old, oldMap := t.AccountOptions["billing"].(map[string]any)
-				patch, newMap := value.(map[string]any)
-				if oldMap && newMap {
-					value = mergeMap(old, patch)
-				}
-				t.AccountOptions["billing"] = value
-			}
+	}
+	if in.Type != nil {
+		t.Type = *in.Type
+	}
+	if in.Description != nil {
+		t.Description = in.Description
+	}
+	if in.GroupIDs != nil {
+		t.GroupIDs = *in.GroupIDs
+	}
+	if in.IsDefault != nil {
+		t.IsDefault = *in.IsDefault
+	}
+	if in.Policy != nil {
+		t.Policy = *in.Policy
+		if t.Policy.AccountType == "" {
+			t.Policy.AccountType = "max"
 		}
-		if in.Type != nil {
-			t.Type = *in.Type
-		}
-		if in.Description != nil {
-			t.Description = in.Description
-		}
-		if in.GroupIDs != nil {
-			t.GroupIDs = *in.GroupIDs
-		}
-		if in.IsDefault != nil {
-			t.IsDefault = *in.IsDefault
-		}
-		if in.Policy != nil {
-			t.Policy = *in.Policy
-			if t.Policy.AccountType == "" {
-				t.Policy.AccountType = "max"
-			}
-		}
-		applyLegacyLimits(&t.Policy, in.BaseRPM, in.BaseTPM, in.Concurrency, in.MaxSessions)
-		if err := validateTemplatePolicy(t.Policy); err != nil {
-			return err
-		}
-		exposeTemplate(t)
-		return nil
-	})
+	}
+	applyLegacyLimits(&t.Policy, in.BaseRPM, in.BaseTPM, in.Concurrency, in.MaxSessions)
+	if err := validateTemplatePolicy(t.Policy); err != nil {
+		return err
+	}
+	exposeTemplate(t)
+	return nil
 }
 
 func (s *PolicyTemplateService) SetDefault(ctx context.Context, id int64) (*model.PolicyTemplate, error) {
