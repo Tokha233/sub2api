@@ -1,0 +1,4834 @@
+{
+  "source_commit": "005958355ee5b22e08c943c233f2ab7ab0215630",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r880",
+  "recovered_sha256": "aee4b6b30748e0c258eb1acebf85ef9a39c7e4e9f5d4f252a439acce65f47378",
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "network_adapters": 0,
+  "route_inventory": {
+    "utc": "2026-12-03T09:27:45.035721+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "aee4b6b30748e0c258eb1acebf85ef9a39c7e4e9f5d4f252a439acce65f47378",
+        "total": 880,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 880,
+        "shared_same_handler_name": 803,
+        "only_deployed": 117,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/alerts": 1,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 45,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "new_routes": [
+    [
+      "DELETE /api/v1/admin/onboarding/queue",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).DeleteQueueItems-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).DeleteQueueItems-fm",
+      "7",
+      "7"
+    ],
+    [
+      "DELETE /api/v1/admin/onboarding/rules/:id",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).DeleteRule-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*OnboardingHandler).DeleteRule-fm",
+      "7",
+      "7"
+    ],
+    [
+      "DELETE /api/v1/vendor/onboarding/queue",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).DeleteVendorOnboardingItems-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).DeleteVendorOnboardingItems-fm",
+      "11",
+      "10"
+    ],
+    [
+      "DELETE /api/v1/vendor/onboarding/rules/:id",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).DeleteVendorOnboardingRule-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler.(*VendorPortalHandler).DeleteVendorOnboardingRule-fm",
+      "11",
+      "10"
+    ]
+  ],
+  "direct_delete_http_pairs": 196,
+  "queue_and_rule_cases": [
+    {
+      "role": "admin",
+      "case": "empty body",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "missing field",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'idListRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "null list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'idListRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "empty list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "malformed ID",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal string into idListRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "float",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal number 1.25 into idListRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "object",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal object into Go struct field idListRequest.ids of type []int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "overflow",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal number 18446744073709551616 into idListRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "no match",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "duplicates",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880102
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "some missing",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880104
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "unknown field",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880105
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "every state",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "removed_rules": [],
+      "remaining": [],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "long duplicate list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete pending",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete processing",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880101
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete failed",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880102
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete imported",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880103
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete duplicate",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880104
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete invalid",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880105
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "delete historical",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880106
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "first call",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880101
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "identical replay",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "role gate",
+      "kind": "items",
+      "auth": "anonymous",
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "role gate",
+      "kind": "items",
+      "auth": "other-role",
+      "http": 401,
+      "result": {
+        "code": "USER_NOT_FOUND",
+        "message": "User not found"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule bad",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule 0",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule -3",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule 18446744073709551616",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule 880231",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule 880201",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule 880202",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880202
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "first rule removal",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "rule replay",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "role gate",
+      "kind": "rule",
+      "auth": "anonymous",
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin",
+      "case": "role gate",
+      "kind": "rule",
+      "auth": "other-role",
+      "http": 401,
+      "result": {
+        "code": "USER_NOT_FOUND",
+        "message": "User not found"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "empty body",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "missing field",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOnboardingIDsRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "null list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOnboardingIDsRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "empty list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 0
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "malformed ID",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal string into vendorOnboardingIDsRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "float",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal number 1.25 into vendorOnboardingIDsRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "object",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal object into Go struct field vendorOnboardingIDsRequest.ids of type []int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "overflow",
+      "kind": "items",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid request: json: cannot unmarshal number 18446744073709551616 into vendorOnboardingIDsRequest.ids.0 of type int64"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "no match",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 3
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "duplicates",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880102
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 3
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "some missing",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880104
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 3
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "unknown field",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880105
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "every state",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "removed_rules": [],
+      "remaining": [],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 8
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "long duplicate list",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 400
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete pending",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete processing",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880101
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete failed",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880102
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete imported",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880103
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete duplicate",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880104
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete invalid",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880105
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "delete historical",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880106
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "first call",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100,
+        880101
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 2
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "identical replay",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 2
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "role gate",
+      "kind": "items",
+      "auth": "anonymous",
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization header is required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "role gate",
+      "kind": "items",
+      "auth": "other-role",
+      "http": 403,
+      "result": {
+        "code": "FORBIDDEN",
+        "message": "Vendor access required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "rule bad",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "rule 0",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          null,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "rule -3",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          null,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "rule 18446744073709551616",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "rule 880231",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880231,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "rule 880201",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "rule 880202",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880202
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880202,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "first rule removal",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "rule replay",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "role gate",
+      "kind": "rule",
+      "auth": "anonymous",
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization header is required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "role gate",
+      "kind": "rule",
+      "auth": "other-role",
+      "http": 403,
+      "result": {
+        "code": "FORBIDDEN",
+        "message": "Vendor access required"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin-vendor",
+      "case": "admin removes controlled vendor fixture",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880106
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "admin-vendor",
+      "case": "admin removes controlled vendor fixture",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "can_bulk_import",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "can_bulk_import",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "can_manage_groups",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "can_manage_groups",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "can_create_accounts",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "can_create_accounts",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "all capabilities off",
+      "kind": "items",
+      "auth": "normal",
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "all capabilities off",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "principal disabled",
+      "kind": "items",
+      "auth": "normal",
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "principal disabled",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 403,
+      "result": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      },
+      "removed_items": [],
+      "removed_rules": [],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": []
+    },
+    {
+      "role": "vendor",
+      "case": "principal active",
+      "kind": "items",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "removed_items": [
+        880100
+      ],
+      "removed_rules": [],
+      "remaining": [
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880201,
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.queue.delete",
+          "onboarding_queue",
+          null,
+          {
+            "count": 1
+          }
+        ]
+      ]
+    },
+    {
+      "role": "vendor",
+      "case": "principal active",
+      "kind": "rule",
+      "auth": "normal",
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "removed_items": [],
+      "removed_rules": [
+        880201
+      ],
+      "remaining": [
+        880100,
+        880101,
+        880102,
+        880103,
+        880104,
+        880105,
+        880106,
+        880107
+      ],
+      "rules": [
+        880202
+      ],
+      "logs_intact": 8,
+      "audit": [
+        [
+          "onboarding.rule.delete",
+          "onboarding_rule",
+          880201,
+          {}
+        ]
+      ]
+    }
+  ],
+  "policy_combinations": [
+    {
+      "case": "all false",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "all true",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "only can_bulk_import",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "only can_create_accounts",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "only can_create_spark_shadows",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_duplicate_accounts",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_manage_cc_templates",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_manage_groups",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_manage_policy_templates",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_manage_proxies",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_pause_accounts",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_reauthorize_oauth",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_recover_account_state",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_refresh_oauth_tokens",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_request_retire",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_reset_account_quota",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_schedule_account_tests",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_set_account_privacy",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_test_accounts",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_update_credentials",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "only can_view_account_stats",
+      "outcome": {
+        "queue": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        },
+        "rule": {
+          "status": 403,
+          "body": {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        }
+      },
+      "remaining_item_and_rule": "1:1"
+    },
+    {
+      "case": "except can_bulk_import",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_create_accounts",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_create_spark_shadows",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_duplicate_accounts",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_manage_cc_templates",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_manage_groups",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_manage_policy_templates",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_manage_proxies",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_pause_accounts",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_reauthorize_oauth",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_recover_account_state",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_refresh_oauth_tokens",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_request_retire",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_reset_account_quota",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_schedule_account_tests",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_set_account_privacy",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_test_accounts",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_update_credentials",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    },
+    {
+      "case": "except can_view_account_stats",
+      "outcome": {
+        "queue": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Items deleted"
+            }
+          }
+        },
+        "rule": {
+          "status": 200,
+          "body": {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "message": "Rule deleted"
+            }
+          }
+        }
+      },
+      "remaining_item_and_rule": "0:0"
+    }
+  ],
+  "validation_precedence": [
+    {
+      "capability": false,
+      "resource": "rules/bad",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      }
+    },
+    {
+      "capability": false,
+      "resource": "rules/-1",
+      "body": null,
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "capability": false,
+      "resource": "queue",
+      "body": {},
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOnboardingIDsRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      }
+    },
+    {
+      "capability": false,
+      "resource": "queue",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      }
+    },
+    {
+      "capability": false,
+      "resource": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "This operation is not enabled for the vendor"
+      }
+    },
+    {
+      "capability": true,
+      "resource": "rules/bad",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      }
+    },
+    {
+      "capability": true,
+      "resource": "rules/-1",
+      "body": null,
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      }
+    },
+    {
+      "capability": true,
+      "resource": "queue",
+      "body": {},
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOnboardingIDsRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      }
+    },
+    {
+      "capability": true,
+      "resource": "queue",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      }
+    },
+    {
+      "capability": true,
+      "resource": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      }
+    }
+  ],
+  "principal_and_legacy_policy": [
+    {
+      "principal": "disabled",
+      "path": "rules/nan",
+      "body": null,
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      }
+    },
+    {
+      "principal": "disabled",
+      "path": "rules/0",
+      "body": null,
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      }
+    },
+    {
+      "principal": "disabled",
+      "path": "queue",
+      "body": {},
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      }
+    },
+    {
+      "principal": "disabled",
+      "path": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is not active"
+      }
+    },
+    {
+      "principal": "suspended",
+      "path": "rules/nan",
+      "body": null,
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is suspended"
+      }
+    },
+    {
+      "principal": "suspended",
+      "path": "rules/0",
+      "body": null,
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is suspended"
+      }
+    },
+    {
+      "principal": "suspended",
+      "path": "queue",
+      "body": {},
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is suspended"
+      }
+    },
+    {
+      "principal": "suspended",
+      "path": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 403,
+      "reply": {
+        "code": 403,
+        "message": "Vendor account is suspended"
+      }
+    },
+    {
+      "principal": "deleted",
+      "path": "rules/nan",
+      "body": null,
+      "status": 401,
+      "reply": {
+        "code": 401,
+        "message": "Vendor not found"
+      }
+    },
+    {
+      "principal": "deleted",
+      "path": "rules/0",
+      "body": null,
+      "status": 401,
+      "reply": {
+        "code": 401,
+        "message": "Vendor not found"
+      }
+    },
+    {
+      "principal": "deleted",
+      "path": "queue",
+      "body": {},
+      "status": 401,
+      "reply": {
+        "code": 401,
+        "message": "Vendor not found"
+      }
+    },
+    {
+      "principal": "deleted",
+      "path": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 401,
+      "reply": {
+        "code": 401,
+        "message": "Vendor not found"
+      }
+    },
+    {
+      "principal": "active",
+      "path": "rules/nan",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      }
+    },
+    {
+      "principal": "active",
+      "path": "rules/0",
+      "body": null,
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      }
+    },
+    {
+      "principal": "active",
+      "path": "queue",
+      "body": {},
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: Key: 'vendorOnboardingIDsRequest.IDs' Error:Field validation for 'IDs' failed on the 'required' tag"
+      }
+    },
+    {
+      "principal": "active",
+      "path": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      }
+    },
+    {
+      "principal": "new default policy",
+      "path": "rules/bad",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid rule ID"
+      },
+      "policy_present": false
+    },
+    {
+      "principal": "new default policy",
+      "path": "rules/0",
+      "body": null,
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Rule deleted"
+        }
+      },
+      "policy_present": true
+    },
+    {
+      "principal": "new default policy",
+      "path": "queue",
+      "body": null,
+      "status": 400,
+      "reply": {
+        "code": 400,
+        "message": "Invalid request: EOF"
+      },
+      "policy_present": false
+    },
+    {
+      "principal": "new default policy",
+      "path": "queue",
+      "body": {
+        "ids": []
+      },
+      "status": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "Items deleted"
+        }
+      },
+      "policy_present": true
+    }
+  ],
+  "concurrent_clients": [
+    {
+      "role": "admin",
+      "overlap": [
+        {
+          "blocked_writers": 4,
+          "http": {
+            "200": 4
+          },
+          "resource": "queue",
+          "role": "admin"
+        },
+        {
+          "blocked_writers": 4,
+          "http": {
+            "200": 4
+          },
+          "resource": "rule",
+          "role": "admin"
+        }
+      ],
+      "remaining_controls": [
+        [
+          883105,
+          883106
+        ],
+        [
+          883231
+        ]
+      ],
+      "committed_audits": []
+    },
+    {
+      "role": "vendor",
+      "overlap": [
+        {
+          "blocked_writers": 4,
+          "http": {
+            "200": 4
+          },
+          "resource": "queue",
+          "role": "vendor"
+        },
+        {
+          "blocked_writers": 4,
+          "http": {
+            "200": 4
+          },
+          "resource": "rule",
+          "role": "vendor"
+        }
+      ],
+      "remaining_controls": [
+        [
+          883105,
+          883106
+        ],
+        [
+          883231
+        ]
+      ],
+      "committed_audits": [
+        [
+          "onboarding.queue.delete",
+          null,
+          {
+            "count": 3
+          }
+        ],
+        [
+          "onboarding.queue.delete",
+          null,
+          {
+            "count": 3
+          }
+        ],
+        [
+          "onboarding.queue.delete",
+          null,
+          {
+            "count": 3
+          }
+        ],
+        [
+          "onboarding.queue.delete",
+          null,
+          {
+            "count": 3
+          }
+        ],
+        [
+          "onboarding.rule.delete",
+          883230,
+          {}
+        ],
+        [
+          "onboarding.rule.delete",
+          883230,
+          {}
+        ],
+        [
+          "onboarding.rule.delete",
+          883230,
+          {}
+        ],
+        [
+          "onboarding.rule.delete",
+          883230,
+          {}
+        ]
+      ]
+    }
+  ],
+  "recovery_only_rollback_and_scope": [
+    {
+      "operation": "items",
+      "case": "audit insertion fault",
+      "http": 500,
+      "queue_rule_history_audit_intact": true
+    },
+    {
+      "operation": "items",
+      "case": "retry after rollback",
+      "http": 200,
+      "committed_audits": 1
+    },
+    {
+      "operation": "rule",
+      "case": "audit insertion fault",
+      "http": 500,
+      "queue_rule_history_audit_intact": true
+    },
+    {
+      "operation": "rule",
+      "case": "retry after rollback",
+      "http": 200,
+      "committed_audits": 1
+    },
+    {
+      "operation": "items",
+      "case": "another owner",
+      "http": 200,
+      "protected_row_intact": true,
+      "own_item_in_mixed_selection_removed": true
+    },
+    {
+      "operation": "rule",
+      "case": "another owner",
+      "http": 200,
+      "protected_row_intact": true,
+      "own_item_in_mixed_selection_removed": false
+    },
+    {
+      "operation": "items",
+      "case": "global",
+      "http": 200,
+      "protected_row_intact": true,
+      "own_item_in_mixed_selection_removed": true
+    },
+    {
+      "operation": "rule",
+      "case": "global",
+      "http": 200,
+      "protected_row_intact": true,
+      "own_item_in_mixed_selection_removed": false
+    }
+  ],
+  "object_storage_failure_cases": {
+    "cases": [
+      {
+        "fixture_store_mode": "normal",
+        "images_requested": 1,
+        "path": "/v1/images/generations/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "completed",
+        "task_http_status": 200,
+        "error": null,
+        "objects_checked_over_https": 1,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 0,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.16750000"
+      },
+      {
+        "fixture_store_mode": "deny-all",
+        "images_requested": 3,
+        "path": "/v1/images/edits/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "failed",
+        "task_http_status": 502,
+        "error": {
+          "message": "failed to store generated image to object storage",
+          "type": "api_error"
+        },
+        "objects_checked_over_https": 0,
+        "object_sha256": null,
+        "rejected_puts": 1,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.50250000"
+      },
+      {
+        "fixture_store_mode": "deny-second",
+        "images_requested": 3,
+        "path": "/images/generations/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "failed",
+        "task_http_status": 502,
+        "error": {
+          "message": "failed to store generated image to object storage",
+          "type": "api_error"
+        },
+        "objects_checked_over_https": 1,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 1,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.50250000"
+      },
+      {
+        "fixture_store_mode": "unavailable-once",
+        "images_requested": 2,
+        "path": "/images/edits/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "completed",
+        "task_http_status": 200,
+        "error": null,
+        "objects_checked_over_https": 2,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 1,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.33500000"
+      },
+      {
+        "fixture_store_mode": "deny-all",
+        "images_requested": 1,
+        "path": "/v1/images/generations/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "failed",
+        "task_http_status": 502,
+        "error": {
+          "message": "failed to store generated image to object storage",
+          "type": "api_error"
+        },
+        "objects_checked_over_https": 0,
+        "object_sha256": null,
+        "rejected_puts": 1,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.16750000"
+      },
+      {
+        "fixture_store_mode": "unavailable-once",
+        "images_requested": 3,
+        "path": "/v1/images/edits/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "completed",
+        "task_http_status": 200,
+        "error": null,
+        "objects_checked_over_https": 3,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 1,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.50250000"
+      },
+      {
+        "fixture_store_mode": "normal",
+        "images_requested": 3,
+        "path": "/images/generations/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "completed",
+        "task_http_status": 200,
+        "error": null,
+        "objects_checked_over_https": 3,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 0,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.50250000"
+      },
+      {
+        "fixture_store_mode": "deny-second",
+        "images_requested": 1,
+        "path": "/images/edits/async",
+        "post": 202,
+        "poll": 200,
+        "task_status": "completed",
+        "task_http_status": 200,
+        "error": null,
+        "objects_checked_over_https": 1,
+        "object_sha256": "5186684ef247a56a093316e99a5db9a067a2ef192073ecefe1b01402ebcd8dde",
+        "rejected_puts": 0,
+        "upstream_calls": 1,
+        "billing_rows": 1,
+        "dedup_rows": 1,
+        "debit": "0.16750000"
+      }
+    ],
+    "debit": "2.84750000",
+    "rows": 8,
+    "dedup": 8,
+    "objects": 11,
+    "rejected_puts": 5
+  },
+  "regressions": {
+    "queue_report_pairs": 82,
+    "additional_scope_observations": 6,
+    "vendor_usage_preference_pairs": 154,
+    "provider_preference_rollback_observations": 8,
+    "previous_async_jobs": 22,
+    "synchronous_financial_cases": 275,
+    "total_model_calls_and_ledger_rows_per_application": 305,
+    "async_ledger_rows_per_application": 30,
+    "async_wallet_debit": "11.64125000",
+    "async_objects": 47,
+    "openai_text": {
+      "http_equal_after_checking_response_clock": 96,
+      "request_pairs": 96,
+      "header_relation_equal": 96,
+      "header_to_stored_trace_original": 96,
+      "http_both_200": 96,
+      "complete_http_equal": 95,
+      "ledger_rows_both": 96,
+      "ledger_full_business_equal": 96,
+      "upstream_path_equal": 96
+    },
+    "other_text": {
+      "anthropic": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      },
+      "gemini": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      }
+    },
+    "media_and_embeddings": {
+      "vreference": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "latest": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "fields_differing": {
+        "created_at": 47,
+        "duration_ms": 21,
+        "request_id": 47,
+        "trace_id": 47
+      },
+      "differing_business_fields": {}
+    },
+    "database_catalogs": 10,
+    "migration_counts": {
+      "vreference": 354,
+      "latest": 352
+    },
+    "database_migrations_and_schema_match_previous_proof": true
+  },
+  "go_tests": [
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/empty_session",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=false",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=true",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses",
+    "TestOllamaCloudUsageSharedStateMatchesListDetailAndSpecialEndpointWithoutListNPlusOne",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies",
+    "TestOpenCodeGoUsageStateEmbeddedInListAndDetail",
+    "TestOnboardingLogQueryKeepsExplicitZeroRule",
+    "TestAsyncImageHandlerSubmitAndPoll",
+    "TestOllamaCloudUsageManagedWriteRejectsChangedProxyIdentity",
+    "TestOllamaCloudUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOpenCodeGoUsageEligibleSQLDefaultsMissingAccountModeToGo",
+    "TestImageTaskStoreRoundTripAndTTL",
+    "TestImageTaskStoreMissing",
+    "TestAsyncImageHandlerTaskUsesOwnBodyReservation",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/budget_held_by_other_requests",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/body_already_charged_to_the_request",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained",
+    "TestAsyncImageHandlerDisabledReturns404",
+    "TestAsyncImagePromptGuardRunsBeforeTaskCreation",
+    "TestAsyncImageSuccessfulPrecheckIsNotRepeatedByDetachedExecution",
+    "TestImageTaskServiceCompleteOffloadsToStorage",
+    "TestImageTaskServiceCompleteOffloadFailureMarksFailed",
+    "TestImageTaskServiceCompletePrivateURLMarksFailed",
+    "TestImageTaskServiceLifecycleAndOwnership",
+    "TestImageTaskServiceInvalidResultBecomesFailed",
+    "TestImageTaskServiceMapsStoreFailures",
+    "TestOllamaCloudUsageScheduleRateLimitProbeReturnsWhileProbeRuns",
+    "TestOllamaCloudUsageRateLimitProbeExhaustedReportsReset",
+    "TestOllamaCloudUsageRateLimitProbeNotExhaustedNoCallback",
+    "TestOllamaCloudUsageRateLimitProbeSameGroupCoalescesIntoOneFetchPerAccount",
+    "TestOllamaCloudUsageRateLimitProbeSkipsMissingCookieAndNonOllamaAccount",
+    "TestOllamaCloudUsageRateLimitProbeRespectsFailureBackoff",
+    "TestOllamaCloudUsageRateLimitProbeStopCancelsInFlightAndRejectsNew",
+    "TestOllamaCloudUsageRateLimitProbeSlowFetchDoesNotReportExpiredReset",
+    "TestOllamaCloudUsageRateLimitProbeQueueFullStillMergesExistingAccount",
+    "TestOllamaCloudUsageProbeNewestSuccess/no_snapshots",
+    "TestOllamaCloudUsageProbeNewestSuccess/cached_newer_success_wins_over_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/account_newer_success_wins_over_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_account_failure_suppresses_older_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_cached_failure_suppresses_older_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/stale_success_alone_is_not_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess/only_a_fresh_account_success_is_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_snapshot",
+    "TestOllamaCloudUsageExhaustionResetAt/failed_status_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_data_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/stale_snapshot_rejected",
+    "TestOllamaCloudUsageExhaustionResetAt/no_window_exhausted_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_below_boundary_not_counted",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exactly_100_future_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_past_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_missing_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_alone",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_missing_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_past_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_even_when_seven_day_is_sooner",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_with_missing_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/absent_seven_day_does_not_block",
+    "TestOllamaCloudUsageExhaustionResetAt/future_reset_at_now_boundary_treated_as_not_future",
+    "TestOllamaCloudUsageExhaustionResetAt",
+    "TestOllamaCloudUsageExhaustionResetAtMissingFetchedAt",
+    "TestOllamaCloudUsageExhaustionResetAtFetchedBoundary",
+    "TestOllamaCloudUsageSettingsDefaultOffAndValidation",
+    "TestOllamaCloudUsageIsAutoRefreshDue",
+    "TestOllamaCloudUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOllamaCloudUsageManagedExtraCannotBeImported",
+    "TestOllamaCloudUsageSessionEncryptionFailClosedAndWriteOnlyState",
+    "TestOllamaCloudUsageGroupSharesAcrossPlatformsURLVariantsAndDynamicSiblings",
+    "TestOllamaCloudUsageSaveAutoRefreshAndDeleteAreGroupScoped",
+    "TestOllamaCloudUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOllamaCloudUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOllamaCloudUsageRefreshUsesFixedURLCookieAndNoRedirects",
+    "TestOllamaCloudUsageManualRefreshUsesShortIndependentInterval",
+    "TestOllamaCloudUsageRefreshUsesHydratedProxyIdentity",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/redirect",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/body_limit",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely",
+    "TestOllamaCloudUsageRefreshRejectsIdentityChange",
+    "TestOllamaCloudUsageRunnerHonorsLeaderLockAndBackoff",
+    "TestOllamaCloudUsageRunnerDisablesAutoRefreshAfterUnpersistableIdentityError",
+    "TestOllamaCloudUsageRunnerIdentityChangePreservesOldGroupAndDoesNotLoop",
+    "TestOllamaCloudUsageSingleflightConcurrencyAndRunnerSwitches",
+    "TestOpenCodeGoUsageParseJSON200",
+    "TestOpenCodeGoUsageParseJSONLenient",
+    "TestOpenCodeGoUsageRefresh200Success",
+    "TestOpenCodeGoUsageRefresh401Unauthorized",
+    "TestOpenCodeGoUsageRefresh403Forbidden",
+    "TestOpenCodeGoUsageRefreshMalformedJSON",
+    "TestOpenCodeGoUsageRefreshFailureKeepsPreviousData",
+    "TestOpenCodeGoUsageRefreshClampsHugeRetryAfter",
+    "TestOpenCodeGoUsageManualRefreshThrottle",
+    "TestOpenCodeGoUsageManualRefreshNotThrottledAfterWindow",
+    "TestOpenCodeGoUsageIsAutoRefreshDue",
+    "TestOpenCodeGoUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOpenCodeGoUsageGroupSharesStateAcrossSiblings",
+    "TestOpenCodeGoUsageSetAutoRefreshAndSnapshotAreGroupScoped",
+    "TestOpenCodeGoUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOpenCodeGoUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOpenCodeGoUsageRunnerDisablesAutoRefreshAfterIdentityError",
+    "TestOpenCodeGoUsageRunDueRefreshesDueAccounts",
+    "TestOpenCodeGoUsageRunDueSkipsWhenDisabled",
+    "TestOpenCodeGoUsageGroupFingerprint",
+    "TestOpenCodeGoUsageSettingsDefaultOffAndValidation",
+    "TestOpenCodeGoUsageStateFromAccount",
+    "TestOpenCodeGoUsageRefreshRejectsIneligibleAccount"
+  ],
+  "limits": [
+    "Reference comparisons for deletion concern owned rows or normal administrator actions on controlled fixtures. The eight audit-fault, retry and tenant-boundary checks concern the reconstruction.",
+    "Vendor deletion rechecks active status and policy under a database lock, and commits the success audit with the deletion. Equal-timestamp queue pagination and session redaction remain as documented previously.",
+    "Removing a queue row or rule retains related history. Tests used disabled workers and do not establish interruption of a running external job.",
+    "The four routes have matching Gin handler names. Administrator chains are both seven entries; vendor chains are eleven on the reference and ten here.",
+    "Financial calls and TLS object transfers ran in a zero-NIC lab. No external model or production S3 service was involved."
+  ]
+}
