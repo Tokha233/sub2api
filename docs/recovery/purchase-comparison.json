@@ -1,0 +1,93 @@
+{
+  "source_commit": "960e640246f7b5c2808cceb3424cd57734290d53",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-purchase",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "8080228c045d08c9b28cf9c6a11d64ef929c34fe28fba953ed48b794d06f574c",
+  "plaza_css_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+  "pagination_css_sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+  "global_css_sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e",
+  "shared_markdown_css": {
+    "source": "frontend/src/styles/announcement-markdown.css",
+    "bytes": 8321,
+    "start": 3664,
+    "end_exclusive": 11985,
+    "sheet_bytes": 294582,
+    "sha256": "2497c2db2a1145cb315b54702b82d9e5902117b8ac6c7fade25fac1015cc92fe"
+  },
+  "evidence": "purchase-results.json.gz",
+  "evidence_sha256": "eb86af7c42ed9346b0e5ead724777e019869f3a360f9d075cf31c9ff340da7a0",
+  "source_modules": {
+    "PaymentView-_Ks36i-y.js": {
+      "vreference": "e70361f3745ac266acae25b66715c750eb57c8af9f830bcce50b22764e9667db",
+      "latest": "15ea231f6c71fe870a34bec30a07bd2b28b06c195ef82ea7f639dc7d68eaf833"
+    },
+    "platformColors-Br0PjGGz.js": {
+      "vreference": "2bc2c4e0d144751d40e9811fa9acf04cfa41d2e2527e1743a1c82c40bc8cfa5a",
+      "latest": "588a8da523c7f927a638dc24bf508a1f830ab4f78713016d131040deb32ec070"
+    },
+    "wxpay-UHDvuORB.js": {
+      "vreference": "5bf27723b95526b0b7fd7c76ba1be504b4046cf9905333fdb5cf07df087492c7",
+      "latest": "e82f44a3d29312db328acf049d1149b6aca57f62d6db76c54130bf090cbeb881"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "javascript_files": 73,
+  "vue_entries": 20,
+  "typescript_entries": 12,
+  "prior_recompiled_entries_identical": 29,
+  "runtime_routes": {
+    "present_in_both": 882,
+    "shared_same_handler_name": 805,
+    "only_deployed": 115,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 44,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "financial_scenarios_per_build": {
+    "declined_order_creations": 3,
+    "settled_orders": 6,
+    "refund_attempt_scenarios": 5,
+    "additional_browser_settled_orders": 3
+  },
+  "browser_states_per_build": 23,
+  "price_quotes_per_build": 42,
+  "currency_format_cases": 14,
+  "additional_presentation_results": [
+    "amount_50",
+    "both_features_off",
+    "image_preview",
+    "markdown",
+    "method_columns_1440",
+    "method_columns_390",
+    "method_icons",
+    "no_channels",
+    "only_top_up",
+    "plans_0",
+    "plans_1",
+    "plans_2",
+    "plans_3",
+    "platforms",
+    "renewal_chooser"
+  ],
+  "platform_values_per_build": 176,
+  "rendered_svg_variants_per_build": 5,
+  "frontend_tests": 94,
+  "go_tests": 145,
+  "scope": "Real application checkout and isolated local merchant for settlement. The five-channel, plan-count and feature-toggle variants use controlled browser data. No external acquiring network or money movement."
+}
