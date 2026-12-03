@@ -1,0 +1,753 @@
+{
+  "source_commit": "218e4b3d168be19d9bef102070f6e719e1827ba9",
+  "baseline_linux_sha256": "63d2c4e934492cdb136728bd9a2677099d309ed1c24534b70a45bf5ef42252d8",
+  "compiled_vue_linux_sha256": "086f89961832b0ed2d7e8076a236b6464402819ef10a7d3cdef66e94ae6556bc",
+  "reference_linux_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "build": {
+    "file_count": 230,
+    "linked": 177,
+    "editable_modules": 77,
+    "vue_sources": {
+      "AdminAffiliateInvitesView-D9FaNwO4.js": "frontend/src/views/admin/affiliates/AdminAffiliateInvitesView.vue",
+      "AdminAffiliateRebatesView-8tEYp66t.js": "frontend/src/views/admin/affiliates/AdminAffiliateRebatesView.vue",
+      "AdminAffiliateTransfersView-DdCRvmod.js": "frontend/src/views/admin/affiliates/AdminAffiliateTransfersView.vue",
+      "LogExportView-Dg6dDitP.js": "recovered-ui/views/LogExportView.vue"
+    },
+    "javascript_sources": 73,
+    "forced_changed": [
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js",
+      "assets/LogExportView-Dg6dDitP.js"
+    ],
+    "source_edit_automatically_compiled": "LogExportView-Dg6dDitP.js",
+    "invalid_edit_preserved_last_embedded_bytes": true,
+    "restore_identical_across_all_files": true,
+    "both_embedded_distributions_verified": true,
+    "forced_vue_sha256": {
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js": "89e243a7580ad184ab3e5a50622166387894e45fc024b09860f48c2d9404ec28",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js": "3e17051656f1101dfa1543f2f56efcdee6d79cfdd4290f36139f607420f144a4",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js": "a12e35332bb653d707bc0ecc870506c7f8df225e05729bbd1057d0c52ee96511",
+      "assets/LogExportView-Dg6dDitP.js": "934e56ebfe2386c404b8478e7f35b621edf10787d7e809663ef6480312f89f9f"
+    }
+  },
+  "vue_compiler": "3.5.43",
+  "new_readable_modules": [
+    {
+      "name": "AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js",
+      "original_sha256": "7cc24490c6885052bed82bf07726a1d0792b95a79eaeff28068ee6afc9f5b693",
+      "readable_sha256": "4978cf814119d6c8bca1e09ab6d43410fa8a5489c4dd9947b2837f14027617a7",
+      "normalized_ast_sha256": "6d030c47e9cfbc5f466f25f87a05352c08452f49af7f2db6dcddc3ea8204a7b0",
+      "formatter": "Babel generator",
+      "lines": 920
+    },
+    {
+      "name": "AdminOrdersView-xMCDEqt7.js",
+      "original_sha256": "9cced4746d4bde2e658fbb0dad49cdf02da35d34c15c1c06100683924e1fdab4",
+      "readable_sha256": "69a7c479960074c98d01d7c54f2c11aa1512febbfde6514b487c5ac3890a2e51",
+      "normalized_ast_sha256": "aac2225767c1dc690378c04d3903d3c10a1da914378ea0786a05cd2fb3ce066e",
+      "formatter": "Babel generator",
+      "lines": 775
+    },
+    {
+      "name": "ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js",
+      "original_sha256": "c3fc64017ebab4bfc6a0d64bde610da055b67a8d0a7062863a2df1b55c1d9ac3",
+      "readable_sha256": "81fe25e4129b40689bad8dc4e2f973f0a39b24e0d9f42674e5a37a4715c6e370",
+      "normalized_ast_sha256": "50f90b458b48e3bdbf3b5ab6d5700777d1339c83638cab862bbb8c2113c4b002",
+      "formatter": "Babel generator",
+      "lines": 65
+    },
+    {
+      "name": "DataTable-CubB2AM0.js",
+      "original_sha256": "44e667834439b7558bb88a1073ca770da79ff708d3d5021e0a16be66dc411270",
+      "readable_sha256": "aa1bd503e3cb7bbc6c433b17b90977305661b98559bc75dd68587cad980ac57c",
+      "normalized_ast_sha256": "cb77842b1cc323f8d2af2c315474bff7a44ae3495e898c43c7c369b346d01e60",
+      "formatter": "Babel generator",
+      "lines": 659
+    },
+    {
+      "name": "DateRangePicker-BjHyxIR4.js",
+      "original_sha256": "e864be8b8a6382e6814e4d7f59ad2d946da82c05c5607629bffcf2b25d2c0a32",
+      "readable_sha256": "bcf3988dc9d67b3f4af9fcf1fc9a8abdabb93fd51e7ffd3e70b96c0597d1e20b",
+      "normalized_ast_sha256": "e97a8a4de8fe72a4de9949e6c02792b2166d426b432a283c7e6c6b0d7b3708ea",
+      "formatter": "Babel generator",
+      "lines": 268
+    },
+    {
+      "name": "EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js",
+      "original_sha256": "9b608b2d2a080cdabc35a10ce9dd32a48088f021a4024850e4469d0b1c711b21",
+      "readable_sha256": "dc1e435a7f2a97dc492354d0ad72b41c627feb621467bf2f419a845aae12c080",
+      "normalized_ast_sha256": "cb2391b75fc63f049ed7aff68ea5df513bf8d0fd5b712c8ff8692abd986b1083",
+      "formatter": "Babel generator",
+      "lines": 77
+    },
+    {
+      "name": "EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js",
+      "original_sha256": "e66fe113668770252fd8f1e403ce72c6e5f94efdc0714c1b691cda23a8627f9e",
+      "readable_sha256": "bfa0f575c5585f512a82c44926350ed26f59665aa29292adccdfb63f506f0455",
+      "normalized_ast_sha256": "13ef78c0f520b203bcea09312533756c499d4e984306d27c78b9f2dcd8768fa4",
+      "formatter": "Babel generator",
+      "lines": 312
+    },
+    {
+      "name": "GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js",
+      "original_sha256": "59ceee90b93da382e75a40f01aaa29fe5f4d20c4dbcc5ed4ef4d5181d72eff94",
+      "readable_sha256": "a5f76320944991e66e54358eca9138567aff8564365a85c1c88d94ad65d329a1",
+      "normalized_ast_sha256": "0c6dd1961594135dbb138455c600b63c5d1a155351e3241ec78812f5af5774e9",
+      "formatter": "Babel generator",
+      "lines": 115
+    },
+    {
+      "name": "GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js",
+      "original_sha256": "93765be81660c569b6c5815ace5c7fbf5dca1e25cb2d54202ebe4b6a3ce0d882",
+      "readable_sha256": "dfc4a70cdcadf5a854723238a182cc269b41f19321035fbb8d088449975135fd",
+      "normalized_ast_sha256": "5ccb1c172747c4f5b111815f423569c930e0b32a4c2f7c65546474390469a948",
+      "formatter": "Babel generator",
+      "lines": 1940
+    },
+    {
+      "name": "GroupOptionItem-DjYE2got.js",
+      "original_sha256": "03a9dd0ced13a4cc43d438be415c503fe86d3e9777ceccf1f07b807a5eb2b1fe",
+      "readable_sha256": "061c03188d47829f2b65d5050bb5bbe2bd35f35d33efd791f8bbd38ed23ad3ff",
+      "normalized_ast_sha256": "17841ca036aea57ee22a5488fb5b2b2f36095e7e8d13ec47ffb2e6ce510cde10",
+      "formatter": "Babel generator",
+      "lines": 124
+    },
+    {
+      "name": "GroupSelector.vue_vue_type_script_setup_true_lang-CF1Kl0vI.js",
+      "original_sha256": "8cc864d684185306c3a158048875f92f1bfb9be6575d5af643b86ee033427073",
+      "readable_sha256": "1c3ac316ec7b36a57b3db16456c3a29310778b3a0c4842239d597dbae75b96af",
+      "normalized_ast_sha256": "1ee8b2a925210a0a0457fe27bde5b9b8e93dbdfabd713dd895f84c0b7cddfb33",
+      "formatter": "Babel generator",
+      "lines": 111
+    },
+    {
+      "name": "HelpTooltip.vue_vue_type_script_setup_true_lang-CVzVpTJB.js",
+      "original_sha256": "afcd3485f20667f6596bcffd1885c6524ceb5d2bada537759f1aca8cba1de40a",
+      "readable_sha256": "a708548d1c973dcc7e32f33ffac26c5ff966f346ee9d74019ff3dfe1495b89b4",
+      "normalized_ast_sha256": "b8e5d910f404cff3a215ac0f4cee766ef72d7e7c6375c0073a950d49972da725",
+      "formatter": "Babel generator",
+      "lines": 122
+    },
+    {
+      "name": "LifecycleDistributionChart.vue_vue_type_script_setup_true_lang-BWVxtNt2.js",
+      "original_sha256": "8eac8075f92c16431c76b00c7acbcf96b7cf9c7ed75672572ba882c8c6c21d82",
+      "readable_sha256": "c343cff836b3aac33937d0868cfc94b91f1f572b0b1862516a23aab39b1ab99e",
+      "normalized_ast_sha256": "adfbcc22150278e4408c04787df398fb8e0fdc87b02d4c344b3a9bf45a7b61de",
+      "formatter": "Babel generator",
+      "lines": 298
+    },
+    {
+      "name": "LoadingSpinner-QBNI-TwV.js",
+      "original_sha256": "654331845bc138c14eee914ebae114cee36a52e6a99ff5862bd75cedabb105da",
+      "readable_sha256": "8da3e89ff8a52f4020e4b6c8916100b8bfce60a979158ae2b115ed756bda9433",
+      "normalized_ast_sha256": "6c33214807009aa72135b2ed1afd01d8c596d74becf2edf70083c02d5ee4d1e2",
+      "formatter": "Babel generator",
+      "lines": 43
+    },
+    {
+      "name": "MetricsView-ft9q_ONu.js",
+      "original_sha256": "de12479666d74c9344d32b5d069f738961a0f94aa75ae5feb11f94e647b66213",
+      "readable_sha256": "1002c528a3b6ea2dc5df53cd9f18abb2fafc5261e803075603b429b041aec3c2",
+      "normalized_ast_sha256": "97fad3e1eaeafde4160880b9588256fe5369130eee43a84dca2c7f8238771c6c",
+      "formatter": "Babel generator",
+      "lines": 517
+    },
+    {
+      "name": "ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js",
+      "original_sha256": "0aa7484476134ad67b2f38a91578d699d65928fad1d23c2c7b5643bd65c749f9",
+      "readable_sha256": "7a725087216ffd7286a6ac307c7b8022953cbb6cd36f1b5907f8fb2a79b0d5dc",
+      "normalized_ast_sha256": "3db419cb5e6882b774d9ee12be6e78df079aa8be0c4d452f03558e0d87fae4f1",
+      "formatter": "Babel generator",
+      "lines": 584
+    },
+    {
+      "name": "Pagination-DZro0usr.js",
+      "original_sha256": "9ba196bcf9fb13c291b4e8eb64d176fb5a8427fabc11ce31556d4fa139c86563",
+      "readable_sha256": "7ea614adaaa723db8033433585616e3327267d6dde347090a637965b0276b8db",
+      "normalized_ast_sha256": "43bc90e507903b8d2cb29a21d618c74fb3a600637ea89695289866470f6110b5",
+      "formatter": "Babel generator",
+      "lines": 237
+    }
+  ],
+  "paired_browser": {
+    "states": {
+      "live-initial": {
+        "elements": 44,
+        "dom_sha256": "5dca03d45aa8d2493c3608072dd0d64e04782abea5eb465011d7500d928d7018",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。"
+        ]
+      },
+      "validation-array": {
+        "elements": 45,
+        "dom_sha256": "d7621d53a078e3c1bf47ba9ed112eaef2399da4723fcf6163b51b7a44285f805",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。",
+          "采集配置必须是 JSON 对象"
+        ]
+      },
+      "validation-null": {
+        "elements": 45,
+        "dom_sha256": "e9a1f127e64220419eed3e3fc9be52d58565a66dde880413231e47856ca937e0",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。",
+          "采集配置必须是 JSON 对象"
+        ]
+      },
+      "validation-invalid": {
+        "elements": 45,
+        "dom_sha256": "282a23bc96938b2a1c2801321fc5ba13cac94785f71d3979764739f86d700be2",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。",
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ]
+      },
+      "live-saved": {
+        "elements": 45,
+        "dom_sha256": "cdd136681332ca3272eb312cb7ae813105319642b092e55f021facf8ed778067",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。",
+          "配置已保存，实际投递状态以投递进程反馈为准"
+        ]
+      },
+      "live-reloaded": {
+        "elements": 44,
+        "dom_sha256": "0292958669b31b4bdf1d16f6c74c6a34b2d77e64c48e46788dfb5a17e2785044",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "当前服务未接入 Kafka 投递进程。配置可保存，暂时无法确认连接、队列或投递成功。"
+        ]
+      },
+      "status-failure-after-save": {
+        "elements": 44,
+        "dom_sha256": "37eadcf20a41acf0e566ffe31b4c3fb01ef6dc61af0c5492e515721a70fa59f5",
+        "buttons": [
+          true,
+          false,
+          true
+        ],
+        "notices": [
+          "配置已保存，实际投递状态以投递进程反馈为准；状态刷新失败"
+        ]
+      },
+      "unavailable-config-and-status": {
+        "elements": 44,
+        "dom_sha256": "4e02abe67b86376915ffa99078cd6dd5ad8c21e457da5430aea028f9c858e4ab",
+        "buttons": [
+          false,
+          false,
+          true
+        ],
+        "notices": [
+          "Synthetic response failure"
+        ]
+      },
+      "available-status-fixture": {
+        "elements": 44,
+        "dom_sha256": "c57caabd241438e39c5a48f3b0e88db42551ecc7d3c10e4fcb0b1475cadf0a46",
+        "buttons": [
+          true,
+          true,
+          true
+        ],
+        "notices": [
+          "投递进程已接入；实际投递结果以投递状态为准。"
+        ]
+      },
+      "test-fixture-accepted": {
+        "elements": 45,
+        "dom_sha256": "4c48f70b0c08e2300522c578a31b20df46d80c5ebead44ce60533f4f96d114f4",
+        "buttons": [
+          true,
+          true,
+          true
+        ],
+        "notices": [
+          "投递进程已接入；实际投递结果以投递状态为准。",
+          "测试事件已接受，等待投递结果"
+        ]
+      },
+      "test-fixture-refused": {
+        "elements": 45,
+        "dom_sha256": "46f79666fa157bdf41bb432650a2200b40c24d8c76d65ea22bdcd0a21c0e0126",
+        "buttons": [
+          true,
+          true,
+          true
+        ],
+        "notices": [
+          "投递进程已接入；实际投递结果以投递状态为准。",
+          "Synthetic response failure"
+        ]
+      },
+      "write-failure-fixture": {
+        "elements": 45,
+        "dom_sha256": "46f79666fa157bdf41bb432650a2200b40c24d8c76d65ea22bdcd0a21c0e0126",
+        "buttons": [
+          true,
+          true,
+          true
+        ],
+        "notices": [
+          "投递进程已接入；实际投递结果以投递状态为准。",
+          "Synthetic response failure"
+        ]
+      }
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "",
+        "http": 200,
+        "body": {
+          "brokers": [
+            "queue-one.test:9092",
+            "queue-two.test:9092"
+          ],
+          "capture": {
+            "fields": {},
+            "profile": "key_fields"
+          },
+          "enabled": false,
+          "encryption_ready": false,
+          "generation": 1,
+          "sasl": {
+            "credentials_readable": false,
+            "enabled": false,
+            "mechanism": "scram-sha-256",
+            "password_configured": false,
+            "username": ""
+          },
+          "scopes": {
+            "auxiliary": true,
+            "business": true,
+            "moderation": false
+          },
+          "tls_enabled": true,
+          "topic": "ui-archive"
+        },
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "",
+        "http": 200,
+        "body": {
+          "brokers": [
+            "queue-one.test:9092",
+            "queue-two.test:9092"
+          ],
+          "capture": {
+            "fields": {},
+            "profile": "key_fields"
+          },
+          "enabled": false,
+          "encryption_ready": false,
+          "generation": 2,
+          "sasl": {
+            "credentials_readable": false,
+            "enabled": false,
+            "mechanism": "scram-sha-256",
+            "password_configured": false,
+            "username": ""
+          },
+          "scopes": {
+            "auxiliary": true,
+            "business": true,
+            "moderation": false
+          },
+          "tls_enabled": true,
+          "topic": "ui-archive"
+        },
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 503,
+        "body": null,
+        "fixture": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 503,
+        "body": null,
+        "fixture": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 503,
+        "body": null,
+        "fixture": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/log-export/kafka/status",
+        "query": "timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/log-export/kafka/test",
+        "query": "",
+        "http": 200,
+        "body": {
+          "generation": 3
+        },
+        "fixture": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/log-export/kafka/test",
+        "query": "",
+        "http": 503,
+        "body": {
+          "generation": 3
+        },
+        "fixture": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/admin/log-export/kafka",
+        "query": "",
+        "http": 503,
+        "body": {
+          "brokers": [
+            "queue-one.test:9092",
+            "queue-two.test:9092"
+          ],
+          "capture": {
+            "fields": {},
+            "profile": "key_fields"
+          },
+          "enabled": false,
+          "encryption_ready": false,
+          "generation": 3,
+          "sasl": {
+            "credentials_readable": false,
+            "enabled": false,
+            "mechanism": "scram-sha-256",
+            "password_configured": false,
+            "username": ""
+          },
+          "scopes": {
+            "auxiliary": true,
+            "business": true,
+            "moderation": false
+          },
+          "tls_enabled": true,
+          "topic": "ui-archive"
+        },
+        "fixture": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/invites",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/invites",
+        "query": "page=1&page_size=20&search=absent-vue-record&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/invites",
+        "query": "page=1&page_size=20&search=vue-inviter&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/rebates",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/rebates",
+        "query": "page=1&page_size=20&search=absent-vue-record&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/rebates",
+        "query": "page=1&page_size=20&search=vue-inviter&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/transfers",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/transfers",
+        "query": "page=1&page_size=20&search=absent-vue-record&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/affiliates/transfers",
+        "query": "page=1&page_size=20&search=vue-inviter&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "body": null,
+        "fixture": false
+      }
+    ],
+    "affiliate": {
+      "invites": {
+        "columns": [
+          "邀请人",
+          "被邀请人",
+          "邀请码",
+          "累计返利",
+          "邀请时间"
+        ],
+        "method": "GET",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "rows": [
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t\n#786302\nvue-invitee@example.test\nVue Invitee\n\tVUE1\t$2.64\t2026/10/02 13:30:00"
+        ],
+        "absent-vue-record": [
+          "暂无数据"
+        ],
+        "vue-inviter": [
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t\n#786302\nvue-invitee@example.test\nVue Invitee\n\tVUE1\t$2.64\t2026/10/02 13:30:00"
+        ]
+      },
+      "rebates": {
+        "columns": [
+          "订单",
+          "邀请人",
+          "被邀请人",
+          "充值金额",
+          "支付金额",
+          "返利金额",
+          "支付方式",
+          "订单状态",
+          "返利时间"
+        ],
+        "method": "GET",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "rows": [
+          "-\t\n#786301\nvue-inviter@example.test\nVue Inviter\n\t-\t-\t-\t$1.34\t-\t-\t2026/10/03 14:00:00",
+          "#786303\nVUE-ORDER-1\n\t\n#786301\nvue-inviter@example.test\nVue Inviter\n\t\n#786302\nvue-invitee@example.test\nVue Invitee\n\t$26.40\t¥25.20\t$2.64\tStripe\t已完成\t2026/10/02 14:00:00"
+        ],
+        "absent-vue-record": [
+          "暂无数据"
+        ],
+        "vue-inviter": [
+          "-\t\n#786301\nvue-inviter@example.test\nVue Inviter\n\t-\t-\t-\t$1.34\t-\t-\t2026/10/03 14:00:00",
+          "#786303\nVUE-ORDER-1\n\t\n#786301\nvue-inviter@example.test\nVue Inviter\n\t\n#786302\nvue-invitee@example.test\nVue Invitee\n\t$26.40\t¥25.20\t$2.64\tStripe\t已完成\t2026/10/02 14:00:00"
+        ]
+      },
+      "transfers": {
+        "columns": [
+          "用户",
+          "类型",
+          "提取金额",
+          "提取后余额",
+          "提取后可提",
+          "提取后冻结",
+          "提取后历史返利",
+          "提取时间"
+        ],
+        "method": "GET",
+        "query": "page=1&page_size=20&search=&sort_by=created_at&sort_order=desc&timezone=Asia%2FShanghai",
+        "http": 200,
+        "rows": [
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t线下提现\t$2.20\t-\t-\t-\t-\t2026/10/05 14:00:00",
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t转入余额\t$1.25\t$11.25\t$2.73\t$0.00\t$3.98\t2026/10/04 14:00:00"
+        ],
+        "absent-vue-record": [
+          "暂无数据"
+        ],
+        "vue-inviter": [
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t线下提现\t$2.20\t-\t-\t-\t-\t2026/10/05 14:00:00",
+          "#786301\nvue-inviter@example.test\nVue Inviter\n\t转入余额\t$1.25\t$11.25\t$2.73\t$0.00\t$3.98\t2026/10/04 14:00:00"
+        ]
+      }
+    },
+    "read_permissions": {
+      "anonymous /api/v1/admin/log-export/kafka": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/admin/log-export/kafka/status": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/admin/affiliates/invites": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/admin/affiliates/rebates": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "anonymous /api/v1/admin/affiliates/transfers": {
+        "http": 401,
+        "code": "UNAUTHORIZED"
+      },
+      "user /api/v1/admin/log-export/kafka": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "user /api/v1/admin/log-export/kafka/status": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "user /api/v1/admin/affiliates/invites": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "user /api/v1/admin/affiliates/rebates": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "user /api/v1/admin/affiliates/transfers": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      },
+      "admin /api/v1/admin/log-export/kafka": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/admin/log-export/kafka/status": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/admin/affiliates/invites": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/admin/affiliates/rebates": {
+        "http": 200,
+        "code": 0
+      },
+      "admin /api/v1/admin/affiliates/transfers": {
+        "http": 200,
+        "code": 0
+      }
+    },
+    "user_route_redirects": {
+      "/admin/log-export": "/dashboard",
+      "/admin/affiliates/invites": "/dashboard",
+      "/admin/affiliates/rebates": "/dashboard",
+      "/admin/affiliates/transfers": "/dashboard"
+    }
+  },
+  "elf_verified_requested_assets": {
+    "vreference": 61,
+    "latest": 61
+  },
+  "scope": "Two ELF services in QEMU with -nic none and separate databases. Synthetic users and ledger rows. Seven deterministic HTTP responses per browser test cover error and runtime-available branches. No Kafka broker or worker delivery was tested. Four source components and 73 readable deployed JavaScript assets."
+}
