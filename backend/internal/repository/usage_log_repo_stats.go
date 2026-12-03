@@ -311,34 +311,21 @@ func resolveUsageStatsTimezone() string {
 
 // GetAccountTodayStats 获取账号今日统计
 func (r *usageLogRepository) GetAccountTodayStats(ctx context.Context, accountID int64) (*usagestats.AccountStats, error) {
-	today := timezone.Today()
+	return r.GetAccountWindowStats(ctx, accountID, timezone.Today())
+}
 
-	query := `
-		SELECT
-			COUNT(*) as requests,
-			COALESCE(SUM(input_tokens + output_tokens + cache_creation_tokens + cache_read_tokens), 0) as tokens,
-			COALESCE(SUM(COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1)), 0) as cost,
-			COALESCE(SUM(total_cost), 0) as standard_cost,
-			COALESCE(SUM(actual_cost), 0) as user_cost
-		FROM usage_logs
-		WHERE account_id = $1 AND created_at >= $2
-	`
-
-	stats := &usagestats.AccountStats{}
-	if err := scanSingleRow(
-		ctx,
-		r.sql,
-		query,
-		[]any{accountID, today},
-		&stats.Requests,
-		&stats.Tokens,
-		&stats.Cost,
-		&stats.StandardCost,
-		&stats.UserCost,
-	); err != nil {
-		return nil, err
-	}
-	return stats, nil
+// All account windows use the same two sets of costs. Counts include every request.
+func accountWindowCostColumns() string {
+	return fmt.Sprintf(`
+   COALESCE(SUM(%s), 0) as cost,
+   COALESCE(SUM(%s), 0) as standard_cost,
+   COALESCE(SUM(%s), 0) as user_cost,
+   COALESCE(SUM(%s), 0) as cost_including_zero_output,
+   COALESCE(SUM(total_cost), 0) as standard_cost_including_zero_output,
+   COALESCE(SUM(%s), 0) as user_cost_including_zero_output`,
+		usageLogAccountCostExpression(""), usageLogBillableCostExpression("total_cost", ""),
+		usageLogBillableCostExpression("actual_cost", ""), usageLogInclusiveAccountCostExpression(""),
+		usageLogActualCostIncludingZeroOutputExpression(""))
 }
 
 // GetAccountWindowStats 获取账号时间窗口内的统计
@@ -347,9 +334,7 @@ func (r *usageLogRepository) GetAccountWindowStats(ctx context.Context, accountI
 		SELECT
 			COUNT(*) as requests,
 			COALESCE(SUM(input_tokens + output_tokens + cache_creation_tokens + cache_read_tokens), 0) as tokens,
-			COALESCE(SUM(COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1)), 0) as cost,
-			COALESCE(SUM(total_cost), 0) as standard_cost,
-			COALESCE(SUM(actual_cost), 0) as user_cost
+			` + accountWindowCostColumns() + `
 		FROM usage_logs
 		WHERE account_id = $1 AND created_at >= $2
 	`
@@ -365,6 +350,9 @@ func (r *usageLogRepository) GetAccountWindowStats(ctx context.Context, accountI
 		&stats.Cost,
 		&stats.StandardCost,
 		&stats.UserCost,
+		&stats.CostIncludingZeroOutput,
+		&stats.StandardCostIncludingZeroOutput,
+		&stats.UserCostIncludingZeroOutput,
 	); err != nil {
 		return nil, err
 	}
@@ -384,9 +372,7 @@ func (r *usageLogRepository) GetAccountWindowStatsBatch(ctx context.Context, acc
 			account_id,
 			COUNT(*) as requests,
 			COALESCE(SUM(input_tokens + output_tokens + cache_creation_tokens + cache_read_tokens), 0) as tokens,
-			COALESCE(SUM(COALESCE(account_stats_cost, total_cost) * COALESCE(account_rate_multiplier, 1)), 0) as cost,
-			COALESCE(SUM(total_cost), 0) as standard_cost,
-			COALESCE(SUM(actual_cost), 0) as user_cost
+			` + accountWindowCostColumns() + `
 		FROM usage_logs
 		WHERE account_id = ANY($1) AND created_at >= $2
 		GROUP BY account_id
@@ -407,6 +393,9 @@ func (r *usageLogRepository) GetAccountWindowStatsBatch(ctx context.Context, acc
 			&stats.Cost,
 			&stats.StandardCost,
 			&stats.UserCost,
+			&stats.CostIncludingZeroOutput,
+			&stats.StandardCostIncludingZeroOutput,
+			&stats.UserCostIncludingZeroOutput,
 		); err != nil {
 			return nil, err
 		}

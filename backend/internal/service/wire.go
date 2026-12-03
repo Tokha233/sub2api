@@ -238,6 +238,7 @@ func ProvideAccountUsageService(
 	identityCache IdentityCache,
 	tlsFPProfileService *TLSFingerprintProfileService,
 	openAIGatewayService *OpenAIGatewayService,
+	quotaReadSettings SettingRepository,
 ) *AccountUsageService {
 	service := NewAccountUsageService(
 		accountRepo,
@@ -252,6 +253,7 @@ func ProvideAccountUsageService(
 		identityCache,
 		tlsFPProfileService,
 	)
+	service.quotaReadSettings = quotaReadSettings
 	service.agentIdentityWS = openAIGatewayService
 	return service
 }

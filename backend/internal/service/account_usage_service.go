@@ -9,6 +9,8 @@ import (
 	"log/slog"
 	"math/rand/v2"
 	"net/http"
+	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -145,11 +147,14 @@ func NewUsageCache() *UsageCache {
 // standard_cost: 标准费用（total_cost，不含倍率）
 // user_cost: 用户/API Key 口径费用（actual_cost，受分组倍率影响）
 type WindowStats struct {
-	Requests     int64   `json:"requests"`
-	Tokens       int64   `json:"tokens"`
-	Cost         float64 `json:"cost"`
-	StandardCost float64 `json:"standard_cost"`
-	UserCost     float64 `json:"user_cost"`
+	Requests                        int64   `json:"requests"`
+	Tokens                          int64   `json:"tokens"`
+	Cost                            float64 `json:"cost"`
+	StandardCost                    float64 `json:"standard_cost"`
+	UserCost                        float64 `json:"user_cost"`
+	CostIncludingZeroOutput         float64 `json:"cost_including_zero_output"`
+	StandardCostIncludingZeroOutput float64 `json:"standard_cost_including_zero_output"`
+	UserCostIncludingZeroOutput     float64 `json:"user_cost_including_zero_output"`
 }
 
 // UsageProgress 使用量进度
@@ -329,6 +334,7 @@ type ClaudeUsageFetcher interface {
 
 // AccountUsageService 账号使用量查询服务
 type AccountUsageService struct {
+	quotaReadSettings       SettingRepository
 	accountRepo             AccountRepository
 	usageLogRepo            UsageLogRepository
 	usageFetcher            ClaudeUsageFetcher
@@ -793,6 +799,11 @@ func (s *AccountUsageService) getOpenAIUsage(ctx context.Context, account *Accou
 
 	applyExtraToUsage(usage, account.Extra, now)
 
+	// Idle primary accounts keep their last observed quota until an explicit refresh.
+	if !force && !account.IsShadow() && (account.LastUsedAt == nil || now.Sub(*account.LastUsedAt) > 30*time.Minute) && s.useStoredIdleQuota(ctx) {
+		return s.finishOpenAIUsage(ctx, account, usage, now)
+	}
+
 	if (force || shouldRefreshOpenAICodexSnapshot(account, usage, now)) && s.shouldProbeOpenAICodexSnapshot(account.ID, now, force) {
 		if adminaccess.RestrictedFromContext(ctx) != nil {
 			// 受限额度读取只调用额度 API，不生成 /responses 合成请求或消费重置次数。
@@ -843,6 +854,26 @@ func (s *AccountUsageService) getOpenAIUsage(ctx context.Context, account *Accou
 		}
 	}
 
+	return s.finishOpenAIUsage(ctx, account, usage, now)
+}
+
+// This switch affects whether an idle quota read uses its stored observation.
+func (s *AccountUsageService) useStoredIdleQuota(ctx context.Context) bool {
+	if s.quotaReadSettings == nil {
+		return false
+	}
+	if raw, err := s.quotaReadSettings.GetValue(ctx, "codex_wire_enabled"); err == nil {
+		if enabled, err := strconv.ParseBool(strings.TrimSpace(raw)); err == nil {
+			return enabled
+		}
+	}
+	if enabled, err := strconv.ParseBool(strings.TrimSpace(os.Getenv("CODEX_WIRE_ENABLED"))); err == nil {
+		return enabled
+	}
+	return true
+}
+
+func (s *AccountUsageService) finishOpenAIUsage(ctx context.Context, account *Account, usage *UsageInfo, now time.Time) (*UsageInfo, error) {
 	if s.usageLogRepo == nil {
 		return usage, nil
 	}
@@ -1535,13 +1566,7 @@ func (s *AccountUsageService) GetTodayStats(ctx context.Context, accountID int64
 		return nil, fmt.Errorf("get today stats failed: %w", err)
 	}
 
-	return &WindowStats{
-		Requests:     stats.Requests,
-		Tokens:       stats.Tokens,
-		Cost:         stats.Cost,
-		StandardCost: stats.StandardCost,
-		UserCost:     stats.UserCost,
-	}, nil
+	return windowStatsFromAccountStats(stats), nil
 }
 
 // GetTodayStatsBatch 批量获取账号今日统计，优先走批量 SQL，失败时回退单账号查询。
@@ -1623,6 +1648,10 @@ func windowStatsFromAccountStats(stats *usagestats.AccountStats) *WindowStats {
 		Cost:         stats.Cost,
 		StandardCost: stats.StandardCost,
 		UserCost:     stats.UserCost,
+
+		CostIncludingZeroOutput:         stats.CostIncludingZeroOutput,
+		StandardCostIncludingZeroOutput: stats.StandardCostIncludingZeroOutput,
+		UserCostIncludingZeroOutput:     stats.UserCostIncludingZeroOutput,
 	}
 }
 

@@ -271,7 +271,11 @@ func (r *accountRepository) GetByID(ctx context.Context, id int64) (*service.Acc
 	if scoped := r.accountTransactionScope(ctx); scoped != r {
 		return scoped.GetByID(ctx, id)
 	}
-	m, err := r.client.Account.Query().Where(dbaccount.IDEQ(id)).Only(ctx)
+	q := r.client.Account.Query().Where(dbaccount.IDEQ(id))
+	if vendorID, ok := service.AccountMutationVendorIDFromContext(ctx); ok {
+		q = q.Where(accountFilterPredicate(`EXISTS (SELECT 1 FROM vendor_account_bindings vab WHERE vab.account_id = "accounts"."id" AND vab.vendor_id = @bind@)`, vendorID))
+	}
+	m, err := q.Only(ctx)
 	if err != nil {
 		return nil, translatePersistenceError(err, service.ErrAccountNotFound, nil)
 	}
