@@ -1,0 +1,6031 @@
+{
+  "original_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "rebuilt_sha256": "abb0c1a336cdf2225ac2e28559c6cd020b697d6345e856ac2b1916ad1566b402",
+  "upstream_control_sha256": "cbd3416595152bef40e0876c1eb51f8c017674bd291207fc013fd65098956d27",
+  "routes": {
+    "upstream": 739,
+    "deployed": 997,
+    "stage": 794
+  },
+  "versions": {
+    "method": "Exact function name including receiver, same package and relative Go file, declaration line equal to deployed pclntab startLine. Six package directories. No weighting or binary identity assumption.",
+    "native_anchors": 12975,
+    "comparable_union": 10266,
+    "changing": 2424,
+    "tags": {
+      "v0.2.23": {
+        "commit": "5af9afb588c4b014b3df9db7d4073af1f8ae01b6",
+        "equal": 5775,
+        "named": 10189,
+        "files": 731,
+        "tag": "v0.2.23",
+        "date": "2026-11-18T11:40:09+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "73577069cae1a7f2adfccac8fc5a75f56e1d06bc",
+        "go_sum": "45db03410cba4fb027aaa85b1f7da86ca1976672",
+        "changing_exact": 260
+      },
+      "v0.2.24": {
+        "commit": "5c2982a81b46e2142d0143d2f83c1ce9c4da1d24",
+        "equal": 6081,
+        "named": 10237,
+        "files": 750,
+        "tag": "v0.2.24",
+        "date": "2026-11-20T16:57:02+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "73577069cae1a7f2adfccac8fc5a75f56e1d06bc",
+        "go_sum": "45db03410cba4fb027aaa85b1f7da86ca1976672",
+        "changing_exact": 566
+      },
+      "v0.2.25": {
+        "commit": "348997267d756eab5729bb6b78a275a15d18796a",
+        "equal": 6188,
+        "named": 10266,
+        "files": 757,
+        "tag": "v0.2.25",
+        "date": "2026-11-24T11:11:32+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "a2c9dc0a5e0c874d710173b6f638645f4dbc05f4",
+        "go_sum": "1a1a2ad4d19556b8ed14f38b88758d75570a1ec6",
+        "changing_exact": 673
+      },
+      "v0.2.26": {
+        "commit": "9494105c7e350937a61bd78b3f913a5a10867f58",
+        "equal": 6039,
+        "named": 10263,
+        "files": 748,
+        "tag": "v0.2.26",
+        "date": "2026-11-28T16:14:12+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "a2c9dc0a5e0c874d710173b6f638645f4dbc05f4",
+        "go_sum": "1a1a2ad4d19556b8ed14f38b88758d75570a1ec6",
+        "changing_exact": 524
+      },
+      "v0.2.27": {
+        "commit": "4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5",
+        "equal": 5860,
+        "named": 10254,
+        "files": 740,
+        "tag": "v0.2.27",
+        "date": "2026-12-02T16:28:35+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "8c7c85294b2db3f431e4e41254fb78e825e20226",
+        "go_sum": "855dc993aadc5ceb9eb9e0920c3ee8f301da0c81",
+        "changing_exact": 345
+      }
+    },
+    "candidate_count": 66,
+    "top_score": 6188,
+    "best": [
+      "348997267d756eab5729bb6b78a275a15d18796a",
+      "d081e563f74f9e1a17954231d8f1189038b61a00",
+      "6f34149c15de58720157d2ad8b2228988a1bdb59",
+      "ddc855a51d19b1d978027cfbb4c6eece97d53023",
+      "e3eb96c0b5f5805572e370d1107988efec1c924a",
+      "4ecec232d8bbc68489e297d32ec4f914e4328010",
+      "0f6671457132425d1b84f3d80536b53e02942424"
+    ],
+    "all_candidates": {
+      "5af9afb588c4b014b3df9db7d4073af1f8ae01b6": {
+        "equal": 5775,
+        "named": 10189,
+        "files": 731,
+        "tag": "v0.2.23",
+        "date": "2026-11-18T11:40:09+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "73577069cae1a7f2adfccac8fc5a75f56e1d06bc",
+        "go_sum": "45db03410cba4fb027aaa85b1f7da86ca1976672",
+        "changing_exact": 260
+      },
+      "5c2982a81b46e2142d0143d2f83c1ce9c4da1d24": {
+        "equal": 6081,
+        "named": 10237,
+        "files": 750,
+        "tag": "v0.2.24",
+        "date": "2026-11-20T16:57:02+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "73577069cae1a7f2adfccac8fc5a75f56e1d06bc",
+        "go_sum": "45db03410cba4fb027aaa85b1f7da86ca1976672",
+        "changing_exact": 566
+      },
+      "348997267d756eab5729bb6b78a275a15d18796a": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757,
+        "tag": "v0.2.25",
+        "date": "2026-11-24T11:11:32+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "a2c9dc0a5e0c874d710173b6f638645f4dbc05f4",
+        "go_sum": "1a1a2ad4d19556b8ed14f38b88758d75570a1ec6",
+        "changing_exact": 673
+      },
+      "9494105c7e350937a61bd78b3f913a5a10867f58": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748,
+        "tag": "v0.2.26",
+        "date": "2026-11-28T16:14:12+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "a2c9dc0a5e0c874d710173b6f638645f4dbc05f4",
+        "go_sum": "1a1a2ad4d19556b8ed14f38b88758d75570a1ec6",
+        "changing_exact": 524
+      },
+      "4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5": {
+        "equal": 5860,
+        "named": 10254,
+        "files": 740,
+        "tag": "v0.2.27",
+        "date": "2026-12-02T16:28:35+08:00",
+        "migration_count": 305,
+        "common_sql": 305,
+        "equal_sql": 304,
+        "go_mod": "8c7c85294b2db3f431e4e41254fb78e825e20226",
+        "go_sum": "855dc993aadc5ceb9eb9e0920c3ee8f301da0c81",
+        "changing_exact": 345
+      },
+      "cd3a998434e104d250c7339536f781c662137517": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748
+      },
+      "122cda98960abe63f495796583abd6262d09635e": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748
+      },
+      "8d5b3fda3c57e0b6d43b51aab57e5e7aa7b70fb1": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748
+      },
+      "86bae77dab9f0955ddef242edc4a1a4639989edd": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748
+      },
+      "a2336680151c7b82100df2f20174296f3b9f11a3": {
+        "equal": 6039,
+        "named": 10263,
+        "files": 748
+      },
+      "2eaf0e645d8e8927f6678f9eb12faa61e6e454d1": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "5b2498bac9c2daf799ee1ccd61d6b68810aee185": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "60793b1bde7cc4e9eeb6be7ade3291d1097e772c": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "8fbc096757a0c7a81eb5717ad7d56ee4b692dc3c": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "099818d1645d1992430b3fa5a1585b28c5b4ae8f": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "4233cc3d8018bf2f399c4c366d94067c42eb697e": {
+        "equal": 6041,
+        "named": 10263,
+        "files": 749
+      },
+      "8aa4d392885f5a02e763ad0bf12daebc85bbaedf": {
+        "equal": 6048,
+        "named": 10263,
+        "files": 749
+      },
+      "aaec3887d027ec78555ed64c5ae2629c46fba29a": {
+        "equal": 6048,
+        "named": 10263,
+        "files": 749
+      },
+      "a2df5a86e9422f7cc0a7b70fdb9ea10dd9252e89": {
+        "equal": 6048,
+        "named": 10263,
+        "files": 749
+      },
+      "d3ae7a17a6ffa8bff3c374434f47726115798b46": {
+        "equal": 6048,
+        "named": 10263,
+        "files": 749
+      },
+      "affdc20c02b979a13e8b8667b9b2f4a5745ac802": {
+        "equal": 6048,
+        "named": 10263,
+        "files": 749
+      },
+      "7c6cbda9749e627c38e6de97fefb3ea999125b13": {
+        "equal": 6056,
+        "named": 10263,
+        "files": 750
+      },
+      "f7e0191ac2340f8d50d36715ec935e8f7be9f457": {
+        "equal": 6056,
+        "named": 10263,
+        "files": 750
+      },
+      "25a65452f268756a81ed50f76be91b0204cdcdd5": {
+        "equal": 6060,
+        "named": 10263,
+        "files": 750
+      },
+      "1d65de5cae99136e9cf1aa26bd4536ac65552a58": {
+        "equal": 6060,
+        "named": 10263,
+        "files": 750
+      },
+      "6e537028d494503ceec9c1215fdab81df6e39d1a": {
+        "equal": 6072,
+        "named": 10263,
+        "files": 751
+      },
+      "6215b9fe5fe75725c0569dbb9fc90c181b8e9104": {
+        "equal": 6072,
+        "named": 10263,
+        "files": 751
+      },
+      "18f8813da3af7562a4e934dfbab1078a27c893d2": {
+        "equal": 6072,
+        "named": 10263,
+        "files": 751
+      },
+      "eaf4521e78dc55ab6a4315e9e22361078d35892e": {
+        "equal": 6072,
+        "named": 10263,
+        "files": 751
+      },
+      "2b47d8a36cf00ad3aacb55cb4227e8d3ae5307f5": {
+        "equal": 6079,
+        "named": 10263,
+        "files": 752
+      },
+      "e38f8ad784d08e5f8be9ee7bfb70274f83a4e4a5": {
+        "equal": 6079,
+        "named": 10263,
+        "files": 752
+      },
+      "96148ee93ba60537db90a3363ce03b2d5e9770d7": {
+        "equal": 6079,
+        "named": 10263,
+        "files": 752
+      },
+      "dedeb65c1d4147c2a827b3b93d4f0e2f4241f12d": {
+        "equal": 6079,
+        "named": 10263,
+        "files": 752
+      },
+      "212f5e5dcf9f32699e64199db427651eded1a8ac": {
+        "equal": 6079,
+        "named": 10263,
+        "files": 752
+      },
+      "187d8e5bbf1bcaa11340f67531901d8f9972c291": {
+        "equal": 6089,
+        "named": 10263,
+        "files": 752
+      },
+      "8feae1b49cf9f19101d82aea051007cae14b25b6": {
+        "equal": 6089,
+        "named": 10263,
+        "files": 752
+      },
+      "3273ae9913551f28c3194331e19de20342ee70fb": {
+        "equal": 6089,
+        "named": 10263,
+        "files": 752
+      },
+      "07c52fe25b12c34467b9886d7cbe0f69b0820522": {
+        "equal": 6089,
+        "named": 10263,
+        "files": 752
+      },
+      "ca236afc8c226e61659bd9c7993bee338126674a": {
+        "equal": 6089,
+        "named": 10263,
+        "files": 752
+      },
+      "8ac5f4de71c9227751512092ad34c6a8cbd420e4": {
+        "equal": 6091,
+        "named": 10263,
+        "files": 753
+      },
+      "81ce8356d9a289411987bdefeddc9710340d6d52": {
+        "equal": 6113,
+        "named": 10263,
+        "files": 753
+      },
+      "eef63ee7cda5eef9dc0308bc9e1c1fdae61f41a3": {
+        "equal": 6113,
+        "named": 10263,
+        "files": 753
+      },
+      "76d8d976d546799972b581e7b191fa5102edde7f": {
+        "equal": 6141,
+        "named": 10263,
+        "files": 753
+      },
+      "3db5753641fb5462e27616f68e1e5e35f08377a3": {
+        "equal": 6141,
+        "named": 10263,
+        "files": 753
+      },
+      "164d7056ed95833231491820f1ab0d4f464a56bb": {
+        "equal": 6148,
+        "named": 10266,
+        "files": 754
+      },
+      "7b2a5f5d484e3ba054e789c1e9abe13f1170894b": {
+        "equal": 6148,
+        "named": 10266,
+        "files": 754
+      },
+      "821701e45bed105e8e98c26d5e3668f98ffee6cc": {
+        "equal": 6148,
+        "named": 10266,
+        "files": 754
+      },
+      "ab00fef989db057875d3eeef9e34de8eb9d5f44b": {
+        "equal": 6161,
+        "named": 10266,
+        "files": 755
+      },
+      "bb7fb85cd56276a107015845fb5a95886f36d6af": {
+        "equal": 6161,
+        "named": 10266,
+        "files": 755
+      },
+      "e55f9db056281676e3ad71170638561af7164a2f": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "3dd9a2495776272fe9a935c2b52d009e6b7d2079": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "2c5325ace8eb6e58d3ac808d9f62f041ab950691": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "be8dfee8b2967ff0f0049aa6a4d859c30a8a6760": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "f3ea22ec91f29d9326ac68b5c5601fc154121a5e": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "8ace90b8d0504d41f11a6f22fa12a1e2ffc9b4f6": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "62b3fa1aacdc4dab611c6ee2cf47ea36fa8fda28": {
+        "equal": 6179,
+        "named": 10266,
+        "files": 756
+      },
+      "a55adce0aae87c4a29d3517735ce9ce3e9dec12b": {
+        "equal": 6187,
+        "named": 10266,
+        "files": 756
+      },
+      "d081e563f74f9e1a17954231d8f1189038b61a00": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "6f34149c15de58720157d2ad8b2228988a1bdb59": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "ddc855a51d19b1d978027cfbb4c6eece97d53023": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "e3eb96c0b5f5805572e370d1107988efec1c924a": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "4ecec232d8bbc68489e297d32ec4f914e4328010": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "0f6671457132425d1b84f3d80536b53e02942424": {
+        "equal": 6188,
+        "named": 10266,
+        "files": 757
+      },
+      "00c51f07d2d2707d73808fee78c149735478006e": {
+        "equal": 6165,
+        "named": 10253,
+        "files": 755
+      },
+      "4d4433df09d27e7122e58559f77098c8e077b312": {
+        "equal": 6150,
+        "named": 10243,
+        "files": 753
+      },
+      "328db26f450edbdf9f8d4344a3ea903ac6396842": {
+        "equal": 6081,
+        "named": 10237,
+        "files": 750
+      }
+    },
+    "exclusive_v025_examples": [
+      {
+        "file": "internal/service/openai_compact_stream_bridge.go",
+        "function": "openAICompactUsageParsableByCodex",
+        "deployed_line": 246,
+        "lines": {
+          "v0.2.23": 223,
+          "v0.2.24": 223,
+          "v0.2.25": 246,
+          "v0.2.26": 254,
+          "v0.2.27": 254
+        }
+      }
+    ]
+  },
+  "ui_version_evidence": {
+    "public_source": "frontend/src/utils/accountUsageRefresh.ts",
+    "embedded_asset": {
+      "path": "backend/internal/web/dist/assets/ReferenceAccountCreationWizard.vue_vue_type_script_setup_true_lang-D5_dwCA2.js",
+      "sha256": "56d2d81c94dbf663d05a208121da41020d1bce2a4134474d10342c8b166afc14"
+    },
+    "observation": "Account usage view: Gemini branch of the refresh key contributes an empty array.",
+    "candidates": [
+      {
+        "commit": "348997267d756eab5729bb6b78a275a15d18796a",
+        "earlier_refresh_branch": true,
+        "time": "2026-11-24T11:11:32+08:00"
+      },
+      {
+        "commit": "d081e563f74f9e1a17954231d8f1189038b61a00",
+        "earlier_refresh_branch": false,
+        "time": "2026-11-26T11:46:23+08:00"
+      },
+      {
+        "commit": "6f34149c15de58720157d2ad8b2228988a1bdb59",
+        "earlier_refresh_branch": false,
+        "time": "2026-11-26T11:46:10+08:00"
+      },
+      {
+        "commit": "ddc855a51d19b1d978027cfbb4c6eece97d53023",
+        "earlier_refresh_branch": false,
+        "time": "2026-11-26T11:45:58+08:00"
+      },
+      {
+        "commit": "e3eb96c0b5f5805572e370d1107988efec1c924a",
+        "earlier_refresh_branch": false,
+        "time": "2026-11-26T11:45:44+08:00"
+      },
+      {
+        "commit": "4ecec232d8bbc68489e297d32ec4f914e4328010",
+        "earlier_refresh_branch": false,
+        "time": "2026-11-26T11:45:30+08:00"
+      },
+      {
+        "commit": "0f6671457132425d1b84f3d80536b53e02942424",
+        "earlier_refresh_branch": true,
+        "time": "2026-11-24T03:21:26+00:00"
+      }
+    ],
+    "surviving": [
+      "348997267d756eab5729bb6b78a275a15d18796a",
+      "0f6671457132425d1b84f3d80536b53e02942424"
+    ],
+    "difference": "backend/cmd/server/VERSION"
+  },
+  "protocol_comparison": [
+    {
+      "case": "anthropic-normal-0",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1490,
+              "output_tokens": 7,
+              "cache_creation_tokens": 29,
+              "cache_read_tokens": 374,
+              "cache_creation_5m_tokens": 5,
+              "cache_creation_1h_tokens": 8,
+              "cache_creation_cost": 0.00012675,
+              "total_cost": 0.00481395,
+              "actual_cost": 0.0060174375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "490ef5393d579687fa0d0941d9bb9a7dba9c3f9d1d55873fbda70bff5b82c6cb"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1490,
+              "output_tokens": 7,
+              "cache_creation_tokens": 29,
+              "cache_read_tokens": 374,
+              "cache_creation_5m_tokens": 5,
+              "cache_creation_1h_tokens": 8,
+              "cache_creation_cost": 0.00012675,
+              "total_cost": 0.00481395,
+              "actual_cost": 0.0060174375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "490ef5393d579687fa0d0941d9bb9a7dba9c3f9d1d55873fbda70bff5b82c6cb"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-1",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 795,
+              "output_tokens": 157,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 81,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0047643,
+              "actual_cost": 0.005955375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "da0654c0d0fbfb00ded432cb8934f46bc3276d7e2b3606920a70628cdbfbc9a3"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 795,
+              "output_tokens": 157,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 81,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0047643,
+              "actual_cost": 0.005955375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "da0654c0d0fbfb00ded432cb8934f46bc3276d7e2b3606920a70628cdbfbc9a3"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-2",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 777,
+              "output_tokens": 135,
+              "cache_creation_tokens": 26,
+              "cache_read_tokens": 111,
+              "cache_creation_5m_tokens": 7,
+              "cache_creation_1h_tokens": 5,
+              "cache_creation_cost": 0.00010875,
+              "total_cost": 0.00449805,
+              "actual_cost": 0.0056225625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "75bfa692b96d130297e3acc66f436a54a15ce744c8314ffcbfac2b33f93ba5dd"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 777,
+              "output_tokens": 135,
+              "cache_creation_tokens": 26,
+              "cache_read_tokens": 111,
+              "cache_creation_5m_tokens": 7,
+              "cache_creation_1h_tokens": 5,
+              "cache_creation_cost": 0.00010875,
+              "total_cost": 0.00449805,
+              "actual_cost": 0.0056225625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "75bfa692b96d130297e3acc66f436a54a15ce744c8314ffcbfac2b33f93ba5dd"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-3",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1290,
+              "output_tokens": 83,
+              "cache_creation_tokens": 10,
+              "cache_read_tokens": 138,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 1,
+              "cache_creation_cost": 3.975e-05,
+              "total_cost": 0.00519615,
+              "actual_cost": 0.0064951875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "f01f37af9547456d993014008bfe3cfb7d7ae4a91aacddd24426c93de77641c2"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1290,
+              "output_tokens": 83,
+              "cache_creation_tokens": 10,
+              "cache_read_tokens": 138,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 1,
+              "cache_creation_cost": 3.975e-05,
+              "total_cost": 0.00519615,
+              "actual_cost": 0.0064951875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "f01f37af9547456d993014008bfe3cfb7d7ae4a91aacddd24426c93de77641c2"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-4",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1415,
+              "output_tokens": 93,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 159,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0056877,
+              "actual_cost": 0.007109625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "18ad26632a57057bd4e9a2d467263e5980477e4c4accf23f60156bb069e6a6fb"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1415,
+              "output_tokens": 93,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 159,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0056877,
+              "actual_cost": 0.007109625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "18ad26632a57057bd4e9a2d467263e5980477e4c4accf23f60156bb069e6a6fb"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-5",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 412,
+              "output_tokens": 29,
+              "cache_creation_tokens": 12,
+              "cache_read_tokens": 73,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 4,
+              "cache_creation_cost": 5.4e-05,
+              "total_cost": 0.0017469,
+              "actual_cost": 0.002183625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "c0e2d091327dd77265f7edc2ad3e0a17b36d66b32fe4555b75b97f6966be5ab3"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 412,
+              "output_tokens": 29,
+              "cache_creation_tokens": 12,
+              "cache_read_tokens": 73,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 4,
+              "cache_creation_cost": 5.4e-05,
+              "total_cost": 0.0017469,
+              "actual_cost": 0.002183625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "c0e2d091327dd77265f7edc2ad3e0a17b36d66b32fe4555b75b97f6966be5ab3"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-6",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1079,
+              "output_tokens": 157,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 343,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0056949,
+              "actual_cost": 0.007118625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "eb7d2c4b78303b52c3da1e8a428afaed7ea92411c8741688101ebefb3ef74258"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1079,
+              "output_tokens": 157,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 343,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0056949,
+              "actual_cost": 0.007118625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "eb7d2c4b78303b52c3da1e8a428afaed7ea92411c8741688101ebefb3ef74258"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-7",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 929,
+              "output_tokens": 97,
+              "cache_creation_tokens": 18,
+              "cache_read_tokens": 167,
+              "cache_creation_5m_tokens": 2,
+              "cache_creation_1h_tokens": 2,
+              "cache_creation_cost": 7.2e-05,
+              "total_cost": 0.0043641,
+              "actual_cost": 0.005455125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "ff1a28f7e0ee78f751acf743d6c2181899690d686af790fd8ca78a1d7eb9da89"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 929,
+              "output_tokens": 97,
+              "cache_creation_tokens": 18,
+              "cache_read_tokens": 167,
+              "cache_creation_5m_tokens": 2,
+              "cache_creation_1h_tokens": 2,
+              "cache_creation_cost": 7.2e-05,
+              "total_cost": 0.0043641,
+              "actual_cost": 0.005455125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "ff1a28f7e0ee78f751acf743d6c2181899690d686af790fd8ca78a1d7eb9da89"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-8",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 50,
+              "output_tokens": 69,
+              "cache_creation_tokens": 16,
+              "cache_read_tokens": 11,
+              "cache_creation_5m_tokens": 5,
+              "cache_creation_1h_tokens": 4,
+              "cache_creation_cost": 6.9e-05,
+              "total_cost": 0.0012573,
+              "actual_cost": 0.001571625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "3068c9f87c71183a224dae1d5950f2cf308293f03830feb2b87f86fac36be2dd"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 50,
+              "output_tokens": 69,
+              "cache_creation_tokens": 16,
+              "cache_read_tokens": 11,
+              "cache_creation_5m_tokens": 5,
+              "cache_creation_1h_tokens": 4,
+              "cache_creation_cost": 6.9e-05,
+              "total_cost": 0.0012573,
+              "actual_cost": 0.001571625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "3068c9f87c71183a224dae1d5950f2cf308293f03830feb2b87f86fac36be2dd"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-9",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1451,
+              "output_tokens": 7,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0044583,
+              "actual_cost": 0.005572875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "45d896c16e298ee847e36391e05353f5a38d581626ad998792d85abebb091481"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1451,
+              "output_tokens": 7,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0044583,
+              "actual_cost": 0.005572875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "45d896c16e298ee847e36391e05353f5a38d581626ad998792d85abebb091481"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-10",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1839,
+              "output_tokens": 7,
+              "cache_creation_tokens": 20,
+              "cache_read_tokens": 218,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 1,
+              "cache_creation_cost": 7.725e-05,
+              "total_cost": 0.00576465,
+              "actual_cost": 0.0072058125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "f75364cf92cf9379a7ebbc08cb1711179bb4d936691c234afec44831346966c2"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1839,
+              "output_tokens": 7,
+              "cache_creation_tokens": 20,
+              "cache_read_tokens": 218,
+              "cache_creation_5m_tokens": 1,
+              "cache_creation_1h_tokens": 1,
+              "cache_creation_cost": 7.725e-05,
+              "total_cost": 0.00576465,
+              "actual_cost": 0.0072058125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "f75364cf92cf9379a7ebbc08cb1711179bb4d936691c234afec44831346966c2"
+        }
+      }
+    },
+    {
+      "case": "anthropic-normal-11",
+      "path": "/v1/messages",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1783,
+              "output_tokens": 137,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 67,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0074241,
+              "actual_cost": 0.009280125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "ac497494e0f9815249032265b3e42b0be84bd710b250e8b4d36a0e5d9adc39e5"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [
+            {
+              "input_tokens": 1783,
+              "output_tokens": 137,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 67,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0074241,
+              "actual_cost": 0.009280125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "ac497494e0f9815249032265b3e42b0be84bd710b250e8b4d36a0e5d9adc39e5"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-0",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 740,
+              "output_tokens": 300,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 89,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00496125,
+              "actual_cost": 0.0062015625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "dbc27ac50195026894ea23b868c7a2b4dfdaa6ea3eb19e7e8a384ab5796aeb13"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 740,
+              "output_tokens": 300,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 89,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00496125,
+              "actual_cost": 0.0062015625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "dbc27ac50195026894ea23b868c7a2b4dfdaa6ea3eb19e7e8a384ab5796aeb13"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-1",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1955,
+              "output_tokens": 27,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1086,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0003909,
+              "actual_cost": 0.000488625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "ad044adf9741fb27327797f64b7eabbe945d68ee9b04a6154392d415dca37b59"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1955,
+              "output_tokens": 27,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1086,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0003909,
+              "actual_cost": 0.000488625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "ad044adf9741fb27327797f64b7eabbe945d68ee9b04a6154392d415dca37b59"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-2",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 749,
+              "output_tokens": 356,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 4,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00032625,
+              "actual_cost": 0.0004078125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "705586ef276806050e36a77507df9505df80b7407c55d4bfeeae689a4ba3b495"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 749,
+              "output_tokens": 356,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 4,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00032625,
+              "actual_cost": 0.0004078125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "705586ef276806050e36a77507df9505df80b7407c55d4bfeeae689a4ba3b495"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-3",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1371,
+              "output_tokens": 0,
+              "cache_creation_tokens": 52,
+              "cache_read_tokens": 175,
+              "cache_creation_5m_tokens": 30,
+              "cache_creation_1h_tokens": 22,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000218775,
+              "actual_cost": 0.0002734688,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "ac47d16039c92e9c7433421a0a52583b77d65d31943aff1292873b36605ebadf"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1423,
+              "output_tokens": 0,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 175,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000226575,
+              "actual_cost": 0.0002832188,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "ac47d16039c92e9c7433421a0a52583b77d65d31943aff1292873b36605ebadf"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-4",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 593,
+              "output_tokens": 235,
+              "cache_creation_tokens": 43,
+              "cache_read_tokens": 524,
+              "cache_creation_5m_tokens": 11,
+              "cache_creation_1h_tokens": 2,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00026925,
+              "actual_cost": 0.0003365625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "4ec748337e0829edd79b2fce5543594e7bdbe87867ff2d90450ff47c94a79e21"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 593,
+              "output_tokens": 235,
+              "cache_creation_tokens": 43,
+              "cache_read_tokens": 524,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00026925,
+              "actual_cost": 0.0003365625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "4ec748337e0829edd79b2fce5543594e7bdbe87867ff2d90450ff47c94a79e21"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-5",
+      "path": "/v1/chat/completions",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1508,
+              "output_tokens": 401,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 101,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000474375,
+              "actual_cost": 0.0005929688,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "21b3c185032fc85c0fba0bb53f37d28110e221e39aae425595db42c519c539a9"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1508,
+              "output_tokens": 401,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 101,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000474375,
+              "actual_cost": 0.0005929688,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "21b3c185032fc85c0fba0bb53f37d28110e221e39aae425595db42c519c539a9"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-6",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 638,
+              "output_tokens": 34,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 313,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000139575,
+              "actual_cost": 0.0001744687,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "87c15579b1db0439561b5e4272c7b1de242ea6cbe8e9d4089e6252b668187c16"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 638,
+              "output_tokens": 34,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 313,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000139575,
+              "actual_cost": 0.0001744687,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "87c15579b1db0439561b5e4272c7b1de242ea6cbe8e9d4089e6252b668187c16"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-7",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 39,
+              "output_tokens": 221,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 25,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000140325,
+              "actual_cost": 0.0001754063,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "6e6c8e672477def27a854ef964ae67796fad31b746edc8a363c179868336038d"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 39,
+              "output_tokens": 221,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 25,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.000140325,
+              "actual_cost": 0.0001754063,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "6e6c8e672477def27a854ef964ae67796fad31b746edc8a363c179868336038d"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-8",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 236,
+              "output_tokens": 287,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 15,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0027755,
+              "actual_cost": 0.003469375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "489a6b318754a18576addd3180cfd088194719cff6b32a83832c269804421958"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 236,
+              "output_tokens": 287,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 15,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0027755,
+              "actual_cost": 0.003469375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "489a6b318754a18576addd3180cfd088194719cff6b32a83832c269804421958"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-9",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1191,
+              "output_tokens": 49,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 355,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0029515,
+              "actual_cost": 0.003689375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "4c636c7beca9ebfb49bbb54c53f3435c9da0e9168bd513dcc9327e57b698c731"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1191,
+              "output_tokens": 49,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 355,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0029515,
+              "actual_cost": 0.003689375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "4c636c7beca9ebfb49bbb54c53f3435c9da0e9168bd513dcc9327e57b698c731"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-10",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1067,
+              "output_tokens": 120,
+              "cache_creation_tokens": 7,
+              "cache_read_tokens": 1050,
+              "cache_creation_5m_tokens": 30,
+              "cache_creation_1h_tokens": 18,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.003619,
+              "actual_cost": 0.00452375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "fcaf68dc70ffb89e6656d5e26b4dc131f56e164c40dbee667b27ab6b3a330f9c"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1067,
+              "output_tokens": 120,
+              "cache_creation_tokens": 7,
+              "cache_read_tokens": 1050,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.003619,
+              "actual_cost": 0.00452375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "fcaf68dc70ffb89e6656d5e26b4dc131f56e164c40dbee667b27ab6b3a330f9c"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-11",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1316,
+              "output_tokens": 108,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1005,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0039985,
+              "actual_cost": 0.004998125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "2cec7562b55f7cd6d1915e92ab1c53b66d44af04514eb602d8643c5e3aa58671"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1316,
+              "output_tokens": 108,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 1005,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0039985,
+              "actual_cost": 0.004998125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "2cec7562b55f7cd6d1915e92ab1c53b66d44af04514eb602d8643c5e3aa58671"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-12",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 346,
+              "output_tokens": 0,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 336,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00086,
+              "actual_cost": 0.001075,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "a47b0ff8f978957b35b35b70c91b24a3514a8a82e210768c2aa37ed490b5ee0d"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 346,
+              "output_tokens": 0,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 336,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.00086,
+              "actual_cost": 0.001075,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "a47b0ff8f978957b35b35b70c91b24a3514a8a82e210768c2aa37ed490b5ee0d"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-13",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1588,
+              "output_tokens": 13,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 694,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.003627,
+              "actual_cost": 0.00453375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "49a5d9e3861d6e12131af93648462e7c130c8476a9c329581c221fd9540dc1ef"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1588,
+              "output_tokens": 13,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 694,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.003627,
+              "actual_cost": 0.00453375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "49a5d9e3861d6e12131af93648462e7c130c8476a9c329581c221fd9540dc1ef"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-14",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1306,
+              "output_tokens": 204,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 259,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0043735,
+              "actual_cost": 0.005466875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "353abe7720bc761c57c9878a5535fffd086a09d43e0792407c01e46602c1f72e"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 1306,
+              "output_tokens": 204,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 259,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0043735,
+              "actual_cost": 0.005466875,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "353abe7720bc761c57c9878a5535fffd086a09d43e0792407c01e46602c1f72e"
+        }
+      }
+    },
+    {
+      "case": "openai-normal-15",
+      "path": "/v1/responses",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 842,
+              "output_tokens": 213,
+              "cache_creation_tokens": 44,
+              "cache_read_tokens": 746,
+              "cache_creation_5m_tokens": 27,
+              "cache_creation_1h_tokens": 17,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0007522,
+              "actual_cost": 0.00094025,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "a630b97e1693075bc603f92dc2af2bb830703241975ad938803ce033a27dde2f"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 886,
+              "output_tokens": 213,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 746,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0007698,
+              "actual_cost": 0.00096225,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "a630b97e1693075bc603f92dc2af2bb830703241975ad938803ce033a27dde2f"
+        }
+      }
+    },
+    {
+      "case": "chat-interrupted-False",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 502,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [],
+          "body_hash": "0c923f56aec23b62fbbd9c505f916fabac1e6a678cc0017464bd36ba82d9701c"
+        },
+        "latest": {
+          "status": 502,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [],
+          "body_hash": "32ee42ee5d21b3f5bfe5fdf6688f5549ad4e89be64049251668ae0e57f36c171"
+        }
+      }
+    },
+    {
+      "case": "chat-interrupted-True",
+      "path": "/v1/chat/completions",
+      "stream": true,
+      "outcome": {
+        "vreference": {
+          "status": 502,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0,
+              "actual_cost": 0.0,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "6685759a92ea71f9fdd6e5645dcdcf66f68c4a250f30c62a2de18365256afeca"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0,
+              "actual_cost": 0.0,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "da6754d5897bd8aab7d70a2ca170a64a74b92645124459ae9d4fb6bc43a624ac"
+        }
+      }
+    },
+    {
+      "case": "messages-parameter-temperature",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 400,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [],
+          "body_hash": "ddc32c245d8b6760e3d79b682800b6d2b529f7f6dda1c55c6fb4627aab426783"
+        },
+        "latest": {
+          "status": 400,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [],
+          "body_hash": "ddc32c245d8b6760e3d79b682800b6d2b529f7f6dda1c55c6fb4627aab426783"
+        }
+      }
+    },
+    {
+      "case": "messages-parameter-max_tokens",
+      "path": "/v1/messages",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 400,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [],
+          "body_hash": "d1c7ce9464f0157bbf5e524a2448bd68f07e7d5d7d134deaca0c4a863b5275cc"
+        },
+        "latest": {
+          "status": 400,
+          "upstream_calls": 1,
+          "path": "/v1/messages",
+          "usage": [],
+          "body_hash": "d1c7ce9464f0157bbf5e524a2448bd68f07e7d5d7d134deaca0c4a863b5275cc"
+        }
+      }
+    },
+    {
+      "case": "cache-window-none",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "dfdb8a3f5c3ed908e5e40dba93a497c6f25b17d7009b82f1d27d9207a210f4be"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "dfdb8a3f5c3ed908e5e40dba93a497c6f25b17d7009b82f1d27d9207a210f4be"
+        }
+      }
+    },
+    {
+      "case": "cache-window-5m",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 880,
+              "output_tokens": 20,
+              "cache_creation_tokens": 20,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 20,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001515,
+              "actual_cost": 0.000189375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "58f064485b60f6ba7ffee80834c66824bb1de6fb0bd3db7dfcc97008803540fa"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "58f064485b60f6ba7ffee80834c66824bb1de6fb0bd3db7dfcc97008803540fa"
+        }
+      }
+    },
+    {
+      "case": "cache-window-1h",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 880,
+              "output_tokens": 20,
+              "cache_creation_tokens": 20,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 20,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001515,
+              "actual_cost": 0.000189375,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "ba8a54c8fc308ca3f8308258ac3491c96a5af97c618e44c26c3dab83169251c3"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "ba8a54c8fc308ca3f8308258ac3491c96a5af97c618e44c26c3dab83169251c3"
+        }
+      }
+    },
+    {
+      "case": "cache-window-30m",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "6e7dd84085adf2b705ca66f945a32f674df189a81c03df3965dbada54f5d92aa"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "6e7dd84085adf2b705ca66f945a32f674df189a81c03df3965dbada54f5d92aa"
+        }
+      }
+    },
+    {
+      "case": "cache-window-12h",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "bf9f360d2c6eb9bfec91460bcf9c82ffeea8cc7914a941a70dbc8c97e2bb5190"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "bf9f360d2c6eb9bfec91460bcf9c82ffeea8cc7914a941a70dbc8c97e2bb5190"
+        }
+      }
+    },
+    {
+      "case": "cache-window-5m+1h",
+      "path": "/v1/responses",
+      "stream": false,
+      "outcome": {
+        "vreference": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 860,
+              "output_tokens": 20,
+              "cache_creation_tokens": 40,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 20,
+              "cache_creation_1h_tokens": 20,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001485,
+              "actual_cost": 0.000185625,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0,
+              "pricing_snapshot": true,
+              "trace_id": true
+            }
+          ],
+          "body_hash": "c7e461a00956abfe729b69e1954fba75d167221a1c6917f5eeab2f258db6c1c0"
+        },
+        "latest": {
+          "status": 200,
+          "upstream_calls": 1,
+          "path": "/v1/responses",
+          "usage": [
+            {
+              "input_tokens": 900,
+              "output_tokens": 20,
+              "cache_creation_tokens": 0,
+              "cache_read_tokens": 100,
+              "cache_creation_5m_tokens": 0,
+              "cache_creation_1h_tokens": 0,
+              "cache_creation_cost": 0.0,
+              "total_cost": 0.0001545,
+              "actual_cost": 0.000193125,
+              "cache_creation_30m_tokens": 0,
+              "cache_creation_12h_tokens": 0
+            }
+          ],
+          "body_hash": "c7e461a00956abfe729b69e1954fba75d167221a1c6917f5eeab2f258db6c1c0"
+        }
+      }
+    }
+  ],
+  "isolated_sql_cases": {
+    "same-content-different-declaration": {
+      "expected": [
+        1
+      ],
+      "original": [
+        1
+      ],
+      "rebuild": [
+        1
+      ]
+    },
+    "same-declaration-new-content": {
+      "expected": [
+        1,
+        2
+      ],
+      "original": [
+        1,
+        2
+      ],
+      "rebuild": [
+        1,
+        2
+      ]
+    },
+    "two-active-bundles": {
+      "expected": [
+        1
+      ],
+      "original": [
+        1
+      ],
+      "rebuild": [
+        1
+      ]
+    },
+    "legacy-null-content": {
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "original": [
+        1,
+        2,
+        3
+      ],
+      "rebuild": [
+        1,
+        2,
+        3
+      ]
+    },
+    "claude-default-template-upgrade": {
+      "expected": {
+        "switch": "false",
+        "rows": [
+          {
+            "note": "preserved",
+            "promptOverride": {
+              "tools": false,
+              "systemBlocks": false,
+              "mode": "keep"
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": true
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": false,
+              "systemBlocks": false
+            }
+          }
+        ]
+      },
+      "original": {
+        "switch": "false",
+        "rows": [
+          {
+            "note": "preserved",
+            "promptOverride": {
+              "mode": "keep",
+              "tools": false,
+              "systemBlocks": false
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": true
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": false,
+              "systemBlocks": false
+            }
+          }
+        ]
+      },
+      "rebuild": {
+        "switch": "false",
+        "rows": [
+          {
+            "note": "preserved",
+            "promptOverride": {
+              "mode": "keep",
+              "tools": false,
+              "systemBlocks": false
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": true
+            }
+          },
+          {
+            "promptOverride": {
+              "tools": false,
+              "systemBlocks": false
+            }
+          }
+        ]
+      }
+    },
+    "ledger-text": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-zero": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-empty-mode": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          0,
+          0,
+          0
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-image": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-video": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-image-input": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    },
+    "ledger-per-request": {
+      "expected": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "original": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      },
+      "rebuild": {
+        "upstream": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "billable": [
+          2.4,
+          1.2,
+          2.4
+        ],
+        "including_zero": [
+          2.4,
+          1.2,
+          2.4
+        ]
+      }
+    }
+  },
+  "source_tests_in_each_build": [
+    "TestBuildOpenAICompactSSEPayload_DropsMalformedUsage",
+    "TestBuildOpenAICompactSSEPayload_EmitsItemsAndCompleted",
+    "TestBuildOpenAICompactSSEPayload_InjectsMissingResponseID",
+    "TestBuildOpenAICompactSSEPayload_KeepsWellFormedUsage",
+    "TestBuildOpenAICompactSSEPayload_RejectsNonJSONObject",
+    "TestClaude52CatalogOverridesAndVersionBoundaries",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/claude-fable-5",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/claude-fable-5-1",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/claude-fable-5-2-preview",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/claude-fable-5-20",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/claude-mythos-5-20",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/fable/catalog_override",
+    "TestClaude52CatalogOverridesAndVersionBoundaries/mythos/catalog_override",
+    "TestClaude52Pricing",
+    "TestClaude52Pricing/fable/embedded_catalog",
+    "TestClaude52Pricing/fable/embedded_catalog/anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/embedded_catalog/anthropic/claude-fable-5-2",
+    "TestClaude52Pricing/fable/embedded_catalog/claude-fable-5-2",
+    "TestClaude52Pricing/fable/embedded_catalog/cost/",
+    "TestClaude52Pricing/fable/embedded_catalog/cost/fast",
+    "TestClaude52Pricing/fable/embedded_catalog/cost/priority",
+    "TestClaude52Pricing/fable/embedded_catalog/global.anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/embedded_catalog/models/claude-fable-5-2",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/anthropic/claude-fable-5-2",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/claude-fable-5-2",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/cost/",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/cost/fast",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/cost/priority",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/global.anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/fable_only_remote_catalog/models/claude-fable-5-2",
+    "TestClaude52Pricing/fable/no_catalog",
+    "TestClaude52Pricing/fable/no_catalog/anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/no_catalog/anthropic/claude-fable-5-2",
+    "TestClaude52Pricing/fable/no_catalog/claude-fable-5-2",
+    "TestClaude52Pricing/fable/no_catalog/cost/",
+    "TestClaude52Pricing/fable/no_catalog/cost/fast",
+    "TestClaude52Pricing/fable/no_catalog/cost/priority",
+    "TestClaude52Pricing/fable/no_catalog/global.anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/no_catalog/models/claude-fable-5-2",
+    "TestClaude52Pricing/fable/older_catalog",
+    "TestClaude52Pricing/fable/older_catalog/anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/older_catalog/anthropic/claude-fable-5-2",
+    "TestClaude52Pricing/fable/older_catalog/claude-fable-5-2",
+    "TestClaude52Pricing/fable/older_catalog/cost/",
+    "TestClaude52Pricing/fable/older_catalog/cost/fast",
+    "TestClaude52Pricing/fable/older_catalog/cost/priority",
+    "TestClaude52Pricing/fable/older_catalog/global.anthropic.claude-fable-5-2",
+    "TestClaude52Pricing/fable/older_catalog/models/claude-fable-5-2",
+    "TestClaude52Pricing/mythos/embedded_catalog",
+    "TestClaude52Pricing/mythos/embedded_catalog/anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/embedded_catalog/anthropic/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/embedded_catalog/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/embedded_catalog/cost/",
+    "TestClaude52Pricing/mythos/embedded_catalog/cost/fast",
+    "TestClaude52Pricing/mythos/embedded_catalog/cost/priority",
+    "TestClaude52Pricing/mythos/embedded_catalog/global.anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/embedded_catalog/models/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/anthropic/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/cost/",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/cost/fast",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/cost/priority",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/global.anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/fable_only_remote_catalog/models/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/no_catalog",
+    "TestClaude52Pricing/mythos/no_catalog/anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/no_catalog/anthropic/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/no_catalog/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/no_catalog/cost/",
+    "TestClaude52Pricing/mythos/no_catalog/cost/fast",
+    "TestClaude52Pricing/mythos/no_catalog/cost/priority",
+    "TestClaude52Pricing/mythos/no_catalog/global.anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/no_catalog/models/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/older_catalog",
+    "TestClaude52Pricing/mythos/older_catalog/anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/older_catalog/anthropic/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/older_catalog/claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/older_catalog/cost/",
+    "TestClaude52Pricing/mythos/older_catalog/cost/fast",
+    "TestClaude52Pricing/mythos/older_catalog/cost/priority",
+    "TestClaude52Pricing/mythos/older_catalog/global.anthropic.claude-mythos-5-2",
+    "TestClaude52Pricing/mythos/older_catalog/models/claude-mythos-5-2",
+    "TestClaudeCodeVersionComparisonIsNumericNotLexical",
+    "TestClaudeCodeVersionSyncEnabledByDefaultOrOnError",
+    "TestClaudeCodeVersionSyncEnabledByDefaultOrOnError/显式开启",
+    "TestClaudeCodeVersionSyncEnabledByDefaultOrOnError/空值",
+    "TestClaudeCodeVersionSyncEnabledByDefaultOrOnError/缺失",
+    "TestClaudeCodeVersionSyncEnabledByDefaultOrOnError/读取失败",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList/latest_为空",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList/latest_前缀不符",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList/latest_抓取失败",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList/latest_是草稿",
+    "TestClaudeCodeVersionSyncFallsBackToReleaseList/latest_是预发布",
+    "TestClaudeCodeVersionSyncInitialRunsWhenStaleOrMissing",
+    "TestClaudeCodeVersionSyncInitialRunsWhenStaleOrMissing/同步值已过期",
+    "TestClaudeCodeVersionSyncInitialRunsWhenStaleOrMissing/尚无同步值",
+    "TestClaudeCodeVersionSyncInitialSkipsWhenRecentlySynced",
+    "TestClaudeCodeVersionSyncKeepsValueOnCurrentVersionReadError",
+    "TestClaudeCodeVersionSyncKeepsValueOnFetchError",
+    "TestClaudeCodeVersionSyncLatestSharesFiltering",
+    "TestClaudeCodeVersionSyncNeverMovesBackwards",
+    "TestClaudeCodeVersionSyncSkippedWhenDisabled",
+    "TestClaudeCodeVersionSyncStartRequiresDependencies",
+    "TestClaudeCodeVersionSyncUsesLatestReleaseEndpoint",
+    "TestClaudeCodeVersionSyncWritesLatestStableVersion",
+    "TestHandleNonStreamingResponse_CompactClientStreamBridgesToSSE",
+    "TestHandlePassthroughSSEToJSON_CompactRawOutputItemDoneRepairsEmptyTerminalOutput",
+    "TestHandleSSEToJSON_CompactClientStreamBridgesToSSE",
+    "TestHandleSSEToJSON_CompactRawOutputItemDoneRepairsEmptyTerminalOutput",
+    "TestHandleSSEToJSON_CompactSupplementsMissingCompactionIntoNonEmptyOutput",
+    "TestReconstructResponseOutputFromSSE_CompactionAddedFallback",
+    "TestReconstructResponseOutputFromSSE_MixedDoneAndCompactionAdded",
+    "TestReconstructResponseOutputFromSSE_NonCompactionAddedStillUsesDeltas",
+    "TestReconstructResponseOutputFromSSE_PrefersRawDoneItems",
+    "TestSupplementCompactionItemFromSSE_Gating",
+    "TestWriteOpenAICompactSSEBridge_AfterKeepaliveCommitAppendsEvents",
+    "TestWriteOpenAICompactSSEBridge_AfterKeepaliveCommitFailureEmitsFailedEvent",
+    "TestWriteOpenAICompactSSEBridge_BeforeKeepaliveCommitFailureKeepsJSONPath",
+    "TestWriteOpenAICompactSSEBridge_RequiresMarkAndSuccessStatus"
+  ],
+  "model_gateway_regression": {
+    "responses_and_chat": {
+      "http_equal_after_checking_response_clock": 60,
+      "request_pairs": 60,
+      "header_relation_equal": 60,
+      "header_to_stored_trace_original": 60,
+      "http_both_200": 60,
+      "complete_http_equal": 60,
+      "ledger_rows_both": 60,
+      "ledger_full_business_equal": 60,
+      "upstream_path_equal": 60
+    },
+    "messages_and_gemini": {
+      "anthropic": {
+        "requests": 24,
+        "both_200": 24,
+        "raw_equal": 24,
+        "both_ledger": 24,
+        "ledger_equal": 24,
+        "upstream_path_equal": 24
+      },
+      "gemini": {
+        "requests": 24,
+        "both_200": 24,
+        "raw_equal": 24,
+        "both_ledger": 24,
+        "ledger_equal": 24,
+        "upstream_path_equal": 24
+      }
+    }
+  },
+  "vendor_endpoint_cases": {
+    "cases": 271,
+    "passed": 271,
+    "exact": 271,
+    "failures": [],
+    "cases_detail": [
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-True",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731001,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731003,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "invalid",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "0",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "-1",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "999999999999999999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "9999999",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827000",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827001",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827002",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827003",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827004",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827005",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827006",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827007",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stats-False",
+        "account": "827008",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731004,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stored rolling window",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "unconfigured",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "stored model window",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 200,
+        "original": 200,
+        "rebuilt": 200,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "anonymous",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": null,
+        "expected": 401,
+        "original": 401,
+        "rebuilt": 401,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "anonymous",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": null,
+        "expected": 401,
+        "original": 401,
+        "rebuilt": 401,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "suspended",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "suspended invalid id",
+        "account": "bad",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "suspended",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 403,
+        "original": 403,
+        "rebuilt": 403,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "suspended invalid id",
+        "account": "bad",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 400,
+        "original": 400,
+        "rebuilt": 400,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "soft deletion",
+        "account": "827009",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "soft deletion",
+        "account": "827009",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 404,
+        "original": 404,
+        "rebuilt": 404,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "unavailable vendor_self_service_policies",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 500,
+        "original": 500,
+        "rebuilt": 500,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "unavailable vendor_self_service_policies",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 500,
+        "original": 500,
+        "rebuilt": 500,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "unavailable vendor_account_metadata",
+        "account": "827010",
+        "endpoint": "opencode-go-usage",
+        "vendor": 731002,
+        "expected": 500,
+        "original": 500,
+        "rebuilt": 500,
+        "exact": true,
+        "passed": true
+      },
+      {
+        "test": "unavailable vendor_account_metadata",
+        "account": "827010",
+        "endpoint": "ollama-cloud-usage",
+        "vendor": 731002,
+        "expected": 500,
+        "original": 500,
+        "rebuilt": 500,
+        "exact": true,
+        "passed": true
+      }
+    ]
+  }
+}

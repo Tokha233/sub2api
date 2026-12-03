@@ -142,19 +142,26 @@ func (h *VendorPortalHandler) addVendorUsage(ctx context.Context, account *model
 	if service.IsOllamaCloudUsageAccount(public) {
 		state, err := h.ollamaUsage.GetState(ctx, account.ID)
 		if err == nil && state != nil && state.Eligible {
-			out := &model.VendorOllamaCloudUsageState{AccountID: state.AccountID, Eligible: state.Eligible, Configured: state.Configured, AutoRefreshEnabled: state.AutoRefreshEnabled, EncryptionKeyConfigured: state.EncryptionKeyConfigured}
-			if snap := state.Snapshot; snap != nil {
-				dest := &model.VendorOllamaCloudUsageSnapshot{Status: snap.Status, FetchedAt: snap.FetchedAt, LastAttemptAt: snap.LastAttemptAt, NextRefreshAt: snap.NextRefreshAt, FailureCount: snap.FailureCount, HTTPStatus: snap.HTTPStatus, LastError: snap.LastError}
-				if d := snap.Data; d != nil {
-					data := &model.VendorOllamaCloudUsageData{Plan: d.Plan, Balance: d.Balance, FiveHour: (*model.VendorOllamaCloudUsageWindow)(d.FiveHour), SevenDay: (*model.VendorOllamaCloudUsageWindow)(d.SevenDay)}
-					for _, entry := range d.Models {
-						data.Models = append(data.Models, model.VendorOllamaCloudUsageModel{Model: entry.Model, Window: string(entry.Window), Requests: entry.Requests})
-					}
-					dest.Data = data
-				}
-				out.Snapshot = dest
-			}
-			account.OllamaCloudUsage = out
+			account.OllamaCloudUsage = vendorOllamaCloudUsageState(state)
 		}
 	}
+}
+
+func vendorOllamaCloudUsageState(state *service.OllamaCloudUsageState) *model.VendorOllamaCloudUsageState {
+	if state == nil {
+		return nil
+	}
+	out := &model.VendorOllamaCloudUsageState{AccountID: state.AccountID, Eligible: state.Eligible, Configured: state.Configured, AutoRefreshEnabled: state.AutoRefreshEnabled, EncryptionKeyConfigured: state.EncryptionKeyConfigured}
+	if snap := state.Snapshot; snap != nil {
+		dest := &model.VendorOllamaCloudUsageSnapshot{Status: snap.Status, FetchedAt: snap.FetchedAt, LastAttemptAt: snap.LastAttemptAt, NextRefreshAt: snap.NextRefreshAt, FailureCount: snap.FailureCount, HTTPStatus: snap.HTTPStatus, LastError: snap.LastError}
+		if d := snap.Data; d != nil {
+			data := &model.VendorOllamaCloudUsageData{Plan: d.Plan, Balance: d.Balance, FiveHour: (*model.VendorOllamaCloudUsageWindow)(d.FiveHour), SevenDay: (*model.VendorOllamaCloudUsageWindow)(d.SevenDay)}
+			for _, entry := range d.Models {
+				data.Models = append(data.Models, model.VendorOllamaCloudUsageModel{Model: entry.Model, Window: string(entry.Window), Requests: entry.Requests})
+			}
+			dest.Data = data
+		}
+		out.Snapshot = dest
+	}
+	return out
 }

@@ -14,6 +14,8 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/capabilities", h.GetCapabilities)
 	private.GET("/channels", h.ListVendorChannels)
 	private.GET("/accounts/:id", h.GetManagedAccount)
+	private.GET("/accounts/:id/opencode-go-usage", h.GetVendorOpenCodeGoUsageState)
+	private.GET("/accounts/:id/ollama-cloud-usage", h.GetVendorOllamaCloudUsageState)
 	private.GET("/managed-accounts", h.ListManagedAccounts)
 	private.GET("/managed-proxies", h.ListManagedProxies)
 	private.GET("/settings/web-search-emulation", h.GetVendorWebSearchEmulationConfig)
