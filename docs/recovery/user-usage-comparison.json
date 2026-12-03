@@ -1,0 +1,165 @@
+{
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-usage-ui",
+  "source_commit": "e7d5355d8aead682aa812839edf2e02667bb63da",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "aecb409c2627c2df32c1451ab139137147716ed5dc6add1583220b5b08b496ef",
+  "plaza_css_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+  "evidence": "user-usage-results.json.gz",
+  "evidence_sha256": "703a8db7b0621eee2f03487ee5f4582ad76ea7b5734a25cf17f823e6d3ca672d",
+  "build": {
+    "editable_modules": 80,
+    "all_es_modules": 177,
+    "distribution_only": 97,
+    "resources": 230,
+    "vue_entries": 11,
+    "typescript_entries": 3,
+    "vue_source_files": 19,
+    "typescript_helpers_in_vue": 3,
+    "typescript_business_files_for_ts_entries": 4,
+    "typescript_export_bridges": 3,
+    "editable_javascript_files": 73,
+    "dual_source_paths": 7,
+    "previous_10_vue_outputs_retained": true,
+    "forced_changed": [
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js",
+      "assets/AdminOrdersView-xMCDEqt7.js",
+      "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+      "assets/LogExportView-Dg6dDitP.js",
+      "assets/ModelPlazaView-COw0Z_oT.js",
+      "assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js",
+      "assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js",
+      "assets/UsageView-v67NCpsP.js",
+      "assets/UserOrdersView-DyzCyIvy.js",
+      "assets/groups-BD01-wNu.js",
+      "assets/usage-BN25DJCt.js",
+      "assets/usePersistedPageSize-x0WpaIWh.js"
+    ]
+  },
+  "route_inventory": {
+    "utc": "2026-12-03T10:59:43.611515+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "aecb409c2627c2df32c1451ab139137147716ed5dc6add1583220b5b08b496ef",
+        "total": 882,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 882,
+        "shared_same_handler_name": 805,
+        "only_deployed": 115,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 44,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "paired_api": {
+    "usage": 43,
+    "feature_flag": 4,
+    "statuses": {
+      "200": 38,
+      "403": 4,
+      "404": 1,
+      "401": 4
+    },
+    "sql_checked_list_cases": 21,
+    "sql_checked_stats_cases": 2,
+    "normalization": [
+      "test user created_at, updated_at and last_active_at",
+      "seeded default group created_at and updated_at",
+      "snapshot generated_at",
+      "redacted fixture API key value"
+    ]
+  },
+  "browser": {
+    "states": [
+      "initial",
+      "visible-user-agent",
+      "second-page",
+      "fifty",
+      "model-sort",
+      "model-filter",
+      "errors",
+      "error-detail",
+      "retained-columns",
+      "pager-sources"
+    ],
+    "usage_requests_per_backend": 19,
+    "loaded_assets_per_backend": 54,
+    "page_errors": [],
+    "html_with_backend_csp": true
+  },
+  "csv": {
+    "data_rows": 1007,
+    "columns": [
+      "Time",
+      "API Key Name",
+      "Model",
+      "Reasoning Effort",
+      "Inbound Endpoint",
+      "IP Address",
+      "Type",
+      "Billing Mode",
+      "Input Tokens",
+      "Output Tokens",
+      "Cache Read Tokens",
+      "Cache Creation Tokens",
+      "Rate Multiplier",
+      "Billed Cost",
+      "Original Cost",
+      "First Token (ms)",
+      "Duration (ms)"
+    ],
+    "billing_modes": {
+      "video": "Video",
+      "image": "Image",
+      "token": "Token",
+      "per_request": "Per Request"
+    },
+    "sha256": "2e9dfb574c0c9c056e3333dfe6385ba587ddb19b0a16395527daf7ab824879e1",
+    "actual_cost": "15.22584000",
+    "original_cost": "10.15056000",
+    "bom": true,
+    "all_cells_checked_against_sql": true,
+    "filename": "usage_2026-12-02_to_2026-12-03.csv"
+  },
+  "compared_download_pages": [
+    [
+      1,
+      1000
+    ],
+    [
+      2,
+      7
+    ]
+  ],
+  "real_requests_per_backend": 2,
+  "actual_wallet_debit_per_backend": "0.03900000",
+  "tests": {
+    "vitest": 24,
+    "go": 23
+  }
+}
