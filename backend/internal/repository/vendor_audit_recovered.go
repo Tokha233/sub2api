@@ -42,3 +42,12 @@ func (r *vendorRepository) ListVendorAudit(ctx context.Context, vendorID int64, 
 	}
 	return result, rows.Err()
 }
+
+func (r *vendorRepository) RecordVendorAudit(ctx context.Context, vendorID int64, action, resourceType string, resourceID int64, metadata map[string]any) error {
+	data, err := json.Marshal(metadata)
+	if err != nil {
+		return err
+	}
+	_, err = r.db.ExecContext(ctx, `INSERT INTO vendor_audit_logs(vendor_id,action,resource_type,resource_id,metadata) VALUES ($1,$2,$3,$4,$5::jsonb)`, vendorID, action, resourceType, resourceID, string(data))
+	return err
+}

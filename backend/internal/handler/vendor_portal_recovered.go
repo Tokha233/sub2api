@@ -17,29 +17,30 @@ import (
 )
 
 type VendorPortalHandler struct {
-	accountStats  vendorAccountUsageReader
-	cnQuota       *service.CNProviderQuotaService
-	cnBalance     *service.CNProviderBalanceService
-	accountModels vendorAccountModelsHandler
-	accountUsage  vendorAccountUsageDetailsReader
-	openCodeUsage *service.OpenCodeGoUsageService
-	ollamaUsage   *service.OllamaCloudUsageService
-	settings      *service.SettingService
-	consumerUsers vendorConsumerUserReader
-	channels      service.ChannelRepository
-	adminGroups   service.AdminService
-	modelMappings *service.ClaudeOpenAIModelMappingService
-	concurrency   vendorAccountConcurrencyReader
-	rpmCache      service.RPMCache
-	vendorService *service.VendorService
-	opsService    *service.OpsService
-	repo          service.VendorRepository
-	jwtSecret     string
-	jwtExpireHour int
+	scheduledTests *service.ScheduledTestService
+	accountStats   vendorAccountUsageReader
+	cnQuota        *service.CNProviderQuotaService
+	cnBalance      *service.CNProviderBalanceService
+	accountModels  vendorAccountModelsHandler
+	accountUsage   vendorAccountUsageDetailsReader
+	openCodeUsage  *service.OpenCodeGoUsageService
+	ollamaUsage    *service.OllamaCloudUsageService
+	settings       *service.SettingService
+	consumerUsers  vendorConsumerUserReader
+	channels       service.ChannelRepository
+	adminGroups    service.AdminService
+	modelMappings  *service.ClaudeOpenAIModelMappingService
+	concurrency    vendorAccountConcurrencyReader
+	rpmCache       service.RPMCache
+	vendorService  *service.VendorService
+	opsService     *service.OpsService
+	repo           service.VendorRepository
+	jwtSecret      string
+	jwtExpireHour  int
 }
 
-func NewVendorPortalHandler(users *service.UserService, channels service.ChannelRepository, adminGroups service.AdminService, modelMappings *service.ClaudeOpenAIModelMappingService, vendors *service.VendorService, repo service.VendorRepository, ops *service.OpsService, concurrency *service.ConcurrencyService, rpmCache service.RPMCache, settings *service.SettingService, openCode *service.OpenCodeGoUsageService, ollama *service.OllamaCloudUsageService, models *admin.AccountHandler, usage *service.AccountUsageService, cnQuota *service.CNProviderQuotaService, cnBalance *service.CNProviderBalanceService, cfg *config.Config) *VendorPortalHandler {
-	return &VendorPortalHandler{accountStats: usage, cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, concurrency: concurrency, rpmCache: rpmCache, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
+func NewVendorPortalHandler(users *service.UserService, channels service.ChannelRepository, adminGroups service.AdminService, modelMappings *service.ClaudeOpenAIModelMappingService, vendors *service.VendorService, repo service.VendorRepository, ops *service.OpsService, concurrency *service.ConcurrencyService, rpmCache service.RPMCache, settings *service.SettingService, openCode *service.OpenCodeGoUsageService, ollama *service.OllamaCloudUsageService, models *admin.AccountHandler, usage *service.AccountUsageService, cnQuota *service.CNProviderQuotaService, cnBalance *service.CNProviderBalanceService, scheduledTests *service.ScheduledTestService, cfg *config.Config) *VendorPortalHandler {
+	return &VendorPortalHandler{scheduledTests: scheduledTests, accountStats: usage, cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, concurrency: concurrency, rpmCache: rpmCache, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
 }
 
 type vendorLoginRequest struct {

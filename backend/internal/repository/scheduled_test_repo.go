@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"database/sql"
+	"strconv"
 	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/service"
@@ -18,29 +19,42 @@ func NewScheduledTestPlanRepository(db *sql.DB) service.ScheduledTestPlanReposit
 	return &scheduledTestPlanRepository{db: db}
 }
 
+// Scope both the read and the final mutation when a vendor owns the request.
+// The scheduler and admin callers have no vendor scope.
+func scheduledPlanScope(ctx context.Context, args []any, accountExpr string) (string, []any) {
+	vendorID, ok := service.AccountMutationVendorIDFromContext(ctx)
+	if !ok {
+		return "", args
+	}
+	args = append(args, vendorID)
+	return " AND EXISTS (SELECT 1 FROM vendor_account_bindings vab WHERE vab.account_id = " + accountExpr + " AND vab.vendor_id = $" + strconv.Itoa(len(args)) + ")", args
+}
+
 func (r *scheduledTestPlanRepository) Create(ctx context.Context, plan *service.ScheduledTestPlan) (*service.ScheduledTestPlan, error) {
+	scope, args := scheduledPlanScope(ctx, []any{plan.AccountID, plan.ModelID, plan.CronExpression, plan.Enabled, plan.MaxResults, plan.AutoRecover, plan.NextRunAt}, "$1")
 	row := r.db.QueryRowContext(ctx, `
-		INSERT INTO scheduled_test_plans (account_id, model_id, cron_expression, enabled, max_results, auto_recover, next_run_at, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), NOW())
-		RETURNING id, account_id, model_id, cron_expression, enabled, max_results, auto_recover, last_run_at, next_run_at, created_at, updated_at
-	`, plan.AccountID, plan.ModelID, plan.CronExpression, plan.Enabled, plan.MaxResults, plan.AutoRecover, plan.NextRunAt)
+  INSERT INTO scheduled_test_plans (account_id, model_id, cron_expression, enabled, max_results, auto_recover, next_run_at, created_at, updated_at)
+  SELECT $1, $2, $3, $4, $5, $6, $7, NOW(), NOW() WHERE TRUE`+scope+`
+  RETURNING id, account_id, model_id, cron_expression, enabled, max_results, auto_recover, last_run_at, next_run_at, created_at, updated_at
+ `, args...)
 	return scanPlan(row)
 }
 
 func (r *scheduledTestPlanRepository) GetByID(ctx context.Context, id int64) (*service.ScheduledTestPlan, error) {
+	scope, args := scheduledPlanScope(ctx, []any{id}, "scheduled_test_plans.account_id")
 	row := r.db.QueryRowContext(ctx, `
 		SELECT id, account_id, model_id, cron_expression, enabled, max_results, auto_recover, last_run_at, next_run_at, created_at, updated_at
-		FROM scheduled_test_plans WHERE id = $1
-	`, id)
+		FROM scheduled_test_plans WHERE id = $1`+scope, args...)
 	return scanPlan(row)
 }
 
 func (r *scheduledTestPlanRepository) ListByAccountID(ctx context.Context, accountID int64) ([]*service.ScheduledTestPlan, error) {
+	scope, args := scheduledPlanScope(ctx, []any{accountID}, "scheduled_test_plans.account_id")
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT id, account_id, model_id, cron_expression, enabled, max_results, auto_recover, last_run_at, next_run_at, created_at, updated_at
-		FROM scheduled_test_plans WHERE account_id = $1
+		FROM scheduled_test_plans WHERE account_id = $1`+scope+`
 		ORDER BY created_at DESC
-	`, accountID)
+	`, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -63,17 +77,26 @@ func (r *scheduledTestPlanRepository) ListDue(ctx context.Context, now time.Time
 }
 
 func (r *scheduledTestPlanRepository) Update(ctx context.Context, plan *service.ScheduledTestPlan) (*service.ScheduledTestPlan, error) {
+	scope, args := scheduledPlanScope(ctx, []any{plan.ID, plan.ModelID, plan.CronExpression, plan.Enabled, plan.MaxResults, plan.AutoRecover, plan.NextRunAt}, "scheduled_test_plans.account_id")
 	row := r.db.QueryRowContext(ctx, `
 		UPDATE scheduled_test_plans
 		SET model_id = $2, cron_expression = $3, enabled = $4, max_results = $5, auto_recover = $6, next_run_at = $7, updated_at = NOW()
-		WHERE id = $1
+		WHERE id = $1`+scope+`
 		RETURNING id, account_id, model_id, cron_expression, enabled, max_results, auto_recover, last_run_at, next_run_at, created_at, updated_at
-	`, plan.ID, plan.ModelID, plan.CronExpression, plan.Enabled, plan.MaxResults, plan.AutoRecover, plan.NextRunAt)
+	`, args...)
 	return scanPlan(row)
 }
 
 func (r *scheduledTestPlanRepository) Delete(ctx context.Context, id int64) error {
-	_, err := r.db.ExecContext(ctx, `DELETE FROM scheduled_test_plans WHERE id = $1`, id)
+	scope, args := scheduledPlanScope(ctx, []any{id}, "scheduled_test_plans.account_id")
+	result, err := r.db.ExecContext(ctx, `DELETE FROM scheduled_test_plans WHERE id = $1`+scope, args...)
+	if err == nil && scope != "" {
+		var count int64
+		count, err = result.RowsAffected()
+		if err == nil && count == 0 {
+			return sql.ErrNoRows
+		}
+	}
 	return err
 }
 
@@ -112,13 +135,21 @@ func (r *scheduledTestResultRepository) Create(ctx context.Context, result *serv
 }
 
 func (r *scheduledTestResultRepository) ListByPlanID(ctx context.Context, planID int64, limit int) ([]*service.ScheduledTestResult, error) {
+	args := []any{planID, limit}
+	scope := ""
+	if vendorID, ok := service.AccountMutationVendorIDFromContext(ctx); ok {
+		scope = ` AND EXISTS (SELECT 1 FROM scheduled_test_plans stp
+    JOIN vendor_account_bindings vab ON vab.account_id=stp.account_id
+    WHERE stp.id=scheduled_test_results.plan_id AND vab.vendor_id=$3)`
+		args = append(args, vendorID)
+	}
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT id, plan_id, status, response_text, error_message, latency_ms, started_at, finished_at, created_at
 		FROM scheduled_test_results
-		WHERE plan_id = $1
+		WHERE plan_id = $1`+scope+`
 		ORDER BY created_at DESC
 		LIMIT $2
-	`, planID, limit)
+	`, args...)
 	if err != nil {
 		return nil, err
 	}

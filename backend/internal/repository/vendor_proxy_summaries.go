@@ -7,6 +7,16 @@ import (
 )
 
 func (r *vendorRepository) GetVendorProxySummaries(ctx context.Context, vendorID int64) ([]*model.VendorProxySummary, error) {
+	return r.proxySummaries(ctx, vendorID, true)
+}
+func (r *vendorRepository) GetVendorProxyCatalog(ctx context.Context, vendorID int64) ([]*model.VendorProxySummary, error) {
+	return r.proxySummaries(ctx, vendorID, false)
+}
+func (r *vendorRepository) proxySummaries(ctx context.Context, vendorID int64, ownedOnly bool) ([]*model.VendorProxySummary, error) {
+	scope := ""
+	if ownedOnly {
+		scope = ` AND EXISTS (SELECT 1 FROM vendor_proxy_ownership o WHERE o.vendor_id=$1 AND o.proxy_id=p.id)`
+	}
 	rows, err := r.db.QueryContext(ctx, `WITH proxy_stats AS (
 			SELECT a.proxy_id,
 				COUNT(DISTINCT a.id) AS account_count
@@ -37,9 +47,7 @@ func (r *vendorRepository) GetVendorProxySummaries(ctx context.Context, vendorID
 		LEFT JOIN proxy_stats ps ON ps.proxy_id = p.id
 		LEFT JOIN host_bans hb ON hb.proxy_id = p.id
 		LEFT JOIN proxy_health ph ON ph.proxy_id = p.id
-		WHERE p.deleted_at IS NULL
- AND EXISTS (SELECT 1 FROM vendor_proxy_ownership vpo_scope WHERE vpo_scope.vendor_id = $1 AND vpo_scope.proxy_id = p.id)
- ORDER BY p.id ASC`, vendorID)
+		WHERE p.deleted_at IS NULL`+scope+` ORDER BY p.id ASC`, vendorID)
 	if err != nil {
 		return nil, err
 	}

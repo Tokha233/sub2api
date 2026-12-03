@@ -97,11 +97,7 @@ func (h *VendorPortalHandler) GetProxies(c *gin.Context) {
 		response.InternalError(c, "Failed to fetch proxies")
 		return
 	}
-	if reader, ok := h.adminGroups.(interface {
-		EnrichVendorProxySummaries(context.Context, []*model.VendorProxySummary)
-	}); ok {
-		reader.EnrichVendorProxySummaries(ctx, proxies)
-	}
+	h.enrichVendorProxies(ctx, proxies)
 	response.Success(c, proxies)
 }
 
