@@ -25,6 +25,16 @@ def checked_source(filename, suffixes):
     return source
 
 
+def split_stylesheet(css, section):
+    before, after = (section[key].encode() for key in ("before", "after"))
+    if css.count(before) != 1 or css.count(after) != 1:
+        raise ValueError("Shared stylesheet section boundaries changed")
+    start, end = css.index(before) + len(before), css.index(after)
+    if end < start:
+        raise ValueError("Shared stylesheet boundaries out of order")
+    return css[:start], css[start:end], css[end:]
+
+
 def stage_modules(assets, compile_vue, compile_sources):
     manifest = json.loads((UI / "manifest.json").read_text())
     edited = []
@@ -38,6 +48,7 @@ def stage_modules(assets, compile_vue, compile_sources):
             if digest(original) != entry["deployed_sha256"]:
                 raise ValueError(f"Baseline checksum mismatch for {name}")
             stylesheet = entry.get("stylesheet")
+            section_edges = None
             if stylesheet:
                 css_name = stylesheet["name"]
                 if Path(css_name).name != css_name or not css_name.endswith(".css"):
@@ -45,6 +56,11 @@ def stage_modules(assets, compile_vue, compile_sources):
                 css = archive.extractfile(css_name).read()
                 if digest(css) != stylesheet["deployed_sha256"]:
                     raise ValueError(f"Baseline checksum mismatch for {css_name}")
+                if "section" in stylesheet:
+                    section = stylesheet["section"]
+                    prefix, _, suffix = split_stylesheet((assets / css_name).read_bytes(), section)
+                    section_edges = prefix, suffix
+                    _, css, _ = split_stylesheet(css, section)
                 (assets / css_name).write_bytes(css)
             source_path = entry.get("vue_source") or entry.get("typescript_source")
             javascript = UI / "modules" / name
@@ -60,7 +76,7 @@ def stage_modules(assets, compile_vue, compile_sources):
             force = compile_sources or (is_vue and compile_vue)
             source_changed = digest(source.read_bytes()) != entry["editable_sha256"]
             for dependency in entry.get("dependencies", entry.get("vue_dependencies", {})).values():
-                local = checked_source(dependency["source"], (".vue", ".ts"))
+                local = checked_source(dependency["source"], (".vue", ".ts", ".svg", ".css"))
                 if digest(local.read_bytes()) != dependency["sha256"]:
                     source_changed = True
             for filename, expected in entry.get("build_inputs", {}).items():
@@ -85,6 +101,11 @@ def stage_modules(assets, compile_vue, compile_sources):
                 compiled.append(name)
             else:
                 (assets / name).write_bytes(original if javascript_override is None else javascript_override)
+            if section_edges is not None:
+                path = assets / stylesheet["name"]
+                generated = path.read_bytes().rstrip(b"\n")
+                prefix, suffix = section_edges
+                path.write_bytes(prefix + generated + suffix)
     return edited, compiled_vue, compiled_typescript
 
 

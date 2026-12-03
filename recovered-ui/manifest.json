@@ -167,7 +167,7 @@
   },
   "ModelPlazaView-COw0Z_oT.js": {
     "build_inputs": {
-      "frontend/tailwind.config.js": "6a39097295674b7560601ebe5a67c3ec30b547f1c3acf2d9e862c75ce62b1921"
+      "frontend/tailwind.config.js": "7655b4c02f2bedc7cbd653ecf6a237196c745cb85f2ca8a4d58dcf3a3aa4b534"
     },
     "deployed_sha256": "0787d10ebae7244ae96145b4cf4c1f940e0f2169b3d02730cf4c2a9390019f8e",
     "editable_sha256": "d8ef090b1ba56c0d6784afb1c0af8953d4b9cd67bc239f8e174fc079a6256520",
@@ -249,8 +249,71 @@
     "vue_source": "frontend/src/views/user/PaymentResultView.vue"
   },
   "PaymentView-_Ks36i-y.js": {
+    "build_inputs": {
+      "frontend/tailwind.config.js": "7655b4c02f2bedc7cbd653ecf6a237196c745cb85f2ca8a4d58dcf3a3aa4b534"
+    },
+    "dependencies": {
+      "./alipayDeepLink": {
+        "sha256": "38f78a8a1ba8dcfed4ef5cc31573a010a8d82e8f57da0878271f32691db1ce3c",
+        "source": "frontend/src/components/payment/alipayDeepLink.ts"
+      },
+      "./paymentWechatResume": {
+        "sha256": "4b0e049b945881618f19a4fbe2c16d40a2c6d94c972e76f029d367e62e2d7e1c",
+        "source": "frontend/src/views/user/paymentWechatResume.ts"
+      },
+      "./validity": {
+        "sha256": "a2060a228f2c2e61ad41f94798a0bca41b2efad2641ecfdab3312f3beb456184",
+        "source": "frontend/src/components/payment/validity.ts"
+      },
+      "@/assets/icons/airwallex.svg": {
+        "sha256": "c2a79046d369fb9ebc03b714de7aeba14bcc545be0d4685e197e2907b3e340ba",
+        "source": "frontend/src/assets/icons/airwallex.svg"
+      },
+      "@/assets/icons/payment.svg": {
+        "sha256": "15204656082b4f8e9fcf1f158e3e1a2beedd18c8dac06b336857559523d9d264",
+        "source": "frontend/src/assets/icons/payment.svg"
+      },
+      "@/assets/icons/stripe.svg": {
+        "sha256": "237c260ca7cc741b888733a715ae8f403247cd971e7361ef5a7f5240ef1fd300",
+        "source": "frontend/src/assets/icons/stripe.svg"
+      },
+      "@/components/payment/AmountInput.vue": {
+        "sha256": "cedefb1234b91f078f6115283ade9cd7a2022742a304a61897726401a3b56ca9",
+        "source": "frontend/src/components/payment/AmountInput.vue"
+      },
+      "@/components/payment/PaymentMethodSelector.vue": {
+        "sha256": "0373d3de527e9feb775baa7909f6151917a8b95fe64612fd2864ce49ff9627dd",
+        "source": "frontend/src/components/payment/PaymentMethodSelector.vue"
+      },
+      "@/components/payment/PaymentStatusPanel.vue": {
+        "sha256": "aebb696fcb9c26c8d6139d6c2d1d5ea5b36d7e97880e2f733f6ebba9c69706a7",
+        "source": "frontend/src/components/payment/PaymentStatusPanel.vue"
+      },
+      "@/components/payment/SubscriptionPlanCard.vue": {
+        "sha256": "ad54269a1ce6fe0ff17ce8dc61beb449ab99dafcd303cba07ec98f04075eb902",
+        "source": "frontend/src/components/payment/SubscriptionPlanCard.vue"
+      },
+      "@/components/payment/validity": {
+        "sha256": "a2060a228f2c2e61ad41f94798a0bca41b2efad2641ecfdab3312f3beb456184",
+        "source": "frontend/src/components/payment/validity.ts"
+      },
+      "@/styles/announcement-markdown.css": {
+        "sha256": "3ab36149beab9ad0eae287f8767552bf330cd91690e933f20c7add62bb1bbad7",
+        "source": "frontend/src/styles/announcement-markdown.css"
+      }
+    },
     "deployed_sha256": "e70361f3745ac266acae25b66715c750eb57c8af9f830bcce50b22764e9667db",
-    "editable_sha256": "b7ad75815a29cf45c6a10e99962050f9554bf7664b2d2485f5fd457ea385484a"
+    "editable_sha256": "de6b8f4a3d62c2a80c496b56289a7d295d598f8d745a745f4ca3ee5055a6a29e",
+    "javascript_sha256": "b7ad75815a29cf45c6a10e99962050f9554bf7664b2d2485f5fd457ea385484a",
+    "stylesheet": {
+      "deployed_sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e",
+      "name": "index-Rx2PaMz9.css",
+      "section": {
+        "after": ".popup-fade-enter-active[data-v-bdbde8bb]{",
+        "before": ".legal-document-content[data-v-070b9d27] strong:is(.dark *){--tw-text-opacity: 1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}"
+      }
+    },
+    "vue_source": "frontend/src/views/user/PaymentView.vue"
   },
   "PricingEntryCard-DvquOen9.js": {
     "deployed_sha256": "6410a89f556706e33ffeaafa93d0f2fe25b4565a8e746911cbe9701b3e798da9",
@@ -453,6 +516,17 @@
     "deployed_sha256": "b227e6c1bbaa3257b348309160f2cebc850ba0cfa851fadfec9fa98840fbf5a1",
     "editable_sha256": "e9999e30b758d965c9adb618219c13dfb92b4f0402174b96dc0603e9b80150f8"
   },
+  "platformColors-Br0PjGGz.js": {
+    "dependencies": {
+      "@/utils/platformColors": {
+        "sha256": "57e1d54e0e93893f37e411344b85bf184f49be815c7af0542d8c69ac1e2ababd",
+        "source": "frontend/src/utils/platformColors.ts"
+      }
+    },
+    "deployed_sha256": "2bc2c4e0d144751d40e9811fa9acf04cfa41d2e2527e1743a1c82c40bc8cfa5a",
+    "editable_sha256": "50e80eadee3fa6e62e88fef9a8d07475f4bbb5b299f4dc0794f0d664313b97d2",
+    "typescript_source": "recovered-ui/entries/platformColors.ts"
+  },
   "pricing-BBOTC-sZ.js": {
     "deployed_sha256": "0675a76d487aff9f5eadef28ce408ec178fbb48a8ec3109b8db2cfa7e1b7b3b7",
     "editable_sha256": "a6c1947cddbdf718499d5a74170269aa025d79c47f8d190275d2da5a45ba03fa"
@@ -531,5 +605,20 @@
   "useTheme-1yewvvvG.js": {
     "deployed_sha256": "e494524fce85948d83ab6a61a4eba40e912a256e793aba40629240be10115ecb",
     "editable_sha256": "8a94407696abaedf3a563fcc5621bd89540bdd8d635da2b8ab3bcb95c64c02e7"
+  },
+  "wxpay-UHDvuORB.js": {
+    "dependencies": {
+      "@/assets/icons/alipay.svg": {
+        "sha256": "61170374ef8f658b123dcae76198b4c87156913567b58223eac7c991a39e1064",
+        "source": "frontend/src/assets/icons/alipay.svg"
+      },
+      "@/assets/icons/wxpay.svg": {
+        "sha256": "6ed9fce0fea520864997b3993f0362bb2f4f9dc2f8778aee4b763155a0e614f7",
+        "source": "frontend/src/assets/icons/wxpay.svg"
+      }
+    },
+    "deployed_sha256": "5bf27723b95526b0b7fd7c76ba1be504b4046cf9905333fdb5cf07df087492c7",
+    "editable_sha256": "622ae7a6f321b76457820b8eabf5de591cf0bce78261efaa095f3187a4fb80f5",
+    "typescript_source": "recovered-ui/entries/paymentIcons.ts"
   }
 }

@@ -139,6 +139,11 @@ def verify(repo, original_elf, compiled_elf, stage):
         "frontend/src/api/usage.ts": ("'/usage/errors'", "'/usage/errors-edit-proof'"),
         "frontend/src/utils/tablePreferences.ts": ("DEFAULT_TABLE_PAGE_SIZE = 20", "DEFAULT_TABLE_PAGE_SIZE = 25"),
         "frontend/src/components/user/UserErrorDetailModal.vue": ('class="space-y-4 text-sm"', 'class="space-y-4 text-sm" data-edit-proof="1"'),
+        "frontend/src/assets/icons/stripe.svg": ("#676BE5", "#765432"),
+        "frontend/src/assets/icons/wxpay.svg": ('width="', 'data-recovered-icon="edited" width="'),
+        "frontend/src/styles/announcement-markdown.css": ("text-[15px]", "text-[17px]"),
+        "frontend/src/components/payment/AmountInput.vue": ('inputmode="decimal"', 'inputmode="numeric"'),
+        "frontend/src/utils/platformColors.ts": ("'Composite'", "'Composite fixture'"),
         "frontend/tailwind.config.js": ("200: '#d6d6d6'", "200: '#112244'"),
     }
     bundled_edits = {}
@@ -154,7 +159,7 @@ def verify(repo, original_elf, compiled_elf, stage):
             if filename in dependencies or filename == entry.get("vue_source") or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue")) or filename in entry.get("build_inputs", {})):
+                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css")) or filename in entry.get("build_inputs", {}) and "section" not in entry["stylesheet"]):
                     css_files.append(embedded / "assets" / entry["stylesheet"]["name"])
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename
@@ -171,6 +176,26 @@ def verify(repo, original_elf, compiled_elf, stage):
             assert len(css_files) == 1 and "4.75rem" in css_files[0].read_text()
         bundled_edits[filename] = owners
         path.write_text(original_text)
+    # Preserve independent edits to both ends of the global sheet across rebuilds.
+    assemble(stage)
+    shared = embedded / "assets/index-Rx2PaMz9.css"
+    source_css = stage / "frontend/src/styles/announcement-markdown.css"
+    clean_css, clean_source = shared.read_bytes(), source_css.read_bytes()
+    before, after = b"/* unrelated leading rule */", b"/* unrelated trailing rule */"
+    shared.write_bytes(before + clean_css + after)
+    source_css.write_bytes(clean_source.replace(b"text-[15px]", b"text-[17px]"))
+    assemble(stage)
+    updated = shared.read_bytes()
+    assert updated.startswith(before) and updated.endswith(after) and b".markdown-body{font-size:17px" in updated
+    source_css.write_bytes(clean_source)
+    assemble(stage)
+    assert shared.read_bytes() == before + clean_css + after
+    section = next(entry["stylesheet"]["section"] for entry in manifest.values() if "section" in entry.get("stylesheet", {}))
+    shared.write_bytes(clean_css.replace(section["after"].encode(), b".unrelated-boundary{", 1))
+    invalid_shared = hashes(embedded)
+    rejected = subprocess.run([sys.executable, str(ui / "build.py"), "--embed"], capture_output=True)
+    assert rejected.returncode and b"section boundaries" in rejected.stderr and hashes(embedded) == invalid_shared
+    shared.write_bytes(clean_css)
     # Existing callers can still edit the readable JavaScript directly.
     for source_kind in ("vue_source", "typescript_source"):
         name, entry = next((n, e) for n, e in manifest.items() if "javascript_sha256" in e and source_kind in e)
@@ -205,6 +230,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         "recompiled_identical_stylesheets": stylesheets,
         "source_edit_automatically_compiled": edited_page,
         "bundled_edits": bundled_edits,
+        "unrelated_shared_css_edits_preserved": True,
+        "invalid_shared_css_boundary_preserved_embed": True,
         "javascript_override_and_conflict_verified": True,
         "editable_javascript_files": sum(
             1

@@ -8,7 +8,7 @@ const { parse, compileScript, compileStyle, compileStyleAsync, babelParse, walk,
 
 const imports = {
   vue: ["vendor-vue-mZacBF33.js", {
-    defineComponent: "d", onMounted: "o", onUnmounted: "a", createBlock: "C", withCtx: "K",
+    Teleport: "S", Transition: "a3", defineComponent: "d", onMounted: "o", onUnmounted: "a", createBlock: "C", withCtx: "K",
     createElementVNode: "A", createVNode: "l", createElementBlock: "y",
     createCommentVNode: "D", toDisplayString: "E", unref: "u", ref: "r",
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
@@ -17,6 +17,9 @@ const imports = {
     watch: "w", reactive: "p", withModifiers: "W", withKeys: "Z", h: "h", nextTick: "n", resolveDynamicComponent: "J", onBeforeUnmount: "Q", normalizeStyle: "V", resolveComponent: "$",
   }],
   pinia: ["vendor-vue-mZacBF33.js", { defineStore: "N" }],
+  "@/stores/subscriptions": ["index-BTWvRt85.js", { useSubscriptionStore: "c" }],
+  "@/constants/platformCatalog": ["index-BTWvRt85.js", { getPlatformSpec: "l" }],
+  "@/utils/rechargeBonus": ["rechargeBonus-BAzxu9fW.js", { formatBalanceRechargeMultiplier: "a", formatRechargeBonusNumber: "f", normalizeRechargeBonusMode: "b", normalizeRechargeBonusTiers: "n", quoteRechargeBonus: "q" }],
   "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_", useRoute: "Y" }],
   "@/stores": ["index-BTWvRt85.js", { useAppStore: "a" }],
   "@/stores/app": ["index-BTWvRt85.js", { useAppStore: "a" }],
@@ -27,6 +30,7 @@ const imports = {
   "@/components/common/GroupBadge.vue": ["GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js", { default: "_" }],
   "@/components/common/PlatformIcon.vue": ["PlatformIcon.vue_vue_type_script_setup_true_lang-Drwz3clY.js", { default: "_" }],
   "@/utils/platformColors": ["platformColors-Br0PjGGz.js", {
+    platformAccentBarClass: "f", platformIconClass: "g", platformDiscountClass: "h", platformTextClass: "d",
     platformBorderClass: "p", platformBadgeClass: "a", platformButtonClass: "c", platformAccentColor: "i", platformBadgeLightClass: "e", platformLabel: "b", platformBorderStrongClass: "j",
   }],
   "@/composables/useClipboard": ["useClipboard-BaJQEai9.js", { useClipboard: "u" }],
@@ -67,11 +71,11 @@ const imports = {
     readPaymentRecoverySnapshot: "r", writePaymentRecoverySnapshot: "w",
   }],
   "@/stores/payment": ["payment-Cn_Btamo.js", { usePaymentStore: "u" }],
-  "@/components/payment/providerConfig": ["providerConfig-BWfFz-Jk.js", { isBuiltInAlipayMethod: "i", isBuiltInWxpayMethod: "a" }],
+  "@/components/payment/providerConfig": ["providerConfig-BWfFz-Jk.js", { METHOD_ORDER: "M", getPaymentPopupFeatures: "g", isBuiltInAlipayMethod: "i", isBuiltInWxpayMethod: "a" }],
   "@/assets/icons/alipay.svg": ["wxpay-UHDvuORB.js", { default: "a" }],
   "@/assets/icons/wxpay.svg": ["wxpay-UHDvuORB.js", { default: "w" }],
   qrcode: ["vendor-misc-CMkc2-zc.js", { default: "b" }],
-  "./paymentUx": ["paymentUx-BjBNTsPX.js", { normalizePaymentMethodForDisplay: "n", paymentMethodI18nKey: "p" }],
+  "./paymentUx": ["paymentUx-BjBNTsPX.js", { buildPaymentErrorToastMessage: "b", describePaymentScenarioError: "d", normalizePaymentMethodForDisplay: "n", paymentMethodI18nKey: "p" }],
   "@/utils/device": ["index-BTWvRt85.js", { isMobileDevice: "L" }],
   "@/api/subscriptions": ["index-BTWvRt85.js", { default: "F" }],
   "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
@@ -87,7 +91,7 @@ const imports = {
   "@/components/common/DataTable.vue": ["DataTable-CubB2AM0.js", { default: "D" }],
   "@/components/payment/OrderTable.vue": ["OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js", { default: "_" }],
   "@/components/payment/OrderStatusBadge.vue": ["OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js", { default: "_" }],
-  "@/components/payment/currency": ["currency-DpW1WrYL.js", { currencySymbol: "c", normalizePaymentCurrency: "n", formatPaymentAmount: "f" }],
+  "@/components/payment/currency": ["currency-DpW1WrYL.js", { DEFAULT_PAYMENT_CURRENCY: "D", currencySymbol: "c", normalizePaymentCurrency: "n", formatPaymentAmount: "f" }],
   "vue-i18n": ["vendor-i18n-1r-cM2kS.js", { useI18n: "u" }],
   "@/api/client": ["index-BTWvRt85.js", { apiClient: "f", default: "f" }],
   "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j", extractApiErrorCode: "n", extractI18nErrorMessage: "H" }],
@@ -95,6 +99,9 @@ const imports = {
   "@/views/admin/ops/components/OpsSystemLogTable.vue": ["OpsSystemLogTable.vue_vue_type_script_setup_true_lang-DLg-LDkY.js", { default: "_" }],
   "./AdminAffiliateRecordsTable.vue": ["AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js", { default: "_" }],
 };
+
+imports["./currency"] = imports["@/components/payment/currency"];
+imports["./providerConfig"] = imports["@/components/payment/providerConfig"];
 
 // Keep SDK loading lazy and retain Vite's nonce-aware stylesheet preloading.
 const lazyImports = {
@@ -152,6 +159,30 @@ function linkRuntimeImports(code, localFiles) {
   return code;
 }
 
+function cssPlugins() {
+  const config = frontend("tailwindcss/loadConfig")(frontend.resolve("./tailwind.config.js"));
+  const tailwind = frontend("tailwindcss")({ ...config, content: [{ raw: "", extension: "html" }] });
+  return [tailwind, frontend("autoprefixer")()];
+}
+
+async function compileSVG(filename) {
+  const vitePath = path.dirname(frontend.resolve("vite/package.json"));
+  if (frontend("vite/package.json").version !== "5.4.21") throw new Error("Expected Vite 5.4.21 for SVG imports");
+  const vite = await import(require("node:url").pathToFileURL(path.join(vitePath, "dist/node/index.js")));
+  const entry = filename + ".entry.js";
+  const [result] = await vite.build({
+    root: path.resolve(__dirname, "../frontend"), configFile: false, logLevel: "silent",
+    plugins: [{
+      name: "recovered-svg-entry",
+      resolveId(id) { if (id === entry) return id; },
+      load(id) { if (id === entry) return "export { default } from " + JSON.stringify(filename); },
+    }],
+    build: { lib: { entry, formats: ["es"], fileName: "asset" }, write: false, minify: false },
+  });
+  if (result.output.length !== 1 || result.output[0].type !== "chunk") throw new Error("Expected one inline SVG module");
+  return result.output[0].code;
+}
+
 async function compile(filename, localFiles, exportName = "default", styles, deployedScope) {
   if (version !== "3.5.43") throw new Error("The deployment uses Vue 3.5.43, found " + version);
   const { descriptor, errors } = parse(fs.readFileSync(filename, "utf8"), { filename });
@@ -177,10 +208,7 @@ async function compile(filename, localFiles, exportName = "default", styles, dep
     const options = { id: scope, filename, source: block.content, scoped: block.scoped, isProd: true };
     let style;
     if (/@apply\b/.test(block.content)) {
-      const config = frontend("tailwindcss/loadConfig")(frontend.resolve("./tailwind.config.js"));
-      // @apply resolves utilities from the theme. The stylesheet has no utility layer to scan.
-      const tailwind = frontend("tailwindcss")({ ...config, content: [{ raw: "", extension: "html" }] });
-      style = await compileStyleAsync({ ...options, postcssPlugins: [tailwind, frontend("autoprefixer")()] });
+      style = await compileStyleAsync({ ...options, postcssPlugins: cssPlugins() });
     } else {
       style = compileStyle(options);
     }
@@ -227,7 +255,14 @@ async function build(source, output, entry) {
         if (id.startsWith("./") && id.endsWith(".js")) return { id, external: true };
         throw new Error("Unknown local dependency: " + id);
       },
-      load(id) {
+      async load(id) {
+        if (id.endsWith(".svg")) return compileSVG(id);
+        if (id.endsWith(".css")) {
+          if (!styles) throw new Error("Missing destination for imported CSS: " + id);
+          const result = await frontend("postcss")(cssPlugins()).process(fs.readFileSync(id, "utf8"), { from: id });
+          styles.set(id, result.css);
+          return "";
+        }
         if (id.endsWith(".vue")) {
           const isEntry = id === source;
           const scope = isEntry ? entry.scope_id : scopeIDs.get(id);
@@ -243,7 +278,8 @@ async function build(source, output, entry) {
     if (chunks.length !== 1) throw new Error("Expected one deployed module for " + source);
     if (styles) {
       // Follow Rollup's dependency order so child styles precede their parent.
-      const css = chunks[0].moduleIds.map((id) => styles.get(id)).filter(Boolean).join("\n");
+      const cssIds = new Set([...chunks[0].moduleIds, ...styles.keys()]);
+      const css = [...cssIds].map((id) => styles.get(id)).filter(Boolean).join("\n");
       const esbuild = requireBuildTool("esbuild");
       // Vite 5 uses esbuild and its "modules" browser targets for release CSS.
       const target = ["es2020", "edge88", "firefox78", "chrome87", "safari14"];

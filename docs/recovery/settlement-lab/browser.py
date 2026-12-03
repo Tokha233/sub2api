@@ -17,7 +17,7 @@ from playwright.sync_api import expect, sync_playwright
 from settlement import merchant
 
 
-def run(browser, app, dist, elf, label):
+def run(browser, app, dist, elf, label, inspect_purchase=None):
     admin, _ = setup(app)
     token = admin["access_token"]
     creds = {
@@ -149,6 +149,12 @@ def run(browser, app, dist, elf, label):
 
         def visit():
             pg.goto("http://" + authority + "/purchase", wait_until="domcontentloaded")
+
+        if inspect_purchase is not None:
+            measurements = inspect_purchase(pg, app, authority, token, user["access_token"])
+            ctx.close()
+            assert not errors, errors
+            return {"measurements": measurements, "assets": assets, "served_csp_routes": sorted(shells), "blocked_outbound_hosts": sorted(foreign)}
 
         inp = pg.locator("input[inputmode=decimal]")
         submit = pg.locator("main button.w-full.py-3").first

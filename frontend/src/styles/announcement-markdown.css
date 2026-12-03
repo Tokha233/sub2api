@@ -49,6 +49,11 @@
   @apply text-blue-600 dark:text-blue-400;
 }
 
+.reference-console > .markdown-body blockquote > header {
+  border-color: var(--sidebar-border);
+  background: color-mix(in oklch, var(--sidebar) 88%, var(--background));
+}
+
 .markdown-body blockquote {
   @apply relative my-5 border-l-4 border-blue-500 bg-blue-50/50 py-3 pl-5 pr-4 italic text-gray-700 dark:border-blue-400 dark:bg-blue-900/10 dark:text-gray-300;
 }
