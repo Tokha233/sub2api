@@ -219,8 +219,20 @@
     "editable_sha256": "1002c528a3b6ea2dc5df53cd9f18abb2fafc5261e803075603b429b041aec3c2"
   },
   "ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js": {
+    "dependencies": {
+      "@/components/charts/ModelDistributionChart.vue": {
+        "sha256": "01b56f13fac763fc8c8c8e3f838ca6e632b09616b2e12c92427ec4f3a86e8637",
+        "source": "frontend/src/components/charts/ModelDistributionChart.vue"
+      },
+      "@/components/charts/UserBreakdownSubTable.vue": {
+        "sha256": "388346bc54e21dad4a38521d470c4a79ef8feee53d719ab277ae265e5cd771ec",
+        "source": "frontend/src/components/charts/UserBreakdownSubTable.vue"
+      }
+    },
     "deployed_sha256": "0aa7484476134ad67b2f38a91578d699d65928fad1d23c2c7b5643bd65c749f9",
-    "editable_sha256": "7a725087216ffd7286a6ac307c7b8022953cbb6cd36f1b5907f8fb2a79b0d5dc"
+    "editable_sha256": "e8ff74f179fbcf085d0f4ba9589b06a150e706aa6d99e8773b3c4882233950b1",
+    "javascript_sha256": "7a725087216ffd7286a6ac307c7b8022953cbb6cd36f1b5907f8fb2a79b0d5dc",
+    "typescript_source": "recovered-ui/entries/modelDistribution.ts"
   },
   "ModelPlazaView-COw0Z_oT.js": {
     "build_inputs": {

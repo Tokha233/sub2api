@@ -7,8 +7,7 @@ from functools import cache
 from pathlib import Path
 
 import guest_client as g
-from capture_dashboard_scope_queries import acknowledge_local_fixture
-from checkout_fixture import success
+from checkout_fixture import acknowledge_local_fixture, success
 
 APPS = ("vreference", "latest")
 ROWS = [

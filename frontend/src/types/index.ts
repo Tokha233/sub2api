@@ -2092,6 +2092,9 @@ export interface ModelStat {
   cost: number // 标准计费
   actual_cost: number // 实际扣除
   account_cost?: number // 账号成本（仅管理员接口返回）
+  cost_including_zero_output?: number | null
+  actual_cost_including_zero_output?: number | null
+  account_cost_including_zero_output?: number | null
 }
 
 export interface EndpointStat {
@@ -2126,6 +2129,9 @@ export interface UserBreakdownItem {
   cost: number
   actual_cost: number
   account_cost: number
+  cost_including_zero_output?: number | null
+  actual_cost_including_zero_output?: number | null
+  account_cost_including_zero_output?: number | null
 }
 
 export interface UserUsageTrendPoint {
@@ -2146,6 +2152,7 @@ export interface UserSpendingRankingItem {
   actual_cost: number
   requests: number
   tokens: number
+  actual_cost_including_zero_output?: number | null
 }
 
 export interface UserSpendingRankingResponse {
@@ -2155,6 +2162,7 @@ export interface UserSpendingRankingResponse {
   total_tokens: number
   start_date: string
   end_date: string
+  total_actual_cost_including_zero_output?: number
 }
 
 export interface ApiKeyUsageTrendPoint {

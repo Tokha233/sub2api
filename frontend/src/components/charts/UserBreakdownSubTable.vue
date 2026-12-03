@@ -22,14 +22,35 @@
           <td class="py-1 text-right text-gray-500 dark:text-gray-400">
             {{ formatTokens(user.total_tokens) }}
           </td>
-          <td class="py-1 text-right text-green-600 dark:text-green-400">
-            ${{ formatCost(user.actual_cost) }}
+          <td v-if="showActualCost" class="py-1 text-right text-green-600 dark:text-green-400">
+            <div>${{ formatCost(user.actual_cost) }}</div>
+            <div
+              v-if="hasInclusiveCost(user.actual_cost, user.actual_cost_including_zero_output)"
+              class="text-[10px] text-gray-400 dark:text-gray-500"
+              :title="t('usage.includingZeroOutput')"
+            >
+              {{ t('usage.includingZeroOutput') }} ${{ formatCost(user.actual_cost_including_zero_output) }}
+            </div>
           </td>
           <td v-if="showAccountCost" class="py-1 text-right text-orange-500 dark:text-orange-400">
-            ${{ formatCost(user.account_cost) }}
+            <div>${{ formatCost(user.account_cost) }}</div>
+            <div
+              v-if="hasInclusiveCost(user.account_cost, user.account_cost_including_zero_output)"
+              class="text-[10px] text-gray-400 dark:text-gray-500"
+              :title="t('usage.includingZeroOutput')"
+            >
+              {{ t('usage.includingZeroOutput') }} ${{ formatCost(user.account_cost_including_zero_output) }}
+            </div>
           </td>
           <td class="py-1 pr-1 text-right text-gray-400 dark:text-gray-500">
-            ${{ formatCost(user.cost) }}
+            <div>${{ formatCost(user.cost) }}</div>
+            <div
+              v-if="hasInclusiveCost(user.cost, user.cost_including_zero_output)"
+              class="text-[10px] text-gray-400 dark:text-gray-500"
+              :title="t('usage.includingZeroOutput')"
+            >
+              {{ t('usage.includingZeroOutput') }} ${{ formatCost(user.cost_including_zero_output) }}
+            </div>
           </td>
         </tr>
       </tbody>
@@ -40,6 +61,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { hasInclusiveCost } from '@/utils/usageCosts'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import type { UserBreakdownItem } from '@/types'
 
@@ -48,12 +70,15 @@ const { t } = useI18n()
 const props = withDefaults(defineProps<{
   items: UserBreakdownItem[]
   loading?: boolean
+  showActualCost?: boolean
   showAccountCost?: boolean
 }>(), {
   loading: false,
+  showActualCost: true,
   showAccountCost: true,
 })
 
+const showActualCost = computed(() => props.showActualCost)
 const showAccountCost = computed(() => props.showAccountCost)
 
 const formatTokens = (value: number): string => {

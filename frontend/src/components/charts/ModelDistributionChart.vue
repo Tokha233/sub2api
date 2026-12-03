@@ -1,7 +1,7 @@
 <template>
-  <div class="card p-4">
-    <div class="mb-4 flex items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
+  <div class="card min-w-0 p-4">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <h3 class="shrink-0 text-sm font-semibold text-gray-900 dark:text-white">
         {{ !enableRankingView || activeView === 'model_distribution'
           ? t('admin.dashboard.modelDistribution')
           : t('admin.dashboard.spendingRankingTitle') }}
@@ -113,7 +113,7 @@
               <th class="pb-2 text-left">{{ t('admin.dashboard.model') }}</th>
               <th class="pb-2 text-right">{{ t('admin.dashboard.requests') }}</th>
               <th class="pb-2 text-right">{{ t('admin.dashboard.tokens') }}</th>
-              <th class="pb-2 text-right">{{ t('admin.dashboard.actual') }}</th>
+              <th v-if="showActualCost" class="pb-2 text-right">{{ t('admin.dashboard.actual') }}</th>
               <th v-if="showAccountCost" class="pb-2 text-right">{{ t('admin.dashboard.accountCost') }}</th>
               <th class="pb-2 text-right">{{ t('admin.dashboard.standard') }}</th>
             </tr>
@@ -142,14 +142,35 @@
                 <td class="py-1.5 text-right text-gray-600 dark:text-gray-400">
                   {{ formatTokens(model.total_tokens) }}
                 </td>
-                <td class="py-1.5 text-right text-green-600 dark:text-green-400">
-                  ${{ formatCost(model.actual_cost) }}
+                <td v-if="showActualCost" class="py-1.5 text-right text-green-600 dark:text-green-400">
+                  <div>${{ formatCost(model.actual_cost) }}</div>
+                  <div
+                    v-if="hasInclusiveCost(model.actual_cost, model.actual_cost_including_zero_output)"
+                    class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                    :title="t('usage.includingZeroOutput')"
+                  >
+                    {{ t('usage.includingZeroOutput') }} ${{ formatCost(model.actual_cost_including_zero_output) }}
+                  </div>
                 </td>
                 <td v-if="showAccountCost" class="py-1.5 text-right text-orange-500 dark:text-orange-400">
-                  ${{ formatCost(model.account_cost) }}
+                  <div>${{ formatCost(model.account_cost) }}</div>
+                  <div
+                    v-if="hasInclusiveCost(model.account_cost, model.account_cost_including_zero_output)"
+                    class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                    :title="t('usage.includingZeroOutput')"
+                  >
+                    {{ t('usage.includingZeroOutput') }} ${{ formatCost(model.account_cost_including_zero_output) }}
+                  </div>
                 </td>
                 <td class="py-1.5 text-right text-gray-400 dark:text-gray-500">
-                  ${{ formatCost(model.cost) }}
+                  <div>${{ formatCost(model.cost) }}</div>
+                  <div
+                    v-if="hasInclusiveCost(model.cost, model.cost_including_zero_output)"
+                    class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                    :title="t('usage.includingZeroOutput')"
+                  >
+                    {{ t('usage.includingZeroOutput') }} ${{ formatCost(model.cost_including_zero_output) }}
+                  </div>
                 </td>
               </tr>
               <tr v-if="expandedKey === `model-${model.model}`">
@@ -157,6 +178,7 @@
                   <UserBreakdownSubTable
                     :items="breakdownItems"
                     :loading="breakdownLoading"
+                    :show-actual-cost="showActualCost"
                     :show-account-cost="showAccountCost"
                   />
                 </td>
@@ -226,7 +248,14 @@
                 {{ formatTokens(item.tokens) }}
               </td>
               <td class="py-1.5 text-right text-green-600 dark:text-green-400">
-                ${{ formatCost(item.actual_cost) }}
+                <div>${{ formatCost(item.actual_cost) }}</div>
+                <div
+                  v-if="hasInclusiveCost(item.actual_cost, item.actual_cost_including_zero_output)"
+                  class="text-[10px] font-normal text-gray-400 dark:text-gray-500"
+                  :title="t('usage.includingZeroOutput')"
+                >
+                  {{ t('usage.includingZeroOutput') }} ${{ formatCost(item.actual_cost_including_zero_output) }}
+                </div>
               </td>
             </tr>
           </tbody>
@@ -245,10 +274,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { hasInclusiveCost } from '@/utils/usageCosts'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import { Doughnut } from 'vue-chartjs'
+import type { TooltipItem } from 'chart.js'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
-import UserBreakdownSubTable from './UserBreakdownSubTable.vue'
+import UserBreakdownSubTable from '@/components/charts/UserBreakdownSubTable.vue'
 import type { ModelStat, UserSpendingRankingItem, UserBreakdownItem } from '@/types'
 import { getUserBreakdown } from '@/api/admin/dashboard'
 
@@ -267,6 +298,7 @@ const props = withDefaults(defineProps<{
   enableRankingView?: boolean
   rankingItems?: UserSpendingRankingItem[]
   rankingTotalActualCost?: number
+  rankingTotalActualCostIncludingZeroOutput?: number
   rankingTotalRequests?: number
   rankingTotalTokens?: number
   loading?: boolean
@@ -274,6 +306,7 @@ const props = withDefaults(defineProps<{
   showSourceToggle?: boolean
   showMetricToggle?: boolean
   enableBreakdown?: boolean
+  showActualCost?: boolean
   showAccountCost?: boolean
   rankingLoading?: boolean
   rankingError?: boolean
@@ -294,6 +327,7 @@ const props = withDefaults(defineProps<{
   showSourceToggle: false,
   showMetricToggle: false,
   enableBreakdown: true,
+  showActualCost: true,
   showAccountCost: true,
   rankingLoading: false,
   rankingError: false
@@ -335,8 +369,9 @@ const emit = defineEmits<{
 }>()
 
 const enableRankingView = computed(() => props.enableRankingView)
+const showActualCost = computed(() => props.showActualCost)
 const showAccountCost = computed(() => props.showAccountCost)
-const distributionColspan = computed(() => showAccountCost.value ? 6 : 5)
+const distributionColspan = computed(() => 4 + Number(showActualCost.value) + Number(showAccountCost.value))
 const activeView = ref<'model_distribution' | 'spending_ranking'>('model_distribution')
 
 const chartColors = [
@@ -414,16 +449,20 @@ const otherRankingItem = computed<RankingDisplayItem | null>(() => {
   const rankedTokens = props.rankingItems.reduce((sum, item) => sum + toFiniteNumber(item.tokens), 0)
 
   const otherActualCost = Math.max((props.rankingTotalActualCost || 0) - rankedActualCost, 0)
+  const otherInclusiveCost = hasInclusiveCost(props.rankingTotalActualCost, props.rankingTotalActualCostIncludingZeroOutput)
+    ? Math.max((props.rankingTotalActualCostIncludingZeroOutput ?? 0) - inclusiveCostSum(props.rankingItems), 0)
+    : undefined
   const otherRequests = Math.max((props.rankingTotalRequests || 0) - rankedRequests, 0)
   const otherTokens = Math.max((props.rankingTotalTokens || 0) - rankedTokens, 0)
 
-  if (otherActualCost <= 0.000001 && otherRequests <= 0 && otherTokens <= 0) return null
+  if (otherActualCost <= 0.000001 && (otherInclusiveCost ?? 0) <= 0.000001 && otherRequests <= 0 && otherTokens <= 0) return null
 
   return {
     user_id: 0,
     email: '',
     username: '',
     actual_cost: otherActualCost,
+    ...(otherInclusiveCost === undefined ? {} : { actual_cost_including_zero_output: otherInclusiveCost }),
     requests: otherRequests,
     tokens: otherTokens,
     isOther: true
@@ -437,48 +476,46 @@ const rankingDisplayItems = computed<RankingDisplayItem[]>(() => {
     : [...props.rankingItems]
 })
 
-const doughnutOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      display: false
-    },
-    tooltip: {
-      callbacks: {
-        label: (context: any) => {
-          const value = context.raw as number
-          const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0)
-          const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
-          const formattedValue = props.metric === 'actual_cost'
-            ? `$${formatCost(value)}`
-            : formatTokens(value)
-          return `${context.label}: ${formattedValue} (${percentage}%)`
-        }
-      }
-    }
-  }
-}))
+type CostRow = Pick<ModelStat, 'actual_cost' | 'actual_cost_including_zero_output'>
 
-const rankingDoughnutOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      display: false
-    },
-    tooltip: {
-      callbacks: {
-        label: (context: any) => {
-          const value = context.raw as number
-          const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0)
-          const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
-          return `${context.label}: $${formatCost(value)} (${percentage}%)`
-        }
-      }
-    }
+function inclusiveCostSum(rows: CostRow[]): number {
+  return rows.reduce((sum, row) => sum + toFiniteNumber(row.actual_cost_including_zero_output ?? row.actual_cost), 0)
+}
+
+function share(value: number, total: number): string {
+  return total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
+}
+
+function tooltipLabel(context: TooltipItem<'doughnut'>, rows: CostRow[], useCost: boolean): string | string[] {
+  const value = toFiniteNumber(context.raw)
+  const total = context.dataset.data.reduce((sum, amount) => sum + toFiniteNumber(amount), 0)
+  const percent = share(value, total)
+  const row = rows[context.dataIndex]
+  if (!useCost || !row || !hasInclusiveCost(row.actual_cost, row.actual_cost_including_zero_output)) {
+    const formatted = useCost ? `$${formatCost(value)}` : formatTokens(value)
+    return `${context.label}: ${formatted} (${percent}%)`
   }
-}))
+  const inclusive = toFiniteNumber(row.actual_cost_including_zero_output)
+  return [
+    `${context.label} - ${t('usage.excludingZeroOutput')}: $${formatCost(value)} (${percent}%)`,
+    `${t('usage.includingZeroOutput')}: $${formatCost(inclusive)} (${share(inclusive, inclusiveCostSum(rows))}%)`,
+  ]
+}
+
+function chartOptions(label: (context: TooltipItem<'doughnut'>) => string | string[]) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label } } },
+  }
+}
+
+const doughnutOptions = computed(() => chartOptions(context =>
+  tooltipLabel(context, displayModelStats.value, props.metric === 'actual_cost')
+))
+const rankingDoughnutOptions = computed(() => chartOptions(context =>
+  tooltipLabel(context, rankingDisplayItems.value, true)
+))
 
 const formatTokens = (value: number): string => {
   if (value >= 1_000_000_000) {

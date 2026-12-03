@@ -301,9 +301,11 @@
           <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <ModelDistributionChart
               :model-stats="modelStats"
-              :enable-ranking-view="true"
+              :show-actual-cost="false"
+              :enable-ranking-view="false"
               :ranking-items="rankingItems"
               :ranking-total-actual-cost="rankingTotalActualCost"
+              :ranking-total-actual-cost-including-zero-output="rankingTotalActualCostIncludingZeroOutput"
               :ranking-total-requests="rankingTotalRequests"
               :ranking-total-tokens="rankingTotalTokens"
               :loading="chartsLoading"
@@ -313,7 +315,7 @@
               :end-date="endDate"
               @ranking-click="goToUserUsage"
             />
-            <TokenUsageTrend :trend-data="trendData" :loading="chartsLoading" />
+            <TokenUsageTrend :trend-data="trendData" :loading="chartsLoading" :show-actual-cost="false" />
           </div>
 
           <!-- User Usage Trend (Full Width) -->
@@ -411,6 +413,7 @@ const userTrend = ref<UserUsageTrendPoint[]>([])
 const userTrendMetric = ref<'tokens' | 'actual_cost'>('tokens')
 const rankingItems = ref<UserSpendingRankingItem[]>([])
 const rankingTotalActualCost = ref(0)
+const rankingTotalActualCostIncludingZeroOutput = ref<number>()
 const rankingTotalRequests = ref(0)
 const rankingTotalTokens = ref(0)
 let chartLoadSeq = 0
@@ -734,6 +737,7 @@ const loadUserSpendingRanking = async () => {
     if (currentSeq !== rankingLoadSeq) return
     rankingItems.value = response.ranking || []
     rankingTotalActualCost.value = response.total_actual_cost || 0
+    rankingTotalActualCostIncludingZeroOutput.value = response.total_actual_cost_including_zero_output
     rankingTotalRequests.value = response.total_requests || 0
     rankingTotalTokens.value = response.total_tokens || 0
   } catch (error) {
@@ -741,6 +745,7 @@ const loadUserSpendingRanking = async () => {
     console.error('Error loading user spending ranking:', error)
     rankingItems.value = []
     rankingTotalActualCost.value = 0
+    rankingTotalActualCostIncludingZeroOutput.value = undefined
     rankingTotalRequests.value = 0
     rankingTotalTokens.value = 0
     rankingError.value = true

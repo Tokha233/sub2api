@@ -2,7 +2,7 @@
 
 `chart_ledger.py` 在原件与恢复版各自的本地 PostgreSQL 数据库内生成两个用户。普通用户的三条记录落在两个端点，其中一条输出为零。另一个用户的记录用于检查账户隔离。`date_windows.py` 另写入 14 条历史记录，时间涵盖纽约夏令时切换日、整秒、半秒和下个统计区间的起点。
 
-使用 `payment-return-lab` 的本地测试客户端、`redeem-lab` 的浏览器驱动和项目的无网卡客体。启动客体时使 `vreference` 运行部署原件，`latest` 运行待测恢复版。环境变量 `SUB2_RECOVERY_GUEST` 指向该客体，`PYTHONPATH` 需包含 `payment-return-lab` 和含 `capture_dashboard_scope_queries.py` 的复现实验目录。每个新客体先运行账本脚本，再运行时间矩阵和页面实测。
+使用 `payment-return-lab` 的本地测试客户端、`redeem-lab` 的浏览器驱动和项目的无网卡客体。启动客体时使 `vreference` 运行部署原件，`latest` 运行待测恢复版。环境变量 `SUB2_RECOVERY_GUEST` 指向该客体，`PYTHONPATH` 需包含 `payment-return-lab` 。每个新客体先运行账本脚本，再运行时间矩阵和页面实测。
 
 ```sh
 python3 chart_ledger.py /tmp/chart-ledger.json
