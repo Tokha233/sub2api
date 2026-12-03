@@ -272,14 +272,18 @@ def admin_run(browser, app, dist, elf, assets):
         pg,
         url,
     ):
+        pg.context.add_init_script("localStorage.setItem('sub2api_locale','zh')")
         pg.goto(url + "/admin/claude-openai-model-mappings")
+        expect(pg.locator("html")).to_have_attribute("lang", "zh")
         expect(pg.locator("main table:visible code")).to_have_count(4)
         states["admin-zh"] = table_state(pg)
+        assert "上游模型" in states["admin-zh"]["headers"]
         states["zh-search"] = pg.get_by_test_id(
             "admin-model-mappings-search"
         ).get_attribute("placeholder")
         pg.set_viewport_size({"width": 390, "height": 844})
         main = pg.locator("main")
+        expect(main.locator("table:visible")).to_have_count(0)
         expect(
             main.get_by_text(ALPHA["downstream_model_prefix"], exact=True).first
         ).to_be_visible()
@@ -329,6 +333,7 @@ def vendor_run(browser, app, dist, elf, assets):
         states["vendor-refresh"] = event(pg, "GET", VENDOR, refresh.click)
         pg.set_viewport_size({"width": 390, "height": 844})
         main = pg.locator("main")
+        expect(main.locator("table:visible")).to_have_count(0)
         expect(
             main.get_by_text(BETA["downstream_model_prefix"], exact=True).first
         ).to_be_visible()
