@@ -1,0 +1,89 @@
+{
+  "source_commit": "1e702b11293d89754d914d08dd86103cc36bb31b",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r884-vendor-capabilities",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "a2354f4f5acb7bcc75ee4874e214ef2686f7e8e292ad9397be2454fbbd61e8a4",
+  "compiled_linux_sha256": "da200dba5dc9f818d71a6ba98c7883c77d0cb3bfb551c69d0a7a921393de15d1",
+  "evidence": "vendor-provider-capabilities-results.json.gz",
+  "evidence_sha256": "45aa6700e2c10339ddb528a14fd613f74dfba4556b08d862b0437746374960d4",
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    }
+  },
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 84,
+  "vue_entries": 28,
+  "typescript_entries": 13,
+  "unchanged_source_recompiled_modules": 41,
+  "runtime_routes": {
+    "present_in_both": 884,
+    "shared_same_handler_name": 807,
+    "only_deployed": 113,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "restored_read_routes": [
+    "GET /api/v1/vendor/accounts/gemini/oauth/capabilities",
+    "GET /api/v1/vendor/accounts/grok/oauth/capabilities"
+  ],
+  "read_cases_per_process_per_build": 48,
+  "total_measured_reads": 192,
+  "status_counts_per_run": {
+    "200": 38,
+    "401": 4,
+    "403": 6
+  },
+  "providers_created": 0,
+  "go_tests_including_subtests": 18,
+  "global_middleware_difference": {
+    "deployed": [
+      "RequestLogger",
+      "IngressHardening",
+      "SessionBindingContext",
+      "Logger"
+    ],
+    "restored": [
+      "RequestLogger",
+      "SessionBindingContext",
+      "Logger"
+    ]
+  },
+  "scope": "Actual authorized, anonymous, user, restricted vendor and account lifecycle reads of configuration flags. No provider account registration or authorization transaction. The unavailable-dependency branch was identified in the original executable and exercised in recovered handler unit tests."
+}
