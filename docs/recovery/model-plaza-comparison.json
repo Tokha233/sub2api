@@ -1,0 +1,226 @@
+{
+  "source_commit": "4b84afbccc8b3885d98632daccc8c5f7217d9581",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-plaza",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "compiled_linux_sha256": "b07783af26a763817e338953398e15d5fd6619c3668ae5e040620718687f19d1",
+  "runtime_startup": {
+    "utc": "2026-12-03T10:49:17.441561+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "b07783af26a763817e338953398e15d5fd6619c3668ae5e040620718687f19d1",
+        "total": 882,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 882,
+        "shared_same_handler_name": 805,
+        "only_deployed": 115,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 44,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "evidence": "model-plaza-results.json.gz",
+  "evidence_sha256": "c5865cc7826c8f425808805317324be00a82e3b3b9c91d939f32acd816ad0ab7",
+  "source_build": {
+    "file_count": 230,
+    "linked": 177,
+    "editable_modules": 79,
+    "vue_sources": {
+      "AdminAffiliateInvitesView-D9FaNwO4.js": "frontend/src/views/admin/affiliates/AdminAffiliateInvitesView.vue",
+      "AdminAffiliateRebatesView-8tEYp66t.js": "frontend/src/views/admin/affiliates/AdminAffiliateRebatesView.vue",
+      "AdminAffiliateTransfersView-DdCRvmod.js": "frontend/src/views/admin/affiliates/AdminAffiliateTransfersView.vue",
+      "AdminOrdersView-xMCDEqt7.js": "frontend/src/views/admin/orders/AdminOrdersView.vue",
+      "BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js": "recovered-ui/views/BrandLogo.vue",
+      "LogExportView-Dg6dDitP.js": "recovered-ui/views/LogExportView.vue",
+      "ModelPlazaView-COw0Z_oT.js": "frontend/src/views/ModelPlazaView.vue",
+      "OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js": "frontend/src/components/payment/OrderStatusBadge.vue",
+      "OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js": "frontend/src/components/payment/OrderTable.vue",
+      "UserOrdersView-DyzCyIvy.js": "frontend/src/views/user/UserOrdersView.vue"
+    },
+    "javascript_sources": 69,
+    "forced_changed": [
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js",
+      "assets/AdminOrdersView-xMCDEqt7.js",
+      "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+      "assets/LogExportView-Dg6dDitP.js",
+      "assets/ModelPlazaView-COw0Z_oT.js",
+      "assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js",
+      "assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js",
+      "assets/UserOrdersView-DyzCyIvy.js"
+    ],
+    "recompiled_identical_stylesheets": [
+      "ModelPlazaView-BdN34fya.css"
+    ],
+    "source_edit_automatically_compiled": "LogExportView-Dg6dDitP.js",
+    "bundled_edits": {
+      "frontend/src/components/admin/payment/AdminRefundDialog.vue": [
+        "AdminOrdersView-xMCDEqt7.js"
+      ],
+      "frontend/src/components/payment/orderUtils.ts": [
+        "AdminOrdersView-xMCDEqt7.js"
+      ],
+      "recovered-ui/views/branding.ts": [
+        "BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+        "ModelPlazaView-COw0Z_oT.js"
+      ],
+      "frontend/src/components/modelPlaza/PlazaFilterBar.vue": [
+        "ModelPlazaView-COw0Z_oT.js"
+      ],
+      "frontend/tailwind.config.js": [
+        "ModelPlazaView-COw0Z_oT.js"
+      ]
+    },
+    "javascript_override_and_conflict_verified": true,
+    "editable_javascript_files": 73,
+    "invalid_edit_preserved_last_embedded_bytes": true,
+    "restore_identical_across_all_files": true,
+    "both_embedded_distributions_verified": true,
+    "forced_vue_sha256": {
+      "assets/AdminAffiliateInvitesView-D9FaNwO4.js": "89e243a7580ad184ab3e5a50622166387894e45fc024b09860f48c2d9404ec28",
+      "assets/AdminAffiliateRebatesView-8tEYp66t.js": "3e17051656f1101dfa1543f2f56efcdee6d79cfdd4290f36139f607420f144a4",
+      "assets/AdminAffiliateTransfersView-DdCRvmod.js": "a12e35332bb653d707bc0ecc870506c7f8df225e05729bbd1057d0c52ee96511",
+      "assets/AdminOrdersView-xMCDEqt7.js": "102ecd876a835996c08413fae5b6e61ecdcec8b3b368a1d4a587eedd83db152b",
+      "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js": "558d655d97a75eb256dfb6aead89f451752e39f4eeac667476849342c63f3367",
+      "assets/LogExportView-Dg6dDitP.js": "934e56ebfe2386c404b8478e7f35b621edf10787d7e809663ef6480312f89f9f",
+      "assets/ModelPlazaView-COw0Z_oT.js": "35fc0340c0cadd49ff5a875a082abfb66311e8f39ef371f97e621b346be998cf",
+      "assets/OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js": "b1f9bc2f8a0f6814f75043a89537f6b91fd15da051644b322731607d09260584",
+      "assets/OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js": "6505dc5232f2c86167d9994a3c229a840bcea264dc588d2e560d59a4005e8088",
+      "assets/UserOrdersView-DyzCyIvy.js": "c80b269d477729d1619f81aa9b7f996a0a7f497e5cf076b73ff68545259cc6ab"
+    }
+  },
+  "vue_files": 16,
+  "typescript_files": 3,
+  "css": {
+    "bytes": 4981,
+    "deployed_and_rebuilt_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+    "selectors": 39,
+    "declarations": 118,
+    "deployed_primary_and_dark_palette_shades": 22
+  },
+  "catalogue_api": {
+    "paired_cases": 60,
+    "different_cases": 0,
+    "status_counts": {
+      "200": 35,
+      "401": 5,
+      "404": 20
+    },
+    "scenarios": [
+      "disabled",
+      "login required",
+      "public"
+    ],
+    "roles": [
+      "anonymous",
+      "reader",
+      "member",
+      "limited"
+    ],
+    "language_headers": [
+      "",
+      "en-US",
+      "zh-CN",
+      "fr,en;q=0.6",
+      "zh;q=0.4,en-US;q=0.9"
+    ]
+  },
+  "browser": {
+    "paired_states": [
+      "logo-variants",
+      "anonymous-nav",
+      "public-prices",
+      "platform-filter",
+      "group-filter",
+      "rate-filter",
+      "video-search",
+      "copied-model",
+      "no-match",
+      "clear-search",
+      "mobile-dark-anonymous-embedded",
+      "reader-standalone",
+      "reader-nav",
+      "member-embedded",
+      "limited-embedded",
+      "admin-standalone",
+      "admin-nav",
+      "simulated-service-error",
+      "custom-brand-broken-logo"
+    ],
+    "different_states": 0,
+    "brand_logo_cases": 8,
+    "real_catalogue_requests_per_backend": 7,
+    "injected_503_per_backend": 1,
+    "html_csp_forwarded": true,
+    "asset_count_by_backend": {
+      "vreference": 23,
+      "latest": 23
+    }
+  },
+  "billing": {
+    "paired_requests": 14,
+    "tokens_per_backend": 665,
+    "actual_cost_per_backend": "0.33250",
+    "quote_vs_charge_warm_cases": [
+      {
+        "phase": "personal warm",
+        "user": "member",
+        "quoted_multiplier": "0.625",
+        "ledger_multiplier": "1.25",
+        "quote_for_request": "0.0117500",
+        "actual_cost": "0.0235"
+      },
+      {
+        "phase": "changed warm",
+        "user": "member",
+        "quoted_multiplier": "1.875",
+        "ledger_multiplier": "0.625",
+        "quote_for_request": "0.0352500",
+        "actual_cost": "0.01175"
+      },
+      {
+        "phase": "removed warm",
+        "user": "member",
+        "quoted_multiplier": "1.25",
+        "ledger_multiplier": "1.875",
+        "quote_for_request": "0.023500",
+        "actual_cost": "0.03525"
+      }
+    ],
+    "successful_price_crud_modes": [
+      "token",
+      "image",
+      "video",
+      "per_request"
+    ]
+  },
+  "tests": {
+    "vue": 47,
+    "go_including_subtests": 27,
+    "go_tags": "unit"
+  }
+}
