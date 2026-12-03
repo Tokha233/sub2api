@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -133,6 +134,7 @@ type OpenAIQuotaResetResult struct {
 // for OpenAI OAuth accounts. It reuses the privacy client factory so all calls
 // flow through the impersonated HTTP client (Cloudflare-friendly TLS fingerprint).
 type OpenAIQuotaService struct {
+	settings             *SettingService
 	accountRepo          AccountRepository
 	proxyRepo            ProxyRepository
 	tokenProvider        *OpenAITokenProvider
@@ -188,7 +190,6 @@ func (s *OpenAIQuotaService) QueryUsage(ctx context.Context, accountID int64) (*
 		resp, err := client.R().
 			SetContext(callCtx).
 			SetHeaders(quotaHeaders).
-			SetSuccessResult(&payload).
 			Get(chatGPTUsageURL)
 		if err != nil {
 			return nil, infraerrors.Newf(http.StatusBadGateway, "OPENAI_QUOTA_REQUEST_FAILED", "upstream request failed: %v", err)
@@ -210,10 +211,27 @@ func (s *OpenAIQuotaService) QueryUsage(ctx context.Context, accountID int64) (*
 			slog.Warn("openai_quota_query_failed", "account_id", accountID, "status", status, "body", body)
 			return nil, infraerrors.Newf(mapUpstreamStatus(status), "OPENAI_QUOTA_UPSTREAM_ERROR", "upstream returned %d: %s", status, body)
 		}
+		if err := json.Unmarshal(resp.Bytes(), &payload); err != nil {
+			return nil, infraerrors.Newf(http.StatusBadGateway, "OPENAI_QUOTA_DECODE_FAILED", "failed to decode upstream usage payload: %v", err)
+		}
+		// The card distinguishes an explicitly reported zero from an unknown count.
+		if payload.RateLimitResetCredits != nil {
+			var report struct {
+				Credits *struct {
+					Count *int `json:"available_count"`
+				} `json:"rate_limit_reset_credits"`
+			}
+			if err := json.Unmarshal(resp.Bytes(), &report); err != nil || report.Credits == nil || report.Credits.Count == nil {
+				payload.RateLimitResetCredits = nil
+			}
+		}
 		break
 	}
 
 	payload.FetchedAt = time.Now().Unix()
+	if s.settings.codexModeIsEnabled(ctx) && (payload.RateLimitResetCredits == nil || payload.RateLimitResetCredits.AvailableCount <= 0) {
+		return &payload, nil
+	}
 	details := s.queryResetCreditDetails(callCtx, client, accessToken, chatGPTAccountID, fedRAMP, accountID)
 	if details != nil {
 		payload.autoResetCandidates = details.AutoResetCandidates

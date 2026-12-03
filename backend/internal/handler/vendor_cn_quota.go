@@ -24,6 +24,18 @@ func (h *VendorPortalHandler) vendorCNAccount(c *gin.Context) (context.Context, 
 	if !ok {
 		return nil, nil, false
 	}
+	ctx, account, ok := h.authorizedVendorAccount(c, id)
+	if !ok {
+		return nil, nil, false
+	}
+	if !account.IsCNProvider() {
+		response.BadRequest(c, "account provider or type is not eligible for this operation")
+		return nil, nil, false
+	}
+	return ctx, account, true
+}
+
+func (h *VendorPortalHandler) authorizedVendorAccount(c *gin.Context, id int64) (context.Context, *service.Account, bool) {
 	vendor, policy, ok := h.vendorAccountReadPolicy(c)
 	if !ok {
 		return nil, nil, false
@@ -48,13 +60,17 @@ func (h *VendorPortalHandler) vendorCNAccount(c *gin.Context) (context.Context, 
 		response.Forbidden(c, "The selected account type is not allowed")
 		return nil, nil, false
 	}
+	if h.adminGroups == nil {
+		response.Error(c, 503, "Vendor account lookup is unavailable")
+		return nil, nil, false
+	}
 	account, err := h.adminGroups.GetAccount(ctx, id)
 	if err != nil {
 		response.ErrorFrom(c, err)
 		return nil, nil, false
 	}
-	if account == nil || !account.IsCNProvider() {
-		response.BadRequest(c, "account provider or type is not eligible for this operation")
+	if account == nil {
+		response.NotFound(c, "Account not found")
 		return nil, nil, false
 	}
 	return ctx, account, true
