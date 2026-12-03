@@ -52,12 +52,32 @@
     "vue_source": "frontend/src/views/admin/orders/AdminOrdersView.vue"
   },
   "AdminPaymentDashboardView-dcOhRyGW.js": {
+    "dependencies": {
+      "@/components/admin/payment/DailyRevenueChart.vue": {
+        "sha256": "34737b69321ee62b1d489565c0c326ce526f97823ad8c26fc6e1ce1b46ea777e",
+        "source": "frontend/src/components/admin/payment/DailyRevenueChart.vue"
+      },
+      "@/components/admin/payment/OrderStatsCards.vue": {
+        "sha256": "8eafc1a449a2ab3a0b31eb003a41bff50468b0e84e05f47b6f3a6e99162ec9a7",
+        "source": "frontend/src/components/admin/payment/OrderStatsCards.vue"
+      }
+    },
     "deployed_sha256": "c35c724b34d9bea236cccbc2cb293b7c1197a16f0879a1dfde45031bdb7af08d",
-    "editable_sha256": "b381a605bb2aac224ffb991b86e26f458e8f8ad072512a8d57450ad4f38c59e9"
+    "editable_sha256": "01b421dc014329e3f79788ffe356071bb57076a5628d550619ff983c1b21f98b",
+    "javascript_sha256": "b381a605bb2aac224ffb991b86e26f458e8f8ad072512a8d57450ad4f38c59e9",
+    "vue_source": "frontend/src/views/admin/orders/AdminPaymentDashboardView.vue"
   },
   "AdminPaymentPlansView-B4i-R3So.js": {
+    "dependencies": {
+      "./PlanEditDialog.vue": {
+        "sha256": "995d9a995923ab3bbb70ef8aa2b7ea2648d56cd9755fb36e952d52703ae95563",
+        "source": "frontend/src/views/admin/orders/PlanEditDialog.vue"
+      }
+    },
     "deployed_sha256": "069874a4871b5c93797089514963793f335e1d989ba5985ca781ee30034e2ec0",
-    "editable_sha256": "0170df1ef6754d06bebed501e74776baccfc11fed5d839d0665c934ddb9948e8"
+    "editable_sha256": "cb33b9a0ce7b42dc90cf16a0b1614a69523bad4083a7c1b5b4b945f83b335eb3",
+    "javascript_sha256": "0170df1ef6754d06bebed501e74776baccfc11fed5d839d0665c934ddb9948e8",
+    "vue_source": "frontend/src/views/admin/orders/AdminPaymentPlansView.vue"
   },
   "AffiliateView-LwS98z8o.js": {
     "deployed_sha256": "0902aedc9169c518a081282d25fcd07de89985dd01d03fd26fea9ce0960fbba5",
@@ -163,8 +183,19 @@
     "editable_sha256": "c343cff836b3aac33937d0868cfc94b91f1f572b0b1862516a23aab39b1ab99e"
   },
   "LoadingSpinner-QBNI-TwV.js": {
+    "build_inputs": {
+      "frontend/tailwind.config.js": "7655b4c02f2bedc7cbd653ecf6a237196c745cb85f2ca8a4d58dcf3a3aa4b534"
+    },
     "deployed_sha256": "654331845bc138c14eee914ebae114cee36a52e6a99ff5862bd75cedabb105da",
-    "editable_sha256": "8da3e89ff8a52f4020e4b6c8916100b8bfce60a979158ae2b115ed756bda9433"
+    "editable_sha256": "4303abcdcecf0dd74e9da09c40e27e5ca05fce4c3af9a05120ed8a6913dc8642",
+    "javascript_sha256": "8da3e89ff8a52f4020e4b6c8916100b8bfce60a979158ae2b115ed756bda9433",
+    "scope_id": "ad54ea09",
+    "stylesheet": {
+      "deployed_sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce",
+      "name": "LoadingSpinner-DT-rtrW_.css"
+    },
+    "vue_export": "L",
+    "vue_source": "frontend/src/components/common/LoadingSpinner.vue"
   },
   "LogExportView-Dg6dDitP.js": {
     "deployed_sha256": "b40722677634309aef9a734a8104764474dbeda03d16505172bd61d883cdd71f",

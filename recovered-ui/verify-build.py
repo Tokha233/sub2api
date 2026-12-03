@@ -130,6 +130,10 @@ def verify(repo, original_elf, compiled_elf, stage):
         "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
         "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
         "frontend/src/components/common/Pagination.vue": ("min-width: 4.5rem", "min-width: 4.75rem"),
+        "frontend/src/views/admin/orders/PlanEditDialog.vue": ('id="plan-form"', 'id="edited-plan-form"'),
+        "frontend/src/components/admin/payment/DailyRevenueChart.vue": ("pointHoverRadius: 5", "pointHoverRadius: 7"),
+        "frontend/src/components/admin/payment/OrderStatsCards.vue": ("lg:grid-cols-4", "lg:grid-cols-3"),
+        "frontend/src/components/common/LoadingSpinner.vue": ("0.75s", "0.85s"),
         "frontend/src/api/redeem.ts": ("pageSize = 20", "pageSize = 25"),
         "frontend/src/views/user/RedeemView.vue": ("translateY(-8px)", "translateY(-9px)"),
         "frontend/src/views/admin/RedeemView.vue": ('data-testid="redeem-hero"', 'data-testid="redeem-hero-edited"'),
@@ -166,7 +170,7 @@ def verify(repo, original_elf, compiled_elf, stage):
             if filename in dependencies or filename == entry.get("vue_source") or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css", "/user/RedeemView.vue", "GroupOptionItem.vue")) or filename in entry.get("build_inputs", {}) and "section" not in entry["stylesheet"]):
+                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css", "/user/RedeemView.vue", "GroupOptionItem.vue", "LoadingSpinner.vue")) or filename in entry.get("build_inputs", {}) and entry["stylesheet"]["name"] == "ModelPlazaView-BdN34fya.css"):
                     css_files.append(embedded / "assets" / entry["stylesheet"]["name"])
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename
