@@ -1,0 +1,164 @@
+{
+  "source_commit": "1a8ce974560b73de64d82d9781c0097f6499342d",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-payment-return",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "compiled_linux_sha256": "cd9e3542ceb154a85785a952072f5e420ba8ded907e49790df78efe419d0da63",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "plaza_css_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+  "pagination_css_sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+  "evidence": "payment-return-results.json.gz",
+  "evidence_sha256": "72753f9fee3c2f340a8ec7ba22ee2006485966512979970197159a6279ce9715",
+  "embedded_assets": 230,
+  "linked_modules": 177,
+  "editable_modules": 82,
+  "javascript_sources": 73,
+  "vue_entries": 18,
+  "typescript_entries": 6,
+  "untouched_previous_source_outputs": 16,
+  "new_source_outputs": {
+    "PaymentQRCodeView-B5tcWNNF.js": {
+      "deployed_sha256": "9dd1d7730e33d7d6e6ddd37fc4374ceaaa716b7385ef6178dad89f6b88e77b46",
+      "recompiled_sha256": "bee6264eb31aabe70fabde7d5f4d9342f5df7e74a31f9155a234a3c8ac0b403c"
+    },
+    "PaymentResultView-DTKT3unD.js": {
+      "deployed_sha256": "1152ede75e97b37dccc23565d219d63419528c033b437bb966d84fbb1339169c",
+      "recompiled_sha256": "43df353dbfd91c36ca312ba1403ec64c69826fa5f2b04bcf1282e01f16f6d685"
+    },
+    "AirwallexPaymentView-CO2I9srv.js": {
+      "deployed_sha256": "a4ab0042579e21d812bd0c3a9673f8aca1118e44b67ac59d48a6e107a495a95a",
+      "recompiled_sha256": "98254ce6885ca61fdb8e44a84032bb23c09abf2f13400cc248d63ef038c2aeee"
+    },
+    "StripePaymentView-CoYPeszi.js": {
+      "deployed_sha256": "4063a823a57fd6bb836727e50a40680616052b571babf97fe248800c083e5ffc",
+      "recompiled_sha256": "200210ebebfd9cba7db8d9bfc4627727f34ca1e10cc6666f5b7cc3af95964f5b"
+    },
+    "WechatPaymentCallbackView-DCK37Z4P.js": {
+      "deployed_sha256": "cd5f633bad4b385010e842ae748dcd8227fb54e2d50c432360fee131a1dc244c",
+      "recompiled_sha256": "0b65f467c924c730002b0ebb9e7f7d95913ad582d3a7db0972366219022131c9"
+    },
+    "paymentFlow-cys_N5rS.js": {
+      "deployed_sha256": "6ab56adde6ef9974ec86a5cb21202611a47cf0a5ac53bac9cd820748e7800d25",
+      "recompiled_sha256": "e0af488d31dde36a1aff3b0a25dee5234a753b2357d127b5360fb56ece836982"
+    },
+    "paymentUx-BjBNTsPX.js": {
+      "deployed_sha256": "9f884821f4a3b0cda314db9e2cfd6fe411853ea874c53947f246a572c83a1a23",
+      "recompiled_sha256": "34e94c95e90d4626f3cd8fba2a61b91088a201007a6e07aa9e90b7d818e55a19"
+    },
+    "providerConfig-BWfFz-Jk.js": {
+      "deployed_sha256": "6b9b70fc62608bcb6760de72025086097fb77ae01d159d21a888802baa808eea",
+      "recompiled_sha256": "dd4f16de858e2ce48fec4838f5f0ad7e88b0e384d72b6920ed254f08deee7f04"
+    }
+  },
+  "runtime_routes": {
+    "present_in_both": 882,
+    "shared_same_handler_name": 805,
+    "only_deployed": 115,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 44,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 2,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 3,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "api_cases_per_build": 39,
+  "browser_cases_per_build": 33,
+  "launch_cases_per_build": 64,
+  "payload_cases_per_build": 28,
+  "scenario_error_cases_per_build": 112,
+  "frontend_tests": 76,
+  "go_tests": 19,
+  "local_order": {
+    "created": {
+      "amount": 12.35,
+      "pay_amount": 12.35,
+      "fee_rate": 0,
+      "bonus_amount": 0,
+      "payment_type": "alipay",
+      "status": "PENDING"
+    },
+    "initial": {
+      "amount": 12.35,
+      "pay_amount": 12.35,
+      "currency": "CNY",
+      "fee_rate": 0,
+      "bonus_amount": 0,
+      "payment_type": "alipay",
+      "order_type": "balance",
+      "status": "PENDING"
+    },
+    "public_pending": {
+      "status": "PENDING",
+      "paid": false
+    },
+    "public_cancelled": {
+      "status": "CANCELLED",
+      "paid": false
+    },
+    "resolved": {
+      "amount": 12.35,
+      "pay_amount": 12.35,
+      "currency": "CNY",
+      "fee_rate": 0,
+      "bonus_amount": 0,
+      "payment_type": "alipay",
+      "order_type": "balance",
+      "status": "CANCELLED"
+    },
+    "public_fields": [
+      "created_at",
+      "expires_at",
+      "out_trade_no",
+      "paid",
+      "status"
+    ],
+    "resolved_fields": [
+      "amount",
+      "bonus_amount",
+      "created_at",
+      "currency",
+      "expires_at",
+      "fee_rate",
+      "id",
+      "order_type",
+      "out_trade_no",
+      "pay_amount",
+      "payment_type",
+      "refund_amount",
+      "status"
+    ],
+    "same_order_on_return": true,
+    "official_resume_bound_to_order": true,
+    "redirect_target": "cashier.example.test/submit.php",
+    "return_path": "/payment/result",
+    "return_query_keys": [
+      "order_id",
+      "out_trade_no",
+      "resume_token",
+      "status"
+    ],
+    "provider_query_keys": [
+      "money",
+      "name",
+      "notify_url",
+      "out_trade_no",
+      "pid",
+      "return_url",
+      "sign",
+      "sign_type",
+      "type"
+    ],
+    "wallet_before": "43.75000000",
+    "wallet_after": "43.75000000"
+  },
+  "sdk_scope": "Stripe and Airwallex calls measured with local SDK doubles and denied outbound requests. No real charge, settlement or acquirer callback."
+}
