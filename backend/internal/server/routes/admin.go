@@ -38,6 +38,7 @@ func RegisterAdminRoutes(
 		admin.GET("/host-metrics", h.Admin.HostMetrics.GetMetrics)
 		admin.GET("/vendor-usage", h.Admin.Vendor.Usage)
 		admin.GET("/vendors/:id/self-service-policy", h.Admin.Vendor.GetSelfServicePolicy)
+		admin.PUT("/vendors/:id/self-service-policy", h.Admin.Vendor.UpdateSelfServicePolicy)
 		admin.GET("/vendors", h.Admin.Vendor.List)
 		admin.POST("/vendors/:id/accounts/:account_id/approve", h.VendorPortal.ApproveVendorAccount)
 		admin.POST("/vendors/:id/accounts/:account_id/reject", h.VendorPortal.RejectVendorAccount)
@@ -162,6 +163,7 @@ func RegisterAdminRoutes(
 }
 
 func registerPromptAuditRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
+	admin.GET("/moderation-logs", h.Admin.PromptAudit.ListModerationLogs)
 	promptAudit := admin.Group("/prompt-audit")
 	{
 		promptAudit.GET("/config", h.Admin.PromptAudit.GetConfig)
@@ -395,6 +397,7 @@ func registerAccountRoutes(admin *gin.RouterGroup, h *handler.Handlers, stepUpAu
 	accounts := admin.Group("/accounts")
 	{
 		accounts.GET("", h.Admin.Account.List)
+		accounts.GET("/vendors", h.Admin.Account.ListAccountVendors)
 		accounts.GET("/lifecycle-summary", h.Admin.Account.LifecycleSummary)
 		accounts.GET("/upstream-billing-rates", h.Admin.Account.GetUpstreamBillingRates)
 		accounts.GET("/upstream-billing-probe/settings", h.Admin.Account.GetUpstreamBillingProbeSettings)
