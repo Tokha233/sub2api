@@ -1,0 +1,184 @@
+{
+  "source_commit": "2b3ee3d4950bc55cc033e2084e9aad4baec2667f",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r882-affiliate-pager",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "compiled_linux_sha256": "831b5fddf855e0c84de4af45e89e35dd9c344af7f6b7b02fac9c045dd12b3687",
+  "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
+  "plaza_css_sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+  "pagination_css_sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+  "pagination_css_size": 662,
+  "evidence": "affiliate-pager-results.json.gz",
+  "evidence_sha256": "90d5afc56eebdb485597aa8d00d53c706e933b3708f0d577d67dccb88139e494",
+  "startup": {
+    "utc": "2026-12-03T11:20:10.250100+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "831b5fddf855e0c84de4af45e89e35dd9c344af7f6b7b02fac9c045dd12b3687",
+        "total": 882,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 882,
+        "shared_same_handler_name": 805,
+        "only_deployed": 115,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 44,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "source_build": {
+    "resources": 230,
+    "es_modules": 177,
+    "editable_modules": 80,
+    "vue_entries": 13,
+    "typescript_entries": 3,
+    "vue_files": 22,
+    "bundled_ts_in_vue": 4,
+    "previous_14_compiled_outputs_identical": true,
+    "javascript_override_files": 73,
+    "entries_with_both_source_paths": 9,
+    "stylesheets_identical": [
+      "ModelPlazaView-BdN34fya.css",
+      "Pagination-BEamfueH.css"
+    ]
+  },
+  "api": {
+    "cases": 34,
+    "status_counts": {
+      "200": 28,
+      "403": 3,
+      "401": 3
+    },
+    "records_checked_against_sql": {
+      "invites-all": 2,
+      "rebates-all": 43,
+      "transfers-all": 63
+    }
+  },
+  "offline_withdrawal": {
+    "scenarios": 12,
+    "status_counts": {
+      "401": 1,
+      "403": 1,
+      "400": 5,
+      "200": 3,
+      "409": 2
+    },
+    "settled_after_reply_loss": {
+      "initial": {
+        "wallet": "71.25000000",
+        "quota": "120.55555555",
+        "frozen": "5.00000000",
+        "history": "200.00000000",
+        "new_rows": "0"
+      },
+      "after_lost_reply": {
+        "wallet": "71.25000000",
+        "quota": "108.20987664",
+        "frozen": "5.00000000",
+        "history": "200.00000000",
+        "new_rows": "1"
+      },
+      "after_replay": {
+        "wallet": "71.25000000",
+        "quota": "108.20987664",
+        "frozen": "5.00000000",
+        "history": "200.00000000",
+        "new_rows": "1"
+      },
+      "posts": [
+        {
+          "status": 200,
+          "replayed": false,
+          "received_amount": 12.34567891
+        },
+        {
+          "status": 200,
+          "replayed": true,
+          "received_amount": 12.34567891
+        }
+      ],
+      "same_key": true,
+      "same_result": true,
+      "injected_503": 1
+    },
+    "matured_amount": "2.00200000",
+    "future_frozen_amount": "2.99800000",
+    "second_account_total_registered": "3.00200000"
+  },
+  "browser": {
+    "admin_states": [
+      "invites",
+      "overview",
+      "rebates",
+      "rebate-page-two",
+      "rebate-page-last",
+      "search-order",
+      "search-cleared",
+      "rebate-page-size-50",
+      "transfers",
+      "transfers-mobile-page-two",
+      "over-limit",
+      "uncertain",
+      "settlement"
+    ],
+    "actual_admin_api_calls": 16,
+    "isolated_component_states": [
+      "compact-empty",
+      "compact-next",
+      "compact-custom-size",
+      "compact-last-hidden-select",
+      "numbered-middle",
+      "jump-clamp-last",
+      "jump-clamp-first",
+      "mobile-next",
+      "mobile-first",
+      "numbered-empty"
+    ],
+    "vendor_console_states": [
+      "first",
+      "next",
+      "last",
+      "size-50-clamps-to-page-two",
+      "size-50-first",
+      "mobile-last",
+      "search-resets-page",
+      "detail"
+    ],
+    "vendor_audit": [
+      {
+        "query": "limit=100",
+        "status": 200,
+        "owned_receipts": 53
+      }
+    ],
+    "observed_vendor_page_size_change": "Changing 20 to 50 on page 3 of 53 records clamps the current page to 2; the user can then navigate to page 1.",
+    "errors": [],
+    "synthetic_lost_reply_per_backend": 1
+  },
+  "tests": {
+    "go_including_subtests": 39,
+    "vitest": 33
+  }
+}
