@@ -4,7 +4,7 @@
 </head>
 <body><header><div><h1>sub2api 版本与业务逻辑逐项对比</h1>
 <p>香港旧中转站 · 开源 v0.2.25 与部署版 omnixai 0.2.25 · 2026 年 12 月 3 日</p></div></header>
-<nav aria-label="报告目录"><div class="nav-inner"><a href="#version">版本依据</a><a href="#onboarding-queue-items">队列明细与多格式图像</a><a href="#vendor-usage-preferences">用量开关与异步图像</a><a href="#vendor-quota-templates">供应商自助模板与图像结算</a><a href="#quota-templates">管理员配额策略模板</a><a href="#vendor-passwords">供应商口令管理</a><a href="#vendor-account-catalog">供应商共享账号目录</a><a href="#kafka-log-export">Kafka 日志导出配置</a><a href="#onboarding-reports">入队审计与运营查询</a><a href="#account-pool">账号池汇总</a><a href="#vendor-assignments">资源归属与账单</a><a href="#moderation-vendor-policy">审核日志与供应商权限</a><a href="#vendor-scheduling">排程与审批</a><a href="#dispatch-recovery">账号日报与客户端分流</a><a href="#routing">数据分流</a><a href="#ip">IP 与出口</a><a href="#client-contracts">客户端封装实测</a><a href="#account-reads">账号与供应商</a><a href="#codex">Codex</a><a href="#claude">Claude Code</a><a href="#billing">计费</a><a href="#business">业务功能</a><a href="#evidence">实验与覆盖</a></div>
+<nav aria-label="报告目录"><div class="nav-inner"><a href="#version">版本依据</a><a href="#database-schema">数据库结构与迁移</a><a href="#onboarding-queue-items">队列明细与多格式图像</a><a href="#vendor-usage-preferences">用量开关与异步图像</a><a href="#vendor-quota-templates">供应商自助模板与图像结算</a><a href="#quota-templates">管理员配额策略模板</a><a href="#vendor-passwords">供应商口令管理</a><a href="#vendor-account-catalog">供应商共享账号目录</a><a href="#kafka-log-export">Kafka 日志导出配置</a><a href="#onboarding-reports">入队审计与运营查询</a><a href="#account-pool">账号池汇总</a><a href="#vendor-assignments">资源归属与账单</a><a href="#moderation-vendor-policy">审核日志与供应商权限</a><a href="#vendor-scheduling">排程与审批</a><a href="#dispatch-recovery">账号日报与客户端分流</a><a href="#routing">数据分流</a><a href="#ip">IP 与出口</a><a href="#client-contracts">客户端封装实测</a><a href="#account-reads">账号与供应商</a><a href="#codex">Codex</a><a href="#claude">Claude Code</a><a href="#billing">计费</a><a href="#business">业务功能</a><a href="#evidence">实验与覆盖</a></div>
 </nav>
 <main>
 <section id="version">
@@ -33,6 +33,12 @@
 <p class="sources"><a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.25">公开发布</a> · <a href="https://github.com/Wei-Shaw/sub2api/compare/348997267d756eab5729bb6b78a275a15d18796a...0f6671457132425d1b84f3d80536b53e02942424">两个候选提交之间的唯一改动</a> · <a href="https://github.com/Tokha233/sub2api/blob/16d1636be4a4a9b31aa38709233f0deb637211d9/docs/recovery/protocol-alignment.json">查看逐项实验数据</a>
 </p>
 </section>
+<section id="database-schema"><h2>数据库结构与迁移</h2><p>在原件与 r876 各自的 PostgreSQL 中读取迁移账本。完成业务回归后核对一次，又在全新虚拟机的空库启动后核对一次。下列目录项与校验摘要在两次实验中一致。</p>
+<table><thead><tr><th>对象</th><th>检查方式</th><th>结果</th></tr></thead><tbody>
+<tr><td data-label="对象">迁移 SQL</td><td data-label="检查方式">逐文件比对名称和迁移执行器使用的 SHA-256</td><td data-label="结果">重建源码的 352 个文件都与原件执行账本对应。原件另有 2 项初始化数据迁移，分别为客户端模板参考值和角色目录种子。重建仍缺这两项预置数据。</td></tr>
+<tr><td data-label="对象">表、列和序列</td><td data-label="检查方式">139 张普通表、92 个序列、1,828 列</td><td data-label="结果">在 public 模式下逐项核对列名和位置、类型、非空与默认值，以及序列起点、步长、范围和缓存，全部一致。</td></tr>
+<tr><td data-label="对象">约束、索引与数据库逻辑</td><td data-label="检查方式">349 个约束、544 个索引、22 个用户触发器、48 个函数或过程</td><td data-label="结果">定义和所检状态均一致。视图、行级访问策略和枚举标签在双方 public 模式下均为空。10 类系统目录共比对 3,114 行。</td></tr>
+<tr><td data-label="对象">初始业务数据</td><td data-label="检查方式">新库启动后抽查 18 张业务表的行数、用户角色分布和默认分组配置</td><td data-label="结果">两端均有 1 个默认分组。抽查的其余 17 张表均为空。该抽查覆盖订单、用量账本、结算去重、渠道定价、订阅与供应商归属。</td></tr></tbody></table><p><a href="https://github.com/Tokha233/sub2api/blob/recovery-omnixai-0.2.25-20261203-r876-schema/docs/recovery/database-schema-migration-parity.json">查看迁移逐文件校验值和数据库目录摘要</a></p></section>
 <section id="onboarding-queue-items"><h2>队列明细与多格式图像</h2><p>r876 补回管理员和供应商的队列明细读取接口。部署原件注册 997 项，重建 876 项，其中 868 项具名、8 项匿名。当前差 88 项具名注册和 33 项匿名计数。</p>
 <table><thead><tr><th>业务</th><th>测试样本</th><th>逐项结果</th></tr></thead><tbody>
 <tr><td data-label="业务">队列明细</td><td data-label="测试样本">170 条合成记录，58 组 HTTP 对照</td><td data-label="逐项结果">管理员可读全部记录，供应商只读归属记录。两端的总数、条目顺序、时间、状态、规则筛选、空结果与错误响应对应。重建版对会话字段返回固定遮盖值，并遮盖错误描述中重复出现的本条会话值。</td></tr>
