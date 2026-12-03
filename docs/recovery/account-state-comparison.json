@@ -1,0 +1,278 @@
+{
+  "baseline": {
+    "comparisons": 271,
+    "different": 255
+  },
+  "baseline_linux_sha256": "e5785b1add4373914524375a6bf19c167bff1206302df65db954273096da14f0",
+  "builds": {
+    "compiled": {
+      "guest_elf_sha256": {
+        "cases/latest.elf": "e6cc4704984117af2b2ba23bdfaed5eeb3606279e8bf4683af53280d4fcebbc8",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "e6cc4704984117af2b2ba23bdfaed5eeb3606279e8bf4683af53280d4fcebbc8",
+      "matched_directory_regressions": 142,
+      "matched_read_comparisons": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "write_observations_with_differences": 4
+    },
+    "default": {
+      "guest_elf_sha256": {
+        "cases/latest.elf": "72fb3bfe3f7a525fbe3cabbe38d933ff501093dc560b444334b2aa5976c5a403",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "72fb3bfe3f7a525fbe3cabbe38d933ff501093dc560b444334b2aa5976c5a403",
+      "matched_directory_regressions": 142,
+      "matched_read_comparisons": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "write_observations_with_differences": 4
+    },
+    "native": {
+      "guest_elf_sha256": {
+        "cases/latest.elf": "a6ebaf0ec137392d6dd85387c610198e585edf9d3ee8c28c89a0800ab630f962",
+        "cases/vreference.elf": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573"
+      },
+      "linux_sha256": "a6ebaf0ec137392d6dd85387c610198e585edf9d3ee8c28c89a0800ab630f962",
+      "matched_directory_regressions": 142,
+      "matched_read_comparisons": 271,
+      "runtime_routes": {
+        "only_comparison": 0,
+        "only_deployed": 108,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 3,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 41,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 1,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 1,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        },
+        "present_in_both": 889,
+        "shared_same_handler_name": 812
+      },
+      "write_observations_with_differences": 4
+    }
+  },
+  "compiled_linux_sha256": "e6cc4704984117af2b2ba23bdfaed5eeb3606279e8bf4683af53280d4fcebbc8",
+  "default_linux_sha256": "72fb3bfe3f7a525fbe3cabbe38d933ff501093dc560b444334b2aa5976c5a403",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "evidence": "account-state-results.json.gz",
+  "evidence_sha256": "727081f5c12a889b53bac90503cd1a1a82a68e35ae46118c618389bf47c7e910",
+  "go_tests": [
+    "TestAccountHandlerSimpleModeUsesMinimalGroupReferences",
+    "TestAccountHandlerSimpleModeLitePreservesCompactShapeAndETag",
+    "TestAccountHandlerSimpleModeRejectsCompositeGroupBindingsBeforeWrites",
+    "TestAccountHandlerSimpleModePreservesBasicGroupBinding",
+    "TestAccountHandlerSimpleModeBatchPrevalidatesAllGroupsAtomically",
+    "TestAccountHandlerAdvancedModeKeepsFullGroupReferences",
+    "TestAccountHealthCountdownAtExpiry",
+    "TestAccountWriteOutcomeInFullResponse"
+  ],
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "method": "Compare entire parsed JSON response trees. The four state-list responses each contribute one envelope/order comparison and 50 row comparisons. Single-account countdown seconds are first checked against the guest clock on both sides of every request. Include both null and non-null stored references, audit and ownership, grouped and billed rows, compact and full lists, access denial and cache failure.",
+  "native_linux_sha256": "a6ebaf0ec137392d6dd85387c610198e585edf9d3ee8c28c89a0800ab630f962",
+  "outstanding": [
+    "Ordinary account create does not yet match conflict, explicit overwrite, archive revival or creator persistence. A follow-up GET on the original clears both transient result flags. The four write observations are not counted as passed reads.",
+    "108 original route registrations remain unmatched. Original migrations 354, restored 352 at the preceding inventory."
+  ],
+  "release_tag": "recovery-omnixai-0.2.25-20261204-r889-account-state",
+  "source_commit": "3fcc8f5c21b69fe54fe294df61c5001332a55f48",
+  "write_observations": {
+    "latest": {
+      "archived": {
+        "message": "success",
+        "result": {
+          "id": 4,
+          "overwritten": false,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "4|1",
+        "subsequent_read": {
+          "id": 4,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      },
+      "duplicate": {
+        "message": "success",
+        "result": {
+          "id": 2,
+          "overwritten": false,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "2|2",
+        "subsequent_read": {
+          "id": 2,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      },
+      "new": {
+        "message": "success",
+        "result": {
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "1|1",
+        "subsequent_read": {
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      },
+      "overwrite": {
+        "message": "success",
+        "result": {
+          "id": 3,
+          "overwritten": false,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "3|3",
+        "subsequent_read": {
+          "id": 3,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      }
+    },
+    "vreference": {
+      "archived": {
+        "message": "success",
+        "result": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": true,
+          "restored_from_archive": true
+        },
+        "status": 200,
+        "stored_and_live": "1|1",
+        "subsequent_read": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      },
+      "duplicate": {
+        "message": "account already exists",
+        "result": {},
+        "status": 409,
+        "stored_and_live": "1|1"
+      },
+      "new": {
+        "message": "success",
+        "result": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "1|1",
+        "subsequent_read": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      },
+      "overwrite": {
+        "message": "success",
+        "result": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": true,
+          "restored_from_archive": false
+        },
+        "status": 200,
+        "stored_and_live": "1|1",
+        "subsequent_read": {
+          "created_by": 1,
+          "id": 1,
+          "overwritten": false,
+          "restored_from_archive": false
+        }
+      }
+    }
+  }
+}
