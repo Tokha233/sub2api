@@ -39,12 +39,14 @@ import (
 // OAuthHandler handles OAuth-related operations for accounts
 type OAuthHandler struct {
 	oauthService *service.OAuthService
+	adminService service.AdminService
 }
 
 // NewOAuthHandler creates a new OAuth handler
-func NewOAuthHandler(oauthService *service.OAuthService) *OAuthHandler {
+func NewOAuthHandler(oauthService *service.OAuthService, adminService service.AdminService) *OAuthHandler {
 	return &OAuthHandler{
 		oauthService: oauthService,
+		adminService: adminService,
 	}
 }
 
@@ -2480,6 +2482,42 @@ func (h *OAuthHandler) SetupTokenCookieAuth(c *gin.Context) {
 		ProxyID:    req.ProxyID,
 		Scope:      "inference",
 	})
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+
+	response.Success(c, tokenInfo)
+}
+
+// RefreshTokenRequest represents the request for refreshing a Claude OAuth token
+type RefreshTokenRequest struct {
+	RefreshToken string `json:"refresh_token" binding:"required"`
+	ProxyID      *int64 `json:"proxy_id"`
+}
+
+// RefreshToken refreshes a Claude OAuth token
+// POST /api/v1/admin/accounts/refresh-token
+func (h *OAuthHandler) RefreshToken(c *gin.Context) {
+	var req RefreshTokenRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+
+	var proxyURL string
+	if req.ProxyID != nil {
+		proxy, err := h.adminService.GetProxy(c.Request.Context(), *req.ProxyID)
+		if err != nil {
+			response.ErrorFrom(c, err)
+			return
+		}
+		if proxy != nil {
+			proxyURL = proxy.URL()
+		}
+	}
+
+	tokenInfo, err := h.oauthService.RefreshToken(c.Request.Context(), req.RefreshToken, proxyURL)
 	if err != nil {
 		response.ErrorFrom(c, err)
 		return

@@ -12,10 +12,11 @@ import (
 
 type GeminiOAuthHandler struct {
 	geminiOAuthService *service.GeminiOAuthService
+	adminService       service.AdminService
 }
 
-func NewGeminiOAuthHandler(geminiOAuthService *service.GeminiOAuthService) *GeminiOAuthHandler {
-	return &GeminiOAuthHandler{geminiOAuthService: geminiOAuthService}
+func NewGeminiOAuthHandler(geminiOAuthService *service.GeminiOAuthService, adminService service.AdminService) *GeminiOAuthHandler {
+	return &GeminiOAuthHandler{geminiOAuthService: geminiOAuthService, adminService: adminService}
 }
 
 // GetCapabilities returns the Gemini OAuth configuration capabilities.
@@ -117,6 +118,51 @@ func (h *GeminiOAuthHandler) ExchangeCode(c *gin.Context) {
 	})
 	if err != nil {
 		response.BadRequest(c, "Failed to exchange code: "+err.Error())
+		return
+	}
+
+	response.Success(c, tokenInfo)
+}
+
+type GeminiRefreshTokenRequest struct {
+	RefreshToken string `json:"refresh_token" binding:"required"`
+	ProxyID      *int64 `json:"proxy_id"`
+	OAuthType    string `json:"oauth_type"`
+}
+
+// RefreshToken refreshes a Gemini OAuth token.
+// POST /api/v1/admin/gemini/oauth/refresh-token
+func (h *GeminiOAuthHandler) RefreshToken(c *gin.Context) {
+	var req GeminiRefreshTokenRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+
+	oauthType := strings.TrimSpace(req.OAuthType)
+	if oauthType == "" {
+		oauthType = "code_assist"
+	}
+	if oauthType != "code_assist" && oauthType != "google_one" && oauthType != "ai_studio" {
+		response.BadRequest(c, "Invalid oauth_type: must be 'code_assist', 'google_one', or 'ai_studio'")
+		return
+	}
+
+	var proxyURL string
+	if req.ProxyID != nil {
+		proxy, err := h.adminService.GetProxy(c.Request.Context(), *req.ProxyID)
+		if err != nil {
+			response.ErrorFrom(c, err)
+			return
+		}
+		if proxy != nil {
+			proxyURL = proxy.URL()
+		}
+	}
+
+	tokenInfo, err := h.geminiOAuthService.RefreshToken(c.Request.Context(), oauthType, req.RefreshToken, proxyURL)
+	if err != nil {
+		response.ErrorFrom(c, err)
 		return
 	}
 
