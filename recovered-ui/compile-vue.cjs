@@ -248,7 +248,11 @@ async function compile(filename, localFiles, exportName = "default", styles, dep
 // combines those sources while leaving imports of existing release chunks intact.
 async function build(source, output, entry) {
   const localFiles = entry.dependencies || entry.vue_dependencies || {};
-  if (source.endsWith(".vue") && !Object.keys(localFiles).length && !entry.stylesheet) {
+  const input = entry.bundle_entry ? path.resolve(__dirname, "..", entry.bundle_entry) : source;
+  if (input !== source && !Object.hasOwn(entry.build_inputs || {}, entry.bundle_entry)) {
+    throw new Error("The JavaScript bundle entry must be a tracked build input");
+  }
+  if (input === source && source.endsWith(".vue") && !Object.keys(localFiles).length && !entry.stylesheet) {
     fs.writeFileSync(output, await compile(source, localFiles, entry.vue_export, undefined, entry.scope_id));
     return;
   }
@@ -267,16 +271,18 @@ async function build(source, output, entry) {
     path.resolve(__dirname, "..", dep.source), dep.scope_id,
   ]));
   const bundle = await rollup.rollup({
-    input: source,
+    input,
     plugins: [{
       name: "deployed-components",
-      resolveId(id) {
-        if (id === source) return id;
+      resolveId(id, importer) {
+        if (id === input) return id;
+        if (input !== source && importer === input && id === "./" + path.basename(source)) return source;
         if (Object.hasOwn(localFiles, id)) return path.resolve(__dirname, "..", localFiles[id].source);
         if (id.startsWith("./") && id.endsWith(".js")) return { id, external: true };
         throw new Error("Unknown local dependency: " + id);
       },
       async load(id) {
+        if (id === input && input !== source) return fs.readFileSync(id, "utf8");
         if (id.endsWith(".svg")) return compileSVG(id);
         if (id.endsWith(".css")) {
           if (!styles) throw new Error("Missing destination for imported CSS: " + id);

@@ -534,8 +534,13 @@
     "editable_sha256": "2c45c8c7b9bba7fea86b78a434a5cdf24daf452d701d38e74dae53b3ce5fd9ac"
   },
   "VendorDashboardView-BBnSydGa.js": {
+    "build_inputs": {
+      "recovered-ui/modules/VendorDashboardView-BBnSydGa.js": "cb7b3e3f7ed2a648e7c28266c3cdd1df975ce2d6df59ecf80a92c3cc81d5fb12"
+    },
+    "bundle_entry": "recovered-ui/modules/VendorDashboardView-BBnSydGa.js",
     "deployed_sha256": "f941643c97f7493d39cea60d1ccbef591c126db0aeff3f66271e2338ca821fa8",
-    "editable_sha256": "dbc97f2f4106a6a455049e0c4f5e965ba59977aefad512b88200746383c7a88f"
+    "editable_sha256": "a69b27eebd0b642e2332b5ba9a3327fdef6b5fe0b372e45287504e836926a8c8",
+    "vue_source": "frontend/src/components/vendor/VendorAuditPanel.vue"
   },
   "VendorsView-BhySo50N.js": {
     "deployed_sha256": "b95f71ad60bde5f824e07e2b350280d8763a59770bc22227b92754b5a4e2139d",

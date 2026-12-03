@@ -165,6 +165,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         "frontend/src/assets/icons/wxpay.svg": ('width="', 'data-recovered-icon="edited" width="'),
         "frontend/src/styles/announcement-markdown.css": ("text-[15px]", "text-[17px]"),
         "frontend/src/components/payment/AmountInput.vue": ('inputmode="decimal"', 'inputmode="numeric"'),
+        "frontend/src/components/vendor/VendorAuditPanel.vue": ("vendor-audit-search", "vendor-audit-search-edited"),
+        "recovered-ui/modules/VendorDashboardView-BBnSydGa.js": ('key:"audit",label:', 'key:"auditFixture",label:'),
         "frontend/src/utils/platformColors.ts": ("'Composite'", "'Composite fixture'"),
         "frontend/tailwind.config.js": ("200: '#d6d6d6'", "200: '#112244'"),
     }
@@ -258,7 +260,7 @@ def verify(repo, original_elf, compiled_elf, stage):
         "editable_javascript_files": sum(
             1
             for e in manifest.values()
-            if ("vue_source" not in e and "typescript_source" not in e) or "javascript_sha256" in e
+            if ("vue_source" not in e and "typescript_source" not in e) or "javascript_sha256" in e or "bundle_entry" in e
         ),
         "invalid_edit_preserved_last_embedded_bytes": True,
         "restore_identical_across_all_files": True,
