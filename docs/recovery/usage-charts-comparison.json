@@ -1,0 +1,763 @@
+{
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r887-usage-charts",
+  "source_commit": "6992e2858236f547063ac106846f273f8cc8db5e",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "7bf34246b4b6181c0e7c9082f9d9190c597a8b1da78199f12e0e6101c889f5b6",
+  "compiled_linux_sha256": "8484022083c96b39f2b1c3602bb24cf9cb20ff1db1d4768b56678dcbb298e112",
+  "evidence": "usage-charts-results.json.gz",
+  "evidence_sha256": "3bda86eb35abd1ef6938e747e3e3f7e570405339d3bd551facdc8e95e6c8d6ec",
+  "runtime_routes": {
+    "present_in_both": 887,
+    "shared_same_handler_name": 810,
+    "only_deployed": 110,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "editable_modules": 84,
+  "linked_modules": 177,
+  "vue_entries": 29,
+  "typescript_entries": 16,
+  "embedded_assets": 230,
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0",
+      "bytes": 70
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce",
+      "bytes": 267
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+      "bytes": 4981
+    },
+    "Pagination-BEamfueH.css": {
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+      "bytes": 662
+    },
+    "index-Rx2PaMz9.css": {
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e",
+      "bytes": 294582
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc",
+      "bytes": 200
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c",
+      "bytes": 228
+    }
+  },
+  "browser_states_per_run": 24,
+  "assets_verified_per_run": 61,
+  "changed_requested_assets": [
+    "/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+    "/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js",
+    "/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js",
+    "/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js",
+    "/assets/GroupOptionItem-DjYE2got.js",
+    "/assets/LoadingSpinner-QBNI-TwV.js",
+    "/assets/Pagination-DZro0usr.js",
+    "/assets/RedeemView-BbGVZMkV.js",
+    "/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js",
+    "/assets/UsageView-v67NCpsP.js",
+    "/assets/groups-BD01-wNu.js",
+    "/assets/platformColors-Br0PjGGz.js",
+    "/assets/usage-BN25DJCt.js",
+    "/assets/usageCosts-BmMZdH4W.js",
+    "/assets/usePersistedPageSize-x0WpaIWh.js",
+    "/assets/useTheme-1yewvvvG.js"
+  ],
+  "matrix": {
+    "reference_and_restored_pairs": 2,
+    "formats_and_boundaries": 15,
+    "endpoints": 9,
+    "requests_per_process": 135,
+    "final_requests": 540,
+    "prior_mismatched_projections": 79,
+    "final_mismatches": 0
+  },
+  "go_tests": 56,
+  "vitest_tests": 43,
+  "browser": {
+    "route-tokens": {
+      "labels": [
+        "/v1/alpha",
+        "/v1/beta"
+      ],
+      "type": "doughnut",
+      "values": [
+        [
+          275,
+          55
+        ]
+      ],
+      "names": [
+        ""
+      ],
+      "labelsOnHover": [
+        [
+          "/v1/alpha: 275 (83.3%)",
+          "/v1/beta: 55 (16.7%)"
+        ]
+      ]
+    },
+    "route-line": {
+      "labels": [
+        "2026-12-03 00:00"
+      ],
+      "type": "line",
+      "values": [
+        [
+          180
+        ],
+        [
+          30
+        ],
+        [
+          20
+        ],
+        [
+          100
+        ],
+        [
+          33.33333333333333
+        ]
+      ],
+      "names": [
+        "Input",
+        "Output",
+        "Cache Creation",
+        "Cache Read",
+        "Cache Hit Rate"
+      ],
+      "labelsOnHover": [
+        [
+          "Input: 180"
+        ],
+        [
+          "Output: 30"
+        ],
+        [
+          "Cache Creation: 20"
+        ],
+        [
+          "Cache Read: 100"
+        ],
+        [
+          "Cache Hit Rate: 33.3%"
+        ]
+      ],
+      "footers": [
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $11.00 | Standard cost $22.00"
+        ]
+      ],
+      "noFooter": [
+        "",
+        ""
+      ],
+      "textColor": "#374151",
+      "gridColor": "#e5e7eb",
+      "ticks": [
+        "999",
+        "1.00K",
+        "1.00M",
+        "1.00B"
+      ],
+      "axis": [
+        0,
+        100,
+        "75%"
+      ]
+    },
+    "member-cells": [
+      [
+        "/v1/alpha",
+        "2",
+        "275",
+        "$2.00\nIncluding zero-output requests $8.00",
+        "$4.00\nIncluding zero-output requests $16.00"
+      ],
+      [
+        "/v1/beta",
+        "1",
+        "55",
+        "$3.00\nIncluding zero-output requests $3.00",
+        "$6.00\nIncluding zero-output requests $6.00"
+      ]
+    ],
+    "route-billed": {
+      "labels": [
+        "/v1/beta",
+        "/v1/alpha"
+      ],
+      "type": "doughnut",
+      "values": [
+        [
+          3,
+          2
+        ]
+      ],
+      "names": [
+        ""
+      ],
+      "labelsOnHover": [
+        [
+          [
+            "/v1/beta - Excluding zero-output requests: $3.00 (60.0%)",
+            "Including zero-output requests: $3.00 (27.3%)"
+          ],
+          [
+            "/v1/alpha - Excluding zero-output requests: $2.00 (40.0%)",
+            "Including zero-output requests: $8.00 (72.7%)"
+          ]
+        ]
+      ]
+    },
+    "pointer-tooltip": [
+      [
+        "/v1/alpha - Excluding zero-output requests: $2.00 (40.0%)",
+        "Including zero-output requests: $8.00 (72.7%)"
+      ]
+    ],
+    "numeric-boundaries": {
+      "inclusive": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "changedBase": [
+        true,
+        true,
+        true
+      ],
+      "tokens": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "999",
+        "1.0K",
+        "1.0M"
+      ],
+      "multiplier": [
+        "0.00",
+        "0.000010",
+        "0.035",
+        "0.30",
+        "1.00",
+        "4.5679"
+      ]
+    },
+    "initial-theme-policy": [
+      [
+        "dark",
+        null,
+        "dark"
+      ],
+      [
+        "dark",
+        "invalid",
+        "dark"
+      ],
+      [
+        "light",
+        "light",
+        "light"
+      ],
+      [
+        "dark",
+        "dark",
+        "dark"
+      ]
+    ],
+    "theme-initial": [
+      "light",
+      false
+    ],
+    "theme-dark": {
+      "labels": [
+        "2026-12-03 00:00"
+      ],
+      "type": "line",
+      "values": [
+        [
+          180
+        ],
+        [
+          30
+        ],
+        [
+          20
+        ],
+        [
+          100
+        ],
+        [
+          33.33333333333333
+        ]
+      ],
+      "names": [
+        "Input",
+        "Output",
+        "Cache Creation",
+        "Cache Read",
+        "Cache Hit Rate"
+      ],
+      "labelsOnHover": [
+        [
+          "Input: 180"
+        ],
+        [
+          "Output: 30"
+        ],
+        [
+          "Cache Creation: 20"
+        ],
+        [
+          "Cache Read: 100"
+        ],
+        [
+          "Cache Hit Rate: 33.3%"
+        ]
+      ],
+      "footers": [
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $11.00 | Standard cost $22.00"
+        ]
+      ],
+      "noFooter": [
+        "",
+        ""
+      ],
+      "textColor": "#e5e7eb",
+      "gridColor": "#374151",
+      "ticks": [
+        "999",
+        "1.00K",
+        "1.00M",
+        "1.00B"
+      ],
+      "axis": [
+        0,
+        100,
+        "75%"
+      ]
+    },
+    "trend-default": {
+      "labels": [
+        "equal",
+        "zero",
+        "standard-only",
+        "billed-only",
+        "missing"
+      ],
+      "type": "line",
+      "values": [
+        [
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        [
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333
+        ]
+      ],
+      "names": [
+        "Input",
+        "Output",
+        "Cache Creation",
+        "Cache Read",
+        "Cache Hit Rate"
+      ],
+      "labelsOnHover": [
+        [
+          "Input: 180",
+          "Input: 180",
+          "Input: 180",
+          "Input: 180",
+          "Input: 180"
+        ],
+        [
+          "Output: 30",
+          "Output: 30",
+          "Output: 30",
+          "Output: 30",
+          "Output: 30"
+        ],
+        [
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20"
+        ],
+        [
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100"
+        ],
+        [
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%"
+        ]
+      ],
+      "footers": [
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $5.00 | Standard cost $10.00"
+        ],
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $0.0000 | Standard cost $0.0000"
+        ],
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $5.00 | Standard cost $12.00"
+        ],
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00",
+          "Including zero-output requests: User billed $7.00 | Standard cost $10.00"
+        ],
+        [
+          "Excluding zero-output requests: User billed $5.00 | Standard cost $10.00"
+        ]
+      ],
+      "noFooter": [
+        "",
+        ""
+      ],
+      "textColor": "#374151",
+      "gridColor": "#e5e7eb",
+      "ticks": [
+        "999",
+        "1.00K",
+        "1.00M",
+        "1.00B"
+      ],
+      "axis": [
+        0,
+        100,
+        "75%"
+      ]
+    },
+    "trend-hidden": {
+      "labels": [
+        "equal",
+        "zero",
+        "standard-only",
+        "billed-only",
+        "missing"
+      ],
+      "type": "line",
+      "values": [
+        [
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        [
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333,
+          33.33333333333333
+        ]
+      ],
+      "names": [
+        "Input",
+        "Output",
+        "Cache Creation",
+        "Cache Read",
+        "Cache Hit Rate"
+      ],
+      "labelsOnHover": [
+        [
+          "Input: 180",
+          "Input: 180",
+          "Input: 180",
+          "Input: 180",
+          "Input: 180"
+        ],
+        [
+          "Output: 30",
+          "Output: 30",
+          "Output: 30",
+          "Output: 30",
+          "Output: 30"
+        ],
+        [
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20",
+          "Cache Creation: 20"
+        ],
+        [
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100",
+          "Cache Read: 100"
+        ],
+        [
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%",
+          "Cache Hit Rate: 33.3%"
+        ]
+      ],
+      "footers": [
+        [
+          "Excluding zero-output requests: Standard cost $10.00",
+          "Including zero-output requests: Standard cost $10.00"
+        ],
+        [
+          "Excluding zero-output requests: Standard cost $10.00",
+          "Including zero-output requests: Standard cost $0.0000"
+        ],
+        [
+          "Excluding zero-output requests: Standard cost $10.00",
+          "Including zero-output requests: Standard cost $12.00"
+        ],
+        [
+          "Excluding zero-output requests: Standard cost $10.00"
+        ],
+        [
+          "Excluding zero-output requests: Standard cost $10.00"
+        ]
+      ],
+      "noFooter": [
+        "",
+        ""
+      ],
+      "textColor": "#374151",
+      "gridColor": "#e5e7eb",
+      "ticks": [
+        "999",
+        "1.00K",
+        "1.00M",
+        "1.00B"
+      ],
+      "axis": [
+        0,
+        100,
+        "75%"
+      ]
+    },
+    "trend-empty": "Token Usage Trend\nNo data available",
+    "trend-loading": [
+      0,
+      0,
+      "Token Usage Trend\nLoading..."
+    ],
+    "account-columns": [
+      "/v1/alpha",
+      "2",
+      "275",
+      "$2.00\nIncluding zero-output requests $8.00",
+      "$0.0000",
+      "$0.0000",
+      "$4.00\nIncluding zero-output requests $16.00"
+    ],
+    "missing-cost": {
+      "labels": [
+        "/local/missing"
+      ],
+      "type": "doughnut",
+      "values": [
+        [
+          1
+        ]
+      ],
+      "names": [
+        ""
+      ],
+      "labelsOnHover": [
+        [
+          "/local/missing: $1.00 (100.0%)"
+        ]
+      ]
+    },
+    "member-breakdown": [
+      [
+        403
+      ],
+      "6"
+    ],
+    "mixed-denominators": [
+      "null: $10.00 (66.7%)",
+      "omitted: $3.00 (20.0%)",
+      [
+        "first - Excluding zero-output requests: $2.00 (13.3%)",
+        "Including zero-output requests: $8.00 (72.7%)"
+      ]
+    ],
+    "endpoint-empty": "Endpoint Distribution\nNo data available",
+    "endpoint-loading": "Endpoint Distribution\nLoading...",
+    "locale-options": [
+      "🇺🇸\nEN",
+      "🇺🇸\nEnglish",
+      "🇨🇳\n中文"
+    ],
+    "locale-persisted": "zh",
+    "localized-footer": [
+      [
+        [
+          "不含 0 输出请求: 用户扣费 $5.00 | 标准计费 $10.00",
+          "含 0 输出请求: 用户扣费 $11.00 | 标准计费 $22.00"
+        ]
+      ]
+    ],
+    "mobile-endpoint": {
+      "viewport": 390,
+      "cardWidth": 374,
+      "canvasWidth": 192,
+      "canvasFits": true,
+      "rows": 2
+    },
+    "admin-breakdown": {
+      "status": 200,
+      "params": {
+        "start_date": [
+          "2026-12-02T12:00:00"
+        ],
+        "end_date": [
+          "2026-12-03T12:00:00"
+        ],
+        "timezone": [
+          "UTC"
+        ],
+        "endpoint": [
+          "/v1/alpha"
+        ],
+        "endpoint_type": [
+          "inbound"
+        ]
+      },
+      "colspan": "6",
+      "rows": [
+        "chart-member@example.test\t2\t275\t\n$2.00\nIncluding zero-output requests $8.00\n\t\n$2.00\nIncluding zero-output requests $8.00\n\t\n$4.00\nIncluding zero-output requests $16.00"
+      ]
+    }
+  },
+  "synthetic_member_ledger": {
+    "trend": [
+      {
+        "date": "2026-12-03",
+        "requests": 3,
+        "input_tokens": 180,
+        "output_tokens": 30,
+        "cache_creation_tokens": 20,
+        "cache_read_tokens": 100,
+        "total_tokens": 330,
+        "cost": 10,
+        "actual_cost": 5,
+        "cost_including_zero_output": 22,
+        "actual_cost_including_zero_output": 11
+      }
+    ],
+    "endpoints": [
+      {
+        "endpoint": "/v1/alpha",
+        "requests": 2,
+        "total_tokens": 275,
+        "cost": 4,
+        "actual_cost": 2,
+        "cost_including_zero_output": 16,
+        "actual_cost_including_zero_output": 8
+      },
+      {
+        "endpoint": "/v1/beta",
+        "requests": 1,
+        "total_tokens": 55,
+        "cost": 6,
+        "actual_cost": 3,
+        "cost_including_zero_output": 6,
+        "actual_cost_including_zero_output": 3
+      }
+    ]
+  }
+}
