@@ -2,7 +2,6 @@ package repository
 
 import (
 	"context"
-	"database/sql"
 
 	"github.com/Wei-Shaw/sub2api/internal/model"
 	"github.com/lib/pq"
@@ -28,7 +27,7 @@ const vendorPolicyColumns = `vendor_id, can_create_accounts, can_bulk_import,
 		max_pending_accounts, max_concurrency_per_account, max_priority,
 		max_bulk_import, require_account_approval, created_at, updated_at`
 
-func scanVendorPolicy(row *sql.Row) (*model.VendorSelfServicePolicy, error) {
+func scanVendorPolicy(row rowScanner) (*model.VendorSelfServicePolicy, error) {
 	var v model.VendorSelfServicePolicy
 	if err := row.Scan(
 		&v.VendorID, &v.CanCreateAccounts, &v.CanBulkImport,

@@ -14,6 +14,10 @@ import (
 // CreateInventoryAccount commits the account row, vendor binding, group changes
 // and scheduler notification together. The caller may already own the transaction.
 func (r *accountRepository) CreateInventoryAccount(ctx context.Context, account *service.Account, groups []int64, options service.AccountCreateOptions) error {
+	return r.createInventoryAccount(ctx, account, groups, options, nil)
+}
+
+func (r *accountRepository) createInventoryAccount(ctx context.Context, account *service.Account, groups []int64, options service.AccountCreateOptions, vendor *vendorInventoryWritePolicy) error {
 	tx := dbent.TxFromContext(ctx)
 	ownTx := tx == nil
 	if ownTx {
@@ -27,7 +31,7 @@ func (r *accountRepository) CreateInventoryAccount(ctx context.Context, account 
 	}
 	scoped := r.accountTransactionScope(ctx)
 	updated := *account
-	if err := scoped.writeInventoryAccount(ctx, &updated, groups, options); err != nil {
+	if err := scoped.writeInventoryAccount(ctx, &updated, groups, options, vendor); err != nil {
 		return err
 	}
 	if updated.Overwritten {
@@ -44,7 +48,10 @@ func (r *accountRepository) CreateInventoryAccount(ctx context.Context, account 
 	return nil
 }
 
-func (r *accountRepository) writeInventoryAccount(ctx context.Context, a *service.Account, groups []int64, options service.AccountCreateOptions) error {
+func (r *accountRepository) writeInventoryAccount(ctx context.Context, a *service.Account, groups []int64, options service.AccountCreateOptions, vendor *vendorInventoryWritePolicy) error {
+	if vendor != nil && vendor.capacityErr != nil && !options.OverwriteExisting {
+		return vendor.capacityErr
+	}
 	var existing *dbent.Account
 	if a.Type == service.AccountTypeAPIKey {
 		// Different names can still refer to the same API key at the same base URL.
@@ -84,6 +91,16 @@ func (r *accountRepository) writeInventoryAccount(ctx context.Context, a *servic
 			existing = nil
 		}
 	}
+	if vendor != nil {
+		if vendor.capacityErr != nil && (existing == nil || existing.DeletedAt != nil) {
+			return vendor.capacityErr
+		}
+		if existing != nil {
+			if err := vendor.preserveReview(ctx, r.sql, existing, a); err != nil {
+				return err
+			}
+		}
+	}
 	if err := lockLiveGroups(ctx, r.sql, groups); err != nil {
 		return err
 	}
@@ -99,7 +116,7 @@ func (r *accountRepository) writeInventoryAccount(ctx context.Context, a *servic
 	} else if err := createAccountRecord(ctx, r.client, a); err != nil {
 		return err
 	}
-	if options.VendorID != nil {
+	if options.VendorID != nil && (existing == nil || vendor == nil) {
 		if err := r.SetAccountVendor(ctx, a.ID, *options.VendorID); err != nil {
 			return err
 		}
@@ -132,7 +149,7 @@ func (r *accountRepository) findInventoryAPIKey(ctx context.Context, a *service.
 	// Stable row-lock order also covers existing rows being edited or archived.
 	candidates, err := r.client.Account.Query().Where(dbaccount.PlatformEQ(a.Platform), dbaccount.TypeEQ(a.Type)).
 		Order(dbent.Asc(dbaccount.FieldID)).ForUpdate().
-		Select(dbaccount.FieldID, dbaccount.FieldDeletedAt, dbaccount.FieldCreatedBy, dbaccount.FieldName, dbaccount.FieldCredentials, dbaccount.FieldProxyID).
+		Select(dbaccount.FieldID, dbaccount.FieldDeletedAt, dbaccount.FieldCreatedBy, dbaccount.FieldName, dbaccount.FieldCredentials, dbaccount.FieldProxyID, dbaccount.FieldStatus, dbaccount.FieldSchedulable).
 		All(mixins.SkipSoftDelete(ctx))
 	if err != nil {
 		return nil, err

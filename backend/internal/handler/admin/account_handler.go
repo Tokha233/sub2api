@@ -1099,14 +1099,7 @@ func (h *AccountHandler) Create(c *gin.Context) {
 		return h.buildAccountResponseWithRuntime(ctx, account), nil
 	})
 	if err != nil {
-		if problem := infraerrors.FromError(err); problem.Reason == "account_already_exists" {
-			body := gin.H{"error": problem.Reason, "message": problem.Message, "overwrite_allowed": false}
-			if problem.Metadata["overwrite_allowed"] == "true" {
-				var existing service.ExistingAccountReference
-				if json.Unmarshal([]byte(problem.Metadata["existing"]), &existing) == nil {
-					body["overwrite_allowed"], body["existing"], body["replace_mode"] = true, existing, problem.Metadata["replace_mode"]
-				}
-			}
+		if body, ok := service.AccountCreateConflictDetails(err); ok {
 			c.JSON(http.StatusConflict, body)
 			return
 		}

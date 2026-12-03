@@ -34,3 +34,31 @@ func NewAccountCreateConflict(existing *ExistingAccountReference, mode string) e
 	}
 	return conflict.WithMetadata(map[string]string{"existing": string(raw), "overwrite_allowed": "true", "replace_mode": mode})
 }
+
+type AccountCreateConflictResponse struct {
+	Error            string                    `json:"error"`
+	Message          string                    `json:"message"`
+	OverwriteAllowed bool                      `json:"overwrite_allowed"`
+	Existing         *ExistingAccountReference `json:"existing,omitempty"`
+	ReplaceMode      string                    `json:"replace_mode,omitempty"`
+}
+
+func AccountCreateConflictDetails(err error) (*AccountCreateConflictResponse, bool) {
+	if err == nil {
+		return nil, false
+	}
+	problem := infraerrors.FromError(err)
+	if problem.Reason != "account_already_exists" {
+		return nil, false
+	}
+	body := &AccountCreateConflictResponse{Error: problem.Reason, Message: problem.Message}
+	if problem.Metadata["overwrite_allowed"] == "true" {
+		var existing ExistingAccountReference
+		if json.Unmarshal([]byte(problem.Metadata["existing"]), &existing) == nil {
+			body.OverwriteAllowed = true
+			body.Existing = &existing
+			body.ReplaceMode = problem.Metadata["replace_mode"]
+		}
+	}
+	return body, true
+}

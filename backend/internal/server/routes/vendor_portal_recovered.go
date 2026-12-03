@@ -22,6 +22,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/onboarding/queue/stats", h.GetVendorOnboardingQueueStats)
 	private.GET("/onboarding/worker", h.GetVendorOnboardingWorker)
 	private.GET("/accounts", h.GetAccounts)
+	private.POST("/accounts", h.CreateManagedAccount)
 	private.POST("/accounts/check-mixed-channel", h.CheckVendorMixedChannel)
 	private.GET("/resources", h.GetGrantedResources)
 	private.GET("/policy-templates", h.ListManagedPolicyTemplates)
