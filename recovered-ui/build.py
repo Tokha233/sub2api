@@ -18,6 +18,13 @@ def digest(content):
     return hashlib.sha256(content).hexdigest()
 
 
+def checked_source(filename, suffixes):
+    source = (ROOT / filename).resolve()
+    if not source.is_relative_to(ROOT) or source.suffix not in suffixes:
+        raise ValueError(f"Invalid component source: {filename}")
+    return source
+
+
 def stage_modules(assets, compile_vue):
     manifest = json.loads((UI / "manifest.json").read_text())
     edited = []
@@ -30,18 +37,37 @@ def stage_modules(assets, compile_vue):
             if digest(original) != entry["deployed_sha256"]:
                 raise ValueError(f"Baseline checksum mismatch for {name}")
             vue_path = entry.get("vue_source")
-            source = (ROOT / vue_path).resolve() if vue_path else UI / "modules" / name
-            if vue_path and (not source.is_relative_to(ROOT) or source.suffix != ".vue"):
-                raise ValueError(f"Invalid component source for {name}")
-            content = source.read_bytes()
-            changed = digest(content) != entry["editable_sha256"]
-            if changed:
+            javascript = UI / "modules" / name
+            if not vue_path:
+                content = javascript.read_bytes()
+                changed = digest(content) != entry["editable_sha256"]
+                (assets / name).write_bytes(content if changed else original)
+                if changed:
+                    edited.append(name)
+                continue
+            source = checked_source(vue_path, (".vue",))
+            vue_changed = digest(source.read_bytes()) != entry["editable_sha256"]
+            for dependency in entry.get("vue_dependencies", {}).values():
+                local = checked_source(dependency["source"], (".vue", ".ts"))
+                if digest(local.read_bytes()) != dependency["sha256"]:
+                    vue_changed = True
+            javascript_override = None
+            if "javascript_sha256" in entry:
+                content = javascript.read_bytes()
+                if digest(content) != entry["javascript_sha256"]:
+                    javascript_override = content
+            if javascript_override is not None and (vue_changed or compile_vue):
+                raise ValueError(f"{name} has a JavaScript override and a Vue build requested; choose one source")
+            if vue_changed or javascript_override is not None:
                 edited.append(name)
-            if vue_path and (compile_vue or changed):
-                subprocess.run(["node", "--no-warnings", str(UI / "compile-vue.cjs"), str(source), str(assets / name)], check=True)
+            if compile_vue or vue_changed:
+                subprocess.run(
+                    ["node", "--no-warnings", str(UI / "compile-vue.cjs"), str(source), str(assets / name), json.dumps(entry)],
+                    check=True,
+                )
                 compiled_vue.append(name)
             else:
-                (assets / name).write_bytes(content if changed else original)
+                (assets / name).write_bytes(original if javascript_override is None else javascript_override)
     return edited, compiled_vue
 
 

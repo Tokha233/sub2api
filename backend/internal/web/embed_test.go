@@ -741,6 +741,7 @@ func TestFrontendServer_Middleware(t *testing.T) {
 			t.Run(path, func(t *testing.T) {
 				w := httptest.NewRecorder()
 				req := httptest.NewRequest(http.MethodGet, path, nil)
+				req.Header.Set("Accept", "text/html")
 				router.ServeHTTP(w, req)
 
 				assert.Equal(t, http.StatusOK, w.Code)
@@ -835,6 +836,44 @@ func TestEmbeddedFrontendBypassesBareAPIAliases(t *testing.T) {
 	}
 }
 
+func TestEmbeddedPageNegotiation(t *testing.T) {
+	server, err := NewFrontendServer(&mockSettingsProvider{settings: map[string]string{}})
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		name, method, path, accept string
+		withSettings, standalone   int
+	}{
+		{"order page navigation", "GET", "/orders", "text/html", 200, 200},
+		{"order data request", "GET", "/orders", "application/json", 404, 404},
+		{"admin root", "HEAD", "/admin", "", 200, 404},
+		{"vendor subpage", "GET", "/vendor/dashboard", "*/*", 200, 404},
+		{"prefix boundary", "GET", "/administrator", "", 404, 404},
+		{"source directory", "GET", "/assets", "", 404, 404},
+		{"source directory navigation", "GET", "/assets", "text/html", 200, 200},
+		{"mixed case accepted", "HEAD", "/orders", "application/json, TEXT/HTML;q=0", 200, 200},
+		{"missing static file", "GET", "/assets/missing.js", "*/*", 404, 404},
+		{"form post to page", "POST", "/admin/orders", "text/html", 404, 404},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, variant := range []struct {
+				handler gin.HandlerFunc
+				status  int
+			}{
+				{server.Middleware(), tc.withSettings},
+				{ServeEmbeddedFrontend(), tc.standalone},
+			} {
+				router := gin.New()
+				router.Use(variant.handler)
+				w := httptest.NewRecorder()
+				req := httptest.NewRequest(tc.method, tc.path, nil)
+				req.Header.Set("Accept", tc.accept)
+				router.ServeHTTP(w, req)
+				require.Equal(t, variant.status, w.Code)
+			}
+		})
+	}
+}
+
 func TestNewFrontendServer(t *testing.T) {
 	t.Run("creates_server_successfully", func(t *testing.T) {
 		provider := &mockSettingsProvider{
@@ -915,6 +954,7 @@ func TestServeEmbeddedFrontend(t *testing.T) {
 			t.Run(path, func(t *testing.T) {
 				w := httptest.NewRecorder()
 				req := httptest.NewRequest(http.MethodGet, path, nil)
+				req.Header.Set("Accept", "text/html")
 				router.ServeHTTP(w, req)
 
 				assert.Equal(t, http.StatusOK, w.Code)

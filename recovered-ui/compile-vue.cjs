@@ -13,21 +13,36 @@ const imports = {
     createCommentVNode: "D", toDisplayString: "E", unref: "u", ref: "r",
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
     renderList: "P", computed: "c", Fragment: "F", vModelSelect: "a0",
-    normalizeClass: "z", openBlock: "B",
+    normalizeClass: "z", openBlock: "B", createSlots: "O", renderSlot: "I",
+    watch: "w", reactive: "p", withModifiers: "W",
   }],
+  "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_" }],
+  "@/stores": ["index-BTWvRt85.js", { useAppStore: "a" }],
+  "@/stores/app": ["index-BTWvRt85.js", { useAppStore: "a" }],
+  "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
+  "@/api/admin/payment": ["index-BTWvRt85.js", { adminPaymentAPI: "aq" }],
+  "@/components/common/BaseDialog.vue": ["index-BTWvRt85.js", { default: "m" }],
+  "@/components/icons/Icon.vue": ["index-BTWvRt85.js", { default: "_" }],
+  "@/components/common/Pagination.vue": ["Pagination-DZro0usr.js", { default: "P" }],
+  "@/components/common/Select.vue": ["Select-Cc9QzODT.js", { default: "S" }],
+  "@/components/common/DataTable.vue": ["DataTable-CubB2AM0.js", { default: "D" }],
+  "@/components/payment/OrderTable.vue": ["OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js", { default: "_" }],
+  "@/components/payment/OrderStatusBadge.vue": ["OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js", { default: "_" }],
+  "@/components/payment/currency": ["currency-DpW1WrYL.js", { currencySymbol: "c" }],
   "vue-i18n": ["vendor-i18n-1r-cM2kS.js", { useI18n: "u" }],
   "@/api/client": ["index-BTWvRt85.js", { apiClient: "f", default: "f" }],
-  "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j" }],
+  "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j", extractI18nErrorMessage: "H" }],
   "@/components/layout/AppLayout.vue": ["AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js", { default: "_" }],
   "@/views/admin/ops/components/OpsSystemLogTable.vue": ["OpsSystemLogTable.vue_vue_type_script_setup_true_lang-DLg-LDkY.js", { default: "_" }],
   "./AdminAffiliateRecordsTable.vue": ["AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js", { default: "_" }],
 };
 
-function linkRuntimeImports(code) {
+function linkRuntimeImports(code, localFiles) {
   const { program } = babelParse(code, { sourceType: "module" });
   for (const decl of program.body.slice().reverse()) {
     if (decl.type !== "ImportDeclaration") continue;
     const spec = decl.source.value;
+    if (Object.hasOwn(localFiles, spec)) continue;
     if (spec.startsWith("./") && spec.endsWith(".js")) continue;
     const target = imports[spec];
     if (!target) throw new Error("Missing deployed module mapping for " + spec);
@@ -44,7 +59,7 @@ function linkRuntimeImports(code) {
   return code;
 }
 
-function compile(filename) {
+function compile(filename, localFiles, exportName = "default") {
   if (version !== "3.5.43") throw new Error("The deployment uses Vue 3.5.43, found " + version);
   const { descriptor, errors } = parse(fs.readFileSync(filename, "utf8"), { filename });
   if (errors.length) throw new Error(errors.join("\n"));
@@ -61,7 +76,7 @@ function compile(filename) {
   });
   let js = script.content;
   if (script.lang === "ts") js = stripTypeScriptTypes(js, { mode: "transform" });
-  js = linkRuntimeImports(js);
+  js = linkRuntimeImports(js, localFiles);
   if (scoped) js += "\n__recoveredComponent.__scopeId = " + JSON.stringify(scope) + ";";
   const css = descriptor.styles.map((block) => {
     if (block.module || block.lang && block.lang !== "css") throw new Error("CSS modules and preprocessors require a separate loader");
@@ -70,8 +85,55 @@ function compile(filename) {
     return style.code;
   }).join("\n");
   if (css) js += "\nconst style = document.createElement('style');\nstyle.textContent = " + JSON.stringify(css) + ";\ndocument.head.appendChild(style);";
-  return js + "\nexport default __recoveredComponent;\n";
+  return js + (exportName === "default"
+    ? "\nexport default __recoveredComponent;\n"
+    : "\nexport { __recoveredComponent as " + exportName + " };\n");
 }
 
-const [source, output] = process.argv.slice(2);
-fs.writeFileSync(output, compile(source));
+// Some deployed chunks contain both a page and its local components. Rollup
+// combines those sources while leaving imports of existing release chunks intact.
+async function build(source, output, entry) {
+  const localFiles = entry.vue_dependencies || {};
+  if (!Object.keys(localFiles).length) {
+    fs.writeFileSync(output, compile(source, localFiles, entry.vue_export));
+    return;
+  }
+  // pnpm makes Rollup available to Vite; npm may hoist it alongside Vue.
+  let rollup;
+  try {
+    rollup = frontend("rollup");
+  } catch (error) {
+    if (error.code !== "MODULE_NOT_FOUND") throw error;
+    rollup = createRequire(frontend.resolve("vite/package.json"))("rollup");
+  }
+  const bundle = await rollup.rollup({
+    input: source,
+    plugins: [{
+      name: "deployed-components",
+      resolveId(id) {
+        if (id === source) return id;
+        if (Object.hasOwn(localFiles, id)) return path.resolve(__dirname, "..", localFiles[id].source);
+        if (id.startsWith("./") && id.endsWith(".js")) return { id, external: true };
+        throw new Error("Unknown local dependency: " + id);
+      },
+      load(id) {
+        if (id.endsWith(".vue")) return compile(id, localFiles, id === source ? entry.vue_export : "default");
+        if (id.endsWith(".ts")) return linkRuntimeImports(stripTypeScriptTypes(fs.readFileSync(id, "utf8"), { mode: "transform" }), localFiles);
+        throw new Error("Unsupported file in component bundle: " + id);
+      },
+    }],
+  });
+  try {
+    const { output: chunks } = await bundle.generate({ format: "es" });
+    if (chunks.length !== 1) throw new Error("Expected one deployed module for " + source);
+    fs.writeFileSync(output, chunks[0].code);
+  } finally {
+    await bundle.close();
+  }
+}
+
+const [source, output, options] = process.argv.slice(2);
+build(source, output, options ? JSON.parse(options) : {}).catch((error) => {
+  process.stderr.write(error.message + "\n");
+  process.exitCode = 1;
+});

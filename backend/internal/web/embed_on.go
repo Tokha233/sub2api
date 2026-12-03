@@ -100,7 +100,15 @@ func (s *FrontendServer) Middleware() gin.HandlerFunc {
 		}
 
 		// For index.html or SPA routes, serve with injected settings
-		if cleanPath == "index.html" || !s.fileExists(cleanPath) {
+		if cleanPath == "index.html" {
+			s.serveIndexHTML(c)
+			return
+		}
+		if !frontendFileExists(s.distFS, cleanPath) {
+			if !servePageFallback(c.Request, cleanPath, true) {
+				c.Next()
+				return
+			}
 			s.serveIndexHTML(c)
 			return
 		}
@@ -117,13 +125,28 @@ func (s *FrontendServer) Middleware() gin.HandlerFunc {
 	}
 }
 
-func (s *FrontendServer) fileExists(path string) bool {
-	file, err := s.distFS.Open(path)
-	if err != nil {
+func frontendFileExists(files fs.FS, name string) bool {
+	info, err := fs.Stat(files, name)
+	return err == nil && !info.IsDir()
+}
+
+// Page navigations can ask for HTML explicitly. The settings-aware frontend also
+// has fixed entry points used by clients that do not send an Accept header.
+func servePageFallback(request *http.Request, cleanPath string, includePagePrefixes bool) bool {
+	if request.Method != http.MethodGet && request.Method != http.MethodHead {
 		return false
 	}
-	_ = file.Close()
-	return true
+	if cleanPath == "" || cleanPath == "index.html" || strings.Contains(strings.ToLower(request.Header.Get("Accept")), "text/html") {
+		return true
+	}
+	if includePagePrefixes {
+		first, _, _ := strings.Cut(cleanPath, "/")
+		switch first {
+		case "admin", "user", "vendor", "home", "login", "register", "setup", "key-usage", "model-plaza":
+			return true
+		}
+	}
+	return false
 }
 
 // tryServeOverride checks if a local override file exists and serves it.
@@ -328,8 +351,7 @@ func ServeEmbeddedFrontend() gin.HandlerFunc {
 			cleanPath = "index.html"
 		}
 
-		if file, err := distFS.Open(cleanPath); err == nil {
-			_ = file.Close()
+		if frontendFileExists(distFS, cleanPath) {
 			// Try local override first
 			if tryServeOverrideFile(c, overrideDir, cleanPath) {
 				return
@@ -340,6 +362,10 @@ func ServeEmbeddedFrontend() gin.HandlerFunc {
 			return
 		}
 
+		if !servePageFallback(c.Request, cleanPath, false) {
+			c.Next()
+			return
+		}
 		serveIndexHTML(c, distFS)
 	}
 }

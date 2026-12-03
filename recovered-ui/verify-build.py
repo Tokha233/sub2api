@@ -55,7 +55,12 @@ def verify(repo, original_elf, compiled_elf, stage):
     public_files = [
         source for source in views.values() if source.startswith("frontend/")
     ]
-    for filename in ["frontend/package.json", *public_files]:
+    nested = {
+        item["source"]
+        for entry in manifest.values()
+        for item in entry.get("vue_dependencies", {}).values()
+    }
+    for filename in ["frontend/package.json", *public_files, *sorted(nested)]:
         destination = stage / filename
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(repo / filename, destination)
@@ -91,6 +96,7 @@ def verify(repo, original_elf, compiled_elf, stage):
     )
     edit = assemble(stage)
     [name] = edit["edited"]
+    edited_page = name
     assert name.startswith("LogExportView-") and edit["compiled_vue"] == [name]
     edited = hashes(embedded)
     assert changed(edited, baseline) == ["assets/" + name]
@@ -106,6 +112,47 @@ def verify(repo, original_elf, compiled_elf, stage):
     page.write_bytes(initial)
     restored = assemble(stage)
     assert not restored["edited"] and hashes(embedded) == baseline
+    # Two source files are bundled with the admin orders page. Editing either
+    # one must update the parent chunk even when the page itself was untouched.
+    bundled_edits = {}
+    for name, entry in manifest.items():
+        for item in entry.get("vue_dependencies", {}).values():
+            path = stage / item["source"]
+            old = path.read_text()
+            if path.suffix == ".vue":
+                updated = old.replace('id="refund-form"', 'id="changed-refund-form"', 1)
+            else:
+                updated = old.replace("toLocaleString()", "toISOString()", 1)
+            assert old != updated
+            path.write_text(updated)
+            nested_build = assemble(stage)
+            assert nested_build["compiled_vue"] == [name]
+            assert changed(baseline, hashes(embedded)) == ["assets/" + name]
+            bundled_edits[item["source"]] = name
+            path.write_text(old)
+
+    # Existing callers can still edit the readable JavaScript directly.
+    name, entry = next((n, e) for n, e in manifest.items() if "javascript_sha256" in e)
+    js = ui / "modules" / name
+    old_js = js.read_bytes()
+    js.write_bytes(old_js + b"\n// edit-directly\n")
+    override = assemble(stage)
+    assert override["edited"] == [name] and not override["compiled_vue"]
+    assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
+    vue = stage / entry["vue_source"]
+    old_vue = vue.read_bytes()
+    vue.write_bytes(old_vue + b"\n<!-- concurrent source edit -->\n")
+    conflict = subprocess.run(
+        [sys.executable, str(ui / "build.py"), "--embed"],
+        capture_output=True,
+        check=False,
+    )
+    assert conflict.returncode and b"JavaScript override" in conflict.stderr
+    assert (embedded / "assets" / name).read_bytes() == js.read_bytes()
+    js.write_bytes(old_js)
+    vue.write_bytes(old_vue)
+    assemble(stage)
+    assert hashes(embedded) == baseline
     return {
         "file_count": len(baseline),
         "linked": forced["linked"],
@@ -113,7 +160,14 @@ def verify(repo, original_elf, compiled_elf, stage):
         "vue_sources": views,
         "javascript_sources": len(manifest) - len(views),
         "forced_changed": compiled_names,
-        "source_edit_automatically_compiled": name,
+        "source_edit_automatically_compiled": edited_page,
+        "bundled_edits": bundled_edits,
+        "javascript_override_and_conflict_verified": True,
+        "editable_javascript_files": sum(
+            1
+            for e in manifest.values()
+            if "vue_source" not in e or "javascript_sha256" in e
+        ),
         "invalid_edit_preserved_last_embedded_bytes": True,
         "restore_identical_across_all_files": True,
         "both_embedded_distributions_verified": True,
@@ -132,5 +186,5 @@ if __name__ == "__main__":
         )
     args.evidence.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(
-        f"Verified {result['file_count']} files and {len(result['vue_sources'])} Vue components"
+        f"Verified {result['file_count']} files and {len(result['vue_sources'])} Vue entry modules"
     )
