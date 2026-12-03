@@ -139,11 +139,7 @@ type vendorMetricsResponse struct {
 	Details         *service.AdminMetricsResponse `json:"details,omitempty"`
 }
 
-type vendorOnboardingLogsQuery struct {
-	RuleID *int64 `form:"rule_id"`
-	Limit  int    `form:"limit"`
-	Offset int    `form:"offset"`
-}
+type vendorOnboardingLogsQuery = service.OnboardingLogsQuery
 
 type vendorUsageResponse struct {
 	Period                       string  `json:"period"`

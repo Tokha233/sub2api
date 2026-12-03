@@ -11,6 +11,7 @@ import (
 
 // ProvideAdminHandlers creates the AdminHandlers struct
 func ProvideAdminHandlers(
+	onboarding *admin.OnboardingHandler,
 	hostMetrics *admin.HostMetricsHandler,
 	mappingHandler *admin.ClaudeOpenAIModelMappingHandler,
 	alertHandler *admin.AlertWebhookHandler,
@@ -62,6 +63,7 @@ func ProvideAdminHandlers(
 	accountHandler.SetOpenCodeGoUsageService(opencodeGoUsage)
 	accountHandler.SetClaudeResetCreditService(claudeResetCredits)
 	return &AdminHandlers{
+		Onboarding:               onboarding,
 		ClaudeOpenAIModelMapping: mappingHandler,
 		HostMetrics:              hostMetrics,
 		AlertWebhook:             alertHandler,
@@ -291,6 +293,7 @@ var ProviderSet = wire.NewSet(
 	admin.NewAlertWebhookHandler,
 	admin.NewVendorHandler,
 	admin.NewAccountLifecycleHandler,
+	admin.NewOnboardingHandler,
 	admin.NewRedeemHandler,
 	admin.NewPromoHandler,
 	ProvideAdminSettingHandler,

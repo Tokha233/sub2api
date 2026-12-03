@@ -7,6 +7,7 @@ import (
 
 // AdminHandlers contains all admin-related HTTP handlers
 type AdminHandlers struct {
+	Onboarding               *admin.OnboardingHandler
 	HostMetrics              *admin.HostMetricsHandler
 	ClaudeOpenAIModelMapping *admin.ClaudeOpenAIModelMappingHandler
 	AlertWebhook             *admin.AlertWebhookHandler

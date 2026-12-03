@@ -80,6 +80,7 @@ var ProviderSet = wire.NewSet(
 	NewAlertWebhookRepository,
 	NewVendorRepository,
 	NewAccountLifecycleRepository,
+	NewOnboardingReportRepository,
 	NewRedeemCodeRepository,
 	NewPromoCodeRepository,
 	NewAnnouncementRepository,
