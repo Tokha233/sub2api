@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "labels": [
+      "list/all",
+      "list/vendor",
+      "list/numeric-owner",
+      "list/platform-owner",
+      "list/creator",
+      "list/wrong-creator",
+      "list/no-vendor",
+      "list/group",
+      "list/ungrouped",
+      "list/group-alias",
+      "list/vendor-group",
+      "list/active",
+      "list/disabled",
+      "list/inactive-alias",
+      "list/error",
+      "list/held",
+      "list/available",
+      "list/cooldown",
+      "list/mixed-case",
+      "list/exact-search",
+      "list/email-search",
+      "list/underscore-literal",
+      "list/query-wins",
+      "list/compound",
+      "list/type-platform",
+      "list/invalid-owner",
+      "list/invalid-direction",
+      "sort/created_at/asc/1",
+      "sort/created_at/asc/2",
+      "sort/created_at/desc/1",
+      "sort/created_at/desc/2",
+      "sort/name/asc/1",
+      "sort/name/asc/2",
+      "sort/name/desc/1",
+      "sort/name/desc/2",
+      "sort/id/asc/1",
+      "sort/id/asc/2",
+      "sort/id/desc/1",
+      "sort/id/desc/2",
+      "sort/priority/asc/1",
+      "sort/priority/asc/2",
+      "sort/priority/desc/1",
+      "sort/priority/desc/2",
+      "sort/status/asc/1",
+      "sort/status/asc/2",
+      "sort/status/desc/1",
+      "sort/status/desc/2",
+      "sort/last_used/asc/1",
+      "sort/last_used/asc/2",
+      "sort/last_used/desc/1",
+      "sort/last_used/desc/2",
+      "sort/total_cost/asc/1",
+      "sort/total_cost/asc/2",
+      "sort/total_cost/desc/1",
+      "sort/total_cost/desc/2",
+      "sort/today_cost/asc/1",
+      "sort/today_cost/asc/2",
+      "sort/today_cost/desc/1",
+      "sort/today_cost/desc/2",
+      "sort/req_24h/asc/1",
+      "sort/req_24h/asc/2",
+      "sort/req_24h/desc/1",
+      "sort/req_24h/desc/2",
+      "sort/success/asc/1",
+      "sort/success/asc/2",
+      "sort/success/desc/1",
+      "sort/success/desc/2",
+      "sort/limited_24h/asc/1",
+      "sort/limited_24h/asc/2",
+      "sort/limited_24h/desc/1",
+      "sort/limited_24h/desc/2",
+      "sort/unknown/asc/1",
+      "sort/unknown/asc/2",
+      "sort/unknown/desc/1",
+      "sort/unknown/desc/2",
+      "sort-priority",
+      "legacy-sort",
+      "runtime/0/0",
+      "runtime/0/1",
+      "runtime/1/0",
+      "runtime/1/1",
+      "runtime/1/invalid",
+      "after-assignment/new",
+      "missing/usage_logs",
+      "missing/ops_error_logs",
+      "missing/vendor_account_bindings",
+      "runtime-sources/both",
+      "summary-sources/both",
+      "runtime-sources/clock-off",
+      "runtime-sources/restored",
+      "summary-sources/restored"
+    ],
+    "measured": 139,
+    "mismatched": 91
+  },
+  "builds": {
+    "compiled": {
+      "browser_owner_states": 6,
+      "linux_sha256": "3a8c681802a04a6b298ce4f28ed26cf6bfef6ae8f8d27f80b72ea7034f6e07f3",
+      "matched_http_cases": 142,
+      "native_runtime_request": false,
+      "original_loaded_assets": 74,
+      "restored_loaded_assets": 74
+    },
+    "default": {
+      "browser_owner_states": 6,
+      "linux_sha256": "e5785b1add4373914524375a6bf19c167bff1206302df65db954273096da14f0",
+      "matched_http_cases": 142,
+      "native_runtime_request": false,
+      "original_loaded_assets": 74,
+      "restored_loaded_assets": 74
+    },
+    "native": {
+      "browser_owner_states": 0,
+      "linux_sha256": "e7ad22c8be1b8171c1311e4d9322b4595d90d2488db0981ae65f4982497bdf7f",
+      "matched_http_cases": 142,
+      "native_runtime_request": true,
+      "original_loaded_assets": 74,
+      "restored_loaded_assets": 61
+    }
+  },
+  "compiled_linux_sha256": "3a8c681802a04a6b298ce4f28ed26cf6bfef6ae8f8d27f80b72ea7034f6e07f3",
+  "default_linux_sha256": "e5785b1add4373914524375a6bf19c167bff1206302df65db954273096da14f0",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "editable_modules": 85,
+  "embedded_assets": 230,
+  "evidence": "account-directory-results.json.gz",
+  "evidence_sha256": "9b0a037b1ce837b989835a642e71107286d0c774354d08f35d88157e180f349d",
+  "frontend_tests": {
+    "account_selection": 9,
+    "locale_keys": 3
+  },
+  "go_tests": [
+    "TestBatchRefreshWorkerOutlivesSubmission",
+    "TestBatchRefreshCountsAndWarnings",
+    "TestBatchRefreshRunRetention",
+    "TestAccountHandlerListLiteUsesCompactDTOAndETag",
+    "TestAccountHandlerListLiteStaysBelowResponseBudget",
+    "TestAccountHandlerListIncludesCreatedAt",
+    "TestAccountHandlerListReturnsSchedulerScoresPerGroup",
+    "TestAccountHandlerListSkipsSchedulerScoresByDefault",
+    "TestAccountHandlerListKeepsSchedulerScoreScopedToFilter",
+    "TestAccountHandlerListSchedulerScoreIgnoresPagination",
+    "TestAdminService_ListAccounts_ExhaustedCodexExtraDoesNotSetRateLimit",
+    "TestScopedAdminRegisteredRoutesEnforceDefaultDenyAndAccountScope",
+    "TestAdminService_ListAccounts_WithSearch",
+    "TestAdminService_ListAccounts_WithPrivacyMode"
+  ],
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "bytes": 70,
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0"
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "bytes": 267,
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce"
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "bytes": 228,
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "bytes": 4981,
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b"
+    },
+    "Pagination-BEamfueH.css": {
+      "bytes": 662,
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5"
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "bytes": 200,
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc"
+    },
+    "index-Rx2PaMz9.css": {
+      "bytes": 294582,
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+    }
+  },
+  "linked_modules": 177,
+  "native_linux_sha256": "e7ad22c8be1b8171c1311e4d9322b4595d90d2488db0981ae65f4982497bdf7f",
+  "outstanding": [
+    "Current compact responses lack health and cc_template_id. Full responses also lack overwritten and restored_from_archive. See shape for other observed value differences.",
+    "The complete native Vite frontend was tested for displaying real data and requesting runtime counts. The deployed ownership control was exercised in the default and recompiled deployment UIs.",
+    "108 deployed registrations remain unmatched."
+  ],
+  "release_tag": "recovery-omnixai-0.2.25-20261204-r889-account-directory",
+  "runtime_routes": {
+    "only_comparison": 0,
+    "only_deployed": 108,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 3,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 41,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    },
+    "present_in_both": 889,
+    "shared_same_handler_name": 812
+  },
+  "scope": "Full-admin inventory, ownership, billing and runtime fields. HTTP comparisons project 15 fields for each list row and compare the complete pool summary after verifying clock observations; browser checks sample six columns.",
+  "shape": {
+    "compact": {
+      "common_fields_with_different_values": [
+        "created_at",
+        "rate_limit_reset_at",
+        "updated_at"
+      ],
+      "original_only_fields": [
+        "cc_template_id",
+        "health"
+      ],
+      "restored_only_fields": []
+    },
+    "full": {
+      "common_fields_with_different_values": [
+        "account_groups",
+        "created_at",
+        "groups",
+        "rate_limit_reset_at",
+        "updated_at"
+      ],
+      "original_only_fields": [
+        "cc_template_id",
+        "health",
+        "overwritten",
+        "restored_from_archive"
+      ],
+      "restored_only_fields": []
+    }
+  },
+  "source_commit": "58300684f6cdc1fa38204b59d4952337d4a8bcb1",
+  "typescript_entries": 18,
+  "vue_entries": 31
+}
