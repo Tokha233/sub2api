@@ -63,6 +63,11 @@
     "deployed_sha256": "0902aedc9169c518a081282d25fcd07de89985dd01d03fd26fea9ce0960fbba5",
     "editable_sha256": "3fd88b792df69744645019e7324ae114f0e23e8a0f6ee9faf525f8edd3b1bc57"
   },
+  "AirwallexPaymentView-CO2I9srv.js": {
+    "deployed_sha256": "a4ab0042579e21d812bd0c3a9673f8aca1118e44b67ac59d48a6e107a495a95a",
+    "editable_sha256": "03c0854854d4a551753508f10c304843aa080c5b673d2a133c760dfec5a3bae6",
+    "vue_source": "frontend/src/views/user/AirwallexPaymentView.vue"
+  },
   "AnnouncementsView-CTsWEIai.js": {
     "deployed_sha256": "b099e5d605a3095f310b4b724c551d475042f1663b17a259d083035a27e01133",
     "editable_sha256": "bb92423cc18c2167570253587432e9fc5dfe27ff32009b619f32bc4fc5692fe1"
@@ -233,11 +238,15 @@
   },
   "PaymentQRCodeView-B5tcWNNF.js": {
     "deployed_sha256": "9dd1d7730e33d7d6e6ddd37fc4374ceaaa716b7385ef6178dad89f6b88e77b46",
-    "editable_sha256": "cdc103d191ca9f2e43d9d30825011766ae8d6debdefd754bd8a89a701c0281ef"
+    "editable_sha256": "2fa98353066147fdd371f73f35aa896f1ae71b8d0c7c72c3893ed736c0cc851b",
+    "javascript_sha256": "cdc103d191ca9f2e43d9d30825011766ae8d6debdefd754bd8a89a701c0281ef",
+    "vue_source": "frontend/src/views/user/PaymentQRCodeView.vue"
   },
   "PaymentResultView-DTKT3unD.js": {
     "deployed_sha256": "1152ede75e97b37dccc23565d219d63419528c033b437bb966d84fbb1339169c",
-    "editable_sha256": "97686eb4849bff0f634000684d450e21ec2f33854d93f83288fb9d5185bb7808"
+    "editable_sha256": "12b00d327041107423ac48e6dfb08f88a8c947d11732543d9b6e66bd523c10dd",
+    "javascript_sha256": "97686eb4849bff0f634000684d450e21ec2f33854d93f83288fb9d5185bb7808",
+    "vue_source": "frontend/src/views/user/PaymentResultView.vue"
   },
   "PaymentView-_Ks36i-y.js": {
     "deployed_sha256": "e70361f3745ac266acae25b66715c750eb57c8af9f830bcce50b22764e9667db",
@@ -277,7 +286,9 @@
   },
   "StripePaymentView-CoYPeszi.js": {
     "deployed_sha256": "4063a823a57fd6bb836727e50a40680616052b571babf97fe248800c083e5ffc",
-    "editable_sha256": "1d858bfb8fd9f521049908992c8b5d0190315c38dc213bbe73268084f5ad8151"
+    "editable_sha256": "c7c8d6597022b75d0b8ae21c338096630c1b5f3cae9f5ec5dabb492d5cde5337",
+    "javascript_sha256": "1d858bfb8fd9f521049908992c8b5d0190315c38dc213bbe73268084f5ad8151",
+    "vue_source": "frontend/src/views/user/StripePaymentView.vue"
   },
   "StripePopupView-SizBXqIh.js": {
     "deployed_sha256": "c87329a964569b474971131b23b7b68806ac65a1f4d8e1c2b2d2a35ed4924cc7",
@@ -351,7 +362,9 @@
   },
   "WechatPaymentCallbackView-DCK37Z4P.js": {
     "deployed_sha256": "cd5f633bad4b385010e842ae748dcd8227fb54e2d50c432360fee131a1dc244c",
-    "editable_sha256": "c27de62da484a50c6d2ded9143ceadfc89acdbff4929df17561b720fdac5094e"
+    "editable_sha256": "8fbe92bbffdf751f00abd7d7837e75d4c874617a7fe5a4faefb9bb869257263e",
+    "javascript_sha256": "c27de62da484a50c6d2ded9143ceadfc89acdbff4929df17561b720fdac5094e",
+    "vue_source": "frontend/src/views/auth/WechatPaymentCallbackView.vue"
   },
   "currency-DpW1WrYL.js": {
     "deployed_sha256": "16fe3e8cd402e6fb8a22118154a484564e5c0b3778bd2daa058be227f5b887e5",
@@ -377,12 +390,28 @@
     "editable_sha256": "b981c79d475e03917cc40995139127b26a6c4b45aa0863a31bb952bb98b449fa"
   },
   "paymentFlow-cys_N5rS.js": {
+    "dependencies": {
+      "@/components/payment/paymentFlow": {
+        "sha256": "02cf90df56471428d6141eebddc0fa6f7fd050d05bc045d39d21c271d9243dc6",
+        "source": "frontend/src/components/payment/paymentFlow.ts"
+      }
+    },
     "deployed_sha256": "6ab56adde6ef9974ec86a5cb21202611a47cf0a5ac53bac9cd820748e7800d25",
-    "editable_sha256": "31d793352799aeaec89b117deccb9dca08ad92b17c384bd94cf53913715dfc9e"
+    "editable_sha256": "ec1d0884d685e87f9ee7c5fc549e353c9e7af3e64051c6e16a96fe2cb2ab5d60",
+    "javascript_sha256": "31d793352799aeaec89b117deccb9dca08ad92b17c384bd94cf53913715dfc9e",
+    "typescript_source": "recovered-ui/entries/paymentFlow.ts"
   },
   "paymentUx-BjBNTsPX.js": {
+    "dependencies": {
+      "@/views/user/paymentUx": {
+        "sha256": "4c9a50b3db490605f2b538da4aed8e40db74571a7720425e23ceb6b5a7e28d70",
+        "source": "frontend/src/views/user/paymentUx.ts"
+      }
+    },
     "deployed_sha256": "9f884821f4a3b0cda314db9e2cfd6fe411853ea874c53947f246a572c83a1a23",
-    "editable_sha256": "c7c4488843a341464b920c6f58ba726e84b994faa3a290acd9861cbe884e174e"
+    "editable_sha256": "0b273882ad145debd9a9cf1ba7ae88c506f2f6b7a959cc62845c5ca170679df4",
+    "javascript_sha256": "c7c4488843a341464b920c6f58ba726e84b994faa3a290acd9861cbe884e174e",
+    "typescript_source": "recovered-ui/entries/paymentUx.ts"
   },
   "peak-rate-qZGUWdry.js": {
     "deployed_sha256": "4b6a4d336eabe0c3f9596833b6a1fd31f17f18323d834a71c057cdeaba429584",
@@ -395,6 +424,17 @@
   "pricing-BBOTC-sZ.js": {
     "deployed_sha256": "0675a76d487aff9f5eadef28ce408ec178fbb48a8ec3109b8db2cfa7e1b7b3b7",
     "editable_sha256": "a6c1947cddbdf718499d5a74170269aa025d79c47f8d190275d2da5a45ba03fa"
+  },
+  "providerConfig-BWfFz-Jk.js": {
+    "dependencies": {
+      "@/components/payment/providerConfig": {
+        "sha256": "551c519f06472b4d879452280bebd7f58bf87a782ca6aa39b9f1f8a77c00874a",
+        "source": "frontend/src/components/payment/providerConfig.ts"
+      }
+    },
+    "deployed_sha256": "6b9b70fc62608bcb6760de72025086097fb77ae01d159d21a888802baa808eea",
+    "editable_sha256": "59726e1441b88fa15be8e96e2f7fde2beed1e2006dba2ab913d10aee3c5834fd",
+    "typescript_source": "recovered-ui/entries/providerConfig.ts"
   },
   "rechargeBonus-BAzxu9fW.js": {
     "deployed_sha256": "ea80bd6e606f13bc48bc60c36768b341b31e1448a7545688f48b395e85699e26",

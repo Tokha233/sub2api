@@ -131,6 +131,8 @@ def verify(repo, original_elf, compiled_elf, stage):
         "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
         "frontend/src/components/common/Pagination.vue": ("min-width: 4.5rem", "min-width: 4.75rem"),
         "frontend/src/views/admin/affiliates/affiliateWithdrawOperation.ts": ("affiliate-withdraw-", "edited-withdraw-"),
+        "frontend/src/components/payment/paymentFlow.ts": ("payment.recovery.current", "payment.recovery.edited"),
+        "frontend/src/components/payment/providerConfig.ts": ("2026-03-25.dahlia", "fixture-version"),
         "frontend/src/api/usage.ts": ("'/usage/errors'", "'/usage/errors-edit-proof'"),
         "frontend/src/utils/tablePreferences.ts": ("DEFAULT_TABLE_PAGE_SIZE = 20", "DEFAULT_TABLE_PAGE_SIZE = 25"),
         "frontend/src/components/user/UserErrorDetailModal.vue": ('class="space-y-4 text-sm"', 'class="space-y-4 text-sm" data-edit-proof="1"'),

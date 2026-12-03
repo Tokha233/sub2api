@@ -4,7 +4,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { createRequire, stripTypeScriptTypes } = require("node:module");
 const frontend = createRequire(path.join(__dirname, "../frontend/package.json"));
-const { parse, compileScript, compileStyle, compileStyleAsync, babelParse, version } = frontend("vue/compiler-sfc");
+const { parse, compileScript, compileStyle, compileStyleAsync, babelParse, walk, version } = frontend("vue/compiler-sfc");
 
 const imports = {
   vue: ["vendor-vue-mZacBF33.js", {
@@ -14,7 +14,7 @@ const imports = {
     withDirectives: "L", createTextVNode: "G", vModelCheckbox: "a1", vModelText: "M",
     renderList: "P", computed: "c", Fragment: "F", vModelSelect: "a0",
     normalizeClass: "z", openBlock: "B", createSlots: "O", renderSlot: "I",
-    watch: "w", reactive: "p", withModifiers: "W", withKeys: "Z", h: "h", onBeforeUnmount: "Q", normalizeStyle: "V", resolveComponent: "$",
+    watch: "w", reactive: "p", withModifiers: "W", withKeys: "Z", h: "h", nextTick: "n", resolveDynamicComponent: "J", onBeforeUnmount: "Q", normalizeStyle: "V", resolveComponent: "$",
   }],
   "vue-router": ["vendor-vue-mZacBF33.js", { useRouter: "_", useRoute: "Y" }],
   "@/stores": ["index-BTWvRt85.js", { useAppStore: "a" }],
@@ -60,6 +60,18 @@ const imports = {
     COMMON_ERROR_STATUS_CODES: "C", mapErrorSortKey: "m", numericRequestTypeKind: "n", statusCodeBadgeClass: "s",
     requestTypeBadgeClass: "r", requestTypeLabelKey: "b",
   }],
+  "@/components/payment/paymentFlow": ["paymentFlow-cys_N5rS.js", {
+    PAYMENT_RECOVERY_STORAGE_KEY: "P", buildCreateOrderPayload: "b", clearPaymentRecoverySnapshot: "c",
+    decidePaymentLaunch: "d", getVisibleMethods: "g", normalizeVisibleMethod: "n",
+    readPaymentRecoverySnapshot: "r", writePaymentRecoverySnapshot: "w",
+  }],
+  "@/stores/payment": ["payment-Cn_Btamo.js", { usePaymentStore: "u" }],
+  "@/components/payment/providerConfig": ["providerConfig-BWfFz-Jk.js", { isBuiltInAlipayMethod: "i", isBuiltInWxpayMethod: "a" }],
+  "@/assets/icons/alipay.svg": ["wxpay-UHDvuORB.js", { default: "a" }],
+  "@/assets/icons/wxpay.svg": ["wxpay-UHDvuORB.js", { default: "w" }],
+  qrcode: ["vendor-misc-CMkc2-zc.js", { default: "b" }],
+  "./paymentUx": ["paymentUx-BjBNTsPX.js", { normalizePaymentMethodForDisplay: "n", paymentMethodI18nKey: "p" }],
+  "@/utils/device": ["index-BTWvRt85.js", { isMobileDevice: "L" }],
   "@/api/payment": ["payment-8kxkFfNf.js", { paymentAPI: "p" }],
   "@/api/admin/affiliates": ["index-BTWvRt85.js", { affiliatesAPI: "ap" }],
   "@/components/layout/TablePageLayout.vue": ["TablePageLayout-DlWhis0a.js", { default: "T" }],
@@ -73,7 +85,7 @@ const imports = {
   "@/components/common/DataTable.vue": ["DataTable-CubB2AM0.js", { default: "D" }],
   "@/components/payment/OrderTable.vue": ["OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js", { default: "_" }],
   "@/components/payment/OrderStatusBadge.vue": ["OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js", { default: "_" }],
-  "@/components/payment/currency": ["currency-DpW1WrYL.js", { currencySymbol: "c" }],
+  "@/components/payment/currency": ["currency-DpW1WrYL.js", { currencySymbol: "c", normalizePaymentCurrency: "n", formatPaymentAmount: "f" }],
   "vue-i18n": ["vendor-i18n-1r-cM2kS.js", { useI18n: "u" }],
   "@/api/client": ["index-BTWvRt85.js", { apiClient: "f", default: "f" }],
   "@/utils/apiError": ["index-BTWvRt85.js", { extractApiErrorMessage: "j", extractApiErrorCode: "n", extractI18nErrorMessage: "H" }],
@@ -82,7 +94,37 @@ const imports = {
   "./AdminAffiliateRecordsTable.vue": ["AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js", { default: "_" }],
 };
 
+// Keep SDK loading lazy and retain Vite's nonce-aware stylesheet preloading.
+const lazyImports = {
+  "@airwallex/components-sdk": {
+    load: 'import("./vendor-misc-CMkc2-zc.js").then((module) => module.i)',
+    dependencies: ["assets/vendor-misc-CMkc2-zc.js", "assets/vendor-vue-mZacBF33.js", "assets/vendor-misc-DB0Q8XAf.css"],
+  },
+  "@stripe/stripe-js/pure": { load: 'import("./vendor-stripe-DSy-tJeT.js")', dependencies: [] },
+};
+
+function linkLazyImports(code) {
+  const { program } = babelParse(code, { sourceType: "module", createImportExpressions: true });
+  const replacements = [];
+  walk(program, {
+    enter(node) {
+      if (node.type !== "ImportExpression") return;
+      const spec = node.source.value;
+      const sdk = lazyImports[spec];
+      if (!sdk) throw new Error("Missing deployed dynamic import mapping for " + spec);
+      const replacement = "__recoveredPreload(() => " + sdk.load + ", " + JSON.stringify(sdk.dependencies) + ")";
+      replacements.push({ start: node.start, end: node.end, replacement });
+    },
+  });
+  if (!replacements.length) return code;
+  for (const { start, end, replacement } of replacements.reverse()) {
+    code = code.slice(0, start) + replacement + code.slice(end);
+  }
+  return 'import { K as __recoveredPreload } from "./index-BTWvRt85.js";\n' + code;
+}
+
 function linkRuntimeImports(code, localFiles) {
+  code = linkLazyImports(code);
   const { program } = babelParse(code, { sourceType: "module" });
   for (const decl of program.body.slice().reverse()) {
     if (decl.type !== "ImportDeclaration") continue;
