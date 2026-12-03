@@ -1,9 +1,20 @@
 package service
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"time"
 )
+
+func accountHealthCredentialsVersion(credentials map[string]any) string {
+	data, err := json.Marshal(credentials)
+	if err != nil {
+		return ""
+	}
+	digest := sha256.Sum256(data)
+	return hex.EncodeToString(digest[:])
+}
 
 func accountHealthStateFromValue(value any) AccountHealthState {
 	if value == nil {

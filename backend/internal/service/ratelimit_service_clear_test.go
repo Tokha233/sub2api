@@ -204,6 +204,42 @@ func TestRateLimitService_ClearRateLimit_WithoutTempUnschedCache(t *testing.T) {
 	require.Equal(t, 1, repo.clearTempUnschedCalls)
 }
 
+func TestRateLimitService_RecoveryPreservesManualHold(t *testing.T) {
+	past := time.Now().Add(-time.Hour)
+	for _, tc := range []struct {
+		name   string
+		health map[string]any
+	}{
+		{"flag", map[string]any{"state": "suspect", "manual_lock": true}},
+		{"state", map[string]any{"state": "manual_disabled", "manual_lock": false}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			repo := &rateLimitClearRepoStub{getByIDAccount: &Account{
+				ID: 42, Type: AccountTypeOAuth, Status: StatusError, OverloadUntil: &past,
+				Extra: map[string]any{"account_health": tc.health},
+			}}
+			cache := &tempUnschedCacheRecorder{}
+			blocker := &runtimeBlockRecorder{}
+			invalidator := &recoverTokenInvalidatorStub{}
+			svc := NewRateLimitService(repo, nil, &config.Config{}, nil, cache)
+			svc.SetAccountRuntimeBlocker(blocker)
+			svc.SetTokenCacheInvalidator(invalidator)
+			ctx := context.Background()
+			result, err := svc.RecoverAccountState(ctx, 42, AccountRecoveryOptions{InvalidateToken: true})
+			require.NoError(t, err)
+			require.Equal(t, &SuccessfulTestRecoveryResult{}, result)
+			result, err = svc.RecoverAccountAfterSuccessfulTest(ctx, 42)
+			require.NoError(t, err)
+			require.Equal(t, &SuccessfulTestRecoveryResult{}, result)
+			require.Zero(t, repo.clearErrorCalls)
+			require.Zero(t, repo.clearRateLimitCalls)
+			require.Empty(t, cache.deletedIDs)
+			require.Empty(t, blocker.clearedIDs)
+			require.Empty(t, invalidator.accounts)
+		})
+	}
+}
+
 func TestRateLimitService_RecoverAccountAfterSuccessfulTest_ClearsErrorAndRateLimitRelatedState(t *testing.T) {
 	now := time.Now()
 	repo := &rateLimitClearRepoStub{

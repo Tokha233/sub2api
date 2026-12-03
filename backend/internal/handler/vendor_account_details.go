@@ -55,6 +55,19 @@ func (h *VendorPortalHandler) vendorBoundAccount(c *gin.Context, vendorID, id in
 	return account, service.WithAccountMutationVendorID(ctx, vendorID), true
 }
 
+func (h *VendorPortalHandler) ClearManagedAccountError(c *gin.Context) {
+	_, policy, ok := h.vendorAccountReadPolicy(c)
+	if !ok {
+		return
+	}
+	if policy == nil || !policy.CanRecoverAccountState {
+		response.Forbidden(c, "This operation is not enabled for the vendor")
+		return
+	}
+	// This deployment has no vendor clear-error provider wired in.
+	response.Error(c, 503, "Vendor account recovery is unavailable")
+}
+
 func (h *VendorPortalHandler) GetVendorAccountModels(c *gin.Context) {
 	id, ok := vendorAccountPathID(c)
 	if !ok {

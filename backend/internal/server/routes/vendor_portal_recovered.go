@@ -38,6 +38,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/accounts/grok/oauth/capabilities", h.GetVendorGrokOAuthCapabilities)
 	private.GET("/accounts/:id", h.GetManagedAccount)
 	private.POST("/accounts/:id/pause", h.PauseManagedAccount)
+	private.POST("/accounts/:id/clear-error", h.ClearManagedAccountError)
 	private.POST("/accounts/:id/resume", h.ResumeManagedAccount)
 	private.POST("/accounts/:id/retire", h.RetireManagedAccount)
 	private.POST("/accounts/:id/schedulable", h.SetManagedAccountSchedulable)

@@ -2260,6 +2260,14 @@ func (s *RateLimitService) samplePassiveUsageFromHeaders(ctx context.Context, ac
 
 // ClearRateLimit 清除账号的限流状态
 func (s *RateLimitService) ClearRateLimit(ctx context.Context, accountID int64) error {
+	if err := s.clearRateLimitRecords(ctx, accountID); err != nil {
+		return err
+	}
+	s.publishClearedRateLimit(ctx, accountID)
+	return nil
+}
+
+func (s *RateLimitService) clearRateLimitRecords(ctx context.Context, accountID int64) error {
 	if err := s.accountRepo.ClearRateLimit(ctx, accountID); err != nil {
 		return err
 	}
@@ -2273,6 +2281,10 @@ func (s *RateLimitService) ClearRateLimit(ctx context.Context, accountID int64) 
 	if err := s.accountRepo.ClearTempUnschedulable(ctx, accountID); err != nil {
 		return err
 	}
+	return nil
+}
+
+func (s *RateLimitService) publishClearedRateLimit(ctx context.Context, accountID int64) {
 	if s.tempUnschedCache != nil {
 		if err := s.tempUnschedCache.DeleteTempUnsched(ctx, accountID); err != nil {
 			slog.Warn("temp_unsched_cache_delete_failed", "account_id", accountID, "error", err)
@@ -2280,7 +2292,6 @@ func (s *RateLimitService) ClearRateLimit(ctx context.Context, accountID int64) 
 	}
 	s.ResetOpenAI403Counter(ctx, accountID)
 	s.notifyAccountSchedulingBlockCleared(accountID)
-	return nil
 }
 
 func (s *RateLimitService) ResetOpenAI403Counter(ctx context.Context, accountID int64) {
@@ -2294,37 +2305,78 @@ func (s *RateLimitService) ResetOpenAI403Counter(ctx context.Context, accountID 
 
 // RecoverAccountState 按需恢复账号的可恢复运行时状态。
 func (s *RateLimitService) RecoverAccountState(ctx context.Context, accountID int64, options AccountRecoveryOptions) (*SuccessfulTestRecoveryResult, error) {
-	account, err := s.accountRepo.GetByID(ctx, accountID)
-	if err != nil {
-		return nil, err
-	}
-
 	result := &SuccessfulTestRecoveryResult{}
-	if account.Status == StatusError {
-		if err := s.accountRepo.ClearError(ctx, accountID); err != nil {
-			return nil, err
+	var account *Account
+	apply := func(ctx context.Context) (bool, error) {
+		var err error
+		account, err = s.accountRepo.GetByID(ctx, accountID)
+		if err != nil {
+			return false, err
 		}
-		result.ClearedError = true
-		if options.InvalidateToken && s.tokenCacheInvalidator != nil && account.IsOAuth() {
-			if invalidateErr := s.tokenCacheInvalidator.InvalidateToken(ctx, account); invalidateErr != nil {
-				slog.Warn("recover_account_state_invalidate_token_failed", "account_id", accountID, "error", invalidateErr)
+		health := accountHealthStateFromValue(account.Extra["account_health"])
+		if health.ManualLock || health.State == "manual_disabled" {
+			return false, nil
+		}
+		if health.CredentialsVersion != "" && health.CredentialsVersion != accountHealthCredentialsVersion(account.Credentials) {
+			return false, nil
+		}
+		if account.Status == StatusError {
+			if err := s.accountRepo.ClearError(ctx, accountID); err != nil {
+				return false, err
+			}
+			result.ClearedError = true
+		}
+		if hasRecoverableRuntimeState(account) {
+			if err := s.clearRateLimitRecords(ctx, accountID); err != nil {
+				return false, err
+			}
+			result.ClearedRateLimit = true
+		}
+		if !result.ClearedError && !result.ClearedRateLimit {
+			return false, nil
+		}
+		health.State = "probation"
+		health.LastSuccessAt = time.Now().UTC()
+		health.SuccessfulProbes++
+		health.FailureScore = 0
+		health.ConsecutiveFailures = 0
+		health.NextProbeAt = time.Time{}
+		health.RecoveryWindowStartedAt = time.Time{}
+		health.RecoveryProbes = 0
+		health.LastProbeKind = ""
+		if err := s.accountRepo.UpdateExtra(ctx, accountID, map[string]any{"account_health": health}); err != nil {
+			return false, err
+		}
+		return true, nil
+	}
+	afterCommit := func(ctx context.Context) {
+		if result.ClearedError && options.InvalidateToken && s.tokenCacheInvalidator != nil && account.IsOAuth() {
+			if err := s.tokenCacheInvalidator.InvalidateToken(ctx, account); err != nil {
+				slog.Warn("recover_account_state_invalidate_token_failed", "account_id", accountID, "error", err)
 			}
 		}
-	}
-
-	if hasRecoverableRuntimeState(account) {
-		if err := s.ClearRateLimit(ctx, accountID); err != nil {
-			return nil, err
-		}
-		result.ClearedRateLimit = true
-	}
-	if result.ClearedError || result.ClearedRateLimit {
-		s.ResetOpenAI403Counter(ctx, accountID)
-		if result.ClearedError && !result.ClearedRateLimit {
+		if result.ClearedRateLimit {
+			s.publishClearedRateLimit(ctx, accountID)
+		} else {
+			s.ResetOpenAI403Counter(ctx, accountID)
 			s.notifyAccountSchedulingBlockCleared(accountID)
 		}
 	}
-
+	if repo, ok := s.accountRepo.(interface {
+		WithAccountRecoveryLock(context.Context, int64, func(context.Context) (bool, error), func(context.Context)) error
+	}); ok {
+		if err := repo.WithAccountRecoveryLock(ctx, accountID, apply, afterCommit); err != nil {
+			return nil, err
+		}
+	} else {
+		changed, err := apply(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if changed {
+			afterCommit(ctx)
+		}
+	}
 	return result, nil
 }
 
