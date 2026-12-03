@@ -21,3 +21,26 @@ func (r *usageLogRepository) PoolOutcomes(ctx context.Context, ids []int64, star
 		[]any{pq.Array(ids), start, end}, &successes, &failures)
 	return successes, failures, err
 }
+
+// PoolMinuteCounts supplies the persisted part of the same minute observed in Redis.
+func (r *usageLogRepository) PoolMinuteCounts(ctx context.Context, ids []int64, observed time.Time) (map[int64]int, error) {
+	rows, err := r.sql.QueryContext(ctx, `SELECT account_id, COUNT(*) FROM (
+		SELECT account_id FROM usage_logs WHERE account_id=ANY($1) AND created_at >= $2 AND created_at < $3
+		UNION ALL
+		SELECT account_id FROM ops_error_logs WHERE account_id=ANY($1) AND created_at >= $2 AND created_at < $3 AND `+poolFailurePredicate+`
+	) requests GROUP BY account_id`, pq.Array(ids), observed.Truncate(time.Minute), observed)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	counts := make(map[int64]int)
+	for rows.Next() {
+		var id int64
+		var count int
+		if err := rows.Scan(&id, &count); err != nil {
+			return nil, err
+		}
+		counts[id] = count
+	}
+	return counts, rows.Err()
+}

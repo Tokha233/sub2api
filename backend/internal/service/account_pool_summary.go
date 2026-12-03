@@ -35,3 +35,12 @@ func (s *AccountUsageService) PoolOutcomes(ctx context.Context, ids []int64, sta
 	}
 	return reader.PoolOutcomes(ctx, ids, start, end)
 }
+
+func (s *AccountUsageService) PoolMinuteCounts(ctx context.Context, ids []int64, observed time.Time) (map[int64]int, error) {
+	if reader, ok := s.usageLogRepo.(interface {
+		PoolMinuteCounts(context.Context, []int64, time.Time) (map[int64]int, error)
+	}); ok {
+		return reader.PoolMinuteCounts(ctx, ids, observed)
+	}
+	return nil, fmt.Errorf("persisted minute counts unavailable")
+}

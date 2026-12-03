@@ -131,8 +131,8 @@ func parseAccountListFilters(c *gin.Context) (service.AccountListFilters, error)
 		return service.AccountListFilters{}, infraerrors.BadRequest("INVALID_SORT_DIRECTION", "invalid sort direction")
 	}
 	f.SortBy = normalizeAccountListSort(f.SortBy)
-	if value, ok := c.GetQuery("query"); ok {
-		f.Query = strings.TrimSpace(value)
+	if values := c.Request.URL.Query(); values.Has("query") {
+		f.Query = strings.TrimSpace(values.Get("query"))
 	} else {
 		f.Query = strings.TrimSpace(c.Query("search"))
 	}

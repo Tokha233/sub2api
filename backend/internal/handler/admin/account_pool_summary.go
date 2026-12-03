@@ -65,11 +65,11 @@ func (h *AccountHandler) PoolSummary(c *gin.Context) {
 		}
 	}
 	if h.rpmCache != nil {
+		observed := now
 		var counts map[int64]int
 		if cache, ok := h.rpmCache.(interface {
 			GetRPMBatchObserved(context.Context, []int64) (map[int64]int, time.Time, error)
 		}); ok {
-			var observed time.Time
 			counts, observed, err = cache.GetRPMBatchObserved(ctx, ids)
 			if err == nil {
 				result.SetRPMWindow(observed.UTC())
@@ -79,8 +79,9 @@ func (h *AccountHandler) PoolSummary(c *gin.Context) {
 		}
 		if err == nil {
 			var sum int
-			for _, n := range counts {
-				sum += n
+			persisted, _ := h.accountUsageService.PoolMinuteCounts(ctx, ids, observed)
+			for _, id := range ids {
+				sum += max(counts[id], persisted[id])
 			}
 			result.CurrentRPM = &sum
 			result.RPMAvailable = true

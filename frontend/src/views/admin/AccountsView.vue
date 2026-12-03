@@ -1132,6 +1132,7 @@ const {
     group: '',
     search: '',
     lite: '1',
+    include_runtime: '1',
     include_scheduler_score: shouldIncludeSchedulerScore() ? '1' : '0',
     sort_by: sortState.sort_by,
     sort_order: sortState.sort_order
