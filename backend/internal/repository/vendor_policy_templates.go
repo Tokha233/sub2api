@@ -93,9 +93,7 @@ func checkTemplateGroupSelection(ctx context.Context, tx *sql.Tx, vendorID int64
 	var allowed bool
 	err := tx.QueryRowContext(ctx, `WITH selected AS (SELECT DISTINCT unnest($2::bigint[]) AS id),
  allowed AS (SELECT g.id FROM groups g JOIN selected s ON s.id=g.id
- WHERE g.vendor_assignable AND g.status='active' AND g.deleted_at IS NULL
- AND (NOT EXISTS (SELECT 1 FROM vendor_group_bindings WHERE vendor_id=$1)
- OR EXISTS (SELECT 1 FROM vendor_group_bindings WHERE vendor_id=$1 AND group_id=g.id)) FOR SHARE OF g)
+ WHERE `+vendorAssignableGroupPredicate+` FOR SHARE OF g)
  SELECT (SELECT count(*) FROM selected)=(SELECT count(*) FROM allowed)`, vendorID, pq.Array(groups)).Scan(&allowed)
 	if err != nil {
 		return err
