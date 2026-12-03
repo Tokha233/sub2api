@@ -1,252 +1,269 @@
 <template>
   <AppLayout>
-    <TablePageLayout>
-      <template #filters>
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- Left: Search + Filters -->
-          <div class="flex-1 sm:max-w-64">
-            <input
-              v-model="searchQuery"
-              type="text"
-              :placeholder="t('admin.redeem.searchCodes')"
-              class="input"
-              @input="handleSearch"
-            />
-          </div>
-          <Select
-            v-model="filters.type"
-            :options="filterTypeOptions"
-            class="w-36"
-            @change="loadCodes"
-          />
-          <Select
-            v-model="filters.status"
-            :options="filterStatusOptions"
-            class="w-36"
-            @change="loadCodes"
-          />
-
-          <!-- Right: Action buttons -->
-          <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
-            <button
-              @click="loadCodes"
-              :disabled="loading"
-              class="btn btn-secondary"
-              :title="t('common.refresh')"
-            >
-              <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
-            </button>
-            <button @click="handleExportCodes" class="btn btn-secondary">
-              {{ t('admin.redeem.exportCsv') }}
-            </button>
-            <button
-              data-test="batch-update-open"
-              @click="openBatchUpdateDialog"
-              :disabled="selectedCount === 0 || batchUpdating"
-              class="btn btn-secondary"
-            >
-              <Icon name="edit" size="md" class="mr-2" />
-              {{ t('admin.redeem.batchUpdate') }}
-            </button>
-            <button @click="showGenerateDialog = true" class="btn btn-primary">
-              {{ t('admin.redeem.generateCodes') }}
-            </button>
+    <div class="mx-auto w-full max-w-[1600px] space-y-4">
+      <section class="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-5 py-5 text-white shadow-sm dark:border-slate-700" data-testid="redeem-hero">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
+          <div class="grid grid-cols-2 gap-2 text-right sm:grid-cols-3">
+            <div class="rounded-xl border border-white/10 bg-white/10 px-3 py-2 backdrop-blur">
+              <p class="text-[10px] text-slate-300">{{ t('admin.adminPages.redeem.currentResults') }}</p>
+              <p class="mt-0.5 text-lg font-semibold tabular-nums">{{ pagination.total }}</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/10 px-3 py-2 backdrop-blur">
+              <p class="text-[10px] text-slate-300">{{ t('admin.adminPages.redeem.selected') }}</p>
+              <p class="mt-0.5 text-lg font-semibold tabular-nums">{{ selectedCount }}</p>
+            </div>
+            <div class="col-span-2 rounded-xl border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-left backdrop-blur sm:col-span-1">
+              <p class="text-[10px] text-emerald-200">{{ t('admin.adminPages.redeem.tip') }}</p>
+              <p class="mt-0.5 text-xs text-emerald-100">{{ t('admin.adminPages.redeem.selectBeforeBatch') }}</p>
+            </div>
           </div>
         </div>
-      </template>
+        <div class="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl"></div>
+      </section>
+      <TablePageLayout>
+        <template #filters>
+          <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+              <div class="min-w-0 flex-1 sm:max-w-64">
+                <input
+                  v-model="searchQuery"
+                  type="text"
+                  :placeholder="t('admin.redeem.searchCodes')"
+                  class="input"
+                  @input="handleSearch"
+                />
+              </div>
+              <Select
+                v-model="filters.type"
+                :options="filterTypeOptions"
+                class="w-36"
+                @change="handleFilterChange"
+              />
+              <Select
+                v-model="filters.status"
+                :options="filterStatusOptions"
+                class="w-36"
+                @change="handleFilterChange"
+              />
+            </div>
 
-      <template #table>
-        <DataTable
-          :columns="columns"
-          :data="codes"
-          :loading="loading"
-          :server-side-sort="true"
-          default-sort-key="id"
-          default-sort-order="desc"
-          @sort="handleSort"
-        >
-          <template #header-select>
-            <input
-              data-test="select-all-codes"
-              type="checkbox"
-              class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-              :checked="allVisibleSelected"
-              @click.stop
-              @change="toggleSelectAllVisible($event)"
-            />
-          </template>
-
-          <template #cell-select="{ row }">
-            <input
-              data-test="select-code"
-              type="checkbox"
-              class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-              :checked="selectedCodeIds.has(row.id)"
-              @click.stop
-              @change="toggleSelectRow(row.id, $event)"
-            />
-          </template>
-
-          <template #cell-code="{ value }">
-            <div class="flex items-center space-x-2">
-              <code class="font-mono text-sm text-gray-900 dark:text-gray-100">{{ value }}</code>
+            <!-- Right: Action buttons -->
+            <div class="flex w-full flex-shrink-0 flex-wrap items-center justify-end gap-2 lg:w-auto">
               <button
-                @click="copyToClipboard(value)"
-                :class="[
-                  'flex items-center transition-colors',
-                  copiedCode === value
-                    ? 'text-green-500'
-                    : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
-                ]"
-                :title="copiedCode === value ? t('admin.redeem.copied') : t('keys.copyToClipboard')"
+                type="button"
+                @click="loadCodes"
+                :disabled="loading"
+                class="btn btn-secondary"
+                :title="t('common.refresh')"
+                :aria-label="t('common.refresh')"
               >
-                <Icon v-if="copiedCode !== value" name="copy" size="sm" :stroke-width="2" />
-                <svg v-else class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+                <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
+              </button>
+              <button type="button" @click="handleExportCodes" class="btn btn-secondary inline-flex items-center gap-2">
+                <Icon name="download" size="md" />
+                {{ t('admin.redeem.exportCsv') }}
+              </button>
+              <button
+                type="button"
+                data-test="batch-update-open"
+                @click="openBatchUpdateDialog"
+                :disabled="selectedCount === 0 || batchUpdating"
+                class="btn btn-secondary inline-flex items-center gap-2"
+              >
+                <Icon name="edit" size="md" />
+                {{ t('admin.redeem.batchUpdate') }}
+              </button>
+              <button type="button" @click="showGenerateDialog = true" class="btn btn-primary inline-flex items-center gap-2">
+                <Icon name="plus" size="md" />
+                {{ t('admin.redeem.generateCodes') }}
               </button>
             </div>
-          </template>
+          </div>
+        </template>
 
-          <template #cell-type="{ value }">
-            <span
-              :class="[
-                'badge',
-                value === 'balance'
-                  ? 'badge-success'
-                  : value === 'subscription'
-                    ? 'badge-warning'
-                    : 'badge-primary'
-              ]"
-            >
-              {{ t('admin.redeem.types.' + value) }}
-            </span>
-          </template>
+        <template #table>
+          <DataTable
+            :columns="columns"
+            :data="codes"
+            :loading="loading"
+            :server-side-sort="true"
+            default-sort-key="id"
+            default-sort-order="desc"
+            @sort="handleSort"
+          >
+            <template #header-select>
+              <input
+                data-test="select-all-codes"
+                type="checkbox"
+                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                :checked="allVisibleSelected"
+                @click.stop
+                @change="toggleSelectAllVisible($event)"
+              />
+            </template>
 
-          <template #cell-value="{ value, row }">
-            <span class="text-sm font-medium text-gray-900 dark:text-white">
-              <template v-if="row.type === 'balance'">${{ value.toFixed(2) }}</template>
-              <template v-else-if="row.type === 'subscription'">
-                {{ row.validity_days || 30 }} {{ t('admin.redeem.days') }}
-                <span v-if="row.group" class="ml-1 text-xs text-gray-500 dark:text-gray-400"
-                  >({{ row.group.name }})</span
+            <template #cell-select="{ row }">
+              <input
+                data-test="select-code"
+                type="checkbox"
+                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                :checked="selectedCodeIds.has(row.id)"
+                @click.stop
+                @change="toggleSelectRow(row.id, $event)"
+              />
+            </template>
+
+            <template #cell-code="{ value }">
+              <div class="flex items-center space-x-2">
+                <code class="font-mono text-sm text-gray-900 dark:text-gray-100">{{ value }}</code>
+                <button
+                  type="button"
+                  @click="copyToClipboard(value)"
+                  :class="[
+                    'flex items-center transition-colors',
+                    copiedCode === value
+                      ? 'text-green-500'
+                      : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
+                  ]"
+                  :title="copiedCode === value ? t('admin.redeem.copied') : t('keys.copyToClipboard')"
                 >
-              </template>
-              <template v-else>{{ value }}</template>
-            </span>
-          </template>
+                  <Icon v-if="copiedCode !== value" name="copy" size="sm" :stroke-width="2" />
+                  <Icon v-else name="check" size="sm" :stroke-width="2" />
+                </button>
+              </div>
+            </template>
 
-          <template #cell-status="{ value }">
-            <span
-              :class="[
-                'badge',
-                value === 'unused'
-                  ? 'badge-success'
-                  : value === 'used'
-                    ? 'badge-gray'
-                    : 'badge-danger'
-              ]"
-            >
-              {{ t('admin.redeem.status.' + value) }}
-            </span>
-          </template>
-
-          <template #cell-used_by="{ value, row }">
-            <span class="text-sm text-gray-500 dark:text-dark-400">
-              {{ row.user?.email || (value ? t('admin.redeem.userPrefix', { id: value }) : '-') }}
-            </span>
-          </template>
-
-          <template #cell-used_at="{ value }">
-            <span class="text-sm text-gray-500 dark:text-dark-400">{{
-              value ? formatDateTime(value) : '-'
-            }}</span>
-          </template>
-
-          <template #cell-expires_at="{ value, row }">
-            <span
-              :class="[
-                'text-sm',
-                row.status === 'expired'
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-gray-500 dark:text-dark-400'
-              ]"
-            >
-              {{ value ? formatDateTime(value) : t('admin.redeem.neverExpires') }}
-            </span>
-          </template>
-
-          <template #cell-actions="{ row }">
-            <div class="flex items-center space-x-2">
-              <button
-                v-if="row.status === 'unused'"
-                @click="handleDelete(row)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+            <template #cell-type="{ value }">
+              <span
+                :class="[
+                  'badge',
+                  value === 'balance'
+                    ? 'badge-success'
+                    : value === 'subscription'
+                      ? 'badge-warning'
+                      : 'badge-primary'
+                ]"
               >
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                  />
-                </svg>
-                <span class="text-xs">{{ t('common.delete') }}</span>
-              </button>
-              <span v-else class="text-gray-400 dark:text-dark-500">-</span>
-            </div>
-          </template>
-        </DataTable>
-      </template>
+                {{ t('admin.redeem.types.' + value) }}
+              </span>
+            </template>
 
-      <template #pagination>
-        <div
-          v-if="selectedCount > 0"
-          class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-50 p-3 dark:bg-primary-900/20"
-        >
-          <span class="text-sm font-medium text-primary-900 dark:text-primary-100">
-            {{ t('admin.redeem.selectedCount', { count: selectedCount }) }}
-          </span>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              class="text-xs font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-200"
-              @click="clearSelectedCodes"
-            >
-              {{ t('admin.redeem.clearSelection') }}
-            </button>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              @click="openBatchUpdateDialog"
-            >
-              {{ t('admin.redeem.batchUpdate') }}
+            <template #cell-value="{ value, row }">
+              <span class="text-sm font-medium text-gray-900 dark:text-white">
+                <template v-if="row.type === 'balance'">${{ value.toFixed(2) }}</template>
+                <template v-else-if="row.type === 'subscription'">
+                  {{ row.validity_days || 30 }} {{ t('admin.redeem.days') }}
+                  <span v-if="row.group" class="ml-1 text-xs text-gray-500 dark:text-gray-400"
+                    >({{ row.group.name }})</span
+                  >
+                </template>
+                <template v-else>{{ value }}</template>
+              </span>
+            </template>
+
+            <template #cell-status="{ value }">
+              <span
+                :class="[
+                  'badge',
+                  value === 'unused'
+                    ? 'badge-success'
+                    : value === 'used'
+                      ? 'badge-gray'
+                      : 'badge-danger'
+                ]"
+              >
+                {{ t('admin.redeem.status.' + value) }}
+              </span>
+            </template>
+
+            <template #cell-used_by="{ value, row }">
+              <span class="text-sm text-gray-500 dark:text-dark-400">
+                {{ row.user?.email || (value ? t('admin.redeem.userPrefix', { id: value }) : '-') }}
+              </span>
+            </template>
+
+            <template #cell-used_at="{ value }">
+              <span class="text-sm text-gray-500 dark:text-dark-400">{{
+                value ? formatDateTime(value) : '-'
+              }}</span>
+            </template>
+
+            <template #cell-expires_at="{ value, row }">
+              <span
+                :class="[
+                  'text-sm',
+                  row.status === 'expired'
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-gray-500 dark:text-dark-400'
+                ]"
+              >
+                {{ value ? formatDateTime(value) : t('admin.redeem.neverExpires') }}
+              </span>
+            </template>
+
+            <template #cell-actions="{ row }">
+              <div class="flex items-center space-x-2">
+                <button
+                  v-if="row.status === 'unused'"
+                  type="button"
+                  :aria-label="t('admin.redeem.deleteCode')"
+                  @click="handleDelete(row)"
+                  class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                >
+                  <Icon name="trash" size="sm" />
+                  <span class="text-xs">{{ t('common.delete') }}</span>
+                </button>
+                <span v-else class="text-gray-400 dark:text-dark-500">-</span>
+              </div>
+            </template>
+          </DataTable>
+        </template>
+
+        <template #pagination>
+          <div
+            v-if="selectedCount > 0"
+            class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-50 p-3 dark:bg-primary-900/20"
+          >
+            <span class="text-sm font-medium text-primary-900 dark:text-primary-100">
+              {{ t('admin.redeem.selectedCount', { count: selectedCount }) }}
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                class="text-xs font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-200"
+                @click="clearSelectedCodes"
+              >
+                {{ t('admin.redeem.clearSelection') }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                @click="openBatchUpdateDialog"
+              >
+                {{ t('admin.redeem.batchUpdate') }}
+              </button>
+            </div>
+          </div>
+
+          <Pagination
+            v-if="pagination.total > 0"
+            :page="pagination.page"
+            :total="pagination.total"
+            :page-size="pagination.page_size"
+            @update:page="handlePageChange"
+            @update:pageSize="handlePageSizeChange"
+          />
+
+          <!-- Batch Actions -->
+          <div v-if="filters.status === 'unused'" class="flex justify-end">
+            <button type="button" @click="showDeleteUnusedDialog = true" class="btn btn-danger inline-flex items-center gap-2">
+              <Icon name="trash" size="sm" />
+              {{ t('admin.redeem.deleteAllUnused') }}
             </button>
           </div>
-        </div>
-
-        <Pagination
-          v-if="pagination.total > 0"
-          :page="pagination.page"
-          :total="pagination.total"
-          :page-size="pagination.page_size"
-          @update:page="handlePageChange"
-          @update:pageSize="handlePageSizeChange"
-        />
-
-        <!-- Batch Actions -->
-        <div v-if="filters.status === 'unused'" class="flex justify-end">
-          <button @click="showDeleteUnusedDialog = true" class="btn btn-danger">
-            {{ t('admin.redeem.deleteAllUnused') }}
-          </button>
-        </div>
-      </template>
-    </TablePageLayout>
+        </template>
+      </TablePageLayout>
+    </div>
 
     <!-- Delete Confirmation Dialog -->
     <ConfirmDialog
@@ -912,6 +929,12 @@ const handleSearch = () => {
     pagination.page = 1
     loadCodes()
   }, 300)
+}
+
+const handleFilterChange = () => {
+  pagination.page = 1
+  clearSelectedCodes()
+  loadCodes()
 }
 
 const handlePageChange = (page: number) => {

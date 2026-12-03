@@ -1,9 +1,11 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-2xl space-y-6">
+    <div class="mx-auto max-w-5xl space-y-6">
       <!-- Current Balance Card -->
-      <div class="card overflow-hidden">
-        <div class="bg-gradient-to-br from-primary-500 to-primary-600 px-6 py-8 text-center">
+      <div class="relative overflow-hidden rounded-2xl border border-primary-200/70 bg-gradient-to-br from-slate-950 via-slate-900 to-primary-950 shadow-xl shadow-primary-900/10 dark:border-primary-900/60">
+        <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-primary-400/20 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative px-6 py-8 text-center sm:px-10 sm:py-10">
           <div
             class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"
           >
@@ -20,8 +22,17 @@
       </div>
 
       <!-- Redeem Form -->
-      <div class="card">
-        <div class="p-6">
+      <div class="card overflow-hidden border-primary-100/80 shadow-sm dark:border-dark-700">
+        <div class="border-b border-gray-100 bg-gray-50/80 px-6 py-4 dark:border-dark-700 dark:bg-dark-800/70">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"><Icon name="gift" size="sm" /></span>
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('redeem.redeemButton') }}</h2>
+              <p class="text-xs text-gray-500 dark:text-dark-400">{{ t('redeem.redeemCodeHint') }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8">
           <form @submit.prevent="handleRedeem" class="space-y-5">
             <div>
               <label for="code" class="input-label">
@@ -199,9 +210,9 @@
       </div>
 
       <!-- Recent Activity -->
-      <div class="card">
-        <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+      <div class="card overflow-hidden shadow-sm">
+        <div class="border-b border-gray-100 bg-gray-50/70 px-6 py-4 dark:border-dark-700 dark:bg-dark-800/60">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">
             {{ t('redeem.recentActivity') }}
           </h2>
         </div>
@@ -230,7 +241,7 @@
             <div
               v-for="item in history"
               :key="item.id"
-              class="flex items-center justify-between rounded-xl bg-gray-50 p-4 dark:bg-dark-800"
+              class="group relative flex items-center justify-between rounded-xl border border-gray-100 bg-white p-4 transition-colors hover:border-primary-200 hover:bg-primary-50/40 dark:border-dark-700 dark:bg-dark-800/70 dark:hover:border-primary-800 dark:hover:bg-primary-900/10"
             >
               <div class="flex items-center gap-4">
                 <div
@@ -371,7 +382,8 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useAppStore } from '@/stores/app'
 import { useSubscriptionStore } from '@/stores/subscriptions'
-import { redeemAPI, authAPI, type RedeemHistoryItem } from '@/api'
+import { redeemAPI, type RedeemHistoryItem } from '@/api/redeem'
+import { authAPI } from '@/api'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import Icon from '@/components/icons/Icon.vue'
 import { formatDateTime } from '@/utils/format'

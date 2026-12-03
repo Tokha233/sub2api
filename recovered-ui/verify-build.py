@@ -130,6 +130,13 @@ def verify(repo, original_elf, compiled_elf, stage):
         "recovered-ui/views/branding.ts": ("'omnixai'", "'Sample Plaza'"),
         "frontend/src/components/modelPlaza/PlazaFilterBar.vue": ("--chip-accent", "--fixture-accent"),
         "frontend/src/components/common/Pagination.vue": ("min-width: 4.5rem", "min-width: 4.75rem"),
+        "frontend/src/api/redeem.ts": ("pageSize = 20", "pageSize = 25"),
+        "frontend/src/views/user/RedeemView.vue": ("translateY(-8px)", "translateY(-9px)"),
+        "frontend/src/views/admin/RedeemView.vue": ('data-testid="redeem-hero"', 'data-testid="redeem-hero-edited"'),
+        "frontend/src/components/common/GroupOptionItem.vue": ("font-weight: 600", "font-weight: 650"),
+        "frontend/src/components/common/GroupBadge.vue": ("max-w-[10ch]", "max-w-[11ch]"),
+        "frontend/src/components/common/ConfirmDialog.vue": ("space-x-3", "space-x-4"),
+        "frontend/src/composables/useTableSelection.ts": ("selectedSet.value.size === 0", "selectedSet.value.size < 1"),
         "frontend/src/views/admin/affiliates/affiliateWithdrawOperation.ts": ("affiliate-withdraw-", "edited-withdraw-"),
         "frontend/src/components/payment/paymentFlow.ts": ("payment.recovery.current", "payment.recovery.edited"),
         "frontend/src/components/payment/providerConfig.ts": ("2026-03-25.dahlia", "fixture-version"),
@@ -159,7 +166,7 @@ def verify(repo, original_elf, compiled_elf, stage):
             if filename in dependencies or filename == entry.get("vue_source") or filename in entry.get("build_inputs", {}):
                 owners.append(name)
                 outputs.add("assets/" + name)
-                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css")) or filename in entry.get("build_inputs", {}) and "section" not in entry["stylesheet"]):
+                if "stylesheet" in entry and (filename.endswith(("PlazaFilterBar.vue", "Pagination.vue", "announcement-markdown.css", "/user/RedeemView.vue", "GroupOptionItem.vue")) or filename in entry.get("build_inputs", {}) and "section" not in entry["stylesheet"]):
                     css_files.append(embedded / "assets" / entry["stylesheet"]["name"])
                     outputs.add("assets/" + entry["stylesheet"]["name"])
         assert owners, filename

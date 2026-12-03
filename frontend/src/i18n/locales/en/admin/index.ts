@@ -13,6 +13,14 @@ export default {
   ...channels,
   ...accounts,
   ...resources,
+  adminPages: {
+    redeem: {
+      currentResults: 'Current results',
+      selected: 'Selected',
+      tip: 'Tip',
+      selectBeforeBatch: 'Select records before running batch actions',
+    },
+  },
   ...ops,
   ...settings,
   ...audit,

@@ -86,7 +86,10 @@
   },
   "ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js": {
     "deployed_sha256": "c3fc64017ebab4bfc6a0d64bde610da055b67a8d0a7062863a2df1b55c1d9ac3",
-    "editable_sha256": "81fe25e4129b40689bad8dc4e2f973f0a39b24e0d9f42674e5a37a4715c6e370"
+    "editable_sha256": "ce55f95742aab1c7b2a5eaed5c4ec27f9d3a72ee24bda292bf6dba1f32f03077",
+    "javascript_sha256": "81fe25e4129b40689bad8dc4e2f973f0a39b24e0d9f42674e5a37a4715c6e370",
+    "vue_export": "_",
+    "vue_source": "frontend/src/components/common/ConfirmDialog.vue"
   },
   "CustomPageView-DGgzjgJr.js": {
     "deployed_sha256": "fb2971d6226504865c916e385f8b7e841f3eb5ee5153212f970d9509d26c83fa",
@@ -118,7 +121,10 @@
   },
   "GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js": {
     "deployed_sha256": "59ceee90b93da382e75a40f01aaa29fe5f4d20c4dbcc5ed4ef4d5181d72eff94",
-    "editable_sha256": "a5f76320944991e66e54358eca9138567aff8564365a85c1c88d94ad65d329a1"
+    "editable_sha256": "260db457b2fc0f1c60b2a9ea72b6a2e7f42d4e4e9bd89b96cfdff4c7281f5689",
+    "javascript_sha256": "a5f76320944991e66e54358eca9138567aff8564365a85c1c88d94ad65d329a1",
+    "vue_export": "_",
+    "vue_source": "frontend/src/components/common/GroupBadge.vue"
   },
   "GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js": {
     "deployed_sha256": "93765be81660c569b6c5815ace5c7fbf5dca1e25cb2d54202ebe4b6a3ce0d882",
@@ -126,7 +132,15 @@
   },
   "GroupOptionItem-DjYE2got.js": {
     "deployed_sha256": "03a9dd0ced13a4cc43d438be415c503fe86d3e9777ceccf1f07b807a5eb2b1fe",
-    "editable_sha256": "061c03188d47829f2b65d5050bb5bbe2bd35f35d33efd791f8bbd38ed23ad3ff"
+    "editable_sha256": "d061920762ca4697920f82bec7c5aabb8ac15665533ca1feca3a588dbaef08a7",
+    "javascript_sha256": "061c03188d47829f2b65d5050bb5bbe2bd35f35d33efd791f8bbd38ed23ad3ff",
+    "scope_id": "6d28c8a1",
+    "stylesheet": {
+      "deployed_sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0",
+      "name": "GroupOptionItem-EDVK0Prz.css"
+    },
+    "vue_export": "G",
+    "vue_source": "frontend/src/components/common/GroupOptionItem.vue"
   },
   "GroupSelector.vue_vue_type_script_setup_true_lang-CF1Kl0vI.js": {
     "deployed_sha256": "8cc864d684185306c3a158048875f92f1bfb9be6575d5af643b86ee033427073",
@@ -328,12 +342,27 @@
     "editable_sha256": "565b1db9c700e814464a47ac6c409b0aee6c7a95c83aaf1f21dd1630bff428c9"
   },
   "RedeemView-BbGVZMkV.js": {
+    "dependencies": {
+      "@/api/redeem": {
+        "sha256": "29c11c606951c9854f99241535d1a27de3ec2cce5b3a3b326d4e4799c6395d62",
+        "source": "frontend/src/api/redeem.ts"
+      }
+    },
     "deployed_sha256": "8c83ce88fdc870bbfcbf7e129a2a194855f04ae2831695341de71ca48228d143",
-    "editable_sha256": "659dad586d21e7b71357cec3a8d13a55f7b9194a1745e0a5aa577f19d12bba4f"
+    "editable_sha256": "8bd43b56a4e2bf042ae51e984e641925e8df80060dee34ccbb2803b4fd14f309",
+    "javascript_sha256": "659dad586d21e7b71357cec3a8d13a55f7b9194a1745e0a5aa577f19d12bba4f",
+    "scope_id": "8eca8902",
+    "stylesheet": {
+      "deployed_sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc",
+      "name": "RedeemView-CtSNyhUK.css"
+    },
+    "vue_source": "frontend/src/views/user/RedeemView.vue"
   },
   "RedeemView-BmaGg9Iu.js": {
     "deployed_sha256": "c60669c9bb7f02476edb151fc291496f167928909f56bc8b632725cc8735d8a8",
-    "editable_sha256": "f33a0231c4cafd53e537729f509ae5eec917da646161ce3ec11b70456969b732"
+    "editable_sha256": "f6cb310d816e55da16ae6ca687bf6318ade326acd733a154bafe5237841da946",
+    "javascript_sha256": "f33a0231c4cafd53e537729f509ae5eec917da646161ce3ec11b70456969b732",
+    "vue_source": "frontend/src/views/admin/RedeemView.vue"
   },
   "ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js": {
     "deployed_sha256": "68002b199ca7c3ee18a00a95126d2e24ebd8ab9eebdfc25dcd91f961d114a746",
@@ -599,8 +628,16 @@
     "typescript_source": "recovered-ui/entries/tablePageSize.ts"
   },
   "useTableSelection-Da3o4Gym.js": {
+    "dependencies": {
+      "@/composables/useTableSelection": {
+        "sha256": "b48ab3ad61bbcbc8521af0437c3c0669a5b57485dd1f8ad30e0341672bed7981",
+        "source": "frontend/src/composables/useTableSelection.ts"
+      }
+    },
     "deployed_sha256": "472cd4eb4033c9aa79dcd6d0a937c943df54e52afcf0671c9e71c3e3386fc22d",
-    "editable_sha256": "6459b41623a6dd63cfd34002086f7628b27e5776afe7efa8df8c20215f895c30"
+    "editable_sha256": "4f0ac3e55f2542393b9a30c6578b48a14dafb57bb7aa3488fb2c5ffe6e480c65",
+    "javascript_sha256": "6459b41623a6dd63cfd34002086f7628b27e5776afe7efa8df8c20215f895c30",
+    "typescript_source": "recovered-ui/entries/tableSelection.ts"
   },
   "useTheme-1yewvvvG.js": {
     "deployed_sha256": "e494524fce85948d83ab6a61a4eba40e912a256e793aba40629240be10115ecb",

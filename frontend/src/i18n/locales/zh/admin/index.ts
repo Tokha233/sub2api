@@ -13,6 +13,14 @@ export default {
   ...channels,
   ...accounts,
   ...resources,
+  adminPages: {
+    redeem: {
+      currentResults: '当前结果',
+      selected: '已选中',
+      tip: '提示',
+      selectBeforeBatch: '批量操作前请先选择记录',
+    },
+  },
   ...ops,
   ...settings,
   ...audit,

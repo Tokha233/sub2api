@@ -41,7 +41,12 @@ const imports = {
   "@/utils/peak-rate": ["peak-rate-qZGUWdry.js", { hasPeakRate: "h", formatPeakRateWindow: "f", serverTimezoneLabel: "s" }],
   "marked": ["vendor-misc-CMkc2-zc.js", { marked: "d" }],
   "dompurify": ["vendor-misc-CMkc2-zc.js", { default: "p" }],
+  "@/api/admin": ["index-BTWvRt85.js", { adminAPI: "s" }],
+  "@/composables/useTableSelection": ["useTableSelection-Da3o4Gym.js", { useTableSelection: "u" }],
+  "@/components/common/ConfirmDialog.vue": ["ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js", { default: "_" }],
+  "@/components/common/GroupOptionItem.vue": ["GroupOptionItem-DjYE2got.js", { default: "G" }],
   "@/api": [null, {
+    authAPI: ["index-BTWvRt85.js", "at"],
     keysAPI: ["AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js", "k"],
     usageAPI: ["usage-BN25DJCt.js", "u"], userGroupsAPI: ["groups-BD01-wNu.js", "u"],
   }],
@@ -58,7 +63,7 @@ const imports = {
   "@/components/charts/EndpointDistributionChart.vue": ["EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js", { default: "_" }],
   "@/components/charts/TokenUsageTrend.vue": ["TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js", { default: "_" }],
   "@/utils/featureFlags": ["index-BTWvRt85.js", { FeatureFlags: "X", resolveFeatureFlag: "af" }],
-  "@/utils/format": ["index-BTWvRt85.js", { formatDateTime: "q", formatDateTimeToMinute: "G", formatReasoningEffort: "as" }],
+  "@/utils/format": ["index-BTWvRt85.js", { getBrowserTimeZone: "P", parseDateTimeLocalInput: "Q", formatDateTime: "q", formatDateTimeToMinute: "G", formatReasoningEffort: "as" }],
   "@/utils/billingMode": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { getBillingModeLabel: "g", getDisplayBillingMode: "c" }],
   "@/utils/usageRequestType": ["GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js", { resolveUsageRequestType: "r", requestTypeToLegacyStream: "d" }],
   "@/utils/errorBadges": ["errorBadges-D1JwYEWI.js", {
@@ -100,6 +105,9 @@ const imports = {
   "./AdminAffiliateRecordsTable.vue": ["AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js", { default: "_" }],
 };
 
+imports["./BaseDialog.vue"] = imports["@/components/common/BaseDialog.vue"];
+imports["./PlatformIcon.vue"] = imports["@/components/common/PlatformIcon.vue"];
+imports["./GroupBadge.vue"] = imports["@/components/common/GroupBadge.vue"];
 imports["./currency"] = imports["@/components/payment/currency"];
 imports["./providerConfig"] = imports["@/components/payment/providerConfig"];
 

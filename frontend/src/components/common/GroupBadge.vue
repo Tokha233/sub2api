@@ -8,7 +8,10 @@
     <!-- Platform logo -->
     <PlatformIcon v-if="platform" :platform="platform" size="sm" />
     <!-- Group name -->
-    <span :class="truncate ? 'truncate' : 'min-w-0 whitespace-normal [overflow-wrap:anywhere]'">{{ name }}</span>
+    <span
+      :class="truncate ? 'max-w-[10ch] truncate' : 'min-w-0 whitespace-normal [overflow-wrap:anywhere]'"
+      :title="name"
+    >{{ truncate ? shortName : name }}</span>
     <!-- Right side label -->
     <span v-if="showLabel" :class="labelClass">
       <template v-if="hasCustomRate">
@@ -67,6 +70,11 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const { t } = useI18n()
+
+const shortName = computed(() => {
+  const characters = Array.from(props.name || '')
+  return characters.length > 10 ? characters.slice(0, 10).join('') + '…' : props.name
+})
 
 const isSubscription = computed(() => props.subscriptionType === 'subscription')
 

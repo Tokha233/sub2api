@@ -12,8 +12,8 @@ const { redeem, getHistory, refreshUser, fetchActiveSubscriptions, showError, sh
   showSuccess: vi.fn(),
 }))
 
+vi.mock('@/api/redeem', () => ({ redeemAPI: { redeem, getHistory } }))
 vi.mock('@/api', () => ({
-  redeemAPI: { redeem, getHistory },
   authAPI: { getPublicSettings: vi.fn().mockResolvedValue({}) },
 }))
 vi.mock('@/stores/auth', () => ({
