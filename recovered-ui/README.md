@@ -1,6 +1,6 @@
 # 编辑部署版业务界面
 
-`manifest.json` 将 81 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。用户订单、管理订单、订单表格和状态徽标也直接编译公开源码。管理订单模块同时编入退款表单和日期格式化函数。模型广场页面从导航、筛选、分组、价格表和数据请求源码构建，共享的 BrandLogo 组件也可重编。用户用量页面直接编译 `frontend/src/views/user/UsageView.vue`，并编入错误请求表和详情弹窗。11 个 Vue 入口合计使用 19 个 Vue 文件及 3 个 TypeScript 辅助文件。另有 3 个 TypeScript 入口，通过 `entries/` 下的导出适配文件连接 4 份业务源码，即 `frontend/src/api/{usage,groups}.ts`、`frontend/src/composables/usePersistedPageSize.ts` 及 `frontend/src/utils/tablePreferences.ts`。73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
+`manifest.json` 将 80 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。用户订单、管理订单、订单表格和状态徽标也直接编译公开源码。管理订单模块同时编入退款表单和日期格式化函数。模型广场页面从导航、筛选、分组、价格表和数据请求源码构建，共享的 BrandLogo 组件也可重编。用户用量页面直接编译 `frontend/src/views/user/UsageView.vue`，并编入错误请求表和详情弹窗。11 个 Vue 入口合计使用 19 个 Vue 文件及 3 个 TypeScript 辅助文件。另有 3 个 TypeScript 入口，通过 `entries/` 下的导出适配文件连接 4 份业务源码，即 `frontend/src/api/{usage,groups}.ts`、`frontend/src/composables/usePersistedPageSize.ts` 及 `frontend/src/utils/tablePreferences.ts`。73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
 
 在工程根目录运行以下命令可生成完整前端。基线组装需要 Python 3 和 Node.js。修改或主动编译 Vue 组件还需 Node.js 24 和前端锁文件指定的 Vue 3.5.43。下面的命令使用部署 Dockerfile 指定的 pnpm 9.15.9。
 
@@ -15,7 +15,7 @@ corepack pnpm@9.15.9 --dir frontend install --frozen-lockfile
 python3 recovered-ui/build.py --compile-sources --output build/recovered-ui
 ```
 
-`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块、用量页面和用量 API 也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。模型广场的外部 CSS 从三个组件的作用域样式生成，Tailwind 按 `frontend/tailwind.config.js` 的主题展开 Markdown 样式中的 `@apply`。构建沿用部署版的作用域标识和 Vite 5 的 CSS 压缩方式，未编辑时可逐字节复现发布的样式表。改变主题会触发页面与样式表一起重编。部署版的导航栏、Logo 变体和站名规则在 `views/PlazaNavBar.vue`、`views/BrandLogo.vue` 和 `views/branding.ts` 中。图片及其他未接入构建的资源来自 `backend/internal/web/dist`。
+`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。管理订单的本地依赖由前端锁文件中的 Rollup 4.54.0 打包。每个依赖的源码校验值均记录于清单中，修改退款表单或日期函数会触发管理订单模块重编。4 个订单模块、用量页面、用量 API 和分页偏好 也保留直接编辑 `modules/` 下 JavaScript 的入口，同时修改两种源码时，构建会指出冲突。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。模型广场的外部 CSS 从三个组件的作用域样式生成，Tailwind 按 `frontend/tailwind.config.js` 的主题展开 Markdown 样式中的 `@apply`。构建沿用部署版的作用域标识和 Vite 5 的 CSS 压缩方式，未编辑时可逐字节复现发布的样式表。改变主题会触发页面与样式表一起重编。部署版的导航栏、Logo 变体和站名规则在 `views/PlazaNavBar.vue`、`views/BrandLogo.vue` 和 `views/branding.ts` 中。图片及其他未接入构建的资源来自 `backend/internal/web/dist`。
 
 要将修改编入 Go 程序，在工程根目录执行以下命令。给第一条命令加上 `--compile-sources` 会嵌入全部 14 个重新编译的模块及模型广场的 CSS。
 
