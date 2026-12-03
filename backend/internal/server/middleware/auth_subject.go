@@ -2,6 +2,8 @@ package middleware
 
 import "github.com/gin-gonic/gin"
 
+const ContextKeyTokenVersion = "auth_token_version"
+
 // AuthSubject is the minimal authenticated identity stored in gin context.
 // Decision: {UserID int64, Concurrency int}
 type AuthSubject struct {

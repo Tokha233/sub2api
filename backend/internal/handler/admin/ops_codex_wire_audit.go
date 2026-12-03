@@ -45,3 +45,14 @@ func (h *OpsHandler) ListCodexWireClassBundles(c *gin.Context) {
 		response.Success(c, result)
 	}
 }
+
+func (h *OpsHandler) DeleteCodexWireVersionFirstSeen(c *gin.Context) {
+	if h.opsService == nil {
+		response.Error(c, http.StatusServiceUnavailable, "Ops service not available")
+		return
+	}
+	err := h.opsService.DeleteCodexWireVersionFirstSeen(c.Request.Context(), c.Param("version"))
+	if !response.ErrorFrom(c, err) {
+		c.Status(http.StatusNoContent)
+	}
+}

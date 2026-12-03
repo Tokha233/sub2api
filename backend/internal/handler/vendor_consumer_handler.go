@@ -3,11 +3,12 @@ package handler
 import (
 	"context"
 	"errors"
+	"net/http"
+
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
 	"github.com/Wei-Shaw/sub2api/internal/server/middleware"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/gin-gonic/gin"
-	"net/http"
 )
 
 func (h *VendorPortalHandler) consumerUser(ctx context.Context, b *service.VendorConsumerBinding) (*service.User, error) {
@@ -64,7 +65,7 @@ func (h *VendorPortalHandler) GetConsumerProfile(c *gin.Context) {
 	response.Success(c, profile)
 }
 
-// RequireBoundConsumer authenticates only the read-only consumer group catalogue routes.
+// RequireBoundConsumer sets the calling user from the vendor's active consumer binding.
 func (h *VendorPortalHandler) RequireBoundConsumer(c *gin.Context) {
 	b, u, ok := h.vendorConsumer(c)
 	if !ok {
@@ -82,4 +83,39 @@ func (h *VendorPortalHandler) RequireBoundConsumer(c *gin.Context) {
 	c.Set(string(middleware.ContextKeyUser), middleware.AuthSubject{UserID: u.ID, Concurrency: u.Concurrency})
 	c.Set(string(middleware.ContextKeyUserRole), service.RoleUser)
 	c.Next()
+}
+
+func (h *VendorPortalHandler) BindConsumer(c *gin.Context) {
+	vendor, ok := h.requireActiveVendor(c)
+	if !ok {
+		return
+	}
+	subject, authenticated := middleware.GetAuthSubjectFromContext(c)
+	version, _ := c.Get(middleware.ContextKeyTokenVersion)
+	verifiedVersion, valid := version.(int64)
+	if !authenticated || !valid {
+		response.Unauthorized(c, "User not authenticated")
+		return
+	}
+	role, _ := middleware.GetUserRoleFromContext(c)
+	if !response.ErrorFrom(c, h.vendorService.BindConsumer(c.Request.Context(), vendor.ID, subject.UserID, verifiedVersion, role)) {
+		response.Success(c, gin.H{"linked": true})
+	}
+}
+
+func (h *VendorPortalHandler) UnbindConsumer(c *gin.Context) {
+	vendor, ok := h.requireActiveVendor(c)
+	if !ok {
+		return
+	}
+	var req struct {
+		UserID int64 `json:"user_id"`
+	}
+	if c.ShouldBindJSON(&req) != nil || req.UserID <= 0 {
+		response.BadRequest(c, "缺少要解除绑定的调用账户")
+		return
+	}
+	if !response.ErrorFrom(c, h.vendorService.UnbindConsumer(c.Request.Context(), vendor.ID, req.UserID)) {
+		response.Success(c, gin.H{"linked": false})
+	}
 }

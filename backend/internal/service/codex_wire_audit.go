@@ -124,3 +124,11 @@ func (s *OpsService) ListCodexClassBundles(ctx context.Context) (*CodexBundleHis
 	}
 	return history, nil
 }
+
+func (s *OpsService) DeleteCodexWireVersionFirstSeen(ctx context.Context, raw string) error {
+	version := NormalizeCodexClientVersion(raw)
+	if version == "" {
+		return appErrors.BadRequest("CODEX_WIRE_INVALID_VERSION", fmt.Sprintf("not a valid codex version: %q", strings.TrimSpace(raw)))
+	}
+	return s.settingRepo.Delete(ctx, "codex_wire_version_first_seen:"+version)
+}

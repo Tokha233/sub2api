@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, signingSecret string, keys *handler.APIKeyHandler, usage *handler.UsageHandler, settings *service.SettingService, limiter *middleware.PanelRateLimiter, audit middleware.AuditLogMiddleware) {
+func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, signingSecret string, jwtAuth middleware.JWTAuthMiddleware, keys *handler.APIKeyHandler, usage *handler.UsageHandler, settings *service.SettingService, limiter *middleware.PanelRateLimiter, audit middleware.AuditLogMiddleware) {
 	vendor := v1.Group("/vendor")
 	vendor.POST("/auth/login", h.Login)
 	private := vendor.Group("", middleware.VendorAuth(signingSecret))
@@ -33,7 +33,14 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.GET("/model-mappings", h.GetModelMappings)
 	private.GET("/me", h.GetProfile)
 	private.GET("/consumer/profile", h.GetConsumerProfile)
+	private.POST("/consumer/binding", middleware.VendorConsumerProof, gin.HandlerFunc(jwtAuth), middleware.BackendModeUserGuard(settings), limiter.Global(), h.BindConsumer)
+	private.DELETE("/consumer/binding", h.UnbindConsumer)
 	consumer := private.Group("/consumer", h.RequireBoundConsumer, middleware.BackendModeUserGuard(settings), limiter.Global(), gin.HandlerFunc(audit))
+	consumer.GET("/keys", keys.List)
+	consumer.GET("/keys/:id", keys.GetByID)
+	consumer.POST("/keys", keys.Create)
+	consumer.PUT("/keys/:id", keys.Update)
+	consumer.DELETE("/keys/:id", keys.Delete)
 	consumer.GET("/groups/available", keys.GetAvailableGroups)
 	consumer.GET("/groups/rates", keys.GetUserGroupRates)
 	consumer.POST("/usage/dashboard/api-keys-usage", limiter.Heavy(), usage.DashboardAPIKeysUsage)

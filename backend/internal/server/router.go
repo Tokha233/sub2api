@@ -125,7 +125,7 @@ func registerRoutes(
 
 	// 注册各模块路由
 	if h.VendorPortal != nil {
-		routes.RegisterVendorRoutes(v1, h.VendorPortal, cfg.JWT.Secret, h.APIKey, h.Usage, settingService, panelRateLimiter, auditLog)
+		routes.RegisterVendorRoutes(v1, h.VendorPortal, cfg.JWT.Secret, jwtAuth, h.APIKey, h.Usage, settingService, panelRateLimiter, auditLog)
 	}
 	routes.RegisterAuthRoutes(v1, h, jwtAuth, auditLog, redisClient, settingService, panelRateLimiter)
 	routes.RegisterUserRoutes(v1, h, jwtAuth, auditLog, settingService, panelRateLimiter)

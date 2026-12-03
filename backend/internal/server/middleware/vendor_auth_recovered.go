@@ -63,3 +63,20 @@ func GetVendorIDFromContext(c *gin.Context) (int64, bool) {
 	id, ok := v.(int64)
 	return id, exists && ok && id > 0
 }
+
+// VendorConsumerProof runs the normal user authentication chain with the
+// consumer's proof after the vendor session has already been authenticated.
+func VendorConsumerProof(c *gin.Context) {
+	var proof struct {
+		AccessToken string `json:"access_token"`
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16<<10)
+	if c.ShouldBindJSON(&proof) != nil || strings.TrimSpace(proof.AccessToken) == "" || strings.ContainsAny(proof.AccessToken, "\r\n") {
+		AbortWithError(c, http.StatusBadRequest, "INVALID_USER_PROOF", "请先验证调用账户")
+		return
+	}
+	original := c.GetHeader("Authorization")
+	defer c.Request.Header.Set("Authorization", original)
+	c.Request.Header.Set("Authorization", "Bearer "+strings.TrimSpace(proof.AccessToken))
+	c.Next()
+}
