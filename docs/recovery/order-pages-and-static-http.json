@@ -1,5 +1,5 @@
 {
-  "source_commit": "aa59f3eb1446c1d5ec822d3a9f50d3dd010ec406",
+  "source_commit": "87881ccc6db073fa6c8b94d228a4dfd9362f5526",
   "reference_linux_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
   "default_linux_sha256": "ba4729a3aeb96a82a8c67578fdb1f25c95ebefe513d104441175dad6faf4e69d",
   "compiled_vue_linux_sha256": "b91fd6f70448f874f20c711b527313708974ae1a3e8ea167169b77debe9d325e",
@@ -527,5 +527,25 @@
     ],
     "total_input_tokens_per_backend": 1350
   },
-  "go_web_tests_including_subtests": 157
+  "go_web_tests_including_subtests": 157,
+  "backend_source_commit_at_runtime_test": "aa59f3eb1446c1d5ec822d3a9f50d3dd010ec406",
+  "frontend_install": {
+    "package_manager": "pnpm 9.15.9",
+    "node": "v24.19.0",
+    "vue": "3.5.43",
+    "rollup": "4.54.0",
+    "installation": "corepack pnpm@9.15.9 --dir frontend install --frozen-lockfile --offline",
+    "populated_store_before_offline_install": true,
+    "lifecycle_scripts_enabled": true,
+    "new_node_modules": true,
+    "installed_packages": 984,
+    "lockfile_sha256": "349662af5eceb9ba591a195318395db481dd8f162cfee266f46694cf19583e77",
+    "repository_lock_unchanged": true,
+    "node_path_unset": true,
+    "isolated_layout": true,
+    "compiled_vue_entries": 8,
+    "linked_es_modules": 177,
+    "files_matching_runtime_test_build": 230,
+    "edit_rebuild_and_conflict_checks_passed": true
+  }
 }
