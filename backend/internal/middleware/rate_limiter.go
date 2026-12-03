@@ -1,12 +1,17 @@
 package middleware
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"net/netip"
 	"strconv"
+	"strings"
 	"time"
 
 	ippkg "github.com/Wei-Shaw/sub2api/internal/pkg/ip"
@@ -175,6 +180,81 @@ func (r *RateLimiter) LimitWithOptions(key string, limit int, window time.Durati
 
 		c.Next()
 	}
+}
+
+// LimitJSONFieldWithOptions counts requests for a normalized JSON string field.
+// Hash the subject so the limiter never stores the user's email address.
+func (r *RateLimiter) LimitJSONFieldWithOptions(key, field string, limit int, window time.Duration, opts RateLimitOptions) gin.HandlerFunc {
+	failureMode := opts.FailureMode
+	if failureMode != RateLimitFailClose {
+		failureMode = RateLimitFailOpen
+	}
+
+	return func(c *gin.Context) {
+		value, ok := readRateLimitJSONField(c, field)
+		if !ok {
+			c.Next()
+			return
+		}
+		digest := sha256.Sum256([]byte(strings.ToLower(strings.TrimSpace(value))))
+		result, err := r.Allow(c.Request.Context(), fmt.Sprintf("%s:sha256:%x", key, digest), limit, window)
+		if err != nil {
+			log.Printf("[RateLimit] redis error: key=%s mode=%s err=%v", r.prefix+key, failureModeLabel(failureMode), err)
+			if failureMode == RateLimitFailClose {
+				abortRateLimit(c, window)
+				return
+			}
+			c.Next()
+			return
+		}
+		if !result.Allowed {
+			abortRateLimit(c, result.RetryAfter)
+			return
+		}
+		c.Next()
+	}
+}
+
+func readRateLimitJSONField(c *gin.Context, field string) (string, bool) {
+	if c == nil || c.Request == nil || c.Request.Body == nil || strings.TrimSpace(field) == "" {
+		return "", false
+	}
+	const maxBytes = 64 << 10
+	original := c.Request.Body
+	rawBody, err := io.ReadAll(io.LimitReader(original, maxBytes+1))
+	c.Request.Body = &rateLimitRestoredBody{
+		Reader: io.MultiReader(bytes.NewReader(rawBody), original),
+		closer: original,
+	}
+	if err != nil || len(rawBody) > maxBytes {
+		return "", false
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(rawBody, &fields); err != nil {
+		return "", false
+	}
+	encodedField, ok := fields[field]
+	if !ok {
+		return "", false
+	}
+	var value string
+	if err := json.Unmarshal(encodedField, &value); err != nil {
+		return "", false
+	}
+	value = strings.TrimSpace(value)
+	return value, value != ""
+}
+
+type rateLimitRestoredBody struct {
+	io.Reader
+	closer io.Closer
+}
+
+func (b *rateLimitRestoredBody) Close() error {
+	if b == nil || b.closer == nil {
+		return nil
+	}
+	return b.closer.Close()
 }
 
 func windowTTLMillis(window time.Duration) int64 {
