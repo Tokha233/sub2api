@@ -1,16 +1,23 @@
 # 编辑部署版业务界面
 
-`modules/` 内有 56 个从香港发布程序提取、排版并核对过语法树的 ES 模块，覆盖账单、支付、使用量、供应商、组和看板页面。文件名与浏览器实际请求的资源一致。原 Vue 单文件组件和编译前的变量名仍然缺失。
+`manifest.json` 将 77 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。另有 73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
 
-在源码工程根目录执行以下命令生成可预览的完整前端。需要 Python 3 和 Node.js，验证环境使用 Node 24。
+在工程根目录运行以下命令可生成完整前端。基线组装需要 Python 3 和 Node.js。修改或主动编译 Vue 组件还需 Node.js 24 和前端锁文件指定的 Vue 3.5.43。
 
 ```sh
 python3 recovered-ui/build.py --output build/recovered-ui
 ```
 
-未编辑的模块使用 `original-modules.tar.gz` 中逐项校验的发布字节。编辑 `modules/` 下的 JavaScript 后再次执行命令，修改会出现在指定输出目录。构建会解析并链接 177 个 ES 模块，检查语法、静态导入和导出。页面样式、图片和其余业务依赖来自 `backend/internal/web/dist`。
+未编辑的模块使用 `original-modules.tar.gz` 中经 SHA-256 校验的发布字节。编辑 JavaScript 或 Vue 文件后，重复运行构建即可使用改动。也可从四个 Vue 文件全部重新生成 JavaScript，即使文件内容未变。
 
-要把已编辑的界面编入 Go 程序，在源码工程根目录执行：
+```sh
+pnpm --dir frontend install --frozen-lockfile
+python3 recovered-ui/build.py --compile-vue --output build/recovered-ui
+```
+
+`compile-vue.cjs` 调用 Vue 的单文件组件编译器，并把静态导入绑定到部署版 Vue、页面布局、API 和表格模块。添加组件依赖时需在该文件登记部署模块的实际导出名。构建会解析并链接 177 个 ES 模块。样式、图片和其余依赖来自 `backend/internal/web/dist`。
+
+要将修改编入 Go 程序，在工程根目录执行以下命令。给第一条命令加上 `--compile-vue` 可以强制嵌入四个重新生成的组件。
 
 ```sh
 python3 recovered-ui/build.py --embed
@@ -18,5 +25,4 @@ cd backend
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -buildvcs=false -trimpath -tags embed -o sub2api ./cmd/server
 ```
 
-`build.py` 在临时目录完成验证后才更新嵌入文件。将某个模块恢复为归档中的可编辑初始文本，再运行 `--embed`，可恢复该模块的原始发布字节。修改之前可用版本控制保留自己的改动。上游 `frontend/` 目录仍可用来阅读公开版 TypeScript 和 Vue 组件。
-
+所有组件和模块先在临时目录完成编译与链接，再写入 Go 嵌入目录。将可编辑文件恢复到此版本并执行 `--embed`，对应模块会恢复为原始发布字节。

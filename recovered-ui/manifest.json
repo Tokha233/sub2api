@@ -3,6 +3,29 @@
     "deployed_sha256": "863e2a6d2830f1d00ec709381ca64eda7e5d5b3807e52d8c8a1d8ea624e2fb97",
     "editable_sha256": "62931536029267c226dbd36e72aa84fe7ae32560693e930e73beace724c8016e"
   },
+  "AdminAffiliateInvitesView-D9FaNwO4.js": {
+    "deployed_sha256": "1a1c186c0950ec0b1573380e07aee8e886120118ddf827e8dc7e1902ffe3a3ca",
+    "editable_sha256": "3d1d8fa091905c7457f068eae4c7b01067ddc2a4f9bcc8454a6d4821c9b3e907",
+    "vue_source": "frontend/src/views/admin/affiliates/AdminAffiliateInvitesView.vue"
+  },
+  "AdminAffiliateRebatesView-8tEYp66t.js": {
+    "deployed_sha256": "0658bcf0f76d5b7b1660e36f9de8bc4650a91b6a35b0ccd4075d754f1902597c",
+    "editable_sha256": "09c08019f128572165a23e73e8087b97cf53adcf08460e00a74e5fbce1683e67",
+    "vue_source": "frontend/src/views/admin/affiliates/AdminAffiliateRebatesView.vue"
+  },
+  "AdminAffiliateRecordsTable.vue_vue_type_script_setup_true_lang-rS56btwL.js": {
+    "deployed_sha256": "7cc24490c6885052bed82bf07726a1d0792b95a79eaeff28068ee6afc9f5b693",
+    "editable_sha256": "4978cf814119d6c8bca1e09ab6d43410fa8a5489c4dd9947b2837f14027617a7"
+  },
+  "AdminAffiliateTransfersView-DdCRvmod.js": {
+    "deployed_sha256": "388eeab5c8ccf7f3dca082f6a72a93dc21285d4c7c9940c905e625f8be8f645e",
+    "editable_sha256": "9a57b84356c8d25c91e0f118553e4d3f86836c44e427c3993f3099fa72989356",
+    "vue_source": "frontend/src/views/admin/affiliates/AdminAffiliateTransfersView.vue"
+  },
+  "AdminOrdersView-xMCDEqt7.js": {
+    "deployed_sha256": "9cced4746d4bde2e658fbb0dad49cdf02da35d34c15c1c06100683924e1fdab4",
+    "editable_sha256": "69a7c479960074c98d01d7c54f2c11aa1512febbfde6514b487c5ac3890a2e51"
+  },
   "AdminPaymentDashboardView-dcOhRyGW.js": {
     "deployed_sha256": "c35c724b34d9bea236cccbc2cb293b7c1197a16f0879a1dfde45031bdb7af08d",
     "editable_sha256": "b381a605bb2aac224ffb991b86e26f458e8f8ad072512a8d57450ad4f38c59e9"
@@ -19,6 +42,10 @@
     "deployed_sha256": "b099e5d605a3095f310b4b724c551d475042f1663b17a259d083035a27e01133",
     "editable_sha256": "bb92423cc18c2167570253587432e9fc5dfe27ff32009b619f32bc4fc5692fe1"
   },
+  "ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js": {
+    "deployed_sha256": "c3fc64017ebab4bfc6a0d64bde610da055b67a8d0a7062863a2df1b55c1d9ac3",
+    "editable_sha256": "81fe25e4129b40689bad8dc4e2f973f0a39b24e0d9f42674e5a37a4715c6e370"
+  },
   "CustomPageView-DGgzjgJr.js": {
     "deployed_sha256": "fb2971d6226504865c916e385f8b7e841f3eb5ee5153212f970d9509d26c83fa",
     "editable_sha256": "07743213ecf9710e7955d25560b9b13afe62ea19b239038003d9b6b59547cefd"
@@ -31,13 +58,70 @@
     "deployed_sha256": "61907a93e8e83ec8d5adc3c54fda1d7117692edc80830f658831c3fdf7fc7d6f",
     "editable_sha256": "8656198e09321fede44d2099b31630e115218de1492feb0a80aae2c3b9c0049a"
   },
+  "DataTable-CubB2AM0.js": {
+    "deployed_sha256": "44e667834439b7558bb88a1073ca770da79ff708d3d5021e0a16be66dc411270",
+    "editable_sha256": "aa1bd503e3cb7bbc6c433b17b90977305661b98559bc75dd68587cad980ac57c"
+  },
+  "DateRangePicker-BjHyxIR4.js": {
+    "deployed_sha256": "e864be8b8a6382e6814e4d7f59ad2d946da82c05c5607629bffcf2b25d2c0a32",
+    "editable_sha256": "bcf3988dc9d67b3f4af9fcf1fc9a8abdabb93fd51e7ffd3e70b96c0597d1e20b"
+  },
+  "EmptyState.vue_vue_type_script_setup_true_lang-DN9SkiJj.js": {
+    "deployed_sha256": "9b608b2d2a080cdabc35a10ce9dd32a48088f021a4024850e4469d0b1c711b21",
+    "editable_sha256": "dc1e435a7f2a97dc492354d0ad72b41c627feb621467bf2f419a845aae12c080"
+  },
+  "EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js": {
+    "deployed_sha256": "e66fe113668770252fd8f1e403ce72c6e5f94efdc0714c1b691cda23a8627f9e",
+    "editable_sha256": "bfa0f575c5585f512a82c44926350ed26f59665aa29292adccdfb63f506f0455"
+  },
+  "GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js": {
+    "deployed_sha256": "59ceee90b93da382e75a40f01aaa29fe5f4d20c4dbcc5ed4ef4d5181d72eff94",
+    "editable_sha256": "a5f76320944991e66e54358eca9138567aff8564365a85c1c88d94ad65d329a1"
+  },
+  "GroupDistributionChart.vue_vue_type_script_setup_true_lang-Bo81HT9u.js": {
+    "deployed_sha256": "93765be81660c569b6c5815ace5c7fbf5dca1e25cb2d54202ebe4b6a3ce0d882",
+    "editable_sha256": "dfc4a70cdcadf5a854723238a182cc269b41f19321035fbb8d088449975135fd"
+  },
+  "GroupOptionItem-DjYE2got.js": {
+    "deployed_sha256": "03a9dd0ced13a4cc43d438be415c503fe86d3e9777ceccf1f07b807a5eb2b1fe",
+    "editable_sha256": "061c03188d47829f2b65d5050bb5bbe2bd35f35d33efd791f8bbd38ed23ad3ff"
+  },
+  "GroupSelector.vue_vue_type_script_setup_true_lang-CF1Kl0vI.js": {
+    "deployed_sha256": "8cc864d684185306c3a158048875f92f1bfb9be6575d5af643b86ee033427073",
+    "editable_sha256": "1c3ac316ec7b36a57b3db16456c3a29310778b3a0c4842239d597dbae75b96af"
+  },
   "GroupsView-Dhl7y8_s.js": {
     "deployed_sha256": "dfc37d451e756b9843d488690e5c6d28322e94354feacb5298505e2f9e51052d",
     "editable_sha256": "423fc519dd6e6500aa36ab1d3e37e2bd88910dfed2e00e7f1809fd9a6b840cfc"
   },
+  "HelpTooltip.vue_vue_type_script_setup_true_lang-CVzVpTJB.js": {
+    "deployed_sha256": "afcd3485f20667f6596bcffd1885c6524ceb5d2bada537759f1aca8cba1de40a",
+    "editable_sha256": "a708548d1c973dcc7e32f33ffac26c5ff966f346ee9d74019ff3dfe1495b89b4"
+  },
   "KeyUsageView-DAEpzJ5A.js": {
     "deployed_sha256": "11bc0684367d6cffed81e7329a4214140b416d8ff9d1e0197cec26cbd88b2e88",
     "editable_sha256": "81804caeae3d48e6277c18f6f79e6f32776e3717575df37f2e35456d13b09b51"
+  },
+  "LifecycleDistributionChart.vue_vue_type_script_setup_true_lang-BWVxtNt2.js": {
+    "deployed_sha256": "8eac8075f92c16431c76b00c7acbcf96b7cf9c7ed75672572ba882c8c6c21d82",
+    "editable_sha256": "c343cff836b3aac33937d0868cfc94b91f1f572b0b1862516a23aab39b1ab99e"
+  },
+  "LoadingSpinner-QBNI-TwV.js": {
+    "deployed_sha256": "654331845bc138c14eee914ebae114cee36a52e6a99ff5862bd75cedabb105da",
+    "editable_sha256": "8da3e89ff8a52f4020e4b6c8916100b8bfce60a979158ae2b115ed756bda9433"
+  },
+  "LogExportView-Dg6dDitP.js": {
+    "deployed_sha256": "b40722677634309aef9a734a8104764474dbeda03d16505172bd61d883cdd71f",
+    "editable_sha256": "4f43ee6fe1986323f72645e0456ffe81c2a7d14b0b78a66dd6a0eb04d2325eef",
+    "vue_source": "recovered-ui/views/LogExportView.vue"
+  },
+  "MetricsView-ft9q_ONu.js": {
+    "deployed_sha256": "de12479666d74c9344d32b5d069f738961a0f94aa75ae5feb11f94e647b66213",
+    "editable_sha256": "1002c528a3b6ea2dc5df53cd9f18abb2fafc5261e803075603b429b041aec3c2"
+  },
+  "ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js": {
+    "deployed_sha256": "0aa7484476134ad67b2f38a91578d699d65928fad1d23c2c7b5643bd65c749f9",
+    "editable_sha256": "7a725087216ffd7286a6ac307c7b8022953cbb6cd36f1b5907f8fb2a79b0d5dc"
   },
   "OrderStatusBadge.vue_vue_type_script_setup_true_lang-bSMQ0Ado.js": {
     "deployed_sha256": "2270260950ea74757311454cfeeacd381cea96718bf7f3870448c22a64efd5c7",
@@ -46,6 +130,10 @@
   "OrderTable.vue_vue_type_script_setup_true_lang-CtM9qGfA.js": {
     "deployed_sha256": "dfee32184daa3bda51a4140d7e6c0fb55c6bc8480845cdf1e75445c870641b5b",
     "editable_sha256": "72931306c33d0272c4a5928d19a358107fe6f802e9d300b6bf95079c811aabb5"
+  },
+  "Pagination-DZro0usr.js": {
+    "deployed_sha256": "9ba196bcf9fb13c291b4e8eb64d176fb5a8427fabc11ce31556d4fa139c86563",
+    "editable_sha256": "7ea614adaaa723db8033433585616e3327267d6dde347090a637965b0276b8db"
   },
   "PaymentQRCodeView-B5tcWNNF.js": {
     "deployed_sha256": "9dd1d7730e33d7d6e6ddd37fc4374ceaaa716b7385ef6178dad89f6b88e77b46",
