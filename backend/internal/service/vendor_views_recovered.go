@@ -30,6 +30,27 @@ func (s *VendorService) GetVendorAccountSummaries(ctx context.Context, vendorID 
 	return repo.GetVendorAccountSummaries(ctx, vendorID)
 }
 
+func (s *VendorService) GetVendorVisibleAccountSummaries(ctx context.Context, vendorID int64) ([]*model.VendorAccountSummary, error) {
+	if vendorID <= 0 {
+		return nil, ErrVendorScopeRequired
+	}
+	if r, ok := s.repo.(VendorVisibleAccountRepository); ok {
+		return r.GetVendorVisibleAccountSummaries(ctx, vendorID)
+	}
+	return s.GetVendorAccountSummaries(ctx, vendorID)
+}
+
+func (s *VendorService) GetVendorVisibleAccountSummaryPage(ctx context.Context, vendorID int64, page, pageSize int, filters VendorAccountPoolFilters) ([]*model.VendorAccountSummary, int64, error) {
+	if vendorID <= 0 {
+		return nil, 0, ErrVendorScopeRequired
+	}
+	if r, ok := s.repo.(VendorVisibleAccountPageRepository); ok {
+		return r.GetVendorVisibleAccountSummaryPage(ctx, vendorID, page, pageSize, filters)
+	}
+	rows, err := s.GetVendorVisibleAccountSummaries(ctx, vendorID)
+	return rows, int64(len(rows)), err
+}
+
 func (s *VendorService) GetVendorProxySummaries(ctx context.Context, vendorID int64) ([]*model.VendorProxySummary, error) {
 	if vendorID <= 0 {
 		return nil, ErrVendorScopeRequired
