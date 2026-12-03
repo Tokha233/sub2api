@@ -1,0 +1,247 @@
+{
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r887-model-catalog",
+  "source_commit": "db604b7a0bb28a5fe928aa0a783ababd774fb537",
+  "deployed_elf_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "default_linux_sha256": "7bf34246b4b6181c0e7c9082f9d9190c597a8b1da78199f12e0e6101c889f5b6",
+  "compiled_linux_sha256": "47756c15bf2de80a6c4e714e2177a1b3eaa10a1a71cecb337aaafb980eea777a",
+  "native_linux_sha256": "d7013e099bc7bae7c4befe0e36f0eb12ab8528cf7319b09aa62874c560e373b4",
+  "evidence": "model-catalog-results.json.gz",
+  "evidence_sha256": "696d99ca67da8954789a736062b07ce4e949c5e3cf589dc38b75245b2bce45ca",
+  "runtime_routes": {
+    "present_in_both": 887,
+    "shared_same_handler_name": 810,
+    "only_deployed": 110,
+    "only_comparison": 0,
+    "only_deployed_by_group": {
+      "/api": 1,
+      "/api/v1/admin/accounts": 4,
+      "/api/v1/admin/gemini": 1,
+      "/api/v1/admin/onboarding": 5,
+      "/api/v1/admin/ops": 8,
+      "/api/v1/vendor/accounts": 42,
+      "/api/v1/vendor/cc-templates": 4,
+      "/api/v1/vendor/grok": 1,
+      "/api/v1/vendor/onboarding": 5,
+      "/api/v1/vendor/openai": 1,
+      "/api/v1/vendor/proxies": 4,
+      "/api/v1/vendor/tls-profiles": 1,
+      "匿名计数": 33
+    }
+  },
+  "editable_modules": 85,
+  "linked_modules": 177,
+  "vue_entries": 30,
+  "typescript_entries": 18,
+  "embedded_assets": 230,
+  "identical_stylesheets": {
+    "GroupOptionItem-EDVK0Prz.css": {
+      "sha256": "732d3355f2a966e2a59d454e3f8f9f90c535ec6e0cb01da78c509051d35d64f0",
+      "bytes": 70
+    },
+    "LoadingSpinner-DT-rtrW_.css": {
+      "sha256": "d65d063476e8e82f9b0fc783eb879d9c067a4416f877de4b80162013ddf326ce",
+      "bytes": 267
+    },
+    "ModelPlazaView-BdN34fya.css": {
+      "sha256": "bd1d43baabae8b4cd8e9d9ab088ddc0f01cff1418872f19744d3eb392857ac7b",
+      "bytes": 4981
+    },
+    "Pagination-BEamfueH.css": {
+      "sha256": "a620f3e03d4935cd46ce396bbed9a675944fa55b885418c18b255271319d86d5",
+      "bytes": 662
+    },
+    "index-Rx2PaMz9.css": {
+      "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e",
+      "bytes": 294582
+    },
+    "RedeemView-CtSNyhUK.css": {
+      "sha256": "1be609ed5350ef4dc59d240571d315e4a16c43a382c66341d80b84c209bb31fc",
+      "bytes": 200
+    },
+    "LocaleSwitcher-D_RVO6EU.css": {
+      "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c",
+      "bytes": 228
+    }
+  },
+  "api_pairs": 3,
+  "cases_per_process": 31,
+  "requests_across_six_processes": 186,
+  "statuses_per_process": {
+    "200": 14,
+    "400": 3,
+    "401": 9,
+    "403": 5
+  },
+  "matched_shell_browser_pairs": 2,
+  "browser_states_per_process": 24,
+  "verified_assets_per_process": 83,
+  "changed_compiled_assets_requested": [
+    "/assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+    "/assets/ConfirmDialog.vue_vue_type_script_setup_true_lang-CCJ_15pR.js",
+    "/assets/EndpointDistributionChart.vue_vue_type_script_setup_true_lang-Ca82HStm.js",
+    "/assets/GroupBadge.vue_vue_type_script_setup_true_lang-BJq8Sd5I.js",
+    "/assets/GroupOptionItem-DjYE2got.js",
+    "/assets/LoadingSpinner-QBNI-TwV.js",
+    "/assets/ModelDistributionChart.vue_vue_type_script_setup_true_lang-A7QzygIc.js",
+    "/assets/ModelMappingsView-Dx5roSaL.js",
+    "/assets/Pagination-DZro0usr.js",
+    "/assets/ResourcePageToolbar.vue_vue_type_script_setup_true_lang-DFIt31wZ.js",
+    "/assets/TokenUsageTrend.vue_vue_type_script_setup_true_lang-f-dJzewU.js",
+    "/assets/groups-BD01-wNu.js",
+    "/assets/platformColors-Br0PjGGz.js",
+    "/assets/usage-BN25DJCt.js",
+    "/assets/usageCosts-BmMZdH4W.js",
+    "/assets/usePersistedPageSize-x0WpaIWh.js",
+    "/assets/useTheme-1yewvvvG.js"
+  ],
+  "native_admin_browser_states": {
+    "navigation": {
+      "path": "/admin/claude-openai-model-mappings",
+      "heading": "GPT Model Mappings"
+    },
+    "initial": {
+      "headers": [
+        "ID",
+        "DOWNSTREAM MODEL PREFIX",
+        "UPSTREAM MODEL",
+        "ACCOUNT TYPE",
+        "REASONING EFFORT",
+        "STATUS",
+        "ACTIONS"
+      ],
+      "rows": [
+        [
+          "1",
+          "fixture-catalog-alpha",
+          "Target-A",
+          "OAuth",
+          "high",
+          "Enabled",
+          ""
+        ],
+        [
+          "2",
+          "fixture-catalog-beta",
+          "Target-B",
+          "API Key",
+          "—",
+          "Disabled",
+          ""
+        ]
+      ]
+    },
+    "defaults": {
+      "title": "Create Mapping",
+      "prefix": "",
+      "model": "",
+      "enabled": true,
+      "types": [
+        {
+          "model": "oauth",
+          "options": 0
+        },
+        {
+          "model": "medium",
+          "options": 0
+        }
+      ]
+    },
+    "create": {
+      "method": "POST",
+      "status": 200,
+      "sent": {
+        "downstream_model_prefix": "fixture-catalog-native",
+        "upstream_model": "Native target",
+        "account_type": "oauth",
+        "effort": "medium",
+        "enabled": true
+      }
+    },
+    "edit": {
+      "method": "PUT",
+      "status": 200,
+      "sent": {
+        "downstream_model_prefix": "fixture-catalog-native",
+        "upstream_model": "Revised",
+        "account_type": "oauth",
+        "effort": "medium",
+        "enabled": true
+      }
+    },
+    "delete": {
+      "method": "DELETE",
+      "status": 200,
+      "sent": null
+    },
+    "member-redirect": "/dashboard"
+  },
+  "native_assets_verified": 71,
+  "native_build": {
+    "pnpm": "9.15.9",
+    "i18n_tests": 3,
+    "vue_typecheck": true,
+    "vite_transformed_modules": 1108
+  },
+  "create_defaults": {
+    "title": "Create Mapping",
+    "prefix": "",
+    "model": "",
+    "enabled": true,
+    "types": [
+      {
+        "model": "oauth",
+        "options": 0
+      },
+      {
+        "model": "medium",
+        "options": 0
+      }
+    ]
+  },
+  "admin_edited_key_request": {
+    "method": "PUT",
+    "status": 200,
+    "sent": {
+      "downstream_model_prefix": "fixture-catalog-beta",
+      "upstream_model": "Target-B revised",
+      "account_type": "apikey",
+      "effort": "",
+      "enabled": true
+    }
+  },
+  "vendor_visible_rows": [
+    [
+      "1",
+      "fixture-catalog-alpha",
+      "Target-A",
+      "OAuth",
+      "high",
+      "Enabled",
+      "2/3/2024, 3:04:00 AM"
+    ],
+    [
+      "2",
+      "fixture-catalog-beta",
+      "Target-B revised",
+      "API Key",
+      "—",
+      "Enabled",
+      "2/4/2024, 8:09:00 AM"
+    ]
+  ],
+  "stale_edit": {
+    "method": "PUT",
+    "status": 400,
+    "sent": {
+      "downstream_model_prefix": "fixture-catalog-stale",
+      "upstream_model": "Target-A",
+      "account_type": "oauth",
+      "effort": "high",
+      "enabled": true
+    }
+  },
+  "mobile_width_for_390px": {
+    "admin": 390,
+    "vendor": 390
+  }
+}
