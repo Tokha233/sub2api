@@ -402,6 +402,7 @@ func registerAccountRoutes(admin *gin.RouterGroup, h *handler.Handlers, stepUpAu
 		accounts.POST("/vendors", h.Admin.Account.CreateAccountVendor)
 		accounts.PUT("/:id/vendor", h.Admin.Account.SetAccountVendor)
 		accounts.DELETE("/:id/vendor", h.Admin.Account.ClearAccountVendor)
+		accounts.GET("/pool-summary", h.Admin.Account.PoolSummary)
 		accounts.GET("/lifecycle-summary", h.Admin.Account.LifecycleSummary)
 		accounts.GET("/upstream-billing-rates", h.Admin.Account.GetUpstreamBillingRates)
 		accounts.GET("/upstream-billing-probe/settings", h.Admin.Account.GetUpstreamBillingProbeSettings)

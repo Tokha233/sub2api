@@ -19,6 +19,11 @@ func (h *VendorPortalHandler) GetAccounts(c *gin.Context) {
 		response.InternalError(c, "Failed to fetch accounts")
 		return
 	}
+	h.enrichVendorAccountRuntime(ctx, accounts)
+	response.Success(c, accounts)
+}
+
+func (h *VendorPortalHandler) enrichVendorAccountRuntime(ctx context.Context, accounts []*model.VendorAccountSummary) {
 	ids := make([]int64, 0, len(accounts))
 	for _, account := range accounts {
 		ids = append(ids, account.ID)
@@ -39,7 +44,6 @@ func (h *VendorPortalHandler) GetAccounts(c *gin.Context) {
 			}
 		}
 	}
-	response.Success(c, accounts)
 }
 
 func (h *VendorPortalHandler) GetGrantedResources(c *gin.Context) {

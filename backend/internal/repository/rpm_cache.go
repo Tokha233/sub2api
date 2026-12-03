@@ -56,17 +56,6 @@ func (c *RPMCacheImpl) currentMinuteKey(ctx context.Context, accountID int64) (s
 	return fmt.Sprintf("%s%d:%d", rpmKeyPrefix, accountID, minuteTS), nil
 }
 
-// currentMinuteSuffix 获取当前分钟时间戳后缀（供批量操作使用）
-// 使用 rdb.Time() 获取 Redis 服务端时间
-func (c *RPMCacheImpl) currentMinuteSuffix(ctx context.Context) (string, error) {
-	serverTime, err := c.rdb.Time(ctx).Result()
-	if err != nil {
-		return "", fmt.Errorf("redis TIME: %w", err)
-	}
-	minuteTS := serverTime.Unix() / 60
-	return strconv.FormatInt(minuteTS, 10), nil
-}
-
 // IncrementRPM 原子递增并返回当前分钟的计数
 // 使用 TxPipeline (MULTI/EXEC) 执行 INCR + EXPIRE，保证原子性且兼容 Redis Cluster
 func (c *RPMCacheImpl) IncrementRPM(ctx context.Context, accountID int64) (int, error) {
@@ -107,16 +96,23 @@ func (c *RPMCacheImpl) GetRPM(ctx context.Context, accountID int64) (int, error)
 
 // GetRPMBatch 批量获取多个账号的 RPM 计数（使用 Pipeline）
 func (c *RPMCacheImpl) GetRPMBatch(ctx context.Context, accountIDs []int64) (map[int64]int, error) {
+	counts, _, err := c.GetRPMBatchObserved(ctx, accountIDs)
+	return counts, err
+}
+
+// GetRPMBatchObserved returns the server timestamp used to select the minute bucket.
+func (c *RPMCacheImpl) GetRPMBatchObserved(ctx context.Context, accountIDs []int64) (map[int64]int, time.Time, error) {
 	if len(accountIDs) == 0 {
-		return map[int64]int{}, nil
+		return map[int64]int{}, time.Now(), nil
 	}
 
 	// 获取当前分钟后缀
-	minuteSuffix, err := c.currentMinuteSuffix(ctx)
+	observed, err := c.rdb.Time(ctx).Result()
 	if err != nil {
-		return nil, fmt.Errorf("rpm batch get: %w", err)
+		return nil, time.Time{}, fmt.Errorf("rpm batch get: %w", err)
 	}
 
+	minuteSuffix := strconv.FormatInt(observed.Unix()/60, 10)
 	// 使用 Pipeline 批量 GET
 	pipe := c.rdb.Pipeline()
 	cmds := make(map[int64]*redis.StringCmd, len(accountIDs))
@@ -126,7 +122,7 @@ func (c *RPMCacheImpl) GetRPMBatch(ctx context.Context, accountIDs []int64) (map
 	}
 
 	if _, err := pipe.Exec(ctx); err != nil && !errors.Is(err, redis.Nil) {
-		return nil, fmt.Errorf("rpm batch get: %w", err)
+		return nil, time.Time{}, fmt.Errorf("rpm batch get: %w", err)
 	}
 
 	result := make(map[int64]int, len(accountIDs))
@@ -137,5 +133,5 @@ func (c *RPMCacheImpl) GetRPMBatch(ctx context.Context, accountIDs []int64) (map
 			result[id] = 0
 		}
 	}
-	return result, nil
+	return result, observed.UTC(), nil
 }

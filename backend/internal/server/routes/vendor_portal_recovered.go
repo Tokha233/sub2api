@@ -13,6 +13,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private := vendor.Group("", middleware.VendorAuth(signingSecret))
 	private.GET("/capabilities", h.GetCapabilities)
 	private.GET("/channels", h.ListVendorChannels)
+	private.GET("/accounts/pool-summary", h.GetPoolSummary)
 	private.GET("/accounts", h.GetAccounts)
 	private.GET("/resources", h.GetGrantedResources)
 	private.GET("/proxy-catalog", h.GetProxyCatalog)
