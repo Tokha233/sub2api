@@ -312,11 +312,11 @@ func (r *accountRepository) GetByIDs(ctx context.Context, ids []int64) ([]*servi
 		return []*service.Account{}, nil
 	}
 
-	entAccounts, err := r.client.Account.
-		Query().
-		Where(dbaccount.IDIn(uniqueIDs...)).
-		WithProxy().
-		All(ctx)
+	q := r.client.Account.Query().Where(dbaccount.IDIn(uniqueIDs...))
+	if vendorID, ok := service.AccountMutationVendorIDFromContext(ctx); ok {
+		q = q.Where(accountFilterPredicate(`EXISTS (SELECT 1 FROM vendor_account_bindings vab WHERE vab.account_id = "accounts"."id" AND vab.vendor_id = @bind@)`, vendorID))
+	}
+	entAccounts, err := q.WithProxy().All(ctx)
 	if err != nil {
 		return nil, err
 	}

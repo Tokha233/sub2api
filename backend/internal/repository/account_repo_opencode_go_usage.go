@@ -119,6 +119,9 @@ func (r *accountRepository) SetOpenCodeGoUsageAutoRefresh(ctx context.Context, a
 	if r == nil || r.client == nil || !service.IsOpenCodeGoUsageAccount(account) {
 		return service.ErrOpenCodeGoUsageUnavailable
 	}
+	if vendorID, scoped := service.AccountMutationVendorIDFromContext(ctx); scoped {
+		return r.setVendorUsagePreference(ctx, vendorID, account, service.OpenCodeGoUsageAutoRefreshExtraKey, enabled)
+	}
 	return r.updateOpenCodeGoUsageGroup(ctx, account, map[string]any{
 		service.OpenCodeGoUsageAutoRefreshExtraKey: enabled,
 	}, nil, true)

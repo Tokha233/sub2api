@@ -1,53 +1,42 @@
 package handler
 
 import (
-	"database/sql"
-	"errors"
-	"strconv"
+	"context"
 
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
 	"github.com/gin-gonic/gin"
 )
 
-// These endpoints read the stored usage state for one account.
-func (h *VendorPortalHandler) vendorUsageAccountID(c *gin.Context) (int64, bool) {
-	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
-	if err != nil || id <= 0 {
-		response.BadRequest(c, "Invalid account ID")
-		return 0, false
-	}
-	vendor, ok := h.requireActiveVendor(c)
+func (h *VendorPortalHandler) vendorUsageAccount(c *gin.Context, write bool) (context.Context, int64, bool) {
+	id, ok := vendorAccountPathID(c)
 	if !ok {
-		return 0, false
+		return nil, 0, false
 	}
-	ctx := c.Request.Context()
-	policy, err := h.vendorService.GetVendorSelfServicePolicy(ctx, vendor.ID)
-	if err != nil {
-		response.ErrorFrom(c, err)
-		return 0, false
+	vendor, policy, ok := h.vendorAccountReadPolicy(c)
+	if !ok {
+		return nil, 0, false
 	}
 	if policy == nil || !policy.CanViewAccountStats {
 		response.Forbidden(c, "This operation is not enabled for the vendor")
-		return 0, false
+		return nil, 0, false
 	}
-	catalog, ok := h.managedCatalog(c)
+	account, ctx, ok := h.vendorBoundAccount(c, vendor.ID, id)
 	if !ok {
-		return 0, false
+		return nil, 0, false
 	}
-	account, err := catalog.GetVendorManagedAccount(ctx, vendor.ID, id)
-	if errors.Is(err, sql.ErrNoRows) || (err == nil && account == nil) {
-		response.NotFound(c, "Account not found")
-		return 0, false
+	if write && account.ReviewStatus == "retired" {
+		response.Error(c, 409, "Account state does not allow this operation")
+		return nil, 0, false
 	}
-	if err != nil {
-		response.ErrorFrom(c, err)
-		return 0, false
-	}
-	return account.ID, true
+	return ctx, id, true
+}
+
+type vendorOpenCodeGoUsageAutoRefreshRequest struct {
+	Enabled *bool `json:"enabled" binding:"required"`
 }
 
 func (h *VendorPortalHandler) GetVendorOpenCodeGoUsageState(c *gin.Context) {
-	id, ok := h.vendorUsageAccountID(c)
+	ctx, id, ok := h.vendorUsageAccount(c, false)
 	if !ok {
 		return
 	}
@@ -55,7 +44,7 @@ func (h *VendorPortalHandler) GetVendorOpenCodeGoUsageState(c *gin.Context) {
 		response.Error(c, 503, "OpenCode Go usage is unavailable")
 		return
 	}
-	state, err := h.openCodeUsage.GetState(c.Request.Context(), id)
+	state, err := h.openCodeUsage.GetState(ctx, id)
 	if err != nil {
 		response.ErrorFrom(c, err)
 		return
@@ -63,8 +52,34 @@ func (h *VendorPortalHandler) GetVendorOpenCodeGoUsageState(c *gin.Context) {
 	response.Success(c, state)
 }
 
+func (h *VendorPortalHandler) SetVendorOpenCodeGoUsageAutoRefresh(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.openCodeUsage == nil {
+		response.Error(c, 503, "OpenCode Go usage is unavailable")
+		return
+	}
+	var req vendorOpenCodeGoUsageAutoRefreshRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+	state, err := h.openCodeUsage.SetAutoRefresh(ctx, id, *req.Enabled)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, state)
+}
+
+type vendorOllamaCloudUsageAutoRefreshRequest struct {
+	Enabled *bool `json:"enabled" binding:"required"`
+}
+
 func (h *VendorPortalHandler) GetVendorOllamaCloudUsageState(c *gin.Context) {
-	id, ok := h.vendorUsageAccountID(c)
+	ctx, id, ok := h.vendorUsageAccount(c, false)
 	if !ok {
 		return
 	}
@@ -72,7 +87,29 @@ func (h *VendorPortalHandler) GetVendorOllamaCloudUsageState(c *gin.Context) {
 		response.Error(c, 503, "Ollama Cloud usage is unavailable")
 		return
 	}
-	state, err := h.ollamaUsage.GetState(c.Request.Context(), id)
+	state, err := h.ollamaUsage.GetState(ctx, id)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, vendorOllamaCloudUsageState(state))
+}
+
+func (h *VendorPortalHandler) SetVendorOllamaCloudUsageAutoRefresh(c *gin.Context) {
+	ctx, id, ok := h.vendorUsageAccount(c, true)
+	if !ok {
+		return
+	}
+	if h.ollamaUsage == nil {
+		response.Error(c, 503, "Ollama Cloud usage is unavailable")
+		return
+	}
+	var req vendorOllamaCloudUsageAutoRefreshRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "Invalid request: "+err.Error())
+		return
+	}
+	state, err := h.ollamaUsage.SetAutoRefresh(ctx, id, *req.Enabled)
 	if err != nil {
 		response.ErrorFrom(c, err)
 		return

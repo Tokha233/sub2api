@@ -108,6 +108,9 @@ func (r *accountRepository) SetOllamaCloudUsageAutoRefresh(ctx context.Context, 
 	if !ollamaCloudUsageAccountHasSession(account) {
 		return service.ErrOllamaCloudUsageSessionRequired
 	}
+	if vendorID, scoped := service.AccountMutationVendorIDFromContext(ctx); scoped {
+		return r.setVendorUsagePreference(ctx, vendorID, account, service.OllamaCloudUsageAutoRefreshExtraKey, enabled)
+	}
 	payload := ollamaCloudUsageManagedPayload(account)
 	payload[service.OllamaCloudUsageAutoRefreshExtraKey] = enabled
 	return r.updateOllamaCloudUsageGroup(ctx, account, payload, true)
