@@ -1229,15 +1229,17 @@ func TestUsageLogRepositoryGetEndpointStatsAccountFilterKeepsActualCost(t *testi
 	end := start.Add(24 * time.Hour)
 	accountID := int64(42)
 
-	mock.ExpectQuery("COALESCE\\(SUM\\(actual_cost\\), 0\\) as actual_cost,\\s+COALESCE\\(SUM\\(COALESCE\\(account_stats_cost, total_cost\\) \\* COALESCE\\(account_rate_multiplier, 1\\)\\), 0\\) as account_cost").
+	mock.ExpectQuery(`SUM\(CASE WHEN NOT .*THEN COALESCE\(actual_cost, 0\) ELSE 0 END\), 0\) as actual_cost,.* as account_cost,.* as cost_including_zero_output,.* as actual_cost_including_zero_output`).
 		WithArgs(start, end, accountID).
-		WillReturnRows(sqlmock.NewRows([]string{"endpoint", "requests", "total_tokens", "cost", "actual_cost", "account_cost"}).
-			AddRow("/v1beta/models", int64(3), int64(30), 6.0, 2.4, 0.9))
+		WillReturnRows(sqlmock.NewRows([]string{"endpoint", "requests", "total_tokens", "cost", "actual_cost", "account_cost", "cost_including_zero_output", "actual_cost_including_zero_output"}).
+			AddRow("/v1beta/models", int64(3), int64(30), 6.0, 2.4, 0.9, 8.0, 3.5))
 
 	results, err := repo.GetEndpointStatsWithFilters(context.Background(), start, end, 0, 0, accountID, 0, "", nil, nil, nil)
 	require.NoError(t, err)
 	require.Len(t, results, 1)
 	require.Equal(t, 2.4, results[0].ActualCost)
 	require.Equal(t, 0.9, results[0].AccountCost)
+	require.Equal(t, 8.0, results[0].CostIncludingZeroOutput)
+	require.Equal(t, 3.5, results[0].ActualCostIncludingZeroOutput)
 	require.NoError(t, mock.ExpectationsWereMet())
 }

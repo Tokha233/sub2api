@@ -9,6 +9,7 @@ import (
 
 	"github.com/Wei-Shaw/sub2api/internal/model"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
+	"github.com/Wei-Shaw/sub2api/internal/pkg/timezone"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/gin-gonic/gin"
 )
@@ -96,16 +97,16 @@ func (h *VendorPortalHandler) vendorAccountUsageContext(c *gin.Context) (context
 	if !ok {
 		return nil, 0, false
 	}
-	if h.accountUsage == nil {
-		response.Error(c, 503, "Vendor account usage is unavailable")
-		return nil, 0, false
-	}
 	return ctx, id, true
 }
 
 func (h *VendorPortalHandler) GetManagedAccountTodayStats(c *gin.Context) {
 	ctx, id, ok := h.vendorAccountUsageContext(c)
 	if !ok {
+		return
+	}
+	if h.accountUsage == nil {
+		response.Error(c, 503, "Vendor account usage is unavailable")
 		return
 	}
 	stats, err := h.accountUsage.GetTodayStats(ctx, id)
@@ -121,6 +122,10 @@ func (h *VendorPortalHandler) GetManagedAccountUsage(c *gin.Context) {
 	if !ok {
 		return
 	}
+	if h.accountUsage == nil {
+		response.Error(c, 503, "Vendor account usage is unavailable")
+		return
+	}
 	var usage *service.UsageInfo
 	var err error
 	if strings.EqualFold(strings.TrimSpace(c.DefaultQuery("source", "active")), "passive") {
@@ -133,4 +138,28 @@ func (h *VendorPortalHandler) GetManagedAccountUsage(c *gin.Context) {
 		return
 	}
 	response.Success(c, usage)
+}
+
+func (h *VendorPortalHandler) GetManagedAccountStats(c *gin.Context) {
+	ctx, id, ok := h.vendorAccountUsageContext(c)
+	if !ok {
+		return
+	}
+	days, err := strconv.Atoi(strings.TrimSpace(c.Query("days")))
+	if err != nil || days < 1 || days > 90 {
+		days = 30
+	}
+	now := timezone.Now()
+	start := timezone.StartOfDay(now.AddDate(0, 0, 1-days))
+	end := timezone.StartOfDay(now.AddDate(0, 0, 1))
+	if h.accountStats == nil {
+		response.Error(c, 503, "Vendor account statistics are unavailable")
+		return
+	}
+	stats, err := h.accountStats.GetAccountUsageStats(ctx, id, start, end)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, stats)
 }

@@ -17,6 +17,7 @@ import (
 )
 
 type VendorPortalHandler struct {
+	accountStats  vendorAccountUsageReader
 	cnQuota       *service.CNProviderQuotaService
 	cnBalance     *service.CNProviderBalanceService
 	accountModels vendorAccountModelsHandler
@@ -38,7 +39,7 @@ type VendorPortalHandler struct {
 }
 
 func NewVendorPortalHandler(users *service.UserService, channels service.ChannelRepository, adminGroups service.AdminService, modelMappings *service.ClaudeOpenAIModelMappingService, vendors *service.VendorService, repo service.VendorRepository, ops *service.OpsService, concurrency *service.ConcurrencyService, rpmCache service.RPMCache, settings *service.SettingService, openCode *service.OpenCodeGoUsageService, ollama *service.OllamaCloudUsageService, models *admin.AccountHandler, usage *service.AccountUsageService, cnQuota *service.CNProviderQuotaService, cnBalance *service.CNProviderBalanceService, cfg *config.Config) *VendorPortalHandler {
-	return &VendorPortalHandler{cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, concurrency: concurrency, rpmCache: rpmCache, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
+	return &VendorPortalHandler{accountStats: usage, cnQuota: cnQuota, cnBalance: cnBalance, accountModels: models, accountUsage: usage, openCodeUsage: openCode, ollamaUsage: ollama, settings: settings, consumerUsers: users, channels: channels, adminGroups: adminGroups, modelMappings: modelMappings, vendorService: vendors, opsService: ops, concurrency: concurrency, rpmCache: rpmCache, repo: repo, jwtSecret: cfg.JWT.Secret, jwtExpireHour: cfg.JWT.ExpireHour}
 }
 
 type vendorLoginRequest struct {

@@ -365,13 +365,17 @@ type BatchAPIKeyUsageStats struct {
 
 // AccountUsageHistory represents daily usage history for an account
 type AccountUsageHistory struct {
-	Date       string  `json:"date"`
-	Label      string  `json:"label"`
-	Requests   int64   `json:"requests"`
-	Tokens     int64   `json:"tokens"`
-	Cost       float64 `json:"cost"`        // 标准计费（total_cost）
-	ActualCost float64 `json:"actual_cost"` // 账号口径费用（total_cost * account_rate_multiplier）
-	UserCost   float64 `json:"user_cost"`   // 用户口径费用（actual_cost，受分组倍率影响）
+	Date                            string  `json:"date"`
+	Label                           string  `json:"label"`
+	Requests                        int64   `json:"requests"`
+	Tokens                          int64   `json:"tokens"`
+	Cost                            float64 `json:"cost"` // 账号口径费用
+	StandardCost                    float64 `json:"standard_cost"`
+	ActualCost                      float64 `json:"actual_cost"` // 账号口径费用（total_cost * account_rate_multiplier）
+	UserCost                        float64 `json:"user_cost"`   // 用户口径费用（actual_cost，受分组倍率影响）
+	CostIncludingZeroOutput         float64 `json:"cost_including_zero_output"`
+	StandardCostIncludingZeroOutput float64 `json:"standard_cost_including_zero_output"`
+	UserCostIncludingZeroOutput     float64 `json:"user_cost_including_zero_output"`
 }
 
 // AccountUsageSummary represents summary statistics for an account
@@ -381,33 +385,43 @@ type AccountUsageSummary struct {
 	TotalCost         float64 `json:"total_cost"`      // 账号口径费用
 	TotalUserCost     float64 `json:"total_user_cost"` // 用户口径费用
 	TotalStandardCost float64 `json:"total_standard_cost"`
-	TotalRequests     int64   `json:"total_requests"`
-	TotalTokens       int64   `json:"total_tokens"`
-	AvgDailyCost      float64 `json:"avg_daily_cost"` // 账号口径日均
-	AvgDailyUserCost  float64 `json:"avg_daily_user_cost"`
-	AvgDailyRequests  float64 `json:"avg_daily_requests"`
-	AvgDailyTokens    float64 `json:"avg_daily_tokens"`
-	AvgDurationMs     float64 `json:"avg_duration_ms"`
-	Today             *struct {
-		Date     string  `json:"date"`
-		Cost     float64 `json:"cost"`
-		UserCost float64 `json:"user_cost"`
-		Requests int64   `json:"requests"`
-		Tokens   int64   `json:"tokens"`
+
+	TotalCostIncludingZeroOutput         float64 `json:"total_cost_including_zero_output"`
+	TotalStandardCostIncludingZeroOutput float64 `json:"total_standard_cost_including_zero_output"`
+	TotalUserCostIncludingZeroOutput     float64 `json:"total_user_cost_including_zero_output"`
+	TotalRequests                        int64   `json:"total_requests"`
+	TotalTokens                          int64   `json:"total_tokens"`
+	AvgDailyCost                         float64 `json:"avg_daily_cost"` // 账号口径日均
+	AvgDailyUserCost                     float64 `json:"avg_daily_user_cost"`
+	AvgDailyRequests                     float64 `json:"avg_daily_requests"`
+	AvgDailyTokens                       float64 `json:"avg_daily_tokens"`
+	AvgDurationMs                        float64 `json:"avg_duration_ms"`
+	Today                                *struct {
+		Date                        string  `json:"date"`
+		Cost                        float64 `json:"cost"`
+		UserCost                    float64 `json:"user_cost"`
+		CostIncludingZeroOutput     float64 `json:"cost_including_zero_output"`
+		UserCostIncludingZeroOutput float64 `json:"user_cost_including_zero_output"`
+		Requests                    int64   `json:"requests"`
+		Tokens                      int64   `json:"tokens"`
 	} `json:"today"`
 	HighestCostDay *struct {
-		Date     string  `json:"date"`
-		Label    string  `json:"label"`
-		Cost     float64 `json:"cost"`
-		UserCost float64 `json:"user_cost"`
-		Requests int64   `json:"requests"`
+		Date                        string  `json:"date"`
+		Label                       string  `json:"label"`
+		Cost                        float64 `json:"cost"`
+		UserCost                    float64 `json:"user_cost"`
+		CostIncludingZeroOutput     float64 `json:"cost_including_zero_output"`
+		UserCostIncludingZeroOutput float64 `json:"user_cost_including_zero_output"`
+		Requests                    int64   `json:"requests"`
 	} `json:"highest_cost_day"`
 	HighestRequestDay *struct {
-		Date     string  `json:"date"`
-		Label    string  `json:"label"`
-		Requests int64   `json:"requests"`
-		Cost     float64 `json:"cost"`
-		UserCost float64 `json:"user_cost"`
+		Date                        string  `json:"date"`
+		Label                       string  `json:"label"`
+		Requests                    int64   `json:"requests"`
+		Cost                        float64 `json:"cost"`
+		UserCost                    float64 `json:"user_cost"`
+		CostIncludingZeroOutput     float64 `json:"cost_including_zero_output"`
+		UserCostIncludingZeroOutput float64 `json:"user_cost_including_zero_output"`
 	} `json:"highest_request_day"`
 }
 
