@@ -7545,6 +7545,199 @@
         "TestRecoveredPricingSnapshotPostgreSQL",
         "TestRecoveredVendorStore"
       ]
+    },
+    "dedicated_postgresql_rerun": {
+      "passed": [
+        "TestRecoveredPricingSnapshotPostgreSQL/single",
+        "TestRecoveredPricingSnapshotPostgreSQL/single-no-result",
+        "TestRecoveredPricingSnapshotPostgreSQL/batch",
+        "TestRecoveredPricingSnapshotPostgreSQL/batch-best-effort",
+        "TestRecoveredPricingSnapshotPostgreSQL",
+        "TestRecoveredVendorStore"
+      ],
+      "skipped": []
     }
+  },
+  "minute_scheduler": {
+    "paired": [
+      {
+        "cases": [
+          {
+            "scenario": "success_with_recovery",
+            "results": [
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ],
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ]
+            ],
+            "account_status": "active",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "success_without_recovery",
+            "results": [
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ],
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "missing_key",
+            "results": [
+              [
+                "failed",
+                "",
+                "No API key available"
+              ],
+              [
+                "failed",
+                "",
+                "No API key available"
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "disabled",
+            "results": [
+              [
+                "success",
+                "old-3",
+                ""
+              ],
+              [
+                "success",
+                "old-2",
+                ""
+              ],
+              [
+                "success",
+                "old-1",
+                ""
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "f|t"
+          }
+        ],
+        "upstream_calls": 4
+      },
+      {
+        "cases": [
+          {
+            "scenario": "success_with_recovery",
+            "results": [
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ],
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ]
+            ],
+            "account_status": "active",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "success_without_recovery",
+            "results": [
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ],
+              [
+                "success",
+                "scheduled fixture ok",
+                ""
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "missing_key",
+            "results": [
+              [
+                "failed",
+                "",
+                "No API key available"
+              ],
+              [
+                "failed",
+                "",
+                "No API key available"
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "t|t"
+          },
+          {
+            "scenario": "disabled",
+            "results": [
+              [
+                "success",
+                "old-3",
+                ""
+              ],
+              [
+                "success",
+                "old-2",
+                ""
+              ],
+              [
+                "success",
+                "old-1",
+                ""
+              ]
+            ],
+            "account_status": "error",
+            "plan_times": "f|t"
+          }
+        ],
+        "upstream_calls": 4
+      }
+    ],
+    "expected": true,
+    "counts": [
+      [
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        0
+      ]
+    ]
+  },
+  "account_history_regression": {
+    "checks": 221,
+    "identical_full_responses": 204,
+    "only_order_of_ties": 17,
+    "matched_billing_oracle": 221,
+    "synthetic_bills": 450
   }
 }
