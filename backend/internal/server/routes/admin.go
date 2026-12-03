@@ -50,6 +50,8 @@ func RegisterAdminRoutes(
 		admin.GET("/vendors/:id/proxies", h.Admin.Vendor.GetProxies)
 		admin.POST("/vendors/:id/assign-proxies", h.Admin.Vendor.AssignProxies)
 		admin.POST("/vendors", h.Admin.Vendor.Create)
+		admin.POST("/vendors/:id/password", h.Admin.Vendor.SetPassword)
+		admin.POST("/vendors/:id/reset-password", h.Admin.Vendor.ResetPassword)
 		admin.PATCH("/vendors/:id", h.Admin.Vendor.Update)
 		admin.PUT("/vendors/:id", h.Admin.Vendor.Update)
 		admin.DELETE("/vendors/:id", h.Admin.Vendor.Delete)

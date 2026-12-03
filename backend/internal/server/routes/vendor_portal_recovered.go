@@ -49,6 +49,7 @@ func RegisterVendorRoutes(v1 *gin.RouterGroup, h *handler.VendorPortalHandler, s
 	private.DELETE("/groups/:id", h.DeleteManagedGroup)
 	private.GET("/model-mappings", h.GetModelMappings)
 	private.GET("/me", h.GetProfile)
+	private.PUT("/me/password", h.ChangePassword)
 	private.GET("/consumer/profile", h.GetConsumerProfile)
 	private.POST("/consumer/binding", middleware.VendorConsumerProof, gin.HandlerFunc(jwtAuth), middleware.BackendModeUserGuard(settings), limiter.Global(), h.BindConsumer)
 	private.DELETE("/consumer/binding", h.UnbindConsumer)

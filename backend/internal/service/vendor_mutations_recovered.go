@@ -93,7 +93,13 @@ func (s *VendorService) UpdateVendor(ctx context.Context, id int64, req *UpdateV
 	if req.GroupIDs != nil {
 		vendor.GroupIDs = normalizeVendorIDs(req.GroupIDs)
 	}
-	if err := s.repo.Update(ctx, vendor); err != nil {
+	update := s.repo.Update
+	if profiles, ok := s.repo.(interface {
+		UpdateVendorProfile(context.Context, *model.Vendor) error
+	}); ok {
+		update = profiles.UpdateVendorProfile
+	}
+	if err := update(ctx, vendor); err != nil {
 		return nil, err
 	}
 	if req.ProxyIDs != nil {

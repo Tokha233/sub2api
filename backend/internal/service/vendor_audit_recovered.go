@@ -20,3 +20,13 @@ func (s *VendorService) ListVendorAudit(ctx context.Context, vendorID int64, lim
 	}
 	return repo.ListVendorAudit(ctx, vendorID, limit)
 }
+
+func (s *VendorService) RecordVendorAudit(ctx context.Context, vendorID int64, action, resource string, resourceID int64, metadata map[string]any) error {
+	writer, ok := s.repo.(interface {
+		RecordVendorAudit(context.Context, int64, string, string, int64, map[string]any) error
+	})
+	if !ok {
+		return ErrServiceUnavailableVendorAudit
+	}
+	return writer.RecordVendorAudit(ctx, vendorID, action, resource, resourceID, metadata)
+}
