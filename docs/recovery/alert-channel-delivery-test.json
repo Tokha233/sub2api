@@ -1,0 +1,1798 @@
+{
+  "source_commit": "2240bc2626eebd7b3c843f46fdf919fc9f3eb095",
+  "release_tag": "recovery-omnixai-0.2.25-20261203-r881",
+  "recovered_sha256": "b0372f44ca1a168ebbb1be1225165400f122a552ee2bb454f97d02316235dba9",
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "network_adapters": 0,
+  "route_inventory": {
+    "utc": "2026-12-03T09:39:50.025765+00:00",
+    "copies": {
+      "deployed": {
+        "sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+        "total": 997,
+        "unlisted_names": 41
+      },
+      "stage": {
+        "sha256": "b0372f44ca1a168ebbb1be1225165400f122a552ee2bb454f97d02316235dba9",
+        "total": 881,
+        "unlisted_names": 8
+      }
+    },
+    "comparisons": {
+      "stage": {
+        "present_in_both": 881,
+        "shared_same_handler_name": 804,
+        "only_deployed": 116,
+        "only_comparison": 0,
+        "only_deployed_by_group": {
+          "/api": 1,
+          "/api/v1/admin/accounts": 4,
+          "/api/v1/admin/gemini": 1,
+          "/api/v1/admin/onboarding": 5,
+          "/api/v1/admin/ops": 8,
+          "/api/v1/vendor/accounts": 45,
+          "/api/v1/vendor/cc-templates": 4,
+          "/api/v1/vendor/grok": 2,
+          "/api/v1/vendor/onboarding": 5,
+          "/api/v1/vendor/openai": 3,
+          "/api/v1/vendor/proxies": 4,
+          "/api/v1/vendor/tls-profiles": 1,
+          "匿名计数": 33
+        }
+      }
+    }
+  },
+  "new_routes": [
+    [
+      "POST /api/v1/admin/alerts/channels/:id/test",
+      "both",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AlertWebhookHandler).TestChannel-fm",
+      "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AlertWebhookHandler).TestChannel-fm",
+      "7",
+      "7"
+    ]
+  ],
+  "paired_alert_tests": 55,
+  "browser_coverage": {
+    "applications": {
+      "vreference": {
+        "page": "/admin/alerts",
+        "outcomes": [
+          {
+            "receiver_status": 200,
+            "visible_notice": "测试消息发送成功",
+            "api_method": "POST",
+            "api_status": 200,
+            "feishu_post_received": true
+          },
+          {
+            "receiver_status": 503,
+            "visible_notice": "HTTP 503",
+            "api_method": "POST",
+            "api_status": 400,
+            "feishu_post_received": true
+          }
+        ],
+        "visible_history_statuses": [
+          503,
+          200
+        ],
+        "db_rows": 2,
+        "assets": [
+          "assets/AlertsView-C_CBPFi-.js",
+          "assets/AppHeader-DHV4A01J.css",
+          "assets/AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js",
+          "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+          "assets/DataTable-CubB2AM0.js",
+          "assets/DataTable-lMaILmAq.css",
+          "assets/LocaleSwitcher-D_RVO6EU.css",
+          "assets/index-4WD4y6Ma.js",
+          "assets/index-BTWvRt85.js",
+          "assets/index-Rx2PaMz9.css",
+          "assets/useTheme-1yewvvvG.js",
+          "assets/vendor-i18n-1r-cM2kS.js",
+          "assets/vendor-misc-CMkc2-zc.js",
+          "assets/vendor-misc-DB0Q8XAf.css",
+          "assets/vendor-vue-mZacBF33.js",
+          "logo-mark.png"
+        ]
+      },
+      "latest": {
+        "page": "/admin/alerts",
+        "outcomes": [
+          {
+            "receiver_status": 200,
+            "visible_notice": "测试消息发送成功",
+            "api_method": "POST",
+            "api_status": 200,
+            "feishu_post_received": true
+          },
+          {
+            "receiver_status": 503,
+            "visible_notice": "HTTP 503",
+            "api_method": "POST",
+            "api_status": 400,
+            "feishu_post_received": true
+          }
+        ],
+        "visible_history_statuses": [
+          503,
+          200
+        ],
+        "db_rows": 2,
+        "assets": [
+          "assets/AlertsView-C_CBPFi-.js",
+          "assets/AppHeader-DHV4A01J.css",
+          "assets/AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js",
+          "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js",
+          "assets/DataTable-CubB2AM0.js",
+          "assets/DataTable-lMaILmAq.css",
+          "assets/LocaleSwitcher-D_RVO6EU.css",
+          "assets/index-4WD4y6Ma.js",
+          "assets/index-BTWvRt85.js",
+          "assets/index-Rx2PaMz9.css",
+          "assets/useTheme-1yewvvvG.js",
+          "assets/vendor-i18n-1r-cM2kS.js",
+          "assets/vendor-misc-CMkc2-zc.js",
+          "assets/vendor-misc-DB0Q8XAf.css",
+          "assets/vendor-vue-mZacBF33.js",
+          "logo-mark.png"
+        ]
+      }
+    },
+    "static_files_verified_in_both_elfs": {
+      "assets/index-BTWvRt85.js": {
+        "bytes": 219152,
+        "sha256": "ad9ef894fdf3b728ebc1a73e12378e0cfeec1b794da985f45d17591d754a8aff"
+      },
+      "assets/vendor-vue-mZacBF33.js": {
+        "bytes": 114479,
+        "sha256": "1a43bbaac87783289955cc9c85200ec7c04b7b4ec189d466962432bc9975b826"
+      },
+      "assets/vendor-i18n-1r-cM2kS.js": {
+        "bytes": 56991,
+        "sha256": "56114ddca739d9e5740a1c262bb55d32f2dbd1b2f3f0172a98256efae93bdc5b"
+      },
+      "assets/vendor-misc-CMkc2-zc.js": {
+        "bytes": 280570,
+        "sha256": "7c7d5ab7ce3286a0d4d9060f11843d50e7490ea66c15c2917928de1a9712068e"
+      },
+      "assets/vendor-misc-DB0Q8XAf.css": {
+        "bytes": 3938,
+        "sha256": "4b398481a7ce8375af4d9f58f39410c73a0b70726fe513686d3d51c10ad76cb5"
+      },
+      "assets/index-Rx2PaMz9.css": {
+        "bytes": 294582,
+        "sha256": "12ec115e06b9506c964899a762bb362de65c16bdba5dd6a84fda597d3143936e"
+      },
+      "assets/index-4WD4y6Ma.js": {
+        "bytes": 579994,
+        "sha256": "2e80c11fd7a188ca61636301459a6142104399d0a6ba1d71c5cc0b46781fb5a8"
+      },
+      "logo-mark.png": {
+        "bytes": 108578,
+        "sha256": "defbea48805975f5385ac82bb2d3f99555bd4a84d695013c8b661b758aa78c4d"
+      },
+      "assets/AlertsView-C_CBPFi-.js": {
+        "bytes": 21097,
+        "sha256": "91c42a4c4f3dde27378c513b782d6afb0ab92e0f1184ac3e94f0382e6576aed4"
+      },
+      "assets/AppLayout.vue_vue_type_script_setup_true_lang-Xl2GHl7r.js": {
+        "bytes": 78494,
+        "sha256": "fd9e37cb4c8d5ea53499c5233d46587522a453ea70db8f4d3aaa77cb637b4ecc"
+      },
+      "assets/BrandLogo.vue_vue_type_script_setup_true_lang-Dny2uATo.js": {
+        "bytes": 515,
+        "sha256": "08e966f358d95134ced1d187654f047dae321a062dd82616adecf8660da8654e"
+      },
+      "assets/useTheme-1yewvvvG.js": {
+        "bytes": 3009,
+        "sha256": "e494524fce85948d83ab6a61a4eba40e912a256e793aba40629240be10115ecb"
+      },
+      "assets/LocaleSwitcher-D_RVO6EU.css": {
+        "bytes": 228,
+        "sha256": "7bdaf480c3849a5669f953574a0f9c0048c1349eddcd23218ddb88ab3d7cc33c"
+      },
+      "assets/AppHeader-DHV4A01J.css": {
+        "bytes": 19517,
+        "sha256": "ccd4ecd24447ad03bd90232052006b55a6291017206506cd48aea6213c499f98"
+      },
+      "assets/DataTable-CubB2AM0.js": {
+        "bytes": 16772,
+        "sha256": "44e667834439b7558bb88a1073ca770da79ff708d3d5021e0a16be66dc411270"
+      },
+      "assets/DataTable-lMaILmAq.css": {
+        "bytes": 3273,
+        "sha256": "051e8eeea2cf97ec682e24b5e871f6b0496f34d6a82c552aa9952093b45eb9cf"
+      }
+    },
+    "external_requests_served": 0
+  },
+  "reference_direct_calls_to_manual_test_and_sender": {
+    "service.(*AlertWebhookService).sendWebhook": [
+      {
+        "caller": "github.com/Wei-Shaw/sub2api/internal/service.(*AlertWebhookService).TestChannel",
+        "instruction": "0x27534c6"
+      }
+    ],
+    "service.(*AlertWebhookService).TestChannel": [
+      {
+        "caller": "github.com/Wei-Shaw/sub2api/internal/handler/admin.(*AlertWebhookHandler).TestChannel",
+        "instruction": "0x3032cd9"
+      }
+    ]
+  },
+  "direct_delivery_and_access": [
+    {
+      "case": "invalid id bad",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "invalid channel ID"
+      },
+      "new_logs": 0
+    },
+    {
+      "case": "invalid id 0",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "channel not found"
+      },
+      "new_logs": 0
+    },
+    {
+      "case": "invalid id -1",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "channel not found"
+      },
+      "new_logs": 0
+    },
+    {
+      "case": "invalid id 999999",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "channel not found"
+      },
+      "new_logs": 0
+    },
+    {
+      "case": "invalid id 9223372036854775808",
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "invalid channel ID"
+      },
+      "new_logs": 0
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-0",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "anonymous",
+      "http": 401,
+      "result": {
+        "code": "UNAUTHORIZED",
+        "message": "Authorization required"
+      },
+      "new_logs": 0,
+      "receiver_calls": 0
+    },
+    {
+      "case": "vendor",
+      "http": 401,
+      "result": {
+        "code": "USER_NOT_FOUND",
+        "message": "User not found"
+      },
+      "new_logs": 0,
+      "receiver_calls": 0
+    },
+    {
+      "case": "normal",
+      "type": "feishu",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-1",
+        "json": {
+          "content": {
+            "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msg_type": "text"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "lark",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-2",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "dingtalk",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-3",
+        "json": {
+          "text": {
+            "content": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msgtype": "text"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "wechat",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-4",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "wecom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-5",
+        "json": {
+          "text": {
+            "content": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msgtype": "text"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "slack",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-6",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "discord",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-7",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "telegram",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-8",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "webhook",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-9",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "other",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-10",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "FEISHU",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-11",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": " feishu ",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-12",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 201,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-13",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 201,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 202,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-14",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 202,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 204,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-15",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 204,
+        "error_msg": null,
+        "response_preview_bytes": 0
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 206,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-16",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 206,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 299,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-17",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 299,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 300,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 300"
+      },
+      "receipt": {
+        "custom": "fixture-18",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 300,
+        "error_msg": "HTTP 300",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 301,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 301"
+      },
+      "receipt": {
+        "custom": "fixture-19",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 301,
+        "error_msg": "HTTP 301",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 302,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 302"
+      },
+      "receipt": {
+        "custom": "fixture-20",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 302,
+        "error_msg": "HTTP 302",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 304,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 304"
+      },
+      "receipt": {
+        "custom": "fixture-21",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 304,
+        "error_msg": "HTTP 304",
+        "response_preview_bytes": 0
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 307,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 307"
+      },
+      "receipt": {
+        "custom": "fixture-22",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 307,
+        "error_msg": "HTTP 307",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 399,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 399"
+      },
+      "receipt": {
+        "custom": "fixture-23",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 399,
+        "error_msg": "HTTP 399",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 400,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 400"
+      },
+      "receipt": {
+        "custom": "fixture-24",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 400,
+        "error_msg": "HTTP 400",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 401,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 401"
+      },
+      "receipt": {
+        "custom": "fixture-25",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 401,
+        "error_msg": "HTTP 401",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 404,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 404"
+      },
+      "receipt": {
+        "custom": "fixture-26",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 404,
+        "error_msg": "HTTP 404",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 408,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 408"
+      },
+      "receipt": {
+        "custom": "fixture-27",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 408,
+        "error_msg": "HTTP 408",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 429,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 429"
+      },
+      "receipt": {
+        "custom": "fixture-28",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 429,
+        "error_msg": "HTTP 429",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 500,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 500"
+      },
+      "receipt": {
+        "custom": "fixture-29",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 500,
+        "error_msg": "HTTP 500",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "normal",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 503,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 503"
+      },
+      "receipt": {
+        "custom": "fixture-30",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 503,
+        "error_msg": "HTTP 503",
+        "response_preview_bytes": 32
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "disabled",
+      "type": "feishu",
+      "enabled": false,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-31",
+        "json": {
+          "content": {
+            "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msg_type": "text"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "empty",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-32",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 0
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "large",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-33",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 4096
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "large",
+      "type": "dingtalk",
+      "enabled": false,
+      "receiver_status": 400,
+      "http": 400,
+      "result": {
+        "code": 400,
+        "message": "HTTP 400"
+      },
+      "receipt": {
+        "custom": "fixture-34",
+        "json": {
+          "text": {
+            "content": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msgtype": "text"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "failed",
+        "http_status": 400,
+        "error_msg": "HTTP 400",
+        "response_preview_bytes": 4096
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "repeated",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-35",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "repeated",
+      "type": "custom",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-35",
+        "json": {
+          "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+        },
+        "media": "application/json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    },
+    {
+      "case": "overridden media",
+      "type": "feishu",
+      "enabled": true,
+      "receiver_status": 200,
+      "http": 200,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receipt": {
+        "custom": "fixture-36",
+        "json": {
+          "content": {
+            "text": "[omnixai] Webhook test message — VALIDATED_UTC_TIMESTAMP"
+          },
+          "msg_type": "text"
+        },
+        "media": "application/vnd.test+json",
+        "method": "POST"
+      },
+      "created_and_payload_clocks_checked": true,
+      "delivery": {
+        "status": "success",
+        "http_status": 200,
+        "error_msg": null,
+        "response_preview_bytes": 31
+      },
+      "one_receiver_call_and_log": true
+    }
+  ],
+  "same_origin_redirects": [
+    {
+      "redirect": 301,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_requests": 2,
+      "final_method": "GET",
+      "payload_preserved": false,
+      "custom_header_preserved": true,
+      "logged_http_status": 200,
+      "logged_response": "fixture-redirect-completed",
+      "new_logs": 1
+    },
+    {
+      "redirect": 302,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_requests": 2,
+      "final_method": "GET",
+      "payload_preserved": false,
+      "custom_header_preserved": true,
+      "logged_http_status": 200,
+      "logged_response": "fixture-redirect-completed",
+      "new_logs": 1
+    },
+    {
+      "redirect": 303,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_requests": 2,
+      "final_method": "GET",
+      "payload_preserved": false,
+      "custom_header_preserved": true,
+      "logged_http_status": 200,
+      "logged_response": "fixture-redirect-completed",
+      "new_logs": 1
+    },
+    {
+      "redirect": 307,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_requests": 2,
+      "final_method": "POST",
+      "payload_preserved": true,
+      "custom_header_preserved": true,
+      "logged_http_status": 200,
+      "logged_response": "fixture-redirect-completed",
+      "new_logs": 1
+    },
+    {
+      "redirect": 308,
+      "result": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_requests": 2,
+      "final_method": "POST",
+      "payload_preserved": true,
+      "custom_header_preserved": true,
+      "logged_http_status": 200,
+      "logged_response": "fixture-redirect-completed",
+      "new_logs": 1
+    }
+  ],
+  "audit_insert_fault": [
+    {
+      "receiver_status": 200,
+      "http": 200,
+      "reply": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "message": "test message sent"
+        }
+      },
+      "receiver_calls": 1,
+      "log_rows": 0
+    },
+    {
+      "receiver_status": 503,
+      "http": 400,
+      "reply": {
+        "code": 400,
+        "message": "HTTP 503"
+      },
+      "receiver_calls": 1,
+      "log_rows": 0
+    }
+  ],
+  "timeout": {
+    "vreference": {
+      "response_http": 400,
+      "reply_mentions_timeout": true,
+      "status": "failed",
+      "http_status": null,
+      "response_body": null,
+      "elapsed_seconds": 10.02,
+      "logged_elapsed_ms": 10007,
+      "receiver_calls": 1,
+      "log_rows": 1,
+      "reply_includes_configured_url": true,
+      "logged_error_includes_configured_url": true
+    },
+    "latest": {
+      "response_http": 400,
+      "reply_mentions_timeout": true,
+      "status": "failed",
+      "http_status": null,
+      "response_body": null,
+      "elapsed_seconds": 10.01,
+      "logged_elapsed_ms": 10002,
+      "receiver_calls": 1,
+      "log_rows": 1,
+      "reply_includes_configured_url": false,
+      "logged_error_includes_configured_url": false
+    }
+  },
+  "reconstruction_only_response_preview": [
+    {
+      "case": "ordinary reply",
+      "stored_bytes": 9,
+      "withheld": false,
+      "success": true
+    },
+    {
+      "case": "configured header echoed",
+      "stored_bytes": 10,
+      "withheld": true,
+      "success": true
+    },
+    {
+      "case": "configured query value echoed",
+      "stored_bytes": 10,
+      "withheld": true,
+      "success": true
+    },
+    {
+      "case": "header value crosses byte limit",
+      "stored_bytes": 10,
+      "withheld": true,
+      "success": true
+    },
+    {
+      "case": "split Unicode character",
+      "stored_bytes": 4095,
+      "withheld": false,
+      "success": true
+    }
+  ],
+  "regression_evidence": {
+    "prior_release": "recovery-omnixai-0.2.25-20261203-r880",
+    "queue_removal_serial_pairs": 196,
+    "queue_removal_concurrent_requests_per_app": 16,
+    "reconstruction_only_delete_atomicity_and_privacy": 8,
+    "queue_report_pairs": 82,
+    "additional_scope_observations": 6,
+    "vendor_usage_preference_pairs": 154,
+    "provider_preference_rollback_observations": 8,
+    "previous_async_jobs": 22,
+    "synchronous_financial_cases": 275,
+    "total_model_calls_and_ledger_rows_per_application": 305,
+    "async_ledger_rows_per_application": 30,
+    "async_wallet_debit": "11.64125000",
+    "async_objects": 47,
+    "openai_text": {
+      "http_equal_after_checking_response_clock": 96,
+      "request_pairs": 96,
+      "header_relation_equal": 96,
+      "header_to_stored_trace_original": 96,
+      "http_both_200": 96,
+      "complete_http_equal": 95,
+      "ledger_rows_both": 96,
+      "ledger_full_business_equal": 96,
+      "upstream_path_equal": 96
+    },
+    "other_text": {
+      "anthropic": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      },
+      "gemini": {
+        "requests": 40,
+        "both_200": 40,
+        "raw_equal": 40,
+        "both_ledger": 40,
+        "ledger_equal": 40,
+        "upstream_path_equal": 40
+      }
+    },
+    "media_and_embeddings": {
+      "vreference": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "latest": {
+        "balance": "888.27500000",
+        "dedup": 47,
+        "linked": 47,
+        "rounded": "11.72500000",
+        "requests": 47,
+        "unique_local_trace_ids": 47,
+        "unique_local_request_ids": 47,
+        "wallet_debit": "11.72500000",
+        "balance_matches_sum": true
+      },
+      "fields_differing": {
+        "created_at": 47,
+        "duration_ms": 21,
+        "request_id": 47,
+        "trace_id": 47
+      },
+      "differing_business_fields": {}
+    },
+    "database_catalogs": 10,
+    "migration_counts": {
+      "vreference": 354,
+      "latest": 352
+    },
+    "database_migrations_and_schema_match_previous_proof": true
+  },
+  "go_tests": [
+    "TestOllamaCloudUsageManagedWriteRejectsChangedProxyIdentity",
+    "TestOllamaCloudUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/empty_session",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestAsyncImageHandlerSubmitAndPoll",
+    "TestAsyncImageHandlerTaskUsesOwnBodyReservation",
+    "TestOpenCodeGoUsagePlatformWhitelistMatchesServicePredicate",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOllamaCloudUsageHandlersValidateRequestsAndDependencies",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/budget_held_by_other_requests",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained/body_already_charged_to_the_request",
+    "TestAsyncImageHandlerSubmitRejectsWhenBodyCannotBeRetained",
+    "TestAsyncImageHandlerDisabledReturns404",
+    "TestAsyncImagePromptGuardRunsBeforeTaskCreation",
+    "TestAsyncImageSuccessfulPrecheckIsNotRepeatedByDetachedExecution",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=false",
+    "TestOpenCodeGoUsageEligibleSQLDefaultsMissingAccountModeToGo",
+    "TestImageTaskStoreRoundTripAndTTL",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses/configured=true",
+    "TestImageTaskStoreMissing",
+    "TestOllamaCloudUsageEncryptionKeyStateConsistentAcrossAccountResponses",
+    "TestOllamaCloudUsageSharedStateMatchesListDetailAndSpecialEndpointWithoutListNPlusOne",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/invalid_account_id",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/missing_enabled",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies/service_unavailable",
+    "TestOpenCodeGoUsageHandlersValidateRequestsAndDependencies",
+    "TestOpenCodeGoUsageStateEmbeddedInListAndDetail",
+    "TestOnboardingLogQueryKeepsExplicitZeroRule",
+    "TestAlertWebhookResponsePreview/ordinary_JSON_spacing",
+    "TestAlertWebhookResponsePreview/ordinary_headers",
+    "TestAlertWebhookResponsePreview/header_echoed",
+    "TestAlertWebhookResponsePreview/credential_echoed_without_scheme",
+    "TestAlertWebhookResponsePreview/query_value_echoed",
+    "TestAlertWebhookResponsePreview/credential_crosses_byte_limit",
+    "TestAlertWebhookResponsePreview/multi-byte_character_crosses_limit",
+    "TestAlertWebhookResponsePreview/postgres_text",
+    "TestAlertWebhookResponsePreview",
+    "TestAlertWebhookExplicitReceiver",
+    "TestAlertWebhookRedirect",
+    "TestImageTaskServiceCompleteOffloadsToStorage",
+    "TestImageTaskServiceCompleteOffloadFailureMarksFailed",
+    "TestImageTaskServiceCompletePrivateURLMarksFailed",
+    "TestImageTaskServiceLifecycleAndOwnership",
+    "TestImageTaskServiceInvalidResultBecomesFailed",
+    "TestImageTaskServiceMapsStoreFailures",
+    "TestOllamaCloudUsageScheduleRateLimitProbeReturnsWhileProbeRuns",
+    "TestOllamaCloudUsageRateLimitProbeExhaustedReportsReset",
+    "TestOllamaCloudUsageRateLimitProbeNotExhaustedNoCallback",
+    "TestOllamaCloudUsageRateLimitProbeSameGroupCoalescesIntoOneFetchPerAccount",
+    "TestOllamaCloudUsageRateLimitProbeSkipsMissingCookieAndNonOllamaAccount",
+    "TestOllamaCloudUsageRateLimitProbeRespectsFailureBackoff",
+    "TestOllamaCloudUsageRateLimitProbeStopCancelsInFlightAndRejectsNew",
+    "TestOllamaCloudUsageRateLimitProbeSlowFetchDoesNotReportExpiredReset",
+    "TestOllamaCloudUsageRateLimitProbeQueueFullStillMergesExistingAccount",
+    "TestOllamaCloudUsageProbeNewestSuccess/no_snapshots",
+    "TestOllamaCloudUsageProbeNewestSuccess/cached_newer_success_wins_over_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/account_newer_success_wins_over_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_account_failure_suppresses_older_cached_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/newer_cached_failure_suppresses_older_account_success",
+    "TestOllamaCloudUsageProbeNewestSuccess/stale_success_alone_is_not_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess/only_a_fresh_account_success_is_usable",
+    "TestOllamaCloudUsageProbeNewestSuccess",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_snapshot",
+    "TestOllamaCloudUsageExhaustionResetAt/failed_status_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/nil_data_unusable",
+    "TestOllamaCloudUsageExhaustionResetAt/stale_snapshot_rejected",
+    "TestOllamaCloudUsageExhaustionResetAt/no_window_exhausted_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_below_boundary_not_counted",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exactly_100_future_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_past_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/five_hour_exhausted_missing_reset_yields_no_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_alone",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_missing_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/seven_day_exhausted_past_reset_blocks_complete_recovery",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_reset",
+    "TestOllamaCloudUsageExhaustionResetAt/both_exhausted_returns_later_even_when_seven_day_is_sooner",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/non_exhausted_window_with_missing_reset_must_not_affect",
+    "TestOllamaCloudUsageExhaustionResetAt/absent_seven_day_does_not_block",
+    "TestOllamaCloudUsageExhaustionResetAt/future_reset_at_now_boundary_treated_as_not_future",
+    "TestOllamaCloudUsageExhaustionResetAt",
+    "TestOllamaCloudUsageExhaustionResetAtMissingFetchedAt",
+    "TestOllamaCloudUsageExhaustionResetAtFetchedBoundary",
+    "TestOllamaCloudUsageSettingsDefaultOffAndValidation",
+    "TestOllamaCloudUsageIsAutoRefreshDue",
+    "TestOllamaCloudUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOllamaCloudUsageManagedExtraCannotBeImported",
+    "TestOllamaCloudUsageSessionEncryptionFailClosedAndWriteOnlyState",
+    "TestOllamaCloudUsageGroupSharesAcrossPlatformsURLVariantsAndDynamicSiblings",
+    "TestOllamaCloudUsageSaveAutoRefreshAndDeleteAreGroupScoped",
+    "TestOllamaCloudUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOllamaCloudUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOllamaCloudUsageRefreshUsesFixedURLCookieAndNoRedirects",
+    "TestOllamaCloudUsageManualRefreshUsesShortIndependentInterval",
+    "TestOllamaCloudUsageRefreshUsesHydratedProxyIdentity",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/redirect",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely/body_limit",
+    "TestOllamaCloudUsageRedirectAndBodyLimitArePersistedSafely",
+    "TestOllamaCloudUsageRefreshRejectsIdentityChange",
+    "TestOllamaCloudUsageRunnerHonorsLeaderLockAndBackoff",
+    "TestOllamaCloudUsageRunnerDisablesAutoRefreshAfterUnpersistableIdentityError",
+    "TestOllamaCloudUsageRunnerIdentityChangePreservesOldGroupAndDoesNotLoop",
+    "TestOllamaCloudUsageSingleflightConcurrencyAndRunnerSwitches",
+    "TestOpenCodeGoUsageParseJSON200",
+    "TestOpenCodeGoUsageParseJSONLenient",
+    "TestOpenCodeGoUsageRefresh200Success",
+    "TestOpenCodeGoUsageRefresh401Unauthorized",
+    "TestOpenCodeGoUsageRefresh403Forbidden",
+    "TestOpenCodeGoUsageRefreshMalformedJSON",
+    "TestOpenCodeGoUsageRefreshFailureKeepsPreviousData",
+    "TestOpenCodeGoUsageRefreshClampsHugeRetryAfter",
+    "TestOpenCodeGoUsageManualRefreshThrottle",
+    "TestOpenCodeGoUsageManualRefreshNotThrottledAfterWindow",
+    "TestOpenCodeGoUsageIsAutoRefreshDue",
+    "TestOpenCodeGoUsageAutoRefreshDueAtHonoursMinFetchInterval",
+    "TestOpenCodeGoUsageGroupSharesStateAcrossSiblings",
+    "TestOpenCodeGoUsageSetAutoRefreshAndSnapshotAreGroupScoped",
+    "TestOpenCodeGoUsageRefreshSingleflightAndRunnerDeduplicateSharedGroup",
+    "TestOpenCodeGoUsageRefreshRejectsGroupChangeBeforeUpstreamRequest",
+    "TestOpenCodeGoUsageRunnerDisablesAutoRefreshAfterIdentityError",
+    "TestOpenCodeGoUsageRunDueRefreshesDueAccounts",
+    "TestOpenCodeGoUsageRunDueSkipsWhenDisabled",
+    "TestOpenCodeGoUsageGroupFingerprint",
+    "TestOpenCodeGoUsageSettingsDefaultOffAndValidation",
+    "TestOpenCodeGoUsageStateFromAccount",
+    "TestOpenCodeGoUsageRefreshRejectsIneligibleAccount"
+  ],
+  "limits": [
+    "The reference and reconstruction each sent notifications only to separate TLS receivers in the network-isolated guest. Receipts, API responses and stored rows were inspected independently.",
+    "The reference includes the configured URL in timeout errors. The reconstruction omits it from the HTTP response and database. Only same-origin redirects are accepted by the reconstruction.",
+    "The reconstruction withholds any response preview containing a configured sensitive header or query value, and drops unrepresentable bytes or incomplete UTF-8 at the storage boundary.",
+    "Tests cover administrator-triggered channel tests. Automatic rule evaluation and delivery to external services are outside the observations.",
+    "Startup registrations include eight anonymous counts; the 881 total does not establish full feature parity."
+  ]
+}
