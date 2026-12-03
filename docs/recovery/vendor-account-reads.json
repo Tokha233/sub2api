@@ -1,0 +1,4739 @@
+{
+  "reference_sha256": "c4fb87ad458adf60621a5bc8e4166d781eccad8e78099c6be92c08339c693573",
+  "source_commit": "ee678faf20c74886775dcf1884fc9ccf5b96b945",
+  "recompiled_sha256": "3840ae7e337865de5fb9b55067382c24f2275fe5538d81c3a6c860f160d7d405",
+  "clean_checkout_rebuild_equal": true,
+  "go": "go1.27.4 linux/amd64",
+  "guest": "Two independently seeded databases in one offline Linux VM with no network adapter; the mock upstream listens on loopback only.",
+  "routes": {
+    "present_in_both": 804,
+    "shared_same_handler_name": 727,
+    "only_deployed": 193,
+    "only_comparison": 0
+  },
+  "codex_management_routes": {
+    "total_deployed": 13,
+    "registered_recovery": 2,
+    "verified_event_listing": 1,
+    "partial_bundle_listing": 1
+  },
+  "source_search": {
+    "editor_history_indices": 649,
+    "historical_session_files": 66,
+    "historical_session_bytes": 1005145340,
+    "unreachable_objects_in_recovery": 0,
+    "workspace_git_checkouts": 91,
+    "distinct_git_object_stores": 9,
+    "prefix_matches": 0,
+    "go_cache_files_before_recovery": 9629,
+    "go_cache_bytes": 14806771142,
+    "distinctive_markers_in_cache": 0,
+    "ecs_selected_roots": [
+      "/opt/sub2api",
+      "/srv",
+      "/var/backups"
+    ],
+    "matching_removed_files_held_by_service": 0
+  },
+  "comparison": {
+    "account_details": 149,
+    "cn_provider_reads": 70,
+    "independent_billing_oracles": 10,
+    "idle_quota": 36,
+    "go_passed_including_subtests": 93,
+    "go_packages_passed": 6
+  },
+  "comparison_detail": "Model ordering is significant. For the usage matrix only valid updated_at timestamps are normalized. Each synthetic balance call records actual HTTPS contact count and path. The independent billing oracle includes six cost fields and two counts.",
+  "account_details": [
+    {
+      "case": "catalog",
+      "path": "accounts/872100/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?source=active",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?source=other",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872100/usage?force=true",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872101/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?source=active",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?source=other",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872101/usage?force=true",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872102/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?source=active",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?source=other",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872102/usage?force=true",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?source=active",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?source=passive",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?source=other",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872103/usage?force=true",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872104/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?source=active",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?source=other",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872104/usage?force=true",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872105/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?source=active",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?source=other",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872105/usage?force=true",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872106/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?source=active",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?source=other",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872106/usage?force=true",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872107/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?source=active",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?source=other",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872107/usage?force=true",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872108/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?source=active",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?source=other",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872108/usage?force=true",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "catalog",
+      "path": "accounts/872109/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": 200,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?source=active",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?source=passive",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?source=%20PaSsIvE%20",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?source=other",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?source=&force=TRUE",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "usage",
+      "path": "accounts/872109/usage?force=true",
+      "role": "own",
+      "status": [
+        500,
+        500
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/0/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/-1/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/9223372036854775808/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/7654321/models",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/models",
+      "role": "other",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": 404,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/models",
+      "role": "anonymous",
+      "status": [
+        401,
+        401
+      ],
+      "equal": true,
+      "expected_status": 401,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/0/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/-1/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/9223372036854775808/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/7654321/usage",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/usage",
+      "role": "other",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": 404,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/usage",
+      "role": "anonymous",
+      "status": [
+        401,
+        401
+      ],
+      "equal": true,
+      "expected_status": 401,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/0/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/-1/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/9223372036854775808/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "path",
+      "path": "accounts/7654321/today-stats",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/today-stats",
+      "role": "other",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": 404,
+      "meets_expectation": true
+    },
+    {
+      "case": "isolation",
+      "path": "accounts/872103/today-stats",
+      "role": "anonymous",
+      "status": [
+        401,
+        401
+      ],
+      "equal": true,
+      "expected_status": 401,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/7654321/models",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/7654321/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=False-stats=False",
+      "path": "accounts/7654321/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/7654321/models",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/7654321/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=False-schedule=True-stats=False",
+      "path": "accounts/7654321/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/7654321/models",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/7654321/usage",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=False-stats=True",
+      "path": "accounts/7654321/today-stats",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/7654321/models",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/7654321/usage",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "policy-test=True-schedule=True-stats=True",
+      "path": "accounts/7654321/today-stats",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/nope/models",
+      "role": "own",
+      "status": [
+        400,
+        400
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/nope/usage",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "disabled",
+      "path": "accounts/nope/today-stats",
+      "role": "own",
+      "status": [
+        403,
+        403
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/models",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/usage",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/today-stats",
+      "role": "own",
+      "status": [
+        404,
+        404
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/models",
+      "role": "other",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/usage",
+      "role": "other",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    },
+    {
+      "case": "reassigned",
+      "path": "accounts/872103/today-stats",
+      "role": "other",
+      "status": [
+        200,
+        200
+      ],
+      "equal": true,
+      "expected_status": null,
+      "meets_expectation": true
+    }
+  ],
+  "cn_provider_reads": [
+    {
+      "case": "platform-and-path",
+      "account": 872100,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872100,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872101,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872101,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872102,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872102,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872103,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872103,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872104,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872104,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872105,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872105,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872107,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872107,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872108,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872108,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider or type is not eligible for this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872109,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 872109,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": "x",
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": "x",
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": -1,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": -1,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 0,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 0,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "Invalid account ID"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 7654321,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        404,
+        404
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ],
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "platform-and-path",
+      "account": 7654321,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        404,
+        404
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ],
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-pending_review",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-pending_review",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-rejected",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-rejected",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-retired",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        409,
+        409
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          409,
+          {
+            "code": 409,
+            "message": "Account state does not allow this operation"
+          }
+        ],
+        [
+          409,
+          {
+            "code": 409,
+            "message": "Account state does not allow this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "review-retired",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        409,
+        409
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          409,
+          {
+            "code": 409,
+            "message": "Account state does not allow this operation"
+          }
+        ],
+        [
+          409,
+          {
+            "code": 409,
+            "message": "Account state does not allow this operation"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=false",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=false",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=false,can_schedule_account_tests=true",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=false,can_schedule_account_tests=true",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "This operation is not enabled for the vendor"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=true,can_view_account_stats=false",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "can_test_accounts=true,can_view_account_stats=false",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{}'",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{}'",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected platform is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{ KiMi }',allowed_account_types='{}'",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected account type is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected account type is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{ KiMi }',allowed_account_types='{}'",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        403,
+        403
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected account type is not allowed"
+          }
+        ],
+        [
+          403,
+          {
+            "code": 403,
+            "message": "The selected account type is not allowed"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{ KiMi }',allowed_account_types='{ ApIKey }'",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "allowed_platforms='{ KiMi }',allowed_account_types='{ ApIKey }'",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "tenant-auth",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 1,
+      "http": [
+        404,
+        404
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ],
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "tenant-auth",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 2,
+      "http": [
+        401,
+        401
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          401,
+          {
+            "code": "UNAUTHORIZED",
+            "message": "Authorization header is required"
+          }
+        ],
+        [
+          401,
+          {
+            "code": "UNAUTHORIZED",
+            "message": "Authorization header is required"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "tenant-auth",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 1,
+      "http": [
+        404,
+        404
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ],
+        [
+          404,
+          {
+            "code": 404,
+            "message": "Account not found"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "tenant-auth",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 2,
+      "http": [
+        401,
+        401
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          401,
+          {
+            "code": "UNAUTHORIZED",
+            "message": "Authorization header is required"
+          }
+        ],
+        [
+          401,
+          {
+            "code": "UNAUTHORIZED",
+            "message": "Authorization header is required"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "kimi-coding",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "kimi-coding",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "kimi-payg",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "kimi-payg",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "zhipu-coding",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "zhipu-coding",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "zhipu-payg",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider has no balance endpoint",
+            "reason": "CN_BALANCE_NO_ENDPOINT"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider has no balance endpoint",
+            "reason": "CN_BALANCE_NO_ENDPOINT"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "zhipu-payg",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "minimax-coding",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "minimax-coding",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_QUOTA_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "minimax-payg",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider has no balance endpoint",
+            "reason": "CN_BALANCE_NO_ENDPOINT"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account provider has no balance endpoint",
+            "reason": "CN_BALANCE_NO_ENDPOINT"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "minimax-payg",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "deepseek-coding",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "coding plan account has no balance endpoint; use quota probe",
+            "reason": "CN_BALANCE_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "deepseek-coding",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a kimi/zhipu/minimax coding plan or opencode go account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a kimi/zhipu/minimax coding plan or opencode go account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "deepseek-payg",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account api_key is empty",
+            "reason": "CN_BALANCE_NO_APIKEY"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "deepseek-payg",
+      "account": 872106,
+      "endpoint": "quota",
+      "role": 0,
+      "http": [
+        400,
+        400
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ],
+        [
+          400,
+          {
+            "code": 400,
+            "message": "account is not a coding plan account",
+            "reason": "CN_QUOTA_NOT_CODING_PLAN"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "mock-single-currency",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        200,
+        200
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": true,
+              "balance": 12.5,
+              "currency": "CNY",
+              "balances": [
+                {
+                  "currency": "CNY",
+                  "balance": 12.5
+                }
+              ],
+              "available": true,
+              "status_code": 200,
+              "fetched_at": 1796278593,
+              "persisted": true
+            }
+          }
+        ],
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": true,
+              "balance": 12.5,
+              "currency": "CNY",
+              "balances": [
+                {
+                  "currency": "CNY",
+                  "balance": 12.5
+                }
+              ],
+              "available": true,
+              "status_code": 200,
+              "fetched_at": 1796278593,
+              "persisted": true
+            }
+          }
+        ]
+      ],
+      "upstream": [
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        },
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        }
+      ],
+      "persisted_snapshot_keys": [
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances",
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances"
+      ]
+    },
+    {
+      "case": "mock-unavailable",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        200,
+        200
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": true,
+              "balance": 0,
+              "currency": "CNY",
+              "balances": [
+                {
+                  "currency": "CNY",
+                  "balance": 0
+                }
+              ],
+              "available": false,
+              "status_code": 200,
+              "fetched_at": 1796278594,
+              "persisted": true
+            }
+          }
+        ],
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": true,
+              "balance": 0,
+              "currency": "CNY",
+              "balances": [
+                {
+                  "currency": "CNY",
+                  "balance": 0
+                }
+              ],
+              "available": false,
+              "status_code": 200,
+              "fetched_at": 1796278594,
+              "persisted": true
+            }
+          }
+        ]
+      ],
+      "upstream": [
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        },
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        }
+      ],
+      "persisted_snapshot_keys": [
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances",
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances"
+      ]
+    },
+    {
+      "case": "mock-empty",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        200,
+        200
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": false,
+              "balance": 0,
+              "available": true,
+              "status_code": 200,
+              "fetched_at": 1796278594,
+              "persisted": false,
+              "error": "Invalid balance response: no valid balance entries"
+            }
+          }
+        ],
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": false,
+              "balance": 0,
+              "available": true,
+              "status_code": 200,
+              "fetched_at": 1796278594,
+              "persisted": false,
+              "error": "Invalid balance response: no valid balance entries"
+            }
+          }
+        ]
+      ],
+      "upstream": [
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        },
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        }
+      ],
+      "persisted_snapshot_keys": [
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances",
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances"
+      ]
+    },
+    {
+      "case": "mock-error",
+      "account": 872106,
+      "endpoint": "balance",
+      "role": 0,
+      "http": [
+        200,
+        200
+      ],
+      "equal": true,
+      "matches_status": true,
+      "observed": [
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": false,
+              "balance": 0,
+              "available": true,
+              "status_code": 429,
+              "fetched_at": 1796278594,
+              "persisted": false,
+              "error": "API error (HTTP 429): {\"message\": \"fixture\"}"
+            }
+          }
+        ],
+        [
+          200,
+          {
+            "code": 0,
+            "message": "success",
+            "data": {
+              "provider": "deepseek",
+              "success": false,
+              "balance": 0,
+              "available": true,
+              "status_code": 429,
+              "fetched_at": 1796278594,
+              "persisted": false,
+              "error": "API error (HTTP 429): {\"message\": \"fixture\"}"
+            }
+          }
+        ]
+      ],
+      "upstream": [
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        },
+        {
+          "calls": 1,
+          "path": "/user/balance"
+        }
+      ],
+      "persisted_snapshot_keys": [
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances",
+        "deepseek_balance,deepseek_balance_available,deepseek_balance_currency,deepseek_balance_low,deepseek_balance_updated_at,deepseek_balances"
+      ]
+    }
+  ],
+  "billing": [
+    {
+      "prefix": 1,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 1,
+        "tokens": 12,
+        "cost": 0,
+        "standard_cost": 0,
+        "user_cost": 0,
+        "cost_including_zero_output": 2,
+        "standard_cost_including_zero_output": 10,
+        "user_cost_including_zero_output": 3
+      },
+      "observed": [
+        {
+          "requests": 1,
+          "tokens": 12,
+          "cost": 0,
+          "standard_cost": 0,
+          "user_cost": 0,
+          "cost_including_zero_output": 2,
+          "standard_cost_including_zero_output": 10,
+          "user_cost_including_zero_output": 3
+        },
+        {
+          "requests": 1,
+          "tokens": 12,
+          "cost": 0,
+          "standard_cost": 0,
+          "user_cost": 0,
+          "cost_including_zero_output": 2,
+          "standard_cost_including_zero_output": 10,
+          "user_cost_including_zero_output": 3
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 2,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 2,
+        "tokens": 31,
+        "cost": 15,
+        "standard_cost": 8,
+        "user_cost": 2,
+        "cost_including_zero_output": 17,
+        "standard_cost_including_zero_output": 18,
+        "user_cost_including_zero_output": 5
+      },
+      "observed": [
+        {
+          "requests": 2,
+          "tokens": 31,
+          "cost": 15,
+          "standard_cost": 8,
+          "user_cost": 2,
+          "cost_including_zero_output": 17,
+          "standard_cost_including_zero_output": 18,
+          "user_cost_including_zero_output": 5
+        },
+        {
+          "requests": 2,
+          "tokens": 31,
+          "cost": 15,
+          "standard_cost": 8,
+          "user_cost": 2,
+          "cost_including_zero_output": 17,
+          "standard_cost_including_zero_output": 18,
+          "user_cost_including_zero_output": 5
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 3,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 3,
+        "tokens": 43,
+        "cost": 22,
+        "standard_cost": 15,
+        "user_cost": 8,
+        "cost_including_zero_output": 24,
+        "standard_cost_including_zero_output": 25,
+        "user_cost_including_zero_output": 11
+      },
+      "observed": [
+        {
+          "requests": 3,
+          "tokens": 43,
+          "cost": 22,
+          "standard_cost": 15,
+          "user_cost": 8,
+          "cost_including_zero_output": 24,
+          "standard_cost_including_zero_output": 25,
+          "user_cost_including_zero_output": 11
+        },
+        {
+          "requests": 3,
+          "tokens": 43,
+          "cost": 22,
+          "standard_cost": 15,
+          "user_cost": 8,
+          "cost_including_zero_output": 24,
+          "standard_cost_including_zero_output": 25,
+          "user_cost_including_zero_output": 11
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 4,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 4,
+        "tokens": 55,
+        "cost": 22,
+        "standard_cost": 21,
+        "user_cost": 11,
+        "cost_including_zero_output": 24,
+        "standard_cost_including_zero_output": 31,
+        "user_cost_including_zero_output": 14
+      },
+      "observed": [
+        {
+          "requests": 4,
+          "tokens": 55,
+          "cost": 22,
+          "standard_cost": 21,
+          "user_cost": 11,
+          "cost_including_zero_output": 24,
+          "standard_cost_including_zero_output": 31,
+          "user_cost_including_zero_output": 14
+        },
+        {
+          "requests": 4,
+          "tokens": 55,
+          "cost": 22,
+          "standard_cost": 21,
+          "user_cost": 11,
+          "cost_including_zero_output": 24,
+          "standard_cost_including_zero_output": 31,
+          "user_cost_including_zero_output": 14
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 5,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 5,
+        "tokens": 67,
+        "cost": 30,
+        "standard_cost": 25,
+        "user_cost": 13,
+        "cost_including_zero_output": 32,
+        "standard_cost_including_zero_output": 35,
+        "user_cost_including_zero_output": 16
+      },
+      "observed": [
+        {
+          "requests": 5,
+          "tokens": 67,
+          "cost": 30,
+          "standard_cost": 25,
+          "user_cost": 13,
+          "cost_including_zero_output": 32,
+          "standard_cost_including_zero_output": 35,
+          "user_cost_including_zero_output": 16
+        },
+        {
+          "requests": 5,
+          "tokens": 67,
+          "cost": 30,
+          "standard_cost": 25,
+          "user_cost": 13,
+          "cost_including_zero_output": 32,
+          "standard_cost_including_zero_output": 35,
+          "user_cost_including_zero_output": 16
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 6,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 6,
+        "tokens": 79,
+        "cost": 51,
+        "standard_cost": 32,
+        "user_cost": 25,
+        "cost_including_zero_output": 53,
+        "standard_cost_including_zero_output": 42,
+        "user_cost_including_zero_output": 28
+      },
+      "observed": [
+        {
+          "requests": 6,
+          "tokens": 79,
+          "cost": 51,
+          "standard_cost": 32,
+          "user_cost": 25,
+          "cost_including_zero_output": 53,
+          "standard_cost_including_zero_output": 42,
+          "user_cost_including_zero_output": 28
+        },
+        {
+          "requests": 6,
+          "tokens": 79,
+          "cost": 51,
+          "standard_cost": 32,
+          "user_cost": 25,
+          "cost_including_zero_output": 53,
+          "standard_cost_including_zero_output": 42,
+          "user_cost_including_zero_output": 28
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 7,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 7,
+        "tokens": 91,
+        "cost": 63,
+        "standard_cost": 34,
+        "user_cost": 26,
+        "cost_including_zero_output": 65,
+        "standard_cost_including_zero_output": 44,
+        "user_cost_including_zero_output": 29
+      },
+      "observed": [
+        {
+          "requests": 7,
+          "tokens": 91,
+          "cost": 63,
+          "standard_cost": 34,
+          "user_cost": 26,
+          "cost_including_zero_output": 65,
+          "standard_cost_including_zero_output": 44,
+          "user_cost_including_zero_output": 29
+        },
+        {
+          "requests": 7,
+          "tokens": 91,
+          "cost": 63,
+          "standard_cost": 34,
+          "user_cost": 26,
+          "cost_including_zero_output": 65,
+          "standard_cost_including_zero_output": 44,
+          "user_cost_including_zero_output": 29
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 8,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 8,
+        "tokens": 103,
+        "cost": 99,
+        "standard_cost": 39,
+        "user_cost": 29,
+        "cost_including_zero_output": 101,
+        "standard_cost_including_zero_output": 49,
+        "user_cost_including_zero_output": 32
+      },
+      "observed": [
+        {
+          "requests": 8,
+          "tokens": 103,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 101,
+          "standard_cost_including_zero_output": 49,
+          "user_cost_including_zero_output": 32
+        },
+        {
+          "requests": 8,
+          "tokens": 103,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 101,
+          "standard_cost_including_zero_output": 49,
+          "user_cost_including_zero_output": 32
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 9,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 9,
+        "tokens": 115,
+        "cost": 99,
+        "standard_cost": 39,
+        "user_cost": 29,
+        "cost_including_zero_output": 106,
+        "standard_cost_including_zero_output": 54,
+        "user_cost_including_zero_output": 34
+      },
+      "observed": [
+        {
+          "requests": 9,
+          "tokens": 115,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 106,
+          "standard_cost_including_zero_output": 54,
+          "user_cost_including_zero_output": 34
+        },
+        {
+          "requests": 9,
+          "tokens": 115,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 106,
+          "standard_cost_including_zero_output": 54,
+          "user_cost_including_zero_output": 34
+        }
+      ],
+      "equal": true
+    },
+    {
+      "prefix": 10,
+      "status": [
+        200,
+        200
+      ],
+      "expected": {
+        "requests": 10,
+        "tokens": 127,
+        "cost": 99,
+        "standard_cost": 39,
+        "user_cost": 29,
+        "cost_including_zero_output": 106,
+        "standard_cost_including_zero_output": 56,
+        "user_cost_including_zero_output": 35
+      },
+      "observed": [
+        {
+          "requests": 10,
+          "tokens": 127,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 106,
+          "standard_cost_including_zero_output": 56,
+          "user_cost_including_zero_output": 35
+        },
+        {
+          "requests": 10,
+          "tokens": 127,
+          "cost": 99,
+          "standard_cost": 39,
+          "user_cost": 29,
+          "cost_including_zero_output": 106,
+          "standard_cost_including_zero_output": 56,
+          "user_cost_including_zero_output": 35
+        }
+      ],
+      "equal": true
+    }
+  ],
+  "idle_quota": [
+    {
+      "flag": null,
+      "minutes": null,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": null,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 0,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 0,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 10,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 10,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 29,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 29,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 31,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 31,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 90,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": null,
+      "minutes": 90,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": null,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": null,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 0,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 0,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 10,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 10,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 29,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 29,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 31,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 31,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 90,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": false,
+      "minutes": 90,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": null,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": null,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 0,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 0,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 10,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 10,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 29,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 29,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 31,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 31,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 90,
+      "explicit_force": false,
+      "source": "passive",
+      "error_code": null,
+      "http": 200,
+      "all_response_fields_equal": true
+    },
+    {
+      "flag": true,
+      "minutes": 90,
+      "explicit_force": true,
+      "source": "passive",
+      "error_code": "quota_refresh_failed",
+      "http": 200,
+      "all_response_fields_equal": true
+    }
+  ]
+}
