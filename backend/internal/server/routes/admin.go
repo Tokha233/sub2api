@@ -224,6 +224,13 @@ func registerAdminAPIKeyRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
 }
 
 func registerOpsRoutes(admin *gin.RouterGroup, h *handler.Handlers) {
+	for _, path := range []string{"/log-export/kafka", "/ops/log-export/kafka"} {
+		kafka := admin.Group(path)
+		kafka.GET("", h.Admin.Ops.GetKafkaLogExportConfig)
+		kafka.PUT("", h.Admin.Ops.UpdateKafkaLogExportConfig)
+		kafka.GET("/status", h.Admin.Ops.GetKafkaLogExportStatus)
+		kafka.POST("/test", h.Admin.Ops.TestKafkaLogExport)
+	}
 	admin.GET("/metrics", h.Admin.Ops.GetMetrics)
 	ops := admin.Group("/ops")
 	{
