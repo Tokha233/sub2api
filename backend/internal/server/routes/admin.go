@@ -44,6 +44,7 @@ func RegisterAdminRoutes(
 		admin.POST("/vendors/:id/accounts/:account_id/reject", h.VendorPortal.RejectVendorAccount)
 		admin.GET("/vendors/:id/accounts", h.VendorPortal.ListAdminVendorAccounts)
 		admin.GET("/vendors/:id/proxies", h.Admin.Vendor.GetProxies)
+		admin.POST("/vendors/:id/assign-proxies", h.Admin.Vendor.AssignProxies)
 		admin.POST("/vendors", h.Admin.Vendor.Create)
 		admin.PATCH("/vendors/:id", h.Admin.Vendor.Update)
 		admin.PUT("/vendors/:id", h.Admin.Vendor.Update)
@@ -398,6 +399,9 @@ func registerAccountRoutes(admin *gin.RouterGroup, h *handler.Handlers, stepUpAu
 	{
 		accounts.GET("", h.Admin.Account.List)
 		accounts.GET("/vendors", h.Admin.Account.ListAccountVendors)
+		accounts.POST("/vendors", h.Admin.Account.CreateAccountVendor)
+		accounts.PUT("/:id/vendor", h.Admin.Account.SetAccountVendor)
+		accounts.DELETE("/:id/vendor", h.Admin.Account.ClearAccountVendor)
 		accounts.GET("/lifecycle-summary", h.Admin.Account.LifecycleSummary)
 		accounts.GET("/upstream-billing-rates", h.Admin.Account.GetUpstreamBillingRates)
 		accounts.GET("/upstream-billing-probe/settings", h.Admin.Account.GetUpstreamBillingProbeSettings)

@@ -122,3 +122,25 @@ func (h *VendorHandler) GetProxies(c *gin.Context) {
 	}
 	response.Success(c, gin.H{"proxy_ids": ids})
 }
+
+type assignProxiesRequest struct {
+	ProxyIDs []int64 `json:"proxy_ids"`
+}
+
+func (h *VendorHandler) AssignProxies(c *gin.Context) {
+	id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+	if err != nil {
+		response.BadRequest(c, "invalid id")
+		return
+	}
+	var req assignProxiesRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "invalid request: "+err.Error())
+		return
+	}
+	if err := h.vendors.AssignProxies(c.Request.Context(), id, req.ProxyIDs); err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, gin.H{"message": "proxies assigned"})
+}

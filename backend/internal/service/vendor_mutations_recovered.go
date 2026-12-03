@@ -118,7 +118,14 @@ func (s *VendorService) DeleteVendor(ctx context.Context, id int64) error {
 	return s.repo.Delete(ctx, id)
 }
 
+type vendorProxyReplacer interface {
+	ReplaceVendorProxies(context.Context, int64, []int64) error
+}
+
 func (s *VendorService) AssignProxies(ctx context.Context, id int64, ids []int64) error {
+	if repo, ok := s.repo.(vendorProxyReplacer); ok {
+		return repo.ReplaceVendorProxies(ctx, id, ids)
+	}
 	existing, err := s.repo.GetVendorProxies(ctx, id)
 	if err != nil {
 		return err
