@@ -98,14 +98,16 @@ async function build(source, output, entry) {
     fs.writeFileSync(output, compile(source, localFiles, entry.vue_export));
     return;
   }
-  // pnpm makes Rollup available to Vite; npm may hoist it alongside Vue.
-  let rollup;
+  // Use the Rollup installed for Vite under pnpm's isolated dependency layout.
+  // A standalone compiler installation can supply the same pinned package.
+  let requireBuildTool = frontend;
   try {
-    rollup = frontend("rollup");
+    requireBuildTool = createRequire(frontend.resolve("vite/package.json"));
   } catch (error) {
     if (error.code !== "MODULE_NOT_FOUND") throw error;
-    rollup = createRequire(frontend.resolve("vite/package.json"))("rollup");
   }
+  const rollup = requireBuildTool("rollup");
+  if (rollup.VERSION !== "4.54.0") throw new Error("The deployment lockfile specifies Rollup 4.54.0, found " + rollup.VERSION);
   const bundle = await rollup.rollup({
     input: source,
     plugins: [{

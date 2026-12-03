@@ -2,7 +2,7 @@
 
 `manifest.json` 将 77 个部署模块关联到可编辑文件。日志导出页面的 Vue 单文件组件位于 `views/LogExportView.vue`，邀请、返佣和转账三个管理标签页直接使用 `frontend/src/views/admin/affiliates/` 下的对应 Vue 文件。用户订单、管理订单、订单表格和状态徽标也直接编译公开源码。管理订单模块同时编入退款表单和日期格式化函数。共 8 个部署模块可由 9 个 Vue 文件和 1 个 TypeScript 工具文件生成。73 个发布 JavaScript 模块位于 `modules/`，已排版并核对语法树，覆盖账单、支付、用量、供应商、分组、表格和图表。日志导出组件根据部署行为重建，原作者的源码文本仍缺失。
 
-在工程根目录运行以下命令可生成完整前端。基线组装需要 Python 3 和 Node.js。修改或主动编译 Vue 组件还需 Node.js 24 和前端锁文件指定的 Vue 3.5.43。
+在工程根目录运行以下命令可生成完整前端。基线组装需要 Python 3 和 Node.js。修改或主动编译 Vue 组件还需 Node.js 24 和前端锁文件指定的 Vue 3.5.43。下面的命令使用部署 Dockerfile 指定的 pnpm 9.15.9。
 
 ```sh
 python3 recovered-ui/build.py --output build/recovered-ui
@@ -11,7 +11,7 @@ python3 recovered-ui/build.py --output build/recovered-ui
 未编辑的模块使用 `original-modules.tar.gz` 中经 SHA-256 校验的发布字节。编辑 JavaScript 或 Vue 文件后，重复运行构建即可使用改动。也可从 Vue 源文件重新生成全部 8 个部署模块，即使文件内容未变。
 
 ```sh
-pnpm --dir frontend install --frozen-lockfile
+corepack pnpm@9.15.9 --dir frontend install --frozen-lockfile
 python3 recovered-ui/build.py --compile-vue --output build/recovered-ui
 ```
 
